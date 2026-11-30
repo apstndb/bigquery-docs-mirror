@@ -81,9 +81,11 @@ If you query the table at T25, then the current version of the table is 5 minute
 
 When you set the `max_staleness` option on your table, BigQuery applies pending row modifications at least once within the `max_staleness` interval. In some cases, however, BigQuery might not complete the process of applying these pending row modifications within the interval.
 
-For example, if you query the table at T35, and the process of applying pending row modifications has not completed, then the current version of the table is 15 minutes stale, which is greater than the `max_staleness` interval of 10 minutes. In this case, at query run time, BigQuery applies all row modifications between T20 and T35 for the current query, meaning the queried data is completely up to date, at the cost of some additional query latency. This is considered a *runtime merge job* .
+For example, if your query the table at T35 before pending row modifications finish applying, then the baseline version of the table is 15 minutes stale, which exceeds the 10-minute `max_staleness` interval. In this case, BigQuery runs a *runtime merge job* to apply pending modifications at query runtime, at the cost of additional query latency.
 
-![Query run time occurs outside of the maximum time interval for data staleness.](https://docs.cloud.google.com/static/bigquery/images/max_staleness_watermark_2.png)
+The returned results meet the `max_staleness` interval but can still be up to 10 minutes stale, reflecting modifications up to T25 rather than T35. This behavior helps keep results monotonic so that later queries don't return older data after the next background apply job completes. The following diagram shows this runtime merge behavior:
+
+![Query runtime occurs outside of the maximum time interval for data staleness, and the runtime merge applies modifications from T20 to T25.](https://docs.cloud.google.com/static/bigquery/images/max_staleness_watermark_2.png)
 
 ### Partition pruning and runtime merge
 

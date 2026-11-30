@@ -91,7 +91,7 @@ https://docs.cloud.google.com/bigquery/docs/blob-storage-transfer-parameters	202
 https://docs.cloud.google.com/bigquery/docs/boosted-tree-classifier-tutorial	2026-11-11T04:20:04Z
 https://docs.cloud.google.com/bigquery/docs/bqml-introduction	2026-10-04T03:48:10Z
 https://docs.cloud.google.com/bigquery/docs/cached-results	2026-11-20T00:25:08Z
-https://docs.cloud.google.com/bigquery/docs/change-data-capture	2026-10-28T18:31:13Z
+https://docs.cloud.google.com/bigquery/docs/change-data-capture	2026-11-30T08:45:58Z
 https://docs.cloud.google.com/bigquery/docs/change-history	2026-11-02T19:08:05Z
 https://docs.cloud.google.com/bigquery/docs/choose-document-processing-function	2026-11-13T14:50:36Z
 https://docs.cloud.google.com/bigquery/docs/choose-ml-text-function	2026-11-04T04:04:05Z
