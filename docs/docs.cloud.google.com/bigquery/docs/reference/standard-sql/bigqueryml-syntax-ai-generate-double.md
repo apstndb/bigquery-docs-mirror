@@ -39,7 +39,11 @@ Prompt design can strongly affect the responses returned by the model. For more 
 Using the `AI.GENERATE_DOUBLE` function, you can use the following types of input:
 
 - Text data from standard tables.
-- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage or Google Drive URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+  > **Note:** To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
+
 - Combinations of unstructured data, including text, images, audio, video, and PDFs, represented by a `STRUCT` that contains `STRING` , `ARRAY<STRING>` , `ObjectRef` , and `ARRAY<ObjectRef>` values.
 
 When you analyze unstructured data, that data must meet the following requirements:
@@ -171,6 +175,25 @@ The result is similar to the following:
 | Paris   | 2.14   |
 | London  | 9.5    |
 +---------+--------+
+```
+
+### Process files in a Google Drive folder
+
+The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and scores each file between `0.0` and `1.0` :
+
+```
+SELECT
+  uri,
+  JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
+  AI.GENERATE_DOUBLE(
+    ('Give a score between 0.0 and 1.0 on how clear this file is:', ref)
+  ).result AS clarity_score
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  content_type NOT IN (
+    'application/vnd.google-apps.folder',
+    'application/vnd.google-apps.shortcut');
 ```
 
 ### Disable the thinking budget

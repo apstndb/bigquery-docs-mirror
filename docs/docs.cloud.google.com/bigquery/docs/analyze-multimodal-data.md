@@ -8,11 +8,9 @@ data_source: docs.cloud.google.com
 
 # Analyze multimodal data in BigQuery
 
-This document describes the BigQuery features that you can use to create and analyze multimodal data. These features can be used in BigQuery with GoogleSQL and with Python by using [BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes-introduction) .
+BigQuery multimodal data features let you integrate unstructured Cloud Storage and Google Drive files directly into your standard structured tables. Representing this unstructured data as [`ObjectRef`](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#objectref_values) values lets you perform the following tasks:
 
-BigQuery's multimodal data features let you perform the following tasks:
-
-- Integrate unstructured data stored in Cloud Storage as another column alongside structured data in standard BigQuery tables by representing unstructured data as [`ObjectRef`](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#objectref_values) values.
+- Integrate unstructured data stored in Cloud Storage and Google Drive ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ) alongside structured data in standard BigQuery tables by representing the unstructured data as [`ObjectRef`](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#objectref_values) values.
 - Generate annotations, embeddings, and scalar values from multimodal data by using BigQuery ML [generative AI functions](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#generative_ai_functions) with Gemini models.
 - Generate annotations, embeddings, and scalar values from multimodal data by [creating multimodal DataFrames](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#multimodal_dataframes) in BigQuery DataFrames and using Python libraries.
 
@@ -28,15 +26,23 @@ BigQuery's multimodal data features offer the following benefits:
 
 ## `ObjectRef` values
 
-An `ObjectRef` value is a `STRUCT` value that uses the [`ObjectRef` schema](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#schema) . You can store Cloud Storage object metadata and an associated authorizer in a [BigQuery standard table](https://docs.cloud.google.com/bigquery/docs/tables-intro#standard-tables) by creating a `STRUCT` or `ARRAY<STRUCT>` column that uses this format. The authorizer value identifies the [Cloud resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) that BigQuery uses to access the Cloud Storage object. If you set the authorizer to `NULL` , then BigQuery uses your Google Account user credentials.
+An `ObjectRef` value is a `STRUCT` value that uses the [`ObjectRef` schema](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#schema) .
+
+You can store Cloud Storage object metadata and an associated authorizer in a [BigQuery standard table](https://docs.cloud.google.com/bigquery/docs/tables-intro#standard-tables) by creating a `STRUCT` or `ARRAY<STRUCT>` column that uses this format. The authorizer value identifies the [Cloud resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) that BigQuery uses to access the Cloud Storage object. If you set the authorizer to `NULL` , then BigQuery uses your Google Account user credentials.
+
+BigQuery always uses your end-user credentials when you use Google Drive objects.
 
 Use `ObjectRef` values when you need to integrate unstructured data into a standard table. For example, in a products table, you could store product images in the same row with the rest of the product information by adding a column containing an `ObjectRef` value.
 
 Create and update `ObjectRef` values by using the following GoogleSQL functions:
 
-- [`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) : create an `ObjectRef` value that contains metadata for a Cloud Storage object.
-- [`OBJ.FETCH_METADATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata) : fetch Cloud Storage metadata for an `ObjectRef` value that is partially populated with `uri` and `authorizer` values.
-- [`OBJ.LIST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist) : returns a table of metadata and `ObjectRef` values for files stored in Cloud Storage.
+| Function                                                                                                                         | Description                                                                                                                                 | Cloud Storage support | Google Drive support |
+|----------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|-----------------------|----------------------|
+| [`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)             | Create an `ObjectRef` value that contains metadata for a Cloud Storage or Google Drive object.                                              | Yes                   | Yes                  |
+| [`OBJ.FETCH_METADATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata) | Fetch Cloud Storage or Google Drive object metadata for an `ObjectRef` value that's partially populated with `uri` and `authorizer` values. | Yes                   | Yes                  |
+| [`OBJ.LIST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist)                     | Return a table of metadata and `ObjectRef` values for files stored in Cloud Storage or Google Drive.                                        | Yes                   | Yes                  |
+| [`OBJ.GET_ACCESS_URL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_access_url) | Get access URLs that you can use to read or modify the Cloud Storage object.                                                                | Yes                   | No                   |
+| [`OBJ.GET_READ_URL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_read_url)     | Get a read-only access URL for a Cloud Storage object.                                                                                      | Yes                   | No                   |
 
 For more information, see [Work with ObjectRef values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) .
 
@@ -52,18 +58,21 @@ Create `ObjectRefRuntime` values by using the [`OBJ.GET_ACCESS_URL` function](ht
 
 Generate text, embeddings, and scalar values based on `ObjectRef` input by using the following generative AI functions with Gemini models:
 
+- [`AI.AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-agg)
+- [`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify)
+- [`AI.EMBED`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed) <sup>1</sup>
 - [`AI.GENERATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate)
-- [`AI.GENERATE_TEXT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text)
-- [`AI.GENERATE_TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table)
 - [`AI.GENERATE_BOOL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-bool)
 - [`AI.GENERATE_DOUBLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-double)
+- [`AI.GENERATE_EMBEDDING`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) <sup>1</sup>
 - [`AI.GENERATE_INT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-int)
-- [`AI.GENERATE_EMBEDDING`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding)
-- [`AI.EMBED`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed)
-- [`AI.SIMILARITY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-similarity)
-- [`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify)
+- [`AI.GENERATE_TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table)
+- [`AI.GENERATE_TEXT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text)
 - [`AI.IF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-if)
 - [`AI.SCORE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-score)
+- [`AI.SIMILARITY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-similarity)
+
+<sup>1</sup> Multimodal models only, like `gemini-embedding-2` or `multimodalembedding@001` .
 
 ## Work with multimodal data in Python
 
@@ -92,11 +101,25 @@ A [Storage Insights dataset](https://docs.cloud.google.com/storage/docs/insights
 
 ## Limitations
 
-The following limitations apply to BigQuery multimodal data features:
+The following sections describe the limitations that apply when you use Cloud Storage and Google Drive objects with BigQuery.
+
+### Limitations for Cloud Storage objects
 
 - If you don't explicitly specify the name of the project that contains the connection in the `authorizer` field of an `ObjectRef` value, then the connection must exist either in the project that contains the object table that stores it, or in the project in which the query that references the `ObjectRef` value is run.
 - You can't have more than 20 Cloud resource connections in the project and region where your query accesses object data as `ObjectRef` values.
 - You can reference `ObjectRef` values from at most five projects besides the project in which you run the query.
+
+### Limitations for Google Drive objects
+
+- Google Drive is only supported in preview mode. To use this feature, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
+- The `OBJ.LIST` function supports listing up to 10,000 files per Google Drive folder. Folder listing is single-level (non-recursive).
+- Files processed by AI functions can't exceed 7 MiB. This limitation applies to the raw size of binary files and the exported size of Google Workspace files.
+- Sub-folders and shortcuts are returned in the results but aren't automatically resolved. You must filter these items out before calling `AI.*` functions to avoid errors.
+- BigQuery automatically exports Workspace documents into text formats for AI processing: Google Docs to Markdown, Google Slides to plain text, and the first tab of Google Sheets to CSV. If your workflow requires different export formats, send feedback to <bq-objectref-feedback@google.com> along with your project ID.
+- Workspace types that can't be exported (such as Google Drawings, Forms, Sites, Jamboard, or Apps Script) produce a row-level error.
+- Revision history isn't supported; the latest version of the file is always used.
+- You must have at least viewer access to the target folder or files to access them.
+- Client-side encrypted (CSE) Google Drive files aren't supported. The `OBJ.LIST` function omits CSE files when listing a folder, and if you reference a CSE file with `OBJ.MAKE_REF` , the file behaves the same as a non-existent file.
 
 ## Pricing
 

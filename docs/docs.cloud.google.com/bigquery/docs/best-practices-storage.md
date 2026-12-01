@@ -2,13 +2,15 @@
 name: documents/docs.cloud.google.com/bigquery/docs/best-practices-storage
 uri: https://docs.cloud.google.com/bigquery/docs/best-practices-storage
 title: Optimize storage for query performance
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Learn BigQuery storage best practices—clustering, partitioning, expiration settings, and data aggregation—to boost query performance and control costs.
 data_source: docs.cloud.google.com
 ---
 
 # Optimize storage for query performance
 
-This page provides best practices for optimizing BigQuery storage for query performance. You can also [optimize storage for cost](https://docs.cloud.google.com/bigquery/docs/best-practices-costs#control-storage-cost) . While these best practices are primarily focused on tables using BigQuery storage, they can be applied to external tables as well.
+You can optimize BigQuery storage to improve query performance and [optimize storage for cost](https://docs.cloud.google.com/bigquery/docs/best-practices-costs#control-storage-cost) by reducing the volume of data your queries scan. Applying storage best practices—such as clustering, partitioning, setting expiration policies, and aggregating long-term data—lets you optimize tables that use BigQuery storage as well as external tables.
+
+## Storage format and monitoring
 
 BigQuery stores data in columnar format. Column-oriented databases are optimized for analytic workloads that aggregate data over a very large number of records. As columns have typically more redundancy than rows, this characteristic allows for greater data compression by using techniques such as run-length encoding. For more information about how BigQuery stores data, see [Overview of BigQuery storage](https://docs.cloud.google.com/bigquery/docs/storage_overview) . Optimizing BigQuery storage improves [query performance](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute) and [controls cost](https://docs.cloud.google.com/bigquery/docs/best-practices-costs) .
 

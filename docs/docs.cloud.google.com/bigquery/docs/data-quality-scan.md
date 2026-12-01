@@ -167,7 +167,7 @@ If a table has BigQuery row-level access policies enabled, then you can only sca
 
     9.  For **Credential type** , see [Configure execution identity](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality#configure-execution-identity) .
 
-    10. To [create a data quality scan using rules](https://docs.cloud.google.com/knowledge-catalog/docs/reuse-data-quality-rules#create-scan-catalog) , select **Rule type \> Create with entry based rule** .
+    10. To [create a data quality scan using catalog-based rules](https://docs.cloud.google.com/knowledge-catalog/docs/apply-reusable-data-quality-rules#create-scan-catalog) , select **Rule type \> Create with entry based rule** .
 
     11. In the **Schedule** section, choose one of the following options:
 

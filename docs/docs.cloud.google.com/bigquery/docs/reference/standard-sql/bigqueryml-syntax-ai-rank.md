@@ -36,6 +36,8 @@ This predefined role contains the `discoveryengine.rankingConfigs.rank` permissi
 
 You might also be able to get this permission with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
+`AI.RANK` calls the Agent Search ranking API with your [Google Account user credentials](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions#run_generative_ai_queries_with_end-user_credentials) in the project that runs the query. Enabling the Discovery Engine API doesn't grant this permission, so the user or service account that runs the query needs the role in the project that runs the query. For example, if a scheduled query runs as a service account, grant the role to that service account.
+
 For more information, read about [access control for Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/access-control) .
 
 ## Syntax

@@ -20,9 +20,15 @@ Embeddings are high-dimensional numerical vectors that represent a given entity.
 You can create embeddings for the following types of data:
 
 - Text data from standard tables.
-- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage or Google Drive URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+  > **Note:** To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
+
 - Visual data in [object tables](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) .
+
 - Combinations of unstructured data, including text, images, audio, video, and PDFs, represented by a `STRUCT` that contains `STRING` , `ARRAY<STRING>` , `ObjectRef` , and `ARRAY<ObjectRef>` values.
+
 - Output data from [PCA](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-pca) , [autoencoder](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-autoencoder) , or [matrix factorization](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization) models.
 
 ## Function processing
@@ -395,6 +401,27 @@ SELECT *
 FROM AI.GENERATE_EMBEDDING(
   MODEL `mydataset.multimodalembedding`,
   TABLE `mydataset.my_object_table`);
+```
+
+**Use `OBJ.LIST` with a Google Drive folder**
+
+Generate embeddings from files in a Google Drive folder after filtering out sub-folders and shortcuts:
+
+```
+SELECT *
+FROM AI.GENERATE_EMBEDDING(
+  MODEL `mydataset.multimodalembedding`,
+  (
+    SELECT
+      uri,
+      ref AS content
+    FROM
+      OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+    WHERE
+      content_type NOT IN (
+        'application/vnd.google-apps.folder',
+        'application/vnd.google-apps.shortcut')
+  ));
 ```
 
 The following example creates a remote model using the `gemini-embedding-2` endpoint and then embeds the combination of a text description and an image:

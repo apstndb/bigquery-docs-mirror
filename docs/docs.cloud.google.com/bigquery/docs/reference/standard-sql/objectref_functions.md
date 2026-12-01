@@ -32,13 +32,13 @@ The fields in the `gcs_metadata` JSON refer to the [object metadata](https://doc
 
 ## Function list
 
-| Name                                                                                                                             | Summary                                                                                      |
-|----------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| [`OBJ.FETCH_METADATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata) | Fetches Cloud Storage metadata for a partially populated `ObjectRef` value.                  |
-| [`OBJ.GET_ACCESS_URL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_access_url) | Returns access URLs for a Cloud Storage object.                                              |
-| [`OBJ.GET_READ_URL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_read_url)     | Returns a read URL and status for a Cloud Storage object.                                    |
-| [`OBJ.LIST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist)                     | Returns a table of metadata and `ObjectRef` values for files stored in Cloud Storage.        |
-| [`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)             | Creates an `ObjectRef` value that contains reference information for a Cloud Storage object. |
+| Name                                                                                                                             | Summary                                                                                                                                                                             |
+|----------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`OBJ.FETCH_METADATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata) | Fetches Cloud Storage or Google Drive ( [Preview](https://cloud.google.com/products#product-launch-stages) ) metadata for a partially populated `ObjectRef` value.                  |
+| [`OBJ.GET_ACCESS_URL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_access_url) | Returns access URLs for a Cloud Storage object.                                                                                                                                     |
+| [`OBJ.GET_READ_URL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_read_url)     | Returns a read URL and status for a Cloud Storage object.                                                                                                                           |
+| [`OBJ.LIST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist)                     | Returns a table of metadata and `ObjectRef` values for files stored in Cloud Storage and Google Drive ( [Preview](https://cloud.google.com/products#product-launch-stages) ).       |
+| [`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)             | Creates an `ObjectRef` value that contains reference information for a Cloud Storage or Google Drive ( [Preview](https://cloud.google.com/products#product-launch-stages) ) object. |
 
 ## `OBJ.FETCH_METADATA`
 
@@ -56,9 +56,13 @@ OBJ.FETCH_METADATA(
 
 **Description**
 
-The `OBJ.FETCH_METADATA` function returns Cloud Storage metadata for a partially populated [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) .
+To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
 
-This function lets the `ObjectRef` value use either [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) or [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) to the object.
+The `OBJ.FETCH_METADATA` function returns Cloud Storage or Google Drive metadata for a partially populated [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) .
+
+For Cloud Storage, this function lets the `ObjectRef` value use either [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) or [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) to the object.
+
+For Google Drive, this function uses end-user credentials.
 
 This function still succeeds if there is a problem fetching metadata. In this case, the `details` field contains an `error` field with the error message, as shown in the following example:
 
@@ -76,7 +80,7 @@ This function still succeeds if there is a problem fetching metadata. In this ca
 
 **Definitions**
 
-- `objectref` : A partially populated `ObjectRef` value, in which the `uri` field is populated, the `authorizer` field is optional, and the `details` field is not populated.
+- `objectref` : A partially populated `ObjectRef` value, in which the `uri` field is populated, the `authorizer` field is optional (Cloud Storage only), and the `details` field is not populated.
 
 **Output**
 
@@ -138,6 +142,15 @@ SELECT
  +-----------------------------+------------------+--------------------------+--------------------------------------------------*/
 ```
 
+The following query populates the metadata fields for an `ObjectRef` value based on a Google Drive file:
+
+```
+SELECT
+  OBJ.FETCH_METADATA(
+    OBJ.MAKE_REF("https://drive.google.com/file/d/1A2b3C4d5E6f7G8h9I0j")
+  ) AS object;
+```
+
 **Limitations**
 
 You can't have more than 20 Cloud resource connections in the project and region where your query accesses object data as `ObjectRef` values.
@@ -162,7 +175,7 @@ OBJ.GET_ACCESS_URL(
 
 **Description**
 
-The `OBJ.GET_ACCESS_URL` function returns a JSON value that contains reference information for the input [`ObjectRef`](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) value, and also access URLs that you can use to read or modify the Cloud Storage object.
+The `OBJ.GET_ACCESS_URL` function returns a JSON value that contains reference information for the input [`ObjectRef`](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) value, and also access URLs that you can use to read or modify the Cloud Storage object. This function isn't supported for Google Drive objects.
 
 This function requires you to use [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) to read the object.
 
@@ -240,7 +253,7 @@ OBJ.GET_READ_URL(objectref)
 
 **Description**
 
-The `OBJ.GET_READ_URL` function returns a `STRUCT` value that contains a read URL that you can use to read the Cloud Storage object. The URL expires after 45 minutes.
+The `OBJ.GET_READ_URL` function returns a `STRUCT` value that contains a read URL that you can use to read the Cloud Storage object. The URL expires after 45 minutes. This function isn't supported for Google Drive objects.
 
 This function requires you to use [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) to read for the input `ObjectRef` value.
 
@@ -288,40 +301,48 @@ OBJ.LIST(
 
 **Description**
 
-The `OBJ.LIST` function returns a table of metadata and `ObjectRef` values for files stored in Cloud Storage. `OBJ.LIST` lets you perform ad hoc discovery and analysis of unstructured data. The Cloud Storage data can include documents, images, and audio. The `OBJ.LIST` function can discover objects across all [Cloud Storage classes](https://docs.cloud.google.com/storage/docs/storage-classes) .
+To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
 
-Using `OBJ.LIST` replaces the need to manually construct `ObjectRef` values. You can quickly add Cloud Storage objects into AI functions to build ETL pipelines that handle converting unstructured data to structured data. If you require a persistent, self-updating table that continuously tracks new objects that arrive in a bucket over time, you should create a standard [BigQuery object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) instead.
+The `OBJ.LIST` function returns a table of metadata and `ObjectRef` values for files stored in Cloud Storage and Google Drive ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ). `OBJ.LIST` lets you perform ad hoc discovery and analysis of unstructured data.
+
+The Cloud Storage data can include documents, images, and audio. The `OBJ.LIST` function can discover objects across all [Cloud Storage classes](https://docs.cloud.google.com/storage/docs/storage-classes) .
+
+Using `OBJ.LIST` replaces the need to manually construct `ObjectRef` values. You can quickly add Cloud Storage and Google Drive objects into AI functions to build ETL pipelines that handle converting unstructured data to structured data. If you require a persistent, self-updating table that continuously tracks new objects that arrive in a bucket over time, you should create a standard [BigQuery object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) instead. Persistent object tables aren't supported for Google Drive.
 
 For more information, see [Work with `ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) .
 
 **Definitions**
 
-- `uri` : a `STRING` value that contains the URI for the Cloud Storage object, for example, `gs://mybucket/flowers/12345.jpg` . Scalar subqueries and string manipulation functions such as `CONCAT` aren't supported.
+- `uri` : a `STRING` value that contains the URI for the Cloud Storage or Google Drive object, for example, `gs://mybucket/flowers/12345.jpg` or `https://drive.google.com/file/d/{file_id}` . Scalar subqueries and string manipulation functions such as `CONCAT` aren't supported. For Cloud Storage, URIs that end in a slash or URIs that contain consecutive slashes aren't supported.
 
-  You can use one asterisk ( `*` ) wildcard character in each path to limit the objects included in the results. For example, if the bucket contains several types of unstructured data, you could list only PDF objects by specifying `gs://bucket_name/*.pdf` . For more information, see [Wildcard support for URIs](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage#wildcard-support) .
+  For Cloud Storage, you can use one asterisk ( `*` ) wildcard character in each path to limit the objects included in the results. For example, if the bucket contains several types of unstructured data, you can list only PDF objects by specifying `gs://bucket_name/*.pdf` . For more information, see [Wildcard support for Cloud Storage URIs](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage#wildcard-support) . If you append a wildcard path, such as `/*` , to a Google Drive folder URI, the wildcard and any preceding slash are silently ignored and all items in the folder are returned. Appending `*` directly to the folder ID without a slash returns an invalid URI error. To filter Google Drive files, use a `WHERE` SQL clause instead. To learn more, see [Use the `OBJ.LIST` function with Google Drive](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#obj-list-drive) .
 
-  > **Note:** The `OBJ.LIST` function doesn't support uris that end in a slash or uris that contain consecutive slashes. For example, uris such as `gs://mybucket/flowers/` and `gs://mybucket/flowers//12345.jpg` return an error.
+  You can't mix Cloud Storage and Google Drive URIs in a single `OBJ.LIST` call. To query both, use `UNION ALL` with separate `OBJ.LIST` calls.
 
-- `authorizer` : a `STRING` value that contains the [Cloud Resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) used for [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) to the Cloud Storage object. Your data administrator needs to set up the permissions to use this connection. If omitted, the returned ObjectRef uses [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) .
+- `authorizer` : an optional `STRING` value that contains the [Cloud Resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) used for [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) to the Cloud Storage object. Your data administrator needs to set up the permissions to use this connection. If omitted, the returned ObjectRef uses [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) .
+
+  > **Note:** The `authorizer` argument is only supported for Cloud Storage. Queries against Google Drive use end-user credentials.
 
 **Output**
 
-A table with metadata that represents the objects found in Cloud Storage. The table includes the following columns:
+A table with metadata that represents the objects found in Cloud Storage or Google Drive. The table includes the following columns:
 
-- `uri` : a `STRING` value that contains the Cloud Storage URI of the object.
+- `uri` : a `STRING` value that contains the URI of the object. For Google Drive, this is always normalized to `https://drive.google.com/open?id={file_id}` regardless of the input format, and the file name isn't included in the URI.
 - `content_type` : a `STRING` value that contains the MIME type of the object, for example, `image/jpeg` or `application/pdf` .
-- `size` : an `INT64` value that contains the object size in bytes.
-- `md5_hash` : a `STRING` value that contains the MD5 hash of the object.
+- `size` : an `INT64` value that contains the object size in bytes. For Google Drive, this is `-1` for Google Workspace files (such as Docs, Sheets, and Slides), folders, shortcuts, and empty files.
+- `md5_hash` : a `STRING` value that contains the MD5 hash of the object. For Google Drive, this is always `NULL` .
 - `updated` : a `TIMESTAMP` value that contains the time the object was last updated.
 - `metadata` : an `ARRAY<STRUCT<name STRING, value STRING>>` value that contains additional Cloud Storage metadata.
-- `generation` : an `INT64` value that identifies the [version of an object](https://docs.cloud.google.com/storage/docs/metadata#generation-number) , and exists for every object, regardless of whether a bucket uses Object Versioning.
-- `ref` : an `ObjectRef` value that represents the object. This value can be passed to other `OBJ` and `AI` functions.
+- `generation` : an `INT64` value that identifies the [version of an object](https://docs.cloud.google.com/storage/docs/metadata#generation-number) , and exists for every Cloud Storage object, regardless of whether a bucket uses object versioning. For Google Drive, this is always `-1` .
+- `ref` : an `ObjectRef` value that represents the Cloud Storage or Google Drive object. This value can be passed to other `OBJ` and `AI` functions.
+
+> **Note:** When you use `OBJ.LIST` with Google Drive, it returns subfolders and shortcuts, which must be filtered out before passing `ref` to `AI.*` functions.
 
 **Examples**
 
-The examples demonstrate how to use `OBJ.LIST` to perform spontaneous analysis of unstructured data. These examples omit the `authorizer` argument, which means that the queries use [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) . If your environment requires [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) , add the `authorizer` argument to the query.
+The examples demonstrate how to use `OBJ.LIST` to perform spontaneous analysis of unstructured data. These examples omit the `authorizer` argument, which means that the queries use [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) . If your environment requires [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) for Cloud Storage, add the `authorizer` argument to the query.
 
-The following query uses the wildcard character (\*) to discover specific file types, and it uses the `AI.IF` function to filter unstructured data. This query lists only the PNG files that contain an image of a dog.
+The following query uses the wildcard character (\*) to discover specific file types in Cloud Storage, and it uses the `AI.IF` function to filter unstructured data. This query lists PNG files that contain an image of a dog.
 
 ```
 SELECT
@@ -345,6 +366,36 @@ ORDER BY
  | gs://.../playful-pup-dog-training-book.png                     | image/png    | 1106425|
  | gs://.../playful-pup-dog-training-clicker-with-training-dvd.png| image/png    | 1203398|
  +----------------------------------------------------------------+--------------+--------*/
+```
+
+The following example shows how to list all files in a Google Drive folder and filter them by MIME type or file name:
+
+```
+-- Option A: Filter by MIME type
+SELECT
+  uri,
+  JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
+  content_type,
+  size
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  content_type = 'application/pdf'
+ORDER BY
+  file_name;
+
+-- Option B: Filter by file name pattern in ref.details
+SELECT
+  uri,
+  JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
+  content_type,
+  size
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') LIKE '%.pdf'
+ORDER BY
+  file_name;
 ```
 
 The following example combines the `OBJ.LIST` and `AI.GENERATE` functions with the `output_schema` parameter to build an unstructured-to-structured data pipeline using a single query. This example reads raw images and extracts strictly typed properties into standard BigQuery columns without creating a persistent object table.
@@ -435,8 +486,12 @@ FROM
 
 The following object table limitations apply to the `OBJ.LIST` function. Because `OBJ.LIST` dynamically generates object metadata, it shares many of the same underlying behaviors and limitations as [object tables](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) .
 
-- **Locations** : If you use a BigQuery connection, the connection's location and the query location must be compatible with the Cloud Storage bucket's region.
-- **VPC Service Controls** : Access to Cloud Storage data is governed by your organization's [VPC Service Controls perimeters](https://docs.cloud.google.com/vpc-service-controls/docs/service-perimeters) .
+- **Cloud Storage constraints** :
+
+  - If you use a BigQuery connection, the connection's location and the query location must be compatible with the Cloud Storage bucket's region.
+  - Access to Cloud Storage data is governed by your organization's [VPC Service Controls perimeters](https://docs.cloud.google.com/vpc-service-controls/docs/service-perimeters) .
+
+- **Google Drive constraints** : see [Limitations](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#limitations) .
 
 ## `OBJ.MAKE_REF`
 
@@ -447,13 +502,13 @@ OBJ.MAKE_REF(
   uri
   [, authorizer ]
   [, version => version_value ]
-  [, details => gcs_metadata_json ]
+  [, details => { gcs_metadata | gdrive_metadata } ]
 )
 ```
 
 ```
 OBJ.MAKE_REF(
-  objectref_json
+  objectref
 )
 ```
 
@@ -468,7 +523,9 @@ OBJ.MAKE_REF(
 
 **Description**
 
-Use the `OBJ.MAKE_REF` function to create an [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) that contains reference information for a Cloud Storage object. You can use this function in workflows similar to the following:
+To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
+
+Use the `OBJ.MAKE_REF` function to create an [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) that contains reference information for a Cloud Storage or Google Drive ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ) object. You can use this function in workflows similar to the following:
 
 1.  Transform an object.
 2.  Save it to Cloud Storage using a writable signed URL that you created by using the [`OBJ.GET_ACCESS_URL` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_access_url) .
@@ -477,31 +534,42 @@ Use the `OBJ.MAKE_REF` function to create an [`ObjectRef` value](https://docs.cl
 
 **Definitions**
 
-- `uri` : A `STRING` value that contains the URI for the Cloud Storage object, for example, `gs://mybucket/flowers/12345.jpg` . You can also specify a column name in place of a string literal. For example, if you have URI data in a `uri` field, you can specify `OBJ.MAKE_REF(uri, "myproject.us.conn")` .
+- `uri` : a `STRING` value that contains the URI for the Cloud Storage or Google Drive object, for example, `gs://mybucket/flowers/12345.jpg` or `https://drive.google.com/file/d/{file_id}` . You can also specify a column name in place of a string literal. For example, if you have URI data in a `uri` field, you can specify `OBJ.MAKE_REF(uri, "myproject.us.conn")` .
 
-- `authorizer` : A `STRING` value that contains the [Cloud Resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) used for [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) to the Cloud Storage object. Your data administrator needs to set up the permissions to use this connection. If omitted, the returned ObjectRef uses [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) .
+- `authorizer` : an optional `STRING` value that contains the [Cloud Resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) used for [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) to the Cloud Storage object. Your data administrator needs to set up the permissions to use this connection. If omitted, the returned ObjectRef uses [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) .
 
-- `version_value` : A `STRING` value that represents the Cloud Storage object version.
+  > **Note:** The `authorizer` argument is only supported for Cloud Storage. Queries against Google Drive use end-user credentials.
 
-- `gcs_metadata_json` : A `JSON` value that represents Cloud Storage metadata, using the following schema:
+- `version_value` : a `STRING` value that represents the Cloud Storage object version. This argument isn't supported for Google Drive objects.
+
+- `gcs_metadata` or `gdrive_metadata` : a `JSON` value that represents Cloud Storage or Google Drive metadata, using one of the following schemas:
 
   ```
-  gcs_metadata JSON {
-      "content_type": string,
-      "md5_hash": string,
-      "size": number,
-      "updated": number
+  "gcs_metadata": {
+    "content_type": string,
+    "md5_hash": string,
+    "size": number,
+    "updated": number
   }
   ```
 
-- `objectref_json` : A `JSON` value that represents a Cloud Storage object, using the following schema:
+  ```
+  "gdrive_metadata": {
+    "file_name": string,
+    "content_type": string,
+    "size": number,
+    "updated": number
+  }
+  ```
+
+- `objectref` : a `JSON` value that represents a Cloud Storage or Google Drive object, using the following schema ( `authorizer` and `version` are supported only for Cloud Storage):
 
   ```
-  obj_ref json {
+  objectref {
     uri string,
     [, authorizer string ]
     [, version string]
-    [, details gcs_metadata_json ]
+    [, details { gcs_metadata | gdrive_metadata } ]
   }
   ```
 
@@ -511,7 +579,7 @@ Validation is performed on the formatting of the input, but not the content.
 
 An `ObjectRef` value.
 
-- If you provide a URI as input, then the output is a reference to the Cloud Storage object identified by the URI.
+- If you provide a URI as input, then the output is a reference to the Cloud Storage or Google Drive object identified by the URI.
 - If you provide an ObjectRef JSON value, then the output contains all of the input information formatted as an ObjectRef value.
 - If you provide an ObjectRef value and authorizer, then the output contains the input ObjectRef value with an updated authorizer.
 
@@ -548,6 +616,14 @@ SELECT
 FROM mydataset.movies
 ```
 
+The following example creates an `ObjectRef` value using a Google Drive URI:
+
+```
+SELECT
+  OBJ.MAKE_REF("https://drive.google.com/file/d/1A2b3C4d5E6f7G8h9I0j")
+   AS object;
+```
+
 **Limitations**
 
-You can't have more than 20 Cloud resource connections in the project and region where your query accesses object data as `ObjectRef` values.
+You can't have more than 20 Cloud resource connections in the project and region where your query accesses object data as `ObjectRef` values. Connections are only applicable to Cloud Storage objects.

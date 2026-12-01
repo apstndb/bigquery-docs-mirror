@@ -23,7 +23,10 @@ Prompt design can strongly affect the responses returned by the Agent Platform m
 Using the `AI.GENERATE_TABLE` function, you can use the following types of input:
 
 - Text data from standard tables.
-- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage or Google Drive ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ) URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+  > **Note:** To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
 
 When you analyze unstructured data, that data must meet the following requirements:
 
@@ -207,6 +210,69 @@ AI.GENERATE_TABLE( MODEL `mydataset.gemini`,
   FROM
    `mydataset.products` ),
   STRUCT ( "image_description STRING" AS output_schema ));
+```
+
+### Process images in a Cloud Storage bucket
+
+The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket, and then uses the `AI.GENERATE_TABLE` function to generate structured descriptions for matching images:
+
+```
+CREATE OR REPLACE EXTERNAL TABLE mydataset.product_images
+  WITH CONNECTION DEFAULT OPTIONS (
+    object_metadata = 'SIMPLE',
+    uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png']);
+
+SELECT
+  uri,
+  signed_url,
+  image_description,
+  entities_in_the_image
+FROM
+  AI.GENERATE_TABLE(
+    MODEL `mydataset.gemini_model`,
+    (
+      SELECT
+        uri,
+        OBJ.GET_READ_URL(ref).url AS signed_url,
+        ('What is this: ', ref) AS prompt
+      FROM
+        mydataset.product_images
+      WHERE
+        uri LIKE '%aquarium%'
+    ),
+    STRUCT(
+      'image_description STRING, entities_in_the_image ARRAY<STRING>'
+        AS output_schema));
+```
+
+### Process files in a Google Drive folder
+
+The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and uses the `AI.GENERATE_TABLE` function to extract structured columns for each file:
+
+```
+SELECT
+  uri,
+  file_name,
+  file_description,
+  entities
+FROM
+  AI.GENERATE_TABLE(
+    MODEL `mydataset.gemini_model`,
+    (
+      SELECT
+        uri,
+        JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
+        ('What is this: ', ref) AS prompt
+      FROM
+        OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+      WHERE
+        content_type NOT IN (
+          'application/vnd.google-apps.folder',
+          'application/vnd.google-apps.shortcut')
+    ),
+    STRUCT(
+      'file_description STRING, entities ARRAY<STRING>'
+        AS output_schema));
 ```
 
 ## Details

@@ -42,7 +42,11 @@ The input you can provide to `AI.GENERATE_TEXT` varies depending on the Agent Pl
 When you use the Gemini models, you can use the following types of input:
 
 - Text data from standard tables.
-- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage or Google Drive URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+  > **Note:** To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
+
 - Unstructured data from an object table.
 
 When you analyze unstructured data, that data must meet the following requirements:
@@ -799,6 +803,30 @@ FROM
           STRUCT(
           'Classify this document using the following categories: legal, tax-related, real estate' AS PROMPT,
           .2 AS TEMPERATURE));
+```
+
+This example summarizes files in a Google Drive folder after filtering out sub-folders and shortcuts:
+
+```
+SELECT
+  uri,
+  file_name,
+  result
+FROM
+  AI.GENERATE_TEXT(
+    MODEL `mydataset.gemini_model`,
+    (
+      SELECT
+        uri,
+        JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
+        ('Summarize this document: ', ref) AS prompt
+      FROM
+        OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+      WHERE
+        content_type NOT IN (
+          'application/vnd.google-apps.folder',
+          'application/vnd.google-apps.shortcut')
+    ));
 ```
 
 ## Use Agent Platform Provisioned Throughput

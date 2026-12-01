@@ -6,17 +6,13 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-This tutorial teaches you how to use the [`TRANSFORM` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create#transform) of the `CREATE MODEL` statement to perform feature engineering at the same time that you create and train a model. Using the `TRANSFORM` clause, you can specify one or more [preprocessing](https://docs.cloud.google.com/bigquery/docs/manual-preprocessing) functions to transform the input data you use to train the model. The preprocessing that you apply to the model is automatically applied when you use the model with the [`ML.EVALUATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) and [`ML.PREDICT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict) functions.
-
-This tutorial uses the public [`bigquery-public-data.ml_datasets.penguin` dataset](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=ml_datasets&t=penguins&page=table) .
+You can perform feature engineering during model creation and training in BigQuery ML by using the [`TRANSFORM` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create#transform) of the `CREATE MODEL` statement. This tutorial shows you how to use the `TRANSFORM` clause to preprocess input data from the public [`bigquery-public-data.ml_datasets.penguins` table](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=ml_datasets&t=penguins&page=table) and train a model that automatically applies those transformations during evaluation and prediction.
 
 ## Objectives
 
-This tutorial guides you through completing the following tasks:
-
-- Creating a linear regression model to predict service call type by using the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm) . Within the `CREATE MODEL` statement, use the [`ML.QUANTILE_BUCKETIZE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-quantile-bucketize) and [`ML.FEATURE_CROSS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-feature-cross) functions to preprocess data.
-- Evaluating the model by using the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) .
-- Getting predictions from the model by using the [`ML.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict) .
+- Create a linear regression model to predict service call type by using the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm) . Within the `CREATE MODEL` statement, use the [`ML.QUANTILE_BUCKETIZE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-quantile-bucketize) and [`ML.FEATURE_CROSS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-feature-cross) functions to preprocess data.
+- Evaluate the model by using the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) .
+- Get predictions from the model by using the [`ML.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict) .
 
 ## Costs
 
@@ -256,7 +252,7 @@ Deleting your project removes all datasets and all tables in the project. If you
 
 3.  On the right side of the window, click **Delete dataset** . This action deletes the dataset, the table, and all the data.
 
-4.  In the **Delete dataset** dialog box, confirm the delete command by typing the name of your dataset ( `bqml_tutorial` ) and then click **Delete** .
+4.  In the **Delete dataset** dialog, confirm the delete command by typing the name of your dataset ( `bqml_tutorial` ) and then click **Delete** .
 
 ### Delete your project
 

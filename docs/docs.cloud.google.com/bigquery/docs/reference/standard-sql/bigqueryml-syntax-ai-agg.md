@@ -43,7 +43,7 @@ AI.AGG(
 
 The `AI.AGG` function takes the following arguments:
 
-- `INPUT` : the data to be aggregated, as either a `STRING` value or a `STRUCT` object consisting of `STRING` values, [`ObjectRefRuntime` values](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objectrefruntime) , and arrays of `STRING` and `ObjectRefRuntime` values. `ObjectRefRuntime` values reference text or multimodal data in Cloud Storage. Text and multimodal data must meet the [technical specifications](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-5-flash#technical-specifications) for the version of Gemini that you plan to use. The `AI.AGG` function supports image, video, audio, text, or PDF files represented by `ObjectRefRuntime` values. Rows can contain at most 10 images, or 1 audio, video, or PDF file.
+- `INPUT` : the data to be aggregated, as either a `STRING` value or a `STRUCT` object consisting of `STRING` values, [`ObjectRefRuntime` values](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objectrefruntime) , and arrays of `STRING` and `ObjectRefRuntime` values. `ObjectRefRuntime` values reference text or multimodal data in Cloud Storage or Google Drive. Text and multimodal data must meet the [technical specifications](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-5-flash#technical-specifications) for the version of Gemini that you plan to use. The `AI.AGG` function supports image, video, audio, text, or PDF files represented by `ObjectRefRuntime` values. Rows can contain at most 10 images, or 1 audio, video, or PDF file.
 
   For the best performance, we recommend no more than 1,000 distinct groups and the following row counts:
 
@@ -54,7 +54,9 @@ The `AI.AGG` function takes the following arguments:
 
   Queries that exceed these limits might fail and return no results, or only partial results. See the `max_error_ratio` argument for details on how the `AI.AGG` function handles partial results.
 
-  Inside a [VPC Service Controls](https://docs.cloud.google.com/bigquery/docs/vpc-sc) perimeter, the `AI.AGG` function can't process `ObjectRef` values that use [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) , such as the `ref` column of an [object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) . Delegated access generates a signed HTTPS URL for the object, and Agent Platform blocks HTTP and HTTPS fetches for projects inside a perimeter, so the function returns the error `INVALID_ARGUMENT: HTTP links are not supported for requests restricted by VPCSC.` in the `status` field of its output. To analyze the object, pass a single-argument `OBJ.MAKE_REF(uri)` value instead, which uses [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) and sends the Cloud Storage URI to the model without generating a signed URL.
+  Inside a [VPC Service Controls](https://docs.cloud.google.com/bigquery/docs/vpc-sc) perimeter, the `AI.AGG` function can't process `ObjectRef` values that use [delegated access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#delegated-access) , such as the `ref` column of an [object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) . Delegated access generates a signed HTTPS URL for the object, and Agent Platform blocks HTTP and HTTPS fetches for projects inside a perimeter, so the function returns the error `INVALID_ARGUMENT: HTTP links are not supported for requests restricted by VPCSC.` in the `status` field of its output. To analyze the object, pass a single-argument `OBJ.MAKE_REF(uri)` value instead, which uses [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) and sends the Cloud Storage or Google Drive URI to the model without generating a signed URL.
+
+  > **Note:** To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
 
 - `INSTRUCTION` : the natural language aggregation prompt to apply to the input data, as either a string or [query parameter](https://docs.cloud.google.com/bigquery/docs/parameterized-queries) .
 
@@ -111,7 +113,7 @@ The `AI.AGG` function takes the following arguments:
 
 ### Output
 
-If you do not specify the `OUTPUT_SCHEMA` argument, the `AI.AGG` function returns a `STRING` value. If you do specify it, the `AI.AGG` function returns a `STRUCT` value that conforms to the specified schema. If you use the `AI.AGG` function with a `GROUP_BY` statement, then the function returns one value for each input group.
+If you don't specify the `OUTPUT_SCHEMA` argument, the `AI.AGG` function returns a `STRING` value. If you do specify it, the `AI.AGG` function returns a `STRUCT` value that conforms to the specified schema. If you use the `AI.AGG` function with a `GROUP_BY` statement, then the function returns one value for each input group.
 
 If a call to Vertex AI is unsuccessful for any reason, such as exceeding a quota or model unavailability, then the function returns partial results. If all calls to Vertex AI fail, the number of invalid rows or rows that are not successfully processed exceeds `max_error_ratio` , or if all the input rows are invalid, then the function returns an error.
 
@@ -261,6 +263,22 @@ The result is similar to the following:
 | Habitats. There are also a few images in an "Other" category and one image  |
 | of Craft Supplies.                                                          |
 +-----------------------------------------------------------------------------+
+```
+
+The following example uses `OBJ.LIST` and `AI.AGG` to summarize the contents of files in a Google Drive folder:
+
+```
+SELECT
+  AI.AGG(
+    ref,
+    'What are the major categories of these files?'
+  ) AS category_description
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  content_type NOT IN (
+    'application/vnd.google-apps.folder',
+    'application/vnd.google-apps.shortcut');
 ```
 
 ### Most frequent items

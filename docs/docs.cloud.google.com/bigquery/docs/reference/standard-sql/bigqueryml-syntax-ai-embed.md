@@ -33,7 +33,11 @@ Embeddings help you perform the following tasks:
 Using the `AI.EMBED` function, you can use the following types of input:
 
 - Text data.
-- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage or Google Drive URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+  > **Note:** To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
+
 - Combinations of unstructured data, including text, images, audio, video, and PDFs, represented by a `STRUCT` that contains `STRING` , `ARRAY<STRING>` , `ObjectRef` , and `ARRAY<ObjectRef>` values.
 
 When you analyze image data, the content must be in one of the supported image formats that are described in the Gemini API model [`mimeType` parameter](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/gemini#parameters) .
@@ -283,6 +287,23 @@ SELECT
     endpoint => 'gemini-embedding-2') AS embedding
 FROM
   `cymbal_pets.product_images`
+LIMIT 2;
+```
+
+The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and generates embeddings for two files using `gemini-embedding-2` :
+
+```
+SELECT
+  uri,
+  AI.EMBED(
+    ref,
+    endpoint => 'gemini-embedding-2') AS embedding
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  content_type NOT IN (
+    'application/vnd.google-apps.folder',
+    'application/vnd.google-apps.shortcut')
 LIMIT 2;
 ```
 

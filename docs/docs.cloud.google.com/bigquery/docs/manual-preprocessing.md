@@ -8,13 +8,9 @@ data_source: docs.cloud.google.com
 
 # Manual feature preprocessing
 
-You can use the [`TRANSFORM` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create#transform) of the `CREATE MODEL` statement in combination with manual preprocessing functions to define custom data preprocessing. You can also use these manual preprocessing functions outside of the `TRANSFORM` clause.
+You can use manual feature preprocessing in BigQuery ML to customize how numerical, categorical, text, and image data is cleaned, scaled, and encoded directly in SQL. Using manual preprocessing functions inside the `CREATE MODEL` [`TRANSFORM` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create#transform) , or in standalone queries, lets you tailor feature engineering beyond default settings, while ensuring training statistics are consistently applied during prediction.
 
-If you want to decouple data preprocessing from model training, you can create a [transform-only model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-transform) that only performs data transformations by using the `TRANSFORM` clause.
-
-You can use the [`ML.TRANSFORM` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-transform) to increase the transparency of feature preprocessing. This function lets you return the preprocessed data from a model's `TRANSFORM` clause, so that you can see the actual training data that goes into the model training, as well as the actual prediction data that goes into model serving.
-
-For information about feature preprocessing support in BigQuery ML, see [Feature preprocessing overview](https://docs.cloud.google.com/bigquery/docs/preprocess-overview) .
+To decouple data preprocessing from model training, you can create a [transform-only model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-transform) that only performs data transformations by using the `TRANSFORM` clause. You can also use the [`ML.TRANSFORM` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-transform) to increase the transparency of feature preprocessing. This function lets you return the preprocessed data from a model's `TRANSFORM` clause, so that you can see the actual training data that goes into the model training, as well as the actual prediction data that goes into model serving.
 
 ## Types of preprocessing functions
 
@@ -84,7 +80,6 @@ Use the following functions on image data:
 
 ## What's next
 
-For more information about supported SQL statements and functions for models that support manual feature preprocessing, see the following documents:
-
-- [End-to-end user journeys for ML models](https://docs.cloud.google.com/bigquery/docs/e2e-journey)
-- [Contribution analysis user journey](https://docs.cloud.google.com/bigquery/docs/contribution-analysis#contribution_analysis_user_journey)
+- Learn more about [feature preprocessing](https://docs.cloud.google.com/bigquery/docs/preprocess-overview) .
+- Learn about [end-to-end user journeys for ML models](https://docs.cloud.google.com/bigquery/docs/e2e-journey) .
+- Learn about the [contribution analysis user journey](https://docs.cloud.google.com/bigquery/docs/contribution-analysis#contribution_analysis_user_journey) .

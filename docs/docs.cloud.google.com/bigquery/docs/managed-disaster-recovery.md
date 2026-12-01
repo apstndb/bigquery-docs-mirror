@@ -166,6 +166,8 @@ Managed disaster recovery supports [BigQuery fluid scaling](https://docs.cloud.g
 
 Before attaching a dataset to a reservation, you must create an Enterprise Plus reservation or alter an existing reservation and configure it for disaster recovery.
 
+To route your workloads to this new reservation, you must create reservation assignments for your execution project. Because BigQuery routes SQL queries differently than [load jobs](https://docs.cloud.google.com/bigquery/docs/batch-loading-data) , we recommend creating assignments for both the `QUERY` and `PIPELINE` job types. For instructions, see [Manage workload assignments](https://docs.cloud.google.com/bigquery/docs/reservations-assignments) .
+
 ### Create a reservation
 
 Select one of the following:
@@ -289,7 +291,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 To enable disaster recovery for the previously created reservation, complete the following steps. The dataset must already be configured for replication in the same primary and secondary regions as the reservation. For more information, see [Cross-region dataset replication](https://docs.cloud.google.com/bigquery/docs/data-replication#replicate_a_dataset) .
 
-> **Caution:** After a dataset is attached to a failover reservation, only Enterprise Plus reservations can write to that dataset. You can read from datasets attached to a failover reservation with any capacity model. For more information, see [Limitations](https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#limitations) .
+> **Caution:** After a dataset is attached to a failover reservation, only Enterprise Plus reservations can write to that dataset. You can read from datasets attached to a failover reservation with any capacity model. Ensure your execution project has both `QUERY` and `PIPELINE` reservation assignments pointing to your Enterprise Plus reservation. If a `PIPELINE` assignment is missing, load jobs will fall back to the shared free pool and fail with a `CONDITION_NOT_MET` error. For more information, see [Limitations](https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#limitations) .
 
 ### Console
 

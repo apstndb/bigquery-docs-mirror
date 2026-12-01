@@ -101,7 +101,7 @@ CREATE TABLE composite_pk (x int64, y string, primary key (x, y) NOT ENFORCED);
 ```
 
 ```
-CREATE TABLE table composite_fk (x int64, y string, z string,  primary key (x, y)
+CREATE TABLE composite_fk (x int64, y string, z string, primary key (x, y)
 NOT ENFORCED, CONSTRAINT composite_fk foreign key (z, x)
 REFERENCES composite_pk (y, x) NOT ENFORCED);
 ```

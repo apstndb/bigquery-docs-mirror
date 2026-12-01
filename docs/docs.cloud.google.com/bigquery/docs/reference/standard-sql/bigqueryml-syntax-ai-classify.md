@@ -29,7 +29,10 @@ FROM  mydataset.product_reviews;
 `AI.CLASSIFY` accepts the following types of input:
 
 - Text data from standard tables.
-- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) . You can create an `ObjectRef` value by passing a Cloud Storage or Google Drive URI to the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or using an `ObjectRef` column from a table.
+
+  > **Note:** To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
 
 This function passes your input to a Gemini model and incurs charges in Gemini Enterprise Agent Platform each time it's called. For information about how to view these charges, see [Track costs](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview#track_costs) .
 
@@ -318,6 +321,24 @@ SELECT
     ['box', 'ball', 'bottle', 'stand', 'other']) AS category
 FROM
   `cymbal_pets.product_images` AS images
+LIMIT 10;
+```
+
+The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and classifies up to 10 files:
+
+```
+SELECT
+  uri,
+  JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
+  AI.CLASSIFY(
+    ref,
+    ['box', 'ball', 'bottle', 'stand', 'other']) AS category
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  content_type NOT IN (
+    'application/vnd.google-apps.folder',
+    'application/vnd.google-apps.shortcut')
 LIMIT 10;
 ```
 

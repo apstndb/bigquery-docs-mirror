@@ -320,6 +320,19 @@ Exporting to Bigtable merges new values into the table instead of replacing enti
 
 You can change the throughput at which records are exported from BigQuery to Bigtable by modifying the number of nodes in the [Bigtable destination cluster](https://docs.cloud.google.com/bigtable/docs/instances-clusters-nodes) . The throughput (rows written per second) linearly scales with the number of nodes in the destination cluster. For example, if you double the number of nodes in your destination cluster, your export throughput will roughly double.
 
+### Write throttling and protecting read workloads
+
+When exporting data, BigQuery worker shards execute mutations using Bigtable's server-driven batch write flow control, which dynamically adjusts write rates based on the destination cluster's CPU utilization. Because `EXPORT DATA OPTIONS` does not expose direct user-configurable rate limits (such as rows or bytes per second), you must manage write throughput at the infrastructure and query level.
+
+> **Caution:** Server-side batch write flow control only evaluates the CPU load of the destination write cluster targeted by your single-cluster app profile. It does not monitor replication backlog or resource utilization on secondary read-serving clusters.
+
+To protect latency-sensitive ( `PRIORITY_HIGH` ) read traffic on replicated clusters during large backfills, use the following controls:
+
+- **Bound Bigtable write cluster capacity:** Set a conservative `max_serve_nodes` autoscaling limit (or fixed node count) on the destination write cluster so that export throughput doesn't overwhelm replication to smaller read clusters.
+- **Isolate BigQuery compute slots:** Run the export job within a slot-capped BigQuery reservation ( `QUERY` assignment) to limit parallel export concurrency.
+- **Batch large backfills:** Break large exports into smaller, sequential SQL queries using `WHERE` clauses, and [pre-split table row keys](https://docs.cloud.google.com/bigtable/docs/schema-design) to prevent tablet hotspots.
+- **Monitor and intervene:** Track [Bigtable monitoring metrics](https://docs.cloud.google.com/bigtable/docs/monitoring-instance) for maximum replication delay ( `replication_delay_max` ), cluster CPU load ( `cpu_load` ) across both read and write clusters, and high-priority read latencies. If replication lag spikes, increase the node count on the read cluster to absorb replication overhead, or cancel the active export query.
+
 ## Pricing
 
 When you export data in a standard query, you are billed using [data extraction pricing](https://cloud.google.com/bigquery/pricing#data_extraction_pricing) . When you export data in a continuous query, you are billed using [BigQuery capacity compute pricing](https://cloud.google.com/bigquery/pricing#capacity_compute_analysis_pricing) . To run continuous queries, you must have a [reservation](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management) that uses the [Enterprise or Enterprise Plus edition](https://docs.cloud.google.com/bigquery/docs/editions-intro) , and a [reservation assignment](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#assignments) that uses the `CONTINUOUS` job type.

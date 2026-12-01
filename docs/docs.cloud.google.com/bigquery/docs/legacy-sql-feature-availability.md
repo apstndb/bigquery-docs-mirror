@@ -27,7 +27,7 @@ Legacy SQL capabilities are organized into three feature sets: basic language ca
 
 ### Basic language capabilities
 
-These features are the core of legacy SQL. This entire feature set is available to any organization or stand-alone project that runs at least one legacy SQL query during the evaluation period.
+These features are the core of legacy SQL. This entire feature set is available to any organization or standalone project that runs at least one legacy SQL query during the evaluation period.
 
 <table>
 <colgroup>

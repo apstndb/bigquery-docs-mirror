@@ -874,6 +874,8 @@ Replace the following variables:
 
 ## View data profile scan results
 
+Data profile scan results summarize each scanned column, including common values, how values are distributed, and the percentage of null and unique values. Some results are approximate even when you perform a full table scan. For more information, see [Data profiling results](https://docs.cloud.google.com/knowledge-catalog/docs/data-profiling-overview#data-profile-result) . To view your results, select one of the following options:
+
 ### Console
 
 1.  In the Google Cloud console, go to the Knowledge Catalog **Data profiling & quality** page.

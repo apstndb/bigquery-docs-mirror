@@ -81,12 +81,14 @@ You can use the `alloydb_options` option in the [`EXPORT DATA` statement](https:
 
 When configuring the export, the columns in the `SELECT` statement must have aliases that match the names of the columns in the target AlloyDB table.
 
+The `uri` option must match the AlloyDB instance configured in the `WITH CONNECTION` clause. Format the URI with the `https://` prefix and omit the `/v1/` version segment. This format differs from the `//alloydb.googleapis.com/` prefix that you use when you create an AlloyDB connection.
+
 ```
 EXPORT DATA
-  WITH CONNECTION `PROJECT_ID.LOCATION.CONNECTION_ID`
+  WITH CONNECTION `PROJECT_ID.CONNECTION_LOCATION.CONNECTION_ID`
   OPTIONS(
     format='ALLOYDB',
-    uri="https://alloydb.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/clusters/CLUSTER_ID/instances/INSTANCE_ID",
+    uri="https://alloydb.googleapis.com/projects/PROJECT_ID/locations/INSTANCE_LOCATION/clusters/CLUSTER_ID/instances/INSTANCE_ID",
     alloydb_options="""{
       "schema": "SCHEMA_NAME",
       "table": "TABLE_NAME",
@@ -99,9 +101,10 @@ AS SELECT * FROM `mydataset.table1`;
 
 Replace the following:
 
-- `PROJECT_ID` : the name of your Google Cloud project.
-- `LOCATION` : the location of your connection and target instance.
+- `PROJECT_ID` : the ID of your Google Cloud project.
+- `CONNECTION_LOCATION` : the location of your BigQuery connection—for example, `us` or `us-central1` .
 - `CONNECTION_ID` : the name of your BigQuery connection.
+- `INSTANCE_LOCATION` : the region of your target AlloyDB instance—for example, `us-central1` . For multi-region exports, this region differs from the connection location, such as `US` to `us-central1` or `EU` to `europe-west4` . For more information, see [Location considerations](https://docs.cloud.google.com/bigquery/docs/export-to-alloydb#location_considerations) .
 - `CLUSTER_ID` : the name of your AlloyDB cluster.
 - `INSTANCE_ID` : the name of your target AlloyDB instance.
 - `SCHEMA_NAME` (Optional): the name of the destination schema in AlloyDB. If not provided, the default schema configured for the database user is used (typically `public` ).
@@ -124,7 +127,7 @@ EXPORT DATA
   WITH CONNECTION `myproject.us-central1.my-alloydb-conn`
   OPTIONS (
     format='ALLOYDB',
-    uri="https://alloydb.googleapis.com/v1/projects/myproject/locations/us-central1/clusters/my-cluster/instances/my-instance",
+    uri="https://alloydb.googleapis.com/projects/myproject/locations/us-central1/clusters/my-cluster/instances/my-instance",
     alloydb_options="""{
       "schema": "public",
       "table": "my_target_table",
@@ -148,7 +151,7 @@ EXPORT DATA
   WITH CONNECTION `myproject.us-central1.my-alloydb-conn`
   OPTIONS (
     format='ALLOYDB',
-    uri="https://alloydb.googleapis.com/v1/projects/myproject/locations/us-central1/clusters/my-cluster/instances/my-instance",
+    uri="https://alloydb.googleapis.com/projects/myproject/locations/us-central1/clusters/my-cluster/instances/my-instance",
     alloydb_options="""{
       "schema": "public",
       "table": "customer_profiles",

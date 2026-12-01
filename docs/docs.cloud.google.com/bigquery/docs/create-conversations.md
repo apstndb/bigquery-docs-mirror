@@ -83,20 +83,22 @@ To create a conversation with an existing data agent in the Google Cloud console
 
 1.  Go to the BigQuery **Agents** page.
 
-2.  Select the **Agent Catalog** tab.
+2.  In the left navigation panel, click **Agent catalog** .
 
-3.  From either the **My agents** or **Shared by others in your organization** section, click the agent card of the agent that you want to chat with.
+3.  Optional: Filter the catalog by clicking **All agents** , **Pinned agents** (if available), **My agents** , or **Made by Google** .
+
+4.  Click the agent card of the agent that you want to chat with.
 
     A new chat panel opens.
 
-4.  In the **Ask a question** field, enter your question and choose a mode:
+5.  In the **Ask a question** field, enter your question and choose a mode:
 
     - **Fast** (default): best for most questions.
     - **Thinking** : detailed reasoning.
 
     You can also click one of the Gemini-suggested questions to get started.
 
-5.  Click send_spark **Send** .
+6.  Click send_spark **Send** .
 
     The Conversational Analytics API processes your question and returns the results.
 
@@ -118,11 +120,13 @@ To create a direct conversation with a table, view, or graph from the **Agents**
 
 1.  Go to the BigQuery **Agents** page.
 
-2.  On the **Conversations** tab, click **New conversation** .
+2.  In the left navigation panel, click **New chat** .
 
-3.  In the **Chat with your data** pane, click the **Knowledge sources** tab. If your data source doesn't appear in the list, you can search for it.
+3.  Select **Source** .
 
-4.  Select one or more data sources and click **Chat** .
+    The **Select sources** dialog opens. If you close the dialog, click **Select sources** to reopen it.
+
+4.  Select one or more data sources, and then click **Confirm** .
 
 To create a direct conversation with multiple projects, follow these steps:
 
@@ -182,7 +186,7 @@ To create a conversation from a query result, follow these steps:
 
 1.  In the Google Cloud console, go to the **BigQuery Studio** page.
 
-2.  Switch to the search_insights query editor tab or click arrow_drop_down \> **Sql query** .
+2.  Switch to the search_insights query editor tab or click arrow_drop_down \> **SQL query** .
 
 3.  Enter your SQL query, and then click play_circle **Run** .
 
@@ -251,13 +255,13 @@ You can open, rename, or delete a conversation on the **Agents** page, and manag
 
 1.  In the Google Cloud console, go to the BigQuery **Agents** page.
 
-2.  On the **Conversations** tab, in the conversations list, click the conversation you want to open.
+2.  In the left navigation panel, under **Recent chats** , click the conversation that you want to open.
 
 ### Rename a conversation
 
 1.  In the Google Cloud console, go to the BigQuery **Agents** page.
 
-2.  On the **Conversations** tab, in the conversations list, click the conversation you want to rename.
+2.  In the left navigation panel, under **Recent chats** , point to the conversation that you want to rename.
 
 3.  Click **View actions** \> **Rename** .
 
@@ -271,7 +275,7 @@ Results from questions in a conversation persist even if the underlying data sou
 
 1.  In the Google Cloud console, go to the BigQuery **Agents** page.
 
-2.  On the **Conversations** tab, in the conversations list, click the conversation you want to delete.
+2.  In the left navigation panel, under **Recent chats** , point to the conversation that you want to delete.
 
 3.  Click **View actions** \> **Delete** .
 
