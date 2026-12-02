@@ -1,57 +1,73 @@
 ---
 name: documents/docs.cloud.google.com/bigquery/docs/introduction-audit-workloads
 uri: https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads
-title: Introduction to audit logs in BigQuery
+title: Introduction to auditing data compliance
 description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
 data_source: docs.cloud.google.com
 ---
 
-# Introduction to audit logs in BigQuery
+# Introduction to auditing data compliance
 
-You can use BigQuery audit logs to monitor administrative and data access activities in your projects. Logs are text files that are automatically created and record who performed specific actions, like creating tables or running jobs, to help you maintain security and ensure compliance. This document explains when to use audit logs and provides an overview of their format.
+Auditing BigQuery resources lets you evaluate security, maintain data governance, and comply with regulatory policies. Auditing answers the question: **Who did what, where, and when?**
 
-Google Cloud also writes logs, including audit logs that provide insight into operational concerns related to your use of Google Cloud services. For more information about how Google Cloud handles logging, see the [Cloud Logging](https://docs.cloud.google.com/logging/docs) documentation and [Cloud Audit Logs overview](https://docs.cloud.google.com/logging/docs/audit) .
+Auditing and monitoring serve distinct purposes in BigQuery:
 
-## Audit logs versus `INFORMATION_SCHEMA` views
+- **Auditing** evaluates principal activity and resource state for security and compliance, such as tracking dataset and table access, Identity and Access Management (IAM) role changes, and policy tag modifications.
+- **Monitoring** tracks the operational health, query and job execution performance, slot and reservation utilization, and cost of your workloads. For more information, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) . Unlike many Google Cloud services that write operational application and job execution logs to [Cloud Logging](https://docs.cloud.google.com/logging/docs) , BigQuery writes operational job telemetry to [information schema views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) and uses Logging primarily to emit [Cloud Audit Logs](https://docs.cloud.google.com/logging/docs/audit) ( `cloudaudit.googleapis.com` ).
 
-Your Google Cloud projects contain audit logs only for the resources that are directly within the Google Cloud project. Other Google Cloud resources, such as folders, organizations, and billing accounts, contain their own audit logs.
+## Related governance capabilities
 
-Audit logs help you answer the question "Who did what, where, and when?" within your Google Cloud resources. Audit logs are the definitive source of information for system activity by user and access patterns and should be your primary source for audit or security questions.
+In addition to audit logging, BigQuery integrates with other Google Cloud services to support end-to-end data governance:
 
-[`INFORMATION_SCHEMA`](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) views in BigQuery are another source of insights that you can use along with metrics and logs. These views contain metadata about jobs, datasets, tables, and other BigQuery entities. For example, you can get real-time metadata about which BigQuery jobs ran during a specified time. Then, you can group or filter the results by project, user, tables referenced, and other dimensions.
+- **Data lineage** : track upstream and downstream dependencies and inspect how data moves and transforms across tables, views, and pipelines. Data lineage is a feature of Knowledge Catalog that appears within BigQuery. For more information, see [Knowledge Catalog overview](https://docs.cloud.google.com/knowledge-catalog/docs/introduction) and [Use Knowledge Catalog in BigQuery](https://docs.cloud.google.com/bigquery/docs/use-knowledge-catalog) .
+- **Sensitive Data Protection** : discover, classify, and inspect whether tables or columns contain sensitive data or personally identifiable information (PII). For more information, see [Using Sensitive Data Protection to scan BigQuery data](https://docs.cloud.google.com/bigquery/docs/scan-with-dlp) .
 
-`INFORMATION_SCHEMA` views provide you information to perform a more detailed analysis about your BigQuery workloads, such as the following:
+## Types of auditing in BigQuery
 
-- What is the average slot utilization for all queries over the past seven days for a given project?
-- What streaming errors occurred in the past 30 minutes, grouped by error code?
+You can perform three main types of auditing in BigQuery:
 
-BigQuery audit logs contain log entries for API calls, but they don't describe the impact of the API calls. A subset of API calls creates jobs (such as query and load) whose information is captured by `INFORMATION_SCHEMA` views. For example, you can find information about the time and slots that are utilized by a specific query in `INFORMATION_SCHEMA` views but not in the audit logs.
+- **Audit access modifications** : track who modified access permissions, which resources (datasets and tables) were affected, and which principals gained or lost access. This includes dataset and table IAM role grants, role revocations, and access control list (ACL) changes.
+- **Audit policy tags and column-level security** : track when policy tags and dynamic data masking rules are attached, updated, or removed, and verify which principals accessed masked or restricted columns. For more information, see [Audit policy tags](https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags) .
+- **Audit data access and table usage** : track who read or queried your tables, views, columns, and datasets, and when that access occurred. This activity is recorded in Data Access audit logs.
 
-To get insights into the performance of your BigQuery workloads in particular, see [jobs metadata](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) , [streaming metadata](https://docs.cloud.google.com/bigquery/docs/information-schema-streaming) , and [reservations metadata](https://docs.cloud.google.com/bigquery/docs/information-schema-reservations) .
+## Audit logs versus information schema views
 
-For more information about the types of audit logs that Google Cloud services write, see [Types of audit logs](https://docs.cloud.google.com/logging/docs/audit#types) .
+BigQuery projects contain audit logs for the resources that are directly within the project. Other Google Cloud resources, such as folders, organizations, and billing accounts, contain their own audit logs.
+
+Audit logs are the authoritative source of truth for user identity, authentication, and API method calls. Use audit logs as your primary source for security investigations and compliance audits.
+
+In contrast, [information schema views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) provide operational telemetry about jobs, datasets, tables, and reservations. Information schema views answer questions about query execution dynamics, runtime performance, and resource utilization.
+
+Audit logs contain log entries for API calls, but they don't describe the internal execution dynamics or performance impact of those calls. For example, you can find slot usage, execution stages, and bytes billed in information schema views, but not in audit logs. Furthermore, failed queries don't emit `TableDataRead` or `TableDataChange` audit events, and `jobCompletedEvent` only records completed jobs. To analyze query performance, slot utilization, and operational health, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .
+
+## Audit log types
+
+BigQuery emits the following types of [Cloud Audit Logs](https://docs.cloud.google.com/logging/docs/audit) :
+
+- **Admin Activity logs** : record operations that modify the configuration or metadata of BigQuery resources, such as creating, updating, or deleting datasets, tables, and slot commitments.
+- **Data Access logs** : record operations that read or write user-provided data, such as running queries, exporting data, and reading table contents.
+- **System Event logs** : record administrative actions performed by Google systems, rather than direct user actions.
+- **Policy Denied logs** : record security violations or requests that are blocked by security policies, such as VPC Service Controls perimeter violations.
+
+All of these logs are enabled by default for BigQuery except for some BigQuery services.
+
+- For more information, see [Configure Data Access audit logs](https://docs.cloud.google.com/logging/docs/audit/configure-data-access) .
+- For pricing information, see [Google Cloud Observability pricing](https://cloud.google.com/products/observability/pricing) .
 
 ## Audit log format
 
-Google Cloud services write audit logs in a structured JSON format. The base data type for Google Cloud log entries is the [`LogEntry`](https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry) structure. This structure contains the name of the log, the resource that generated the log entry, the timestamp (UTC), and other basic information.
+Google Cloud services write audit logs in a structured JSON format based on the [`LogEntry`](https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry) structure. This structure contains the name of the log, the resource that generated the log entry, the timestamp (UTC), and basic request metadata.
 
-Logs include details of the logged event in a subfield that's called the *payload field* . For audit logs, the payload field is named `protoPayload` . This field's type ( `protoPayload.@type` ) is set to `type.googleapis.com/google.cloud.audit.AuditLog` , which indicates that the field uses the [`AuditLog`](https://docs.cloud.google.com/logging/docs/reference/audit/auditlog/rest/Shared.Types/AuditLog) log structure.
+The details of the logged event are contained in a subfield called the *payload* field. For audit logs, the payload field is named `protoPayload` . The value of this field is an [`AuditLog`](https://docs.cloud.google.com/logging/docs/reference/audit/auditlog/rest/Shared.Types/AuditLog) structure, indicated by `@type` set to `type.googleapis.com/google.cloud.audit.AuditLog` .
 
-For operations on datasets, tables, and jobs, BigQuery writes audit logs in two different formats, although both formats share the `AuditLog` base type.
+For operations on datasets, tables, and jobs, BigQuery writes audit logs in two different formats, although both share the `AuditLog` base type:
 
-The older format includes the following fields and values:
+- **Older format ( `AuditData` )** : details about the operation are written to the `protoPayload.serviceData` field using the [`AuditData`](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/AuditData) structure, and `resource.type` is set to `bigquery_resource` .
+- **Newer format ( `BigQueryAuditMetadata` )** : details about the operation are written to the `protoPayload.metadata` field using the [`BigQueryAuditMetadata`](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata) structure, and `resource.type` is set to either `bigquery_project` (for jobs) or `bigquery_dataset` (for storage).
 
-- The value for the `resource.type` field is `bigquery_resource` .
-- BigQuery writes the details about an operation in the `protoPayload.serviceData` field. The value of this field uses the [`AuditData`](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/AuditData) log structure.
+Google recommends consuming logs in the newer format. For more information, see [Audit logs migration guide](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/migration) .
 
-The newer format includes the following fields and values:
-
-- The value for the `resource.type` field is either `bigquery_project` or `bigquery_dataset` . The `bigquery_project` resource has log entries about jobs, while the `bigquery_dataset` resource has log entries about storage.
-- BigQuery writes the details about an operation in the `protoPayload.metadata` field. The value of this field uses the [`BigQueryAuditMetadata`](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata) structure.
-
-We recommend consuming logs in the newer format. For more information, see [Audit logs migration guide](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/migration) .
-
-The following is an abbreviated example of a log entry that shows a failed operation:
+The following example shows an abbreviated log entry for a failed operation:
 
 ```
 {
@@ -65,39 +81,30 @@ The following is an abbreviated example of a log entry that shows a failed opera
     "requestMetadata":  { ... },
     "serviceName": "bigquery.googleapis.com",
     "methodName": "google.cloud.bigquery.v2.JobService.InsertJob",
-    "metadata": {
+    "metadata": { ... }
   },
   "resource": {
     "type": "bigquery_project",
-    "labels": { .. },
+    "labels": { ... }
   },
   "severity": "ERROR",
-  "logName": "projects/myproject/logs/cloudaudit.googleapis.com%2Fdata_access",
-  ...
+  "logName": "projects/myproject/logs/cloudaudit.googleapis.com%2Fdata_access"
 }
 ```
 
-For operations on BigQuery reservations, the `protoPayload` field uses the `AuditLog` structure, and the `protoPayload.request` and `protoPayload.response` fields contain more information. You can find the field definitions in [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc) . For more information, see [Monitoring BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring) .
-
-For a deeper understanding of the audit log format, see [Understand audit logs](https://docs.cloud.google.com/logging/docs/audit/understanding-audit-logs) .
+For operations on BigQuery reservations, the `protoPayload` field uses the `AuditLog` structure, and the `protoPayload.request` and `protoPayload.response` fields contain additional details. You can find the field definitions in the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc) . For more information, see [Monitor BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring) .
 
 ## Limitations
 
-Log messages have a size limit of 100,000 bytes. For more information, see [Truncated log entry](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#truncated_log_entry) .
+Log entries have a size limit of 100,000 bytes. If a log entry exceeds this limit, Logging truncates the payload. For more information, see [Truncated log entry](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#truncated_log_entry) .
 
 ## Visibility and access control
 
-BigQuery audit logs can include information that users might consider sensitive, such as SQL text, schema definitions, and identifiers for resources such as tables and datasets. For information about managing access to this information, see the Cloud Logging [access control documentation](https://docs.cloud.google.com/logging/docs/access-control) .
+BigQuery audit logs can include sensitive information, such as SQL query text, schema definitions, and resource identifiers for tables and datasets. To manage access to this information, see the Cloud Logging [access control documentation](https://docs.cloud.google.com/logging/docs/access-control) .
 
 ## Telemetry map
 
 The following table maps BigQuery features and resources to their operational monitoring telemetry, audited API services and resources, and audit log reference documentation. You can use it to find the telemetry that you need to troubleshoot issues, optimize performance, control costs, audit usage, and maintain compliance.
-
-Unlike many Google Cloud services that write operational job logs to [Cloud Logging](https://docs.cloud.google.com/logging/docs) , BigQuery writes operational job telemetry to [information schema views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) such as [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) . These views capture query execution stages, slot usage, bytes billed, and all submitted jobs, including in-flight and failed jobs.
-
-BigQuery uses Logging primarily to emit [Cloud Audit Logs](https://docs.cloud.google.com/logging/docs/audit) , which record administrative and data access activity. When you audit this activity, you can determine who accessed resources or data, where, and when.
-
-Audit logs aren't emitted for every job disruption or failure. For example, failed jobs don't generate `TableDataRead` or `TableDataChange` events, and `jobCompletedEvent` only records successful job completions. For details about scenarios that don't emit audit logs, see [Data access](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access) in the [BigQuery audit logs overview](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
 
 In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name indicates scope-specific view variants, such as `_BY_PROJECT` , `_BY_USER` , `_BY_FOLDER` , and `_BY_ORGANIZATION` .
 
@@ -265,5 +272,7 @@ In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name
 
 ## What's next
 
-- To learn how to use Cloud Logging to audit activities that are related to policy tags, see [Audit policy tags](https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags) .
-- To learn how to use BigQuery to analyze logged activity, see [BigQuery audit logs overview](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+- To learn how to audit activities related to policy tags, see [Audit policy tags](https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags) .
+- To explore audited API methods, resources, and payload definitions, see the [BigQuery audit logs reference](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+- To track dependencies and data movement across tables and views, see [Knowledge Catalog overview](https://docs.cloud.google.com/knowledge-catalog/docs/introduction) .
+- To monitor query performance and resource utilization, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .

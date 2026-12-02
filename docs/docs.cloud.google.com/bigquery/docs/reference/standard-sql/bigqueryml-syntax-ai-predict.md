@@ -62,8 +62,10 @@ The following query uses `AI.PREDICT` to perform regression to predict the body 
 
 ```
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE body_mass_g > 0
 )
 SELECT
@@ -79,13 +81,13 @@ FROM AI.PREDICT(
 The result is similar to the following:
 
 ```
-+-------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
-| species           | island | culmen_length_mm | culmen_depth_mm | flipper_length_mm | body_mass_g | sex    | predicted_body_mass_g |
-+-------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
-| Adelie Penguin... | Dream  | 40.9             | 18.9            | 184.0             | 3900.0      | MALE   | 3904.0                |
-| Adelie Penguin... | Dream  | 37.0             | 16.9            | 185.0             | 3000.0      | FEMALE | 3168.0                |
-| ...               | ...    | ...              | ...             | ...               | ...         | ...    | ...                   |
-+-------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
++----------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
+| species              | island | culmen_length_mm | culmen_depth_mm | flipper_length_mm | body_mass_g | sex    | predicted_body_mass_g |
++----------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
+| Chinstrap penguin... | Dream  | 50.5             | 18.4            | 200.0             | 3400.0      | FEMALE | 3705.773              |
+| Adelie Penguin...    | Dream  | 37.0             | 16.9            | 185.0             | 3000.0      | FEMALE | 3309.7644             |
+| ...                  | ...    | ...              | ...             | ...               | ...         | ...    | ...                   |
++----------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
 ```
 
 The following query uses `AI.PREDICT` to perform regression with the TabFM model. `n_ensembles` is set to `8` to predict the body mass of penguins using the `body_mass_g` numerical column:
@@ -173,8 +175,10 @@ You can compute regression metrics for the predictions using the [`ML.METRICS` f
 
 ```
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE body_mass_g > 0
 )
 SELECT *
@@ -198,11 +202,11 @@ FROM ML.METRICS(
 The result is similar to the following:
 
 ```
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| 158.33734939759032  | 46334.843373493975 | 0.0027285838904596953  | 104.0                 | 0.91609072642998024 | 0.91803270745448851 |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score           | explained_variance |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| 242.77805937500003  | 94772.03591076749  | 0.006140187282635809   | 194.39579999999978    | 0.8714974322070121 | 0.8715847148416938 |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
 ```
 
 ### Perform classification
@@ -211,8 +215,10 @@ The following query uses `AI.PREDICT` to perform classification to predict the s
 
 ```
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE sex IS NOT NULL and sex != "."
 )
 SELECT
@@ -230,13 +236,13 @@ The result is similar to the following:
 
 ```
 +----------------------+--------+------------------+-----+--------+---------------+---------------------------+--------------------------+
-| species                | island | culmen_length_mm | ... | sex    | predicted_sex | predicted_sex_probs.label | predicted_sex_probs.prob |
+| species              | island | culmen_length_mm | ... | sex    | predicted_sex | predicted_sex_probs.label | predicted_sex_probs.prob |
 +----------------------+--------+------------------+-----+--------+---------------+---------------------------+--------------------------+
-| Chinstrap Penguin... | Dream  | 40.9             | ... | FEMALE | FEMALE        | MALE                      | 0.006192990157855187     |
-|                      |        |                  |     |        |               | FEMALE                    | 0.99380700984214487      |
-| Adelie Penguin...    | Dream  | 37.0             | ... | MALE   | MALE          | MALE                      | 0.99561766335926927      |
-|                      |        |                  |     |        |               | FEMALE                    | 0.0043823366407307451    |
-| ...                  | ...    | ...              | ... |        | ...           | ...                       | ...                      |
+| Chinstrap penguin... | Dream  | 50.5             | ... | FEMALE | MALE          | FEMALE                    | 0.39326849579811096      |
+|                      |        |                  |     |        |               | MALE                      | 0.6067314743995667       |
+| Adelie Penguin...    | Dream  | 37.0             | ... | FEMALE | FEMALE        | FEMALE                    | 0.9989350438117981       |
+|                      |        |                  |     |        |               | MALE                      | 0.0010649627074599266    |
+| ...                  | ...    | ...              | ... | ...    | ...           | ...                       | ...                      |
 +----------------------+--------+------------------+-----+--------+---------------+---------------------------+--------------------------+
 ```
 

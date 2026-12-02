@@ -313,6 +313,11 @@ gcloud projects add-iam-policy-binding ${PROJECT} \
 gcloud projects add-iam-policy-binding ${PROJECT} \
     --member serviceAccount:${TPCH_SVC_ACCOUNT} \
     --role roles/storage.admin
+
+# Grant your user account the Service Account User role on the service account
+gcloud iam service-accounts add-iam-policy-binding ${TPCH_SVC_ACCOUNT} \
+    --member user:$(gcloud config get-value account) \
+    --role roles/iam.serviceAccountUser
 ```
 
 ### Create the staging Cloud Storage bucket

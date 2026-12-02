@@ -240,8 +240,10 @@ The following query evaluates the performance of TabFM regression to predict a p
 
 ```
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE body_mass_g > 0
 )
 SELECT
@@ -258,19 +260,21 @@ FROM
 The result is similar to the following:
 
 ```
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| 187.47826086956516  | 57233.014492753638 | 0.0036635839277726163  | 160.0                 | 0.91107011835200613 | 0.91265547176600315 |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score           | explained_variance |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| 242.77805937500003  | 94772.03591076749  | 0.006140187282635809   | 194.39579999999978    | 0.8714974322070121 | 0.8715847148416938 |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
 ```
 
-The following query evaluates the performance of TabFM regression to predict a penguin's mass with the number of ensembles set to `4` :
+The following query evaluates the performance of TabFM regression to predict a penguin's mass with the number of ensembles set to `8` :
 
 ```
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE body_mass_g > 0
 )
 SELECT
@@ -282,17 +286,17 @@ FROM
   # Prediction data
   (SELECT * EXCEPT(training) FROM prepared_data WHERE NOT training),
   label_col => 'body_mass_g',
-  n_ensembles => 4);
+  n_ensembles => 8);
 ```
 
 The result is similar to the following:
 
 ```
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| 186.40924242424236  | 54079.01102575756  | 0.0035122601481680986  | 186.75                | 0.9126692412103394  | 0.9127772522404515  |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score           | explained_variance |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| 242.914665625       | 95107.59655576438  | 0.006168449487243036   | 195.37739999999985    | 0.8710424414060023 | 0.8711281386543288 |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
 ```
 
 ### Evaluate classification prediction
@@ -301,10 +305,11 @@ The following query evaluates the performance of TabFM classification to predict
 
 ```
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE sex IS NOT NULL and sex != "."
-
 )
 SELECT
  *
@@ -320,11 +325,11 @@ FROM
 The result is similar to the following:
 
 ```
-+---------------------+---------------------+----------+-------------------+
-| precision           | recall              | accuracy | f1_score          |
-+---------------------+---------------------+----------+-------------------+
-| 0.96511627906976738 | 0.95714285714285707 | 0.96     | 0.959539651141881 |
-+---------------------+---------------------+----------+-------------------+
++-----------+--------------------+--------------------+--------------------+
+| precision | recall             | accuracy           | f1_score           |
++-----------+--------------------+--------------------+--------------------+
+| 0.953125  | 0.9558823529411764 | 0.9523809523809523 | 0.9523329129886506 |
++-----------+--------------------+--------------------+--------------------+
 ```
 
 ## Locations
@@ -350,7 +355,7 @@ During Preview, usage of `TimesFM 3.0` in BigQuery is billed in the following wa
 - If you use Enterprise or Enterprise Plus edition, then your usage is billed in slots.
 - If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
 
-`TimesFM 3.0` will use a token based pricing from 12/01/2026 onwards. At that time, you will be charged for tokens consumed by the model in your query and BigQuery slots used or bytes processed for the rest of the query.
+`TimesFM 3.0` will use a token based pricing from 01/10/2027 onwards. At that time, you will be charged for tokens consumed by the model in your query and BigQuery slots used or bytes processed for the rest of the query.
 
 ### TabFM pricing
 

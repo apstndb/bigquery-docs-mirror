@@ -22,7 +22,7 @@ BigQuery MySQL federation uses the BigQuery Connection API to connect to MySQL d
 
 MySQL federated queries are subject to the following limitations:
 
-- You can only execute read-only queries through the `EXTERNAL_QUERY` function. Data definition language (DDL) and data manipulation language (DML) statements aren't supported.
+- Data definition language (DDL) and data manipulation language (DML) statements aren't supported in the `EXTERNAL_QUERY` function. However, BigQuery doesn't guarantee that the queries that you send to MySQL are read-only. Any principal that has the `bigquery.connections.use` permission on the connection can run queries with the privileges of the connection's database user. To help protect your data, configure the connection to use a [dedicated database user that has only `SELECT` privileges](https://docs.cloud.google.com/bigquery/docs/connect-to-mysql#before_you_begin) on the tables that you query.
 
 - Federation is only accessible through the `EXTERNAL_QUERY` function. Creating BigQuery external tables or permanent datasets that directly map to MySQL tables isn't supported.
 

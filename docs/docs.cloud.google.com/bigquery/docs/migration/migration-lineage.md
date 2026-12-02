@@ -55,9 +55,9 @@ For more information on IAM roles and permissions in BigQuery, see [BigQuery IAM
 
 ## Trace a migration lineage
 
-To trace a migration lineage, you first run the `dwh-migration-dumper` tool to generate source input SQL log files that you upload to Cloud Storage. After you upload the input files to Cloud Storage, you can trace the migration lineage with the Google Cloud console or the BigQuery Migration API.
+To trace a migration lineage, you first extract source SQL log files and upload them to Cloud Storage. After the input files are in Cloud Storage, you can trace the migration lineage with the Google Cloud console or the BigQuery Migration API.
 
-### Run the `dwh-migration-dumper` tool
+### Extract metadata and query logs
 
 Select one of the following options:
 
@@ -65,42 +65,47 @@ Select one of the following options:
 
 To trace and view a migration lineage on an Amazon Redshift database, do the following:
 
-1.  [Run the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/migration-assessment#redshift) to generate a dump of your source system files.
-2.  [Upload the query logs to Cloud Storage](https://docs.cloud.google.com/bigquery/docs/migration-assessment#redshift_1) .
+1.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/migration-assessment#run-extraction-tool-redshift) from your source system.
+2.  [Upload metadata and query logs to Cloud Storage](https://docs.cloud.google.com/bigquery/docs/migration-assessment#upload) .
 
 ### Snowflake
 
 To trace and view a migration lineage on an Snowflake database, do the following:
 
-1.  [Run the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/migration-assessment#snowflake) to generate a dump of your source system files.
-2.  [Upload the query logs to Cloud Storage](https://docs.cloud.google.com/bigquery/docs/migration-assessment#snowflake_1) .
+1.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/migration-assessment#run-extraction-tool-snowflake) from your source system.
+2.  [Upload metadata and query logs to Cloud Storage](https://docs.cloud.google.com/bigquery/docs/migration-assessment#upload) .
 
 ### Teradata
 
 To trace and view a migration lineage on an Teradata database, do the following:
 
-1.  [Run the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/migration-assessment#teradata) to generate a dump of your source system files.
-2.  [Upload the query logs to Cloud Storage](https://docs.cloud.google.com/bigquery/docs/migration-assessment#teradata_1) .
+1.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/migration-assessment#run-extraction-tool-teradata) from your source system.
+2.  [Upload metadata and query logs to Cloud Storage](https://docs.cloud.google.com/bigquery/docs/migration-assessment#upload) .
 
 ### BigQuery
 
 To trace and view a migration lineage on a BigQuery database, do the following:
 
-1.  Grant the account or service account the following roles:
+1.  Grant the account or service account the following role:
     - [BigQuery Metadata Viewer](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.metadataViewer) ( `roles/bigquery.metadataViewer` )
-    - [Dataplex Catalog Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex#dataplex.catalogViewer) ( `roles/dataplex.catalogViewer` )
 
-2.  Install the [`dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
+2.  Complete all [prerequisites](https://docs.cloud.google.com/bigquery/docs/generate-metadata#prerequisites) and [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 
-3.  To generate metadata and query logs, run the `dwh-migration-dumper` tool. These metadata and query logs are contained in one or more ZIP files.
+3.  To generate metadata and query logs and upload them to a Cloud Storage bucket, run the following commands:
 
     ```
-    dwh-migration-dumper --connector bigquery
-
-    dwh-migration-dumper --connector bigquery-logs
+    gcloud alpha bq migration metadata extract \
+      --connector=bigquery \
+      --output=gs://BUCKET/bigquery-metadata.zip
     ```
 
-4.  Upload the ZIP files to a Cloud Storage bucket. For more information about creating buckets and uploading files to Cloud Storage, see [Create a bucket](https://docs.cloud.google.com/storage/docs/creating-buckets) and [Upload objects from a file system](https://docs.cloud.google.com/storage/docs/uploading-objects) .
+    ```
+    gcloud alpha bq migration query-logs extract \
+      --connector=bigquery-logs \
+      --output=gs://BUCKET/bigquery-logs.zip
+    ```
+
+    Replace `BUCKET` with the name of your Cloud Storage bucket.
 
 ### Trace lineage
 

@@ -14,6 +14,14 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 01, 2026
+
+Feature
+
+You can now use Google Drive objects with [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#create-objectref-drive) and the [`OBJ.LIST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist) , [`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) , and [`OBJ.FETCH_METADATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata) functions to discover and analyze unstructured data that's stored in Google Drive. You can pass Google Drive `ObjectRef` values directly into BigQuery [generative AI functions](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data#generative_ai_functions) for multimodal analysis using your Google Account user credentials.
+
+This feature is in [Preview](https://cloud.google.com/products#product-launch-stages) and requires allowlisting. To request access for your project, send an email to <bq-objectref-feedback@google.com> with your project ID.
+
 ## November 25, 2026
 
 Feature

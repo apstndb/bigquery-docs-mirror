@@ -62,35 +62,32 @@ For more information about IAM roles in BigQuery, see [Predefined roles and perm
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the navigation menu, click **Workload management** .
+2.  In the navigation menu, go to **Administration** \> **Workload management** .
 
-3.  Click the **Reservations** tab.
+3.  Open the **Create assignment rule** pane using either of the following methods:
 
-4.  Find the reservation in the table of reservations.
+    - On the **Capacity Management** tab, click the **Slot Reservations** sub-tab, find the reservation, click **Actions** , and then click **Create assignment** .
+    - Click the **Assignment rules** tab, and then click **Create assignment rule** .
 
-5.  Expand the **Actions** option.
+4.  In the **Rule type** list, verify that **Job Routing (Assignment)** is selected.
 
-6.  Click **Create assignment** .
+5.  In the **Assignee** section, configure the following fields:
 
-7.  In the **Create an assignment** section, click **Browse** .
+    - In the **Select an organization, folder or project** field, click **Browse** , select the organization, and then click **Select** .
 
-8.  Browse or search for the organization and select it.
+    - In the **Job Type** list, select a job type to assign for this reservation (for example, `QUERY` , `CONTINUOUS` , `PIPELINE` , `BACKGROUND` , or `ML_EXTERNAL` ; the default is `QUERY` ).
 
-9.  In the **Job Type** section, select a job type to assign for this reservation. Options include the following:
+      For more information about job types, see [Reservation assignments](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#assignments) .
 
-    - `QUERY`
-    - `CONTINUOUS`
-    - `PIPELINE`
-    - `BACKGROUND`
-    - `ML_EXTERNAL`
+      To learn more about allowing users to use Gemini in BigQuery with Enterprise Plus edition assignments, see [Setup Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
-    For more information about job types, see [Reservation assignments](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#assignments) . This default value is `QUERY` .
+    - Optional: In the **User (optional)** field, enter the email address of the user, service account, or third-party identity.
 
-    To learn more about allowing users to use Gemini in BigQuery with Enterprise Plus edition assignments, see [Setup Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+6.  Click **Continue** .
 
-10. Optional: In the **User** field, enter the email address of the user, service account, or third-party identity.
+7.  In the **Reservation** list, verify or select the reservation.
 
-11. Click **Create** .
+8.  Click **Create** .
 
 ### SQL
 
@@ -196,19 +193,22 @@ To create project caps through these scheduling policy assignments, select one o
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the navigation menu, go to **Administration \> Workload management** .
+2.  In the navigation menu, go to **Administration** \> **Workload management** .
 
 3.  Click the **Assignment rules** tab.
 
 4.  Click **Create assignment rule** .
 
-5.  In the **Rule type** list, select **Project cap** .
+5.  In the **Rule type** list, select **Project Cap** .
 
-6.  In the **Select a project** list, select a project, and then click **Continue** .
+6.  In the **Job Scope** section, configure the following fields:
 
-7.  In the **Reservation** list, select a reservation, and then click **Continue** .
+    - In the **Select a project** field, click **Browse** , select a project, and then click **Select** .
+    - In the **Reservation** list, select a reservation.
 
-8.  In the **Project override** section, enter values in the **Max slots** and **Max concurrency** fields.
+7.  Click **Continue** .
+
+8.  In the **Project Override** section, keep the **Override** checkboxes selected as needed and enter values in the **Max slots** and **Max concurrency** fields.
 
 9.  Click **Create** .
 
@@ -289,35 +289,30 @@ To view active scheduling policy overrides, check the `scheduling_policy` and `a
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the navigation menu, click **Workload management** .
+2.  In the navigation menu, go to **Administration** \> **Workload management** .
 
-3.  Click the **Reservations** tab.
+3.  Open the **Create assignment rule** pane using either of the following methods:
 
-4.  Find the reservation in the table of reservations.
+    - On the **Capacity Management** tab, click the **Slot Reservations** sub-tab, find the reservation, click **Actions** , and then click **Create assignment** .
+    - Click the **Assignment rules** tab, and then click **Create assignment rule** .
 
-5.  Expand the **Actions** option.
+4.  In the **Rule type** list, verify that **Job Routing (Assignment)** is selected.
 
-6.  Click **Create assignment** .
+5.  In the **Assignee** section, configure the following fields:
 
-7.  In the **Create an assignment** section, click **Browse** .
+    - In the **Select an organization, folder or project** field, click **Browse** , select the project or folder, and then click **Select** .
 
-8.  Browse or search for the project or folder and select it.
+    - In the **Job Type** list, select a job type to assign for this reservation (for example, `QUERY` , `CONTINUOUS` , `PIPELINE` , `BACKGROUND` , or `ML_EXTERNAL` ; the default is `QUERY` ).
 
-9.  In the **Job Type** section, select a job type to assign for this reservation. Options include the following:
+      For more information about job types, see [reservation assignments](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#assignments) .
 
-    - `QUERY`
-    - `CONTINUOUS`
-    - `PIPELINE`
-    - `BACKGROUND`
-    - `ML_EXTERNAL`
+    - Optional: In the **User (optional)** field, enter the email address of the user, service account, or third-party identity.
 
-    Creation and modification of more granular background job types such as `BACKGROUND_COLUMN_METADATA_INDEX` are not yet supported through the console.
+6.  Click **Continue** .
 
-    For more information about job types, see [reservation assignments](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#assignments) . This default value is `QUERY` .
+7.  In the **Reservation** list, verify or select the reservation.
 
-10. Optional: In the **User** field, enter the email address of the user, service account, or third-party identity.
-
-11. Click **Create** .
+8.  Click **Create** .
 
 ### SQL
 
@@ -515,7 +510,7 @@ You can assign a reservation to a specific principal such as a user or service a
 When resolving which reservation to use for a job, BigQuery evaluates assignments in the following order:
 
 1.  Evaluate the resource hierarchy, starting with the project, then parent folders, and then the organization.
-2.  At each level of the hierarchy, BigQuery first checks for an assignment that matches the specific principal that is running the job.
+2.  At each level of the hierarchy, BigQuery first checks for an assignment that matches the principal that is running the job.
 3.  If no assignment matches the principal at that level, check for a general assignment without a principal at the same level.
 4.  If no assignment is found, move to the next level in the hierarchy.
 
@@ -756,7 +751,7 @@ To assign a query to run in a specific reservation, do one of the following:
 
 4.  Click **Edit** \> **Query settings** .
 
-5.  Clear the **Automatic location setting** checkbox, and then select the region or multi-region the reservation is in.
+5.  Clear the **Automatic location selection** checkbox, and then select the location the reservation is in.
 
 6.  In the **Reservation** list, select the reservation you want the query to run in.
 
@@ -906,13 +901,14 @@ You can find out if your project, folder, or organization is assigned to a reser
 
 ### Console
 
-1.  In the Google Cloud console, go to the BigQuery page.
+1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the navigation menu, click **Workload management** .
+2.  In the navigation menu, go to **Administration** \> **Workload management** .
 
-3.  Click the **Reservations** tab.
+3.  Find the assignment using either of the following methods:
 
-4.  In the table of reservations, expand a reservation to see what resources are assigned to that reservation, or use the **Filter** field to filter by resource name.
+    - On the **Capacity Management** tab, click the **Slot Reservations** sub-tab, expand a reservation to see its assigned resources, or use the **Filter** field to filter by resource name.
+    - Click the **Assignment rules** tab to view all assignment rules in the selected location, and use the **Filters** pane to filter them (if the pane is hidden, click **Show filters** ).
 
 ### SQL
 
@@ -1051,17 +1047,14 @@ To remove a project from a reservation:
 
 ### Console
 
-1.  In the Google Cloud console, go to the BigQuery page.
+1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the navigation menu, click **Workload management** .
+2.  In the navigation menu, go to **Administration** \> **Workload management** .
 
-3.  Click the **Reservations** tab.
+3.  Delete the assignment using either of the following methods:
 
-4.  In the table of reservations, expand the reservation to find the project.
-
-5.  Expand the **Actions** option.
-
-6.  Click **Delete** .
+    - On the **Capacity Management** tab, click the **Slot Reservations** sub-tab, expand the reservation to find the project, click **Actions** , and then click **Delete** .
+    - Click the **Assignment rules** tab, find the assignment rule, click **More options** , and then click **Delete** .
 
 ### SQL
 

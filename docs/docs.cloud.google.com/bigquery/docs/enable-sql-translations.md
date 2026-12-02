@@ -17,7 +17,7 @@ BigQuery offers the following SQL translation as part of the BigQuery Migration 
 - [Batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator)
 - [BigQuery Migration Service MCP server](https://docs.cloud.google.com/bigquery/docs/use-bigquery-migration-mcp)
 
-Before you translate your source SQL, we recommend that you [use the `dwh-migration-dumper` tool to extract DDL schema metadata from your source data warehouses](https://docs.cloud.google.com/bigquery/docs/generate-metadata) . The extracted metadata can be used with the SQL translators to improve SQL translation accuracy.
+Before you translate your source SQL, we recommend that you [use the migration extractor tool to extract DDL schema metadata from your source data warehouses](https://docs.cloud.google.com/bigquery/docs/generate-metadata) . The extracted metadata can be used with the SQL translators to improve SQL translation accuracy.
 
 This document shows you the required steps to take before you can use any of the SQL translators. This document also shows you the SQL dialects supported by the SQL translators, and the regions where SQL translation is supported.
 

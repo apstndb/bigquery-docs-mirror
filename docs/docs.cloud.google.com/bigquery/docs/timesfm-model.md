@@ -8,7 +8,9 @@ data_source: docs.cloud.google.com
 
 # The TimesFM model
 
-This document describes BigQuery ML's built-in TimesFM time series forecasting model.
+You can use the BigQuery ML built-in TimesFM model to perform time series forecasting and anomaly detection without creating, training, or managing your own models. TimesFM is a Google Research foundation model pre-trained on real-world time-points. You can use the TimesFM model to generate forecasts across many domains using functions like [`AI.FORECAST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-forecast) .
+
+## About the TimesFM model
 
 The built-in TimesFM model is an implementation of Google Research's open source [TimesFM model](https://github.com/google-research/timesfm) . The Google Research TimesFM model is a foundation model for time-series forecasting that has been pre-trained on billions of time-points from many real-world datasets, so you can apply it to new forecasting datasets across many domains. The TimesFM model is available in all BigQuery supported regions.
 

@@ -2,40 +2,59 @@
 name: documents/docs.cloud.google.com/bigquery/docs/generate-text-embedding
 uri: https://docs.cloud.google.com/bigquery/docs/generate-text-embedding
 title: Generate text embeddings by using the AI.GENERATE_EMBEDDING function
-description: Use BigQuery ML to generate embeddings by using the AI.GENERATE_EMBEDDING function.
+description: Create a remote model and generate text embeddings in BigQuery by using the AI.GENERATE_EMBEDDING function.
 data_source: docs.cloud.google.com
 ---
 
-# Generate text embeddings by using the AI.GENERATE_EMBEDDING function
+The [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) lets you convert text in BigQuery tables into numerical vectors (embeddings) that capture semantic meaning. You can use these embeddings to power semantic search, recommendations, classification, and clustering workflows directly in SQL without exporting your data.
 
-This document shows you how to create a BigQuery ML [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) that references an embedding model. You then use that model with the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) to create text embeddings by using data from a BigQuery [standard table](https://docs.cloud.google.com/bigquery/docs/tables-intro#standard-tables) .
+In this tutorial, you create a BigQuery ML [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) over a hosted Gemini Enterprise Agent Platform text embedding model, embed public news articles, and rank sample movie reviews by semantic similarity. To embed individual values in a query without creating a remote model, use the scalar [`AI.EMBED` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed) instead. To generate embeddings with a self-deployed open-source model, see [Generate text embeddings by using an open model](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding-tutorial-open-models) .
 
-The following types of remote models are supported:
+## Objectives
 
-- [Remote models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) over [Agent Platform embedding models](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#embeddings-models) .
-- [Remote models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) over [supported open models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open#supported_open_models) .
+- Create a BigQuery dataset and a Cloud resource connection.
+- Grant permissions to the connection's service account.
+- Create a BigQuery ML remote model over a `gemini-embedding-001` embedding model.
+- Generate document embeddings from a public dataset by using the `AI.GENERATE_EMBEDDING` function.
+- Rank text by semantic similarity by using the `VECTOR_SEARCH` function.
 
-## Required roles
+## Costs
 
-To create a remote model and use the `AI.GENERATE_EMBEDDING` function, you need the following Identity and Access Management (IAM) roles:
+In this document, you use the following billable components of Google Cloud:
 
-- Create and use BigQuery datasets, tables, and models: BigQuery Data Editor ( `roles/bigquery.dataEditor` ) on your project.
+- **BigQuery ML** : You incur costs for the data that you process in BigQuery.
+- **Agent Platform** : You incur costs for calls to the Agent Platform model that's represented by the remote model.
 
-- Create, delegate, and use BigQuery connections: BigQuery Connections Admin ( `roles/bigquery.connectionsAdmin` ) on your project.
+To generate a cost estimate based on your projected usage, use the [pricing calculator](https://docs.cloud.google.com/products/calculator) .
 
-  If you don't have a [default connection](https://docs.cloud.google.com/bigquery/docs/default-connections) configured, you can create and set one as part of running the `CREATE MODEL` statement. To do so, you must have BigQuery Admin ( `roles/bigquery.admin` ) on your project. For more information, see [Configure the default connection](https://docs.cloud.google.com/bigquery/docs/default-connections#configure_the_default_connection) .
+New Google Cloud users might be eligible for a [free trial](https://docs.cloud.google.com/free) .
 
-- Grant permissions to the connection's service account: Project IAM Admin ( `roles/resourcemanager.projectIamAdmin` ) on the project that contains the Gemini Enterprise Agent Platform endpoint. This is the current project for remote models that you create by specifying the model name as an endpoint. This is the project identified in the URL for remote models that you create by specifying a URL as an endpoint.
+For more information, see [BigQuery pricing](https://cloud.google.com/bigquery/pricing) and [Agent Platform pricing](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing) .
 
-- Create BigQuery jobs: BigQuery Job User ( `roles/bigquery.jobUser` ) on your project.
+## Before you begin
 
-These predefined roles contain the permissions required to perform the tasks in this document. To see the exact permissions that are required, expand the **Required permissions** section:
+### Required roles
+
+To get the permissions that you need to complete this tutorial, ask your administrator to grant you the following IAM roles:
+
+- Create and use BigQuery datasets, tables, and models: [BigQuery Data Editor](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataEditor) ( `roles/bigquery.dataEditor` ) on your project
+- Create, delegate, and use BigQuery connections: [BigQuery Connection Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.connectionAdmin) ( `roles/bigquery.connectionAdmin` ) on your project
+- Grant permissions to the connection's service account: [Project IAM Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager#resourcemanager.projectIamAdmin) ( `roles/resourcemanager.projectIamAdmin` ) on your project
+- Create BigQuery jobs: [BigQuery Job User](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.jobUser) ( `roles/bigquery.jobUser` ) on your project
+
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+These predefined roles contain the permissions required to complete this tutorial. To see the exact permissions that are required, expand the **Required permissions** section:
 
 #### Required permissions
 
+The following permissions are required to complete this tutorial:
+
 - Create a dataset: `bigquery.datasets.create`
 - Create, delegate, and use a connection: `bigquery.connections.*`
-- Set service account permissions: `resourcemanager.projects.getIamPolicy` and `resourcemanager.projects.setIamPolicy`
+- Set service account permissions:
+  - `resourcemanager.projects.getIamPolicy`
+  - `resourcemanager.projects.setIamPolicy`
 - Create a model and run inference:
   - `bigquery.jobs.create`
   - `bigquery.models.create`
@@ -46,28 +65,9 @@ These predefined roles contain the permissions required to perform the tasks in 
 
 You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
-## Before you begin
-
-1.  In the Google Cloud console, on the project selector page, select or create a Google Cloud project.
-
-    **Roles required to select or create a project**
-
-    - **Select a project** : Selecting a project doesn't require a specific IAM role—you can select any project that you've been granted a role on.
-    - **Create a project** : To create a project, you need the Project Creator role ( `roles/resourcemanager.projectCreator` ), which contains the `resourcemanager.projects.create` permission. [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
-
-    > **Note** : If you don't plan to keep the resources that you create in this procedure, create a project instead of selecting an existing project. After you finish these steps, you can delete the project, removing all resources associated with the project.
-
-2.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
-
-3.  Enable the BigQuery, BigQuery Connection, and Agent Platform API APIs, if any are not already enabled.
-
-    **Roles required to enable APIs**
-
-    To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
-
 ## Create a dataset
 
-Create a BigQuery dataset to contain your resources:
+To create a BigQuery dataset, select one of the following options:
 
 ### Console
 
@@ -79,33 +79,32 @@ Create a BigQuery dataset to contain your resources:
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Explorer** pane, click your project name.
+3.  In **Explorer** , expand your project, and then click **Datasets** .
 
-4.  Click **View actions \> Create dataset** .
+4.  On the **Datasets** page, click **Create dataset** .
 
-5.  On the **Create dataset** page, do the following:
+5.  In the **Create dataset** pane, do the following:
 
-    1.  For **Dataset ID** , type a name for the dataset.
+    - For **Dataset ID** , enter `bqml_tutorial` .
 
-    2.  For **Location type** , select **Region** or **Multi-region** .
+    - For **Data location** , select **US** .
 
-        - If you selected **Region** , then select a location from the **Region** list.
-        - If you selected **Multi-region** , then select **US** or **Europe** from the **Multi-region** list.
+    Leave the remaining default settings as they are.
 
-    3.  Click **Create dataset** .
+6.  Click **Create dataset** .
 
 ### bq
 
-1.  To create a new dataset, use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) command with the `--location` flag:
+To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) .
+
+1.  Create a dataset named `bqml_tutorial` with the data location set to `US` :
 
     ```
-    bq --location=LOCATION mk -d DATASET_ID
+    bq mk --dataset \
+      --location=US \
+      --description "BigQuery ML tutorial dataset." \
+      bqml_tutorial
     ```
-
-    Replace the following:
-
-    - `LOCATION` : the dataset's [location](https://docs.cloud.google.com/bigquery/docs/locations) .
-    - `DATASET_ID` : the ID of the dataset that you're creating.
 
 2.  Confirm that the dataset was created:
 
@@ -113,11 +112,21 @@ Create a BigQuery dataset to contain your resources:
     bq ls
     ```
 
+### API
+
+Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
+
+```
+{
+  "datasetReference": {
+     "datasetId": "bqml_tutorial"
+  }
+}
+```
+
 ## Create a connection
 
-Create a [Cloud resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) and get the connection's service account. Create the connection in the same [location](https://docs.cloud.google.com/bigquery/docs/locations) as the dataset you created in the previous step.
-
-You can skip this step if you either have a default connection configured, or you have the BigQuery Admin role.
+Create a [Cloud resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) in the `US` multi-region, where you created the dataset, and then get the connection's service account. If you already have a [default connection](https://docs.cloud.google.com/bigquery/docs/default-connections) configured, or if you have the BigQuery Admin ( `roles/bigquery.admin` ) role, then you can skip creating a connection and specify `DEFAULT` in the `CREATE MODEL` statement.
 
 Select one of the following options:
 
@@ -214,9 +223,9 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 ### Python
 
-Before trying this sample, follow the Python setup instructions in the [BigQuery quickstart using client libraries](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) . For more information, see the [BigQuery Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/bigquery/latest) .
+Before trying this sample, follow the Python setup instructions in the [Vertex AI quickstart using client libraries](https://docs.cloud.google.com/vertex-ai/docs/start/client-libraries) . For more information, see the [Vertex AI Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest) .
 
-To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
+To authenticate to Vertex AI, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
 
 ```python
 import google.api_core.exceptions
@@ -268,9 +277,9 @@ def create_connection(
 
 ### Node.js
 
-Before trying this sample, follow the Node.js setup instructions in the [BigQuery quickstart using client libraries](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) . For more information, see the [BigQuery Node.js API reference documentation](https://googleapis.dev/nodejs/bigquery/latest/index.html) .
+Before trying this sample, follow the Node.js setup instructions in the [Vertex AI quickstart using client libraries](https://docs.cloud.google.com/vertex-ai/docs/start/client-libraries) . For more information, see the [Vertex AI Node.js API reference documentation](https://docs.cloud.google.com/nodejs/docs/reference/aiplatform/latest) .
 
-To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
+To authenticate to Vertex AI, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
 
 ```javascript
 const {ConnectionServiceClient} =
@@ -325,9 +334,9 @@ async function createConnection(projectId, location, connectionId) {
 
 ### Java
 
-Before trying this sample, follow the Java setup instructions in the [BigQuery quickstart using client libraries](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) . For more information, see the [BigQuery Java API reference documentation](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview) .
+Before trying this sample, follow the Java setup instructions in the [Vertex AI quickstart using client libraries](https://docs.cloud.google.com/vertex-ai/docs/start/client-libraries) . For more information, see the [Vertex AI Java API reference documentation](https://docs.cloud.google.com/java/docs/reference/google-cloud-aiplatform/latest/com.google.cloud.aiplatform.v1) .
 
-To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
+To authenticate to Vertex AI, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
 
 ```java
 import com.google.api.gax.rpc.AlreadyExistsException;
@@ -482,410 +491,231 @@ Each Terraform configuration file must have its own directory (also called a *ro
 
 > **Note:** Terraform samples typically assume that the required APIs are enabled in your Google Cloud project.
 
-### Grant a role to the remote model connection's service account
+## Grant permissions to the connection's service account
 
-You must grant the connection's service account the Agent Platform User role.
-
-If you plan to specify the endpoint as a URL when you create the remote model, for example `endpoint = 'https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/publishers/google/models/text-embedding-005'` , grant this role in the same project you specify in the URL.
-
-If you plan to specify the endpoint by using the model name when you create the remote model, for example `endpoint = 'text-embedding-005'` , grant this role in the same project where you plan to create the remote model.
-
-Granting the role in a different project results in the error `bqcx-1234567890-wxyz@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access resource` .
+Grant the connection's service account the Agent Platform User ( `roles/aiplatform.user` ) role. You must grant this role in the same project you created or selected in the [Before you begin](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding#before_you_begin) section. Granting the role in a different project results in the error `bqcx-1234567890-xxxx@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access resource` .
 
 To grant the role, follow these steps:
 
-### Console
-
 1.  Go to the **IAM & Admin** page.
 
-2.  Click **Grant access** .
-
-    The **Add principals** dialog opens.
+2.  Click **Grant Access** .
 
 3.  In the **New principals** field, enter the service account ID that you copied earlier.
 
-4.  In the **Select a role** field, search for **Agent Platform User** .
+4.  In the **Select a role** field, search for the **Agent Platform User role** .
 
 5.  Click **Save** .
 
+## Create the remote model
+
+Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) to create a remote model that represents the hosted Agent Platform `gemini-embedding-001` text embedding model:
+
+1.  In the Google Cloud console, go to the **BigQuery** page.
+
+2.  In the query editor, run the following statement:
+
+    ```
+    CREATE OR REPLACE MODEL `bqml_tutorial.embedding_model`
+      REMOTE WITH CONNECTION `LOCATION.CONNECTION_ID`
+      OPTIONS (ENDPOINT = 'gemini-embedding-001');
+    ```
+
+    Replace the following:
+
+    - `<var>LOCATION</var>` : the connection location, such as `us` if you created the connection in the `US` multi-region.
+    - `<var>CONNECTION_ID</var>` : the ID of your BigQuery connection. When you [view the connection details](https://docs.cloud.google.com/bigquery/docs/working-with-connections#view-connections) in the Google Cloud console, this value appears in the last segment of the fully qualified ID shown in **Connection ID** , such as `myconnection` in `projects/myproject/locations/us/connections/myconnection` . If you use a [default connection](https://docs.cloud.google.com/bigquery/docs/default-connections) , replace `` `<var>LOCATION</var>.<var>CONNECTION_ID</var>` `` with `DEFAULT` .
+
+    The query takes several seconds to finish, after which the `embedding_model` model appears in the `bqml_tutorial` dataset. Because the query uses a `CREATE MODEL` statement, there are no query results.
+
+## Generate embeddings
+
+Use the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) to embed news articles from the `bigquery-public-data.bbc_news.fulltext` public table. The input query must provide the text to embed in a `STRING` column named `content` . When you generate embeddings for search documents, set `task_type` to `'RETRIEVAL_DOCUMENT'` and include a `title` column to help the model produce higher-quality document embeddings. For information about other task types and optional parameters such as `output_dimensionality` , see the [`AI.GENERATE_EMBEDDING` syntax](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding#syntax) and [Choose an embeddings task type](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/task-types) .
+
+1.  In the Google Cloud console, go to the **BigQuery** page.
+
+2.  In the query editor, run the following statement to generate embeddings for five news articles:
+
+    ```
+    SELECT
+      title,
+      content,
+      embedding,
+      statistics,
+      status
+    FROM
+      AI.GENERATE_EMBEDDING(
+        MODEL `bqml_tutorial.embedding_model`,
+        (
+          SELECT
+            title,
+            body AS content
+          FROM
+            `bigquery-public-data.bbc_news.fulltext`
+          LIMIT 5
+        ),
+        STRUCT('RETRIEVAL_DOCUMENT' AS task_type)
+      );
+    ```
+
+    The output is similar to the following:
+
+    ```console
+    +-------------------------------+------------------------------------+-----------------------+----------------------------------------+--------+
+    | title                         | content                            | embedding             | statistics                             | status |
+    +-------------------------------+------------------------------------+-----------------------+----------------------------------------+--------+
+    | DVD copy protection...        | DVDs will be harder to copy thanks | -0.015901241451501846 | {"token_count":385,"truncated":false}  |        |
+    |                               | to new anti-piracy measures...     | -0.001598291913978755 |                                        |        |
+    |                               |                                    | ...                   |                                        |        |
+    +-------------------------------+------------------------------------+-----------------------+----------------------------------------+--------+
+    | Mobile games come of age...   | The BBC News website takes a look  | -0.00565318763256073  | {"token_count":1051,"truncated":false} |        |
+    | fall                          | at how games on mobile phones...   | -0.02261657640337944  |                                        |        |
+    |                               |                                    | ...                   |                                        |        |
+    +-------------------------------+------------------------------------+-----------------------+----------------------------------------+--------+
+    | ...                           | ...                                | ...                   | ...                                    | ...    |
+    +-------------------------------+------------------------------------+-----------------------+----------------------------------------+--------+
+    ```
+
+    The output includes your input columns along with the following columns:
+
+    - `embedding` : an `ARRAY<FLOAT64>` value that contains the generated embedding vector ( `3072` dimensions by default for `gemini-embedding-001` ).
+    - `statistics` : a `JSON` value that reports the input `token_count` and whether the input text was `truncated` .
+    - `status` : a `STRING` value that is empty when the request succeeds, or contains error details if the request fails for that row.
+
+## Rank text by semantic similarity
+
+After you generate embeddings, you can compare them with the [`VECTOR_SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#vector_search) to find items that are semantically similar. Smaller cosine distance values indicate greater semantic similarity. For more information about vector search and vector indexes, see [Introduction to vector search](https://docs.cloud.google.com/bigquery/docs/vector-search-intro) .
+
+1.  In the Google Cloud console, go to the **BigQuery** page.
+
+2.  In the query editor, run the following multi-statement query to store embeddings for four sample movie reviews in a temporary table, and then order them by cosine distance to the query `"This movie was average"` :
+
+    ```
+    CREATE TEMPORARY TABLE movie_review_embeddings AS (
+      SELECT *
+      FROM
+        AI.GENERATE_EMBEDDING(
+          MODEL `bqml_tutorial.embedding_model`,
+          (
+            SELECT 'This movie was fantastic' AS content
+            UNION ALL
+            SELECT "This was the best movie I've ever seen!!" AS content
+            UNION ALL
+            SELECT 'This movie was just okay...' AS content
+            UNION ALL
+            SELECT 'This movie was terrible.' AS content
+          )
+        )
+    );
+
+    WITH
+      average_review_embedding AS (
+        SELECT embedding
+        FROM
+          AI.GENERATE_EMBEDDING(
+            MODEL `bqml_tutorial.embedding_model`,
+            (SELECT 'This movie was average' AS content)
+          )
+      )
+    SELECT
+      base.content AS content,
+      distance AS distance_to_average_review
+    FROM
+      VECTOR_SEARCH(
+        TABLE movie_review_embeddings,
+        'embedding',
+        (SELECT embedding FROM average_review_embedding),
+        distance_type => 'COSINE'
+      )
+    ORDER BY distance_to_average_review;
+    ```
+
+    The output is similar to the following:
+
+    ```console
+    +------------------------------------------+----------------------------+
+    | content                                  | distance_to_average_review |
+    +------------------------------------------+----------------------------+
+    | This movie was just okay...              | 0.062789813467745592       |
+    | This movie was fantastic                 | 0.18579561313064263        |
+    | This movie was terrible.                 | 0.35707466240930985        |
+    | This was the best movie I've ever seen!! | 0.41844932504542975        |
+    +------------------------------------------+----------------------------+
+    ```
+
+    The output shows that the review `"This movie was just okay..."` is the semantically closest to the query `"This movie was average"` , while `"This was the best movie I've ever seen!!"` is the semantically farthest.
+
+## Clean up
+
+To avoid incurring charges to your Google Cloud account for the resources used in this tutorial, either delete the project that contains the resources, or keep the project and delete the individual resources.
+
+### Delete the project
+
+> **Caution** : Deleting a project has the following effects:
+>
+> - **Everything in the project is deleted.** If you used an existing project for the tasks in this document, when you delete it, you also delete any other work you've done in the project.
+> - **Custom project IDs are lost.** When you created this project, you might have created a custom project ID that you want to use in the future. To preserve the URLs that use the project ID, such as an `appspot.com` URL, delete selected resources inside the project instead of deleting the whole project.
+>
+> If you plan to explore multiple architectures, tutorials, or quickstarts, reusing projects can help you avoid exceeding project quota limits.
+
+Delete a Google Cloud project:
+
+```
+gcloud projects delete PROJECT_ID
+```
+
+### Delete individual resources
+
+If you want to reuse the project, then delete the resources that you created for this tutorial:
+
+### Console
+
+1.  In the Google Cloud console, go to the **BigQuery** page.
+
+2.  Delete the `bqml_tutorial` dataset, which also deletes the remote model:
+
+    1.  In the **Explorer** pane, expand your project, and then click **Datasets** .
+
+    2.  In the **Datasets** list, click `bqml_tutorial` .
+
+    3.  In the details pane, click **Delete** .
+
+    4.  In the **Delete dataset** dialog, click **Delete** .
+
+3.  If you created a connection for this tutorial, then delete the connection:
+
+    1.  In the **Explorer** pane, expand your project, and then click **Connections** .
+
+    2.  In the **Connections** list, click the connection that you created.
+
+    3.  In the details pane, click **Delete** .
+
+    4.  In the **Delete connection** dialog, enter `delete` , and then click **Delete** .
+
 ### gcloud
 
-Use the [`gcloud projects add-iam-policy-binding` command](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding) :
-
-```
-gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount:MEMBER' --role='roles/aiplatform.user' --condition=None
-```
-
-Replace the following:
-
-- `PROJECT_NUMBER` : your project number
-- `MEMBER` : the service account ID that you copied earlier
-
-## Choose an open model deployment method
-
-If you are creating a remote model over a [supported open model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open#supported_open_models) , you can automatically deploy the open model at the same time that you create the remote model by specifying the Agent Platform Model Garden or Hugging Face model ID in the `CREATE MODEL` statement. Alternatively, you can manually deploy the open model first, and then use that open model with the remote model by specifying the model endpoint in the `CREATE MODEL` statement. For more information, see [Deploy open models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open#deploy_open_models) .
-
-## Create a BigQuery ML remote model
-
-Create a remote model:
-
-### Agent Platform models
-
-1.  In the Google Cloud console, go to the **BigQuery** page.
-
-2.  Using the SQL editor, create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) :
+1.  Delete the `bqml_tutorial` dataset and the remote model:
 
     ```
-    CREATE OR REPLACE MODEL
-    `PROJECT_ID.DATASET_ID.MODEL_NAME`
-    REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
-    OPTIONS (ENDPOINT = 'ENDPOINT');
+    bq rm --dataset --recursive bqml_tutorial
+    ```
+
+2.  If you created a connection for this tutorial, then delete the connection:
+
+    ```
+    bq rm --connection \
+    PROJECT_ID.LOCATION.CONNECTION_ID
     ```
 
     Replace the following:
 
-    - `PROJECT_ID` : your project ID.
-
-    - `DATASET_ID` : the ID of the dataset to contain the model. This dataset must be in the same [location](https://docs.cloud.google.com/bigquery/docs/locations) as the connection that you are using.
-
-    - `MODEL_NAME` : the name of the model.
-
-    - `REGION` : the region used by the connection.
-
-    - `CONNECTION_ID` : the ID of your BigQuery connection.
-
-      You can get this value by [viewing the connection details](https://docs.cloud.google.com/bigquery/docs/working-with-connections#view-connections) in the Google Cloud console and copying the value in the last section of the fully qualified connection ID that is shown in **Connection ID** . For example, `projects/myproject/locations/connection_location/connections/ `*`myconnection`* .
-
-    - `ENDPOINT` : the name of an embedding model to use. For more information, see [`ENDPOINT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#endpoint) .
-
-      The Agent Platform model that you specify must be available in the location where you are creating the remote model. For more information, see [Locations](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#locations) .
-
-### New open models
-
-1.  In the Google Cloud console, go to the **BigQuery** page.
-
-2.  Using the SQL editor, create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) :
-
-    ```
-    CREATE OR REPLACE MODEL
-    `PROJECT_ID.DATASET_ID.MODEL_NAME`
-    REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
-    OPTIONS (
-      {HUGGING_FACE_MODEL_ID = 'HUGGING_FACE_MODEL_ID' |
-         MODEL_GARDEN_MODEL_NAME = 'MODEL_GARDEN_MODEL_NAME'}
-      [, HUGGING_FACE_TOKEN = 'HUGGING_FACE_TOKEN' ]
-      [, MACHINE_TYPE = 'MACHINE_TYPE' ]
-      [, MIN_REPLICA_COUNT = MIN_REPLICA_COUNT ]
-      [, MAX_REPLICA_COUNT = MAX_REPLICA_COUNT ]
-      [, RESERVATION_AFFINITY_TYPE = {'NO_RESERVATION' | 'ANY_RESERVATION' | 'SPECIFIC_RESERVATION'} ]
-      [, RESERVATION_AFFINITY_KEY = 'compute.googleapis.com/reservation-name' ]
-      [, RESERVATION_AFFINITY_VALUES = RESERVATION_AFFINITY_VALUES ]
-      [, ENDPOINT_IDLE_TTL = ENDPOINT_IDLE_TTL ]
-    );
-    ```
-
-    Replace the following:
-
-    - `PROJECT_ID` : your project ID.
-
-    - `DATASET_ID` : the ID of the dataset to contain the model. This dataset must be in the same [location](https://docs.cloud.google.com/bigquery/docs/locations) as the connection that you are using.
-
-    - `MODEL_NAME` : the name of the model.
-
-    - `REGION` : the region used by the connection.
-
-    - `CONNECTION_ID` : the ID of your BigQuery connection.
-
-      You can get this value by [viewing the connection details](https://docs.cloud.google.com/bigquery/docs/working-with-connections#view-connections) in the Google Cloud console and copying the value in the last section of the fully qualified connection ID that is shown in **Connection ID** . For example, `projects/myproject/locations/connection_location/connections/ `*`myconnection`* .
-
-    - `HUGGING_FACE_MODEL_ID` : a `STRING` value that specifies the model ID for a [supported Hugging Face model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open#hugging-face-models) , in the format `provider_name` / `model_name` . For example, `deepseek-ai/DeepSeek-R1` . You can get the model ID by clicking the model name in the Hugging Face Model Hub and then copying the model ID from the top of the model card.
-
-    - `MODEL_GARDEN_MODEL_NAME` : a `STRING` value that specifies the model ID and model version of a [supported Gemini Enterprise Agent Platform Model Garden model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open#model-garden-models) , in the format `publishers/ `` publisher` /models/ `model_name` @ `model_version` . For example, `publishers/openai/models/gpt-oss@gpt-oss-120b` . You can get the model ID by clicking the model card in the Agent Platform Model Garden and then copying the model ID from the **Model ID** field. You can get the default model version by copying it from the **Version** field on the model card. To see other model versions that you can use, click **Deploy model** and then click the **Resource ID** field.
-
-    - `HUGGING_FACE_TOKEN` : a `STRING` value that specifies the Hugging Face [User Access Token](https://huggingface.co/docs/hub/en/security-tokens) to use. You can only specify a value for this option if you also specify a value for the `HUGGING_FACE_MODEL_ID` option.
-
-      The token must have the `read` role at minimum but tokens with a broader scope are also acceptable. This option is required when the model identified by the `HUGGING_FACE_MODEL_ID` value is a Hugging Face [gated](https://huggingface.co/docs/hub/en/models-gated) or private model.
-
-      Some gated models require explicit agreement to their terms of service before access is granted. To agree to these terms, follow these steps:
-
-      1.  Navigate to the model's page on the Hugging Face website.
-      2.  Locate and review the model's terms of service. A link to the service agreement is typically found on the model card.
-      3.  Accept the terms as prompted on the page.
-
-    - `MACHINE_TYPE` : a `STRING` value that specifies the machine type to use when deploying the model to Agent Platform. For information about supported machine types, see [Machine types](https://docs.cloud.google.com/vertex-ai/docs/predictions/configure-compute#machine-types) . If you don't specify a value for the `MACHINE_TYPE` option, the Agent Platform Model Garden default machine type for the model is used.
-
-    - `MIN_REPLICA_COUNT` : an `INT64` value that specifies the minimum number of machine replicas used when deploying the model on an Agent Platform endpoint. The service increases or decreases the replica count as required by the inference load on the endpoint. The number of replicas used is never lower than the `MIN_REPLICA_COUNT` value and never higher than the `MAX_REPLICA_COUNT` value. The `MIN_REPLICA_COUNT` value must be in the range `[1, 4096]` . The default value is `1` .
-
-    - `MAX_REPLICA_COUNT` : an `INT64` value that specifies the maximum number of machine replicas used when deploying the model on an Agent Platform endpoint. The service increases or decreases the replica count as required by the inference load on the endpoint. The number of replicas used is never lower than the `MIN_REPLICA_COUNT` value and never higher than the `MAX_REPLICA_COUNT` value. The `MAX_REPLICA_COUNT` value must be in the range `[1, 4096]` . The default value is the `MIN_REPLICA_COUNT` value.
-
-    - `RESERVATION_AFFINITY_TYPE` : determines whether the deployed model uses [Compute Engine reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-overview) to provide assured virtual machine (VM) availability when serving predictions, and specifies whether the model uses VMs from all available reservations or just one specific reservation. For more information, see [Compute Engine reservation affinity](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open#reservation-affinity) .
-
-      You can only use Compute Engine reservations that are shared with Agent Platform. For more information, see [Allow a reservation to be consumed](https://docs.cloud.google.com/vertex-ai/docs/predictions/use-reservations#allow-consumption) .
-
-      Supported values are as follows:
-
-      - `NO_RESERVATION` : no reservation is consumed when your model is deployed to an Agent Platform endpoint. Specifying `NO_RESERVATION` has the same effect as not specifying a reservation affinity.
-
-      - `ANY_RESERVATION` : the Agent Platform model deployment consumes virtual machines (VMs) from Compute Engine reservations that are in the current project or that are [shared with the project](https://docs.cloud.google.com/compute/docs/instances/reservations-overview#how-shared-reservations-work) , and that are [configured for automatic consumption](https://docs.cloud.google.com/compute/docs/instances/reservations-consume#consuming_instances_from_any_matching_reservation) . Only VMs that meet the following qualifications are used:
-
-        - They use the machine type specified by the `MACHINE_TYPE` value.
-        - If the BigQuery dataset in which you are creating the remote model is a single region, the reservation must be in the same region. If the dataset is in the `US` multiregion, the reservation must be in the `us-central1` region. If the dataset is in the `EU` multiregion, the reservation must be in the `europe-west4` region.
-
-        If there isn't enough capacity in the available reservations, or if no suitable reservations are found, the system provisions on-demand Compute Engine VMs to meet the resource requirements.
-
-      - `SPECIFIC_RESERVATION` : the Agent Platform model deployment consumes VMs only from the reservation that you specify in the `RESERVATION_AFFINITY_VALUES` value. This reservation must be [configured for specifically targeted consumption](https://docs.cloud.google.com/compute/docs/instances/reservations-consume#consuming_instances_from_a_specific_reservation) . Deployment fails if the specified reservation doesn't have sufficient capacity.
-
-    - `RESERVATION_AFFINITY_KEY` : the string `compute.googleapis.com/reservation-name` . You must specify this option when the `RESERVATION_AFFINITY_TYPE` value is `SPECIFIC_RESERVATION` .
-
-    - `RESERVATION_AFFINITY_VALUES` : an `ARRAY<STRING>` value that specifies the full resource name of the Compute Engine reservation, in the following format:  
-        
-      `projects/ `` myproject `` /zones/ `` reservation_zone `` /reservations/ `` reservation_name`
-
-      For example, `RESERVATION_AFFINITY_values = ['projects/myProject/zones/us-central1-a/reservations/myReservationName']` .
-
-      You can get the reservation name and zone from the **Reservations** page of the Google Cloud console. For more information, see [View reservations](https://docs.cloud.google.com/compute/docs/instances/reservations-view#view-reservations) .
-
-      You must specify this option when the `RESERVATION_AFFINITY_TYPE` value is `SPECIFIC_RESERVATION` .
-
-    - `ENDPOINT_IDLE_TTL` : an `INTERVAL` value that specifies the duration of inactivity after which the open model is automatically undeployed from the Agent Platform endpoint.
-
-      To enable automatic undeployment, specify an [interval literal](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#interval_literals) value between 390 minutes (6.5 hours) and 7 days. For example, specify `INTERVAL 8 HOUR` to have the model undeployed after 8 hours of idleness. The default value is 390 minutes (6.5 hours).
-
-      Model inactivity is defined as the amount of time that has passed since any of the following operations were performed on the model:
-
-      - Running the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) .
-      - Running the [`ALTER MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-alter-model) with the `DEPLOY_MODEL` argument set to `TRUE` .
-      - Sending an inference request to the model endpoint. For example, by running the [`AI.GENERATE_EMBEDDING`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) or [`AI.GENERATE_TEXT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text) function.
-
-      Each of these operations resets the inactivity timer to zero. The reset is triggered at the start of the BigQuery job that performs the operation.
-
-      After the model is undeployed, inference requests sent to the model return an error. The BigQuery model object remains unchanged, including model metadata. To use the model for inference again, you must redeploy it by running the `ALTER MODEL` statement on the model and setting the `DEPLOY_MODEL` option to `TRUE` .
-
-### Deployed open models
-
-1.  In the Google Cloud console, go to the **BigQuery** page.
-
-2.  Using the SQL editor, create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) :
-
-    ```
-    CREATE OR REPLACE MODEL
-    `PROJECT_ID.DATASET_ID.MODEL_NAME`
-    REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
-    OPTIONS (
-      ENDPOINT = 'https://ENDPOINT_REGION-aiplatform.googleapis.com/v1/projects/ENDPOINT_PROJECT_ID/locations/ENDPOINT_REGION/endpoints/ENDPOINT_ID'
-    );
-    ```
-
-    Replace the following:
-
-    - `PROJECT_ID` : your project ID.
-
-    - `DATASET_ID` : the ID of the dataset to contain the model. This dataset must be in the same [location](https://docs.cloud.google.com/bigquery/docs/locations) as the connection that you are using.
-
-    - `MODEL_NAME` : the name of the model.
-
-    - `REGION` : the region used by the connection.
-
-    - `CONNECTION_ID` : the ID of your BigQuery connection.
-
-      You can get this value by [viewing the connection details](https://docs.cloud.google.com/bigquery/docs/working-with-connections#view-connections) in the Google Cloud console and copying the value in the last section of the fully qualified connection ID that is shown in **Connection ID** . For example, `projects/myproject/locations/connection_location/connections/ `*`myconnection`* .
-
-    - `ENDPOINT_REGION` : the region in which the open model is deployed.
-
-    - `ENDPOINT_PROJECT_ID` : the project in which the open model is deployed.
-
-    - `ENDPOINT_ID` : the ID of the HTTPS endpoint used by the open model. You can get the endpoint ID by locating the open model on the [Online prediction](https://console.cloud.google.com/vertex-ai/online-prediction/endpoints) page and copying the value in the **ID** field.
-
-## Generate text embeddings
-
-Generate text embeddings with the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) by using text data from a table column or a query.
-
-Typically, you would use a text embedding model for text-only use cases, and a multimodal embedding model for cross-modal search use cases, where embeddings for text and visual content are generated in the same semantic space.
-
-### Agent Platform text
-
-Generate text embeddings by using a remote model over an Agent Platform text embedding model:
-
-```
-SELECT *
-FROM AI.GENERATE_EMBEDDING(
-  MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
-  {TABLE PROJECT_ID.DATASET_ID.TABLE_NAME | (CONTENT_QUERY)},
-  STRUCT(TASK_TYPE AS task_type,
-    OUTPUT_DIMENSIONALITY AS output_dimensionality)
-);
-```
-
-Replace the following:
-
-- `PROJECT_ID` : your project ID.
-
-- `DATASET_ID` : the ID of the dataset that contains the model.
-
-- `MODEL_NAME` : the name of the remote model over an embedding model.
-
-- `TABLE_NAME` : the name of the table that contains the text to embed. This table must have a column that's named `content` , or you can use an alias to use a differently named column.
-
-- `CONTENT_QUERY` : a query whose result contains a `STRING` column called `content` .
-
-- `TASK_TYPE` : a `STRING` literal that specifies the intended downstream application to help the model produce better quality embeddings. `TASK_TYPE` accepts the following values:
-  - `RETRIEVAL_QUERY` : specifies that the given text is a query in a search or retrieval setting.
-
-  - `RETRIEVAL_DOCUMENT` : specifies that the given text is a document in a search or retrieval setting.
-
-    When using this task type, it is helpful to include the document title in the query statement in order to improve embedding quality. The document title must be in a column either named `title` or aliased as `title` , for example:
-
-    ```
-    SELECT *
-          FROM
-            AI.GENERATE_EMBEDDING(
-              MODEL mydataset.embedding_model,
-              (SELECT abstract as content, header as title, publication_number
-              FROM mydataset.publications),
-              STRUCT('RETRIEVAL_DOCUMENT' as task_type)
-          );
-    ```
-
-    Specifying the title column in the input query populates the [`title` field](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api#request_body) of the request body sent to the model. If you specify a `title` value when using any other task type, that input is ignored and has no effect on the embedding results.
-
-  - `SEMANTIC_SIMILARITY` : specifies that the given text will be used for Semantic Textual Similarity (STS).
-
-  - `CLASSIFICATION` : specifies that the embeddings will be used for classification.
-
-  - `CLUSTERING` : specifies that the embeddings will be used for clustering.
-
-  - `QUESTION_ANSWERING` : specifies that the embeddings will be used for question answering.
-
-  - `FACT_VERIFICATION` : specifies that the embeddings will be used for fact verification.
-
-  - `CODE_RETRIEVAL_QUERY` : specifies that the embeddings will be used for code retrieval.
-
-- `OUTPUT_DIMENSIONALITY` : an `INT64` value that specifies the number of dimensions to use when generating embeddings. For example, if you specify `256 AS output_dimensionality` , then the `embedding` output column contains a 256 dimensional embedding for each input value.
-
-  For remote models over `gemini-embedding-2-preview` or `gemini-embedding-001` models, the `OUTPUT_DIMENSIONALITY` value must be in the range `[1, 3072]` . The default value is `3072` . For remote models over `text-embedding` models, the `OUTPUT_DIMENSIONALITY` value must be in the range `[1, 768]` . The default value is `768` .
-
-**Example: Embed text in a table**
-
-The following example shows a request to embed the `content` column of the `text_data` table:
-
-```
-SELECT *
-FROM
-  AI.GENERATE_EMBEDDING(
-    MODEL `mydataset.embedding_model`,
-    TABLE mydataset.text_data,
-    STRUCT('CLASSIFICATION' AS task_type)
-  );
-```
-
-### Open text
-
-> **Preview**
->
-> This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
-
-Note: To give feedback or request support for this feature, contact <bqml-feedback@google.com> .
-
-Generate text embeddings by using a remote model over an open embedding model:
-
-```
-SELECT *
-FROM AI.GENERATE_EMBEDDING(
-  MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
-  {TABLE PROJECT_ID.DATASET_ID.TABLE_NAME | (CONTENT_QUERY)},
-);
-```
-
-Replace the following:
-
-- `PROJECT_ID` : your project ID.
-- `DATASET_ID` : the ID of the dataset that contains the model.
-- `MODEL_NAME` : the name of the remote model over an embedding model.
-- `TABLE_NAME` : the name of the table that contains the text to embed. This table must have a column that's named `content` , or you can use an alias to use a differently named column.
-- `CONTENT_QUERY` : a query whose result contains a `STRING` column called `content` .
-
-### Agent Platform multimodal
-
-Generate text embeddings by using a remote model over an Agent Platform multimodal embedding model:
-
-```
-SELECT *
-FROM AI.GENERATE_EMBEDDING(
-  MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
-  {TABLE PROJECT_ID.DATASET_ID.TABLE_NAME | (CONTENT_QUERY)},
-  STRUCT(OUTPUT_DIMENSIONALITY AS output_dimensionality)
-);
-```
-
-Replace the following:
-
-- `PROJECT_ID` : your project ID.
-- `DATASET_ID` : the ID of the dataset that contains the model.
-- `MODEL_NAME` : the name of the remote model over a `multimodalembedding@001` model.
-- `TABLE_NAME` : the name of the table that contains the text to embed. This table must have a column that's named `content` , or you can use an alias to use a differently named column.
-- `CONTENT_QUERY` : a query whose result contains a `STRING` column called `content` .
-- `OUTPUT_DIMENSIONALITY` : an `INT64` value that specifies the number of dimensions to use when generating embeddings. Valid values are `128` , `256` , `512` , and `1408` . The default value is `1408` . For example, if you specify `256 AS output_dimensionality` , then the `embedding` output column contains a 256-dimensional embedding for each input value.
-
-**Example: Use embeddings to rank semantic similarity**
-
-The following example embeds a collection of movie reviews and orders them by cosine distance to the review "This movie was average" using the [`VECTOR_SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#vector_search) . A smaller distance indicates more semantic similarity.
-
-For more information about vector search and vector index, see [Introduction to vector search](https://docs.cloud.google.com/bigquery/docs/vector-search-intro) .
-
-```
-CREATE TEMPORARY TABLE movie_review_embeddings AS (
-  SELECT *
-  FROM
-    AI.GENERATE_EMBEDDING(
-      MODEL `bqml_tutorial.embedding_model`,
-      (
-        SELECT "This movie was fantastic" AS content
-        UNION ALL
-        SELECT "This was the best movie I've ever seen!!" AS content
-        UNION ALL
-        SELECT "This movie was just okay..." AS content
-        UNION ALL
-        SELECT "This movie was terrible." AS content
-      )
-    )
-);
-
-WITH average_review_embedding AS (
-  SELECT embedding
-  FROM
-    AI.GENERATE_EMBEDDING(
-      MODEL `bqml_tutorial.embedding_model`,
-      (SELECT "This movie was average" AS content)
-    )
-)
-SELECT
-  base.content AS content,
-  distance AS distance_to_average_review
-FROM
-  VECTOR_SEARCH(
-    TABLE movie_review_embeddings,
-    "embedding",
-    (SELECT embedding FROM average_review_embedding),
-    distance_type=>"COSINE",
-    top_k=>-1
-  )
-ORDER BY distance_to_average_review;
-```
-
-The result is similar to the following:
-
-```
-+------------------------------------------+----------------------------+
-| content                                  | distance_to_average_review |
-+------------------------------------------+----------------------------+
-| This movie was just okay...              | 0.062789813467745592       |
-| This movie was fantastic                 |  0.18579561313064263       |
-| This movie was terrible.                 |  0.35707466240930985       |
-| This was the best movie I've ever seen!! |  0.41844932504542975       |
-+------------------------------------------+----------------------------+
-```
+    - `<var>PROJECT_ID</var>` : your Google Cloud project ID.
+    - `<var>LOCATION</var>` : the connection location.
+    - `<var>CONNECTION_ID</var>` : the connection ID.
 
 ## What's next
 
-- Learn how to [use text and image embeddings to perform a text-to-image semantic search](https://docs.cloud.google.com/bigquery/docs/generate-multimodal-embeddings) .
+- Learn more about the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) and the scalar [`AI.EMBED` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed) .
 - Learn how to [use text embeddings for semantic search and retrieval-augmented generation (RAG)](https://docs.cloud.google.com/bigquery/docs/vector-index-text-search-tutorial) .
+- Learn how to [use text and image embeddings for text-to-image semantic search](https://docs.cloud.google.com/bigquery/docs/generate-multimodal-embeddings) .
+- Learn more about [embeddings and vector search](https://docs.cloud.google.com/bigquery/docs/vector-search-intro) and [generative AI in BigQuery](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview) .

@@ -18,7 +18,7 @@ For new projects, use the [BigQuery Storage Write API (gRPC)](https://docs.cloud
 
 2.  Check the [quota policy for streaming data](https://docs.cloud.google.com/bigquery/quotas#streaming_inserts) .
 
-3.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+3.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 Streaming is not available through the [free tier](https://cloud.google.com/bigquery/pricing#free-tier) . If you attempt to use streaming without enabling billing, you receive the following error: `BigQuery: Streaming insert is not allowed in the free tier.`
 

@@ -41,7 +41,7 @@ In the Google Cloud console, the unified source dialect is named **Databricks/Sp
 | BigQuery Migration API ( `TranslationConfigDetails` )                                     | `sourceDialect`    | `{"sparksqlDialect": {}}`                                                                                                               |
 | BigQuery Migration API ( `MigrationTask` )                                                | `type`             | `Translation_SparkSQL2BQ` or `SparkSQL2BigQuery_Translation`                                                                            |
 | BigQuery Migration Service MCP server ( `translate_query` and `translate_batch_queries` ) | `sourceDialect`    | `SparkSQL`                                                                                                                              |
-| `dwh-migration-dumper` command-line extraction tool                                       | `--connector`      | `databricks` for Unity Catalog and the Databricks legacy `hive_metastore` catalog, or `hiveql` for a self-managed Apache Hive Metastore |
+| BigQuery migration extractor tool                                                         | `--connector`      | `databricks` for Unity Catalog and the Databricks legacy `hive_metastore` catalog, or `hiveql` for a self-managed Apache Hive Metastore |
 
 ## Prepare your Databricks SQL input files
 
@@ -49,7 +49,7 @@ Before you submit a translation job, export your Databricks SQL queries, views, 
 
 - **SQL warehouses and dashboards** : saved queries, dashboard queries, and query history from Databricks SQL.
 - **Databricks notebooks** : SQL cells exported from notebooks. If a notebook mixes Python or Scala cells with `%sql` cells, extract only the SQL statements into SQL files.
-- **Table and view DDL** : `CREATE TABLE` and `CREATE VIEW` statements exported with the [`SHOW CREATE TABLE` command](https://docs.databricks.com/gcp/en/sql/language-manual/sql-ref-syntax-aux-show-create-table) , or schema metadata extracted automatically by using the [`dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#databricks) .
+- **Table and view DDL** : `CREATE TABLE` and `CREATE VIEW` statements exported with the [`SHOW CREATE TABLE` command](https://docs.databricks.com/gcp/en/sql/language-manual/sql-ref-syntax-aux-show-create-table) , or schema metadata extracted automatically by using the [migration extractor tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#databricks) .
 - **Scheduled jobs and workflows** : SQL task files referenced by Databricks workflows or orchestration pipelines.
 
 ### Resolve templating and notebook syntax
@@ -118,7 +118,7 @@ ORDER BY gross_revenue DESC;</code></pre></td>
 
 ### Delta Lake table DDL translation
 
-When translating Databricks `CREATE TABLE` DDL statements or generating target DDL from a metadata ZIP file extracted with the `dwh-migration-dumper` tool, the translator converts source storage layouts and table formats into BigQuery `CREATE TABLE` statements, including the following elements:
+When translating Databricks `CREATE TABLE` DDL statements or generating target DDL from a metadata ZIP file extracted with the migration extractor tool, the translator converts source storage layouts and table formats into BigQuery `CREATE TABLE` statements, including the following elements:
 
 - `USING DELTA` clauses
 - Column comments
@@ -183,13 +183,13 @@ When a source table specifies more partitioning or clustering columns than BigQu
 
 ## Extracted Databricks metadata archive
 
-You can use the [`dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#databricks) to extract metadata from the following sources:
+You can use the [migration extractor tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#databricks) to extract metadata from the following sources:
 
 - Databricks Unity Catalog
 - The Databricks legacy Hive metastore in the `hive_metastore` catalog
 - A self-managed Hive Metastore
 
-When you run the `dwh-migration-dumper` tool with the `databricks` connector, the tool packages the extracted catalog metadata into CSV files inside a metadata ZIP archive. The metadata archive captures the following object attributes for translation:
+When you run the migration extractor tool with the `databricks` connector, the tool packages the extracted catalog metadata into CSV files inside a metadata ZIP archive. The metadata archive captures the following object attributes for translation:
 
 - Three-part object identifiers consisting of the `catalog` , `schema` , and `table` names
 - Column names, data types, nullability, and column comments
@@ -226,12 +226,12 @@ In [Preview](https://cloud.google.com/products#product-launch-stages) , the Data
 - **Delta Live Tables and Lakeflow Declarative Pipelines** : pipeline declarations, `CREATE OR REFRESH STREAMING TABLE` syntax, and the `STREAM` relation function aren't supported.
 - **Databricks operational and storage maintenance commands** : commands specific to Delta Lake and Spark execution management—such as `OPTIMIZE` (including `ZORDER BY` clauses), `VACUUM` , `CACHE TABLE` , `UNCACHE TABLE` , `REFRESH TABLE` , and `ANALYZE TABLE` —have no equivalent in BigQuery, which manages storage optimization and caching automatically. These commands are reported as translation warnings.
 - **Unity Catalog governance and storage objects** : `GRANT` and `REVOKE` statements on Unity Catalog securables, row filters, column masks, external locations, storage credentials, and Unity Catalog volumes aren't translated. Configure equivalent access controls in BigQuery by using [Identity and Access Management roles](https://docs.cloud.google.com/bigquery/docs/access-control) , [row-level security](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro) , and [column-level security](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) .
-- **Unsupported user-defined functions (UDFs)** : Python UDFs, Scala UDFs, and SQL UDFs that use unsupported language features or runtime libraries must be rewritten as [BigQuery UDFs](https://docs.cloud.google.com/bigquery/docs/user-defined-functions) . In addition, the `dwh-migration-dumper` tool doesn't extract UDF metadata from the legacy `hive_metastore` catalog. To help the translator resolve queries that call custom UDFs when UDF metadata isn't available or when you don't supply the original `CREATE FUNCTION` DDL, register the UDF signatures in a [configuration YAML file](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#udf_specification) .
+- **Unsupported user-defined functions (UDFs)** : Python UDFs, Scala UDFs, and SQL UDFs that use unsupported language features or runtime libraries must be rewritten as [BigQuery UDFs](https://docs.cloud.google.com/bigquery/docs/user-defined-functions) . In addition, the migration extractor tool doesn't extract UDF metadata from the legacy `hive_metastore` catalog. To help the translator resolve queries that call custom UDFs when UDF metadata isn't available or when you don't supply the original `CREATE FUNCTION` DDL, register the UDF signatures in a [configuration YAML file](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#udf_specification) .
 - **Non-ANSI execution semantics** : translated queries use BigQuery default ANSI SQL semantics, which match the default ANSI mode in Databricks SQL and Spark 4.0 and later. In ANSI mode, operations such as division by zero, arithmetic overflow, and invalid type casts return runtime errors instead of `NULL` . If your legacy Databricks or Spark workloads rely on non-ANSI mode, update affected expressions in the translated SQL to use the `SAFE_CAST` and `SAFE_DIVIDE` functions, or the [`SAFE.` prefix](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/functions-reference#safe_prefix) , where `NULL` -on-error behavior is required.
 
 ## What's next
 
-- Learn how to [extract metadata from Databricks](https://docs.cloud.google.com/bigquery/docs/generate-metadata#databricks) with the `dwh-migration-dumper` tool.
+- Learn how to [extract metadata from Databricks](https://docs.cloud.google.com/bigquery/docs/generate-metadata#databricks) with the migration extractor tool.
 - Learn how to [translate queries interactively](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator) in BigQuery Studio.
 - Learn how to [run a batch SQL translation job](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) .
 - Learn how to [customize translations with configuration YAML files](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation) .

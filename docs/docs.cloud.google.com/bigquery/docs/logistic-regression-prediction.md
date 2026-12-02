@@ -6,13 +6,9 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-In this tutorial, you use a binary [logistic regression model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm) in BigQuery ML to predict the income range of individuals based on their demographic data. A binary logistic regression model predicts whether a value falls into one of two categories, in this case whether an individual's annual income falls above or below \$50,000.
-
-This tutorial uses the [`bigquery-public-data.ml_datasets.census_adult_income`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=ml_datasets&t=census_adult_income&page=table) dataset. This dataset contains the demographic and income information of US residents from 2000 and 2010.
+You can use a binary logistic regression model in BigQuery ML to predict the probability of a categorical outcome of a value into one of two categories. This tutorial uses a binary logistic regression model with the [`bigquery-public-data.ml_datasets.census_adult_income`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=ml_datasets&t=census_adult_income&page=table) dataset to predict whether an individual's annual income falls above or below \$50,000 based on demographic and income information of US residents.
 
 ## Objectives
-
-In this tutorial you will perform the following tasks:
 
 - Create a logistic regression model.
 - Evaluate the model.
@@ -41,7 +37,7 @@ For more information on BigQuery ML costs, see [BigQuery ML pricing](https://clo
 
     > **Note** : If you don't plan to keep the resources that you create in this procedure, create a project instead of selecting an existing project. After you finish these steps, you can delete the project, removing all resources associated with the project.
 
-2.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+2.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 3.  Enable the BigQuery API, if it is not already enabled.
 

@@ -173,9 +173,9 @@ To configure permissions for a Hive Metastore transfer, do the steps in the foll
 
 ### Generate metadata file for Apache Hive
 
-Run the `dwh-migration-dumper` tool to [extract metadata](https://docs.cloud.google.com/bigquery/docs/hadoop-metadata#extracting_metadata_for_migration) for Apache Hive. The tool generates a file named `hive-dumper-output.zip` which can be uploaded to a Cloud Storage bucket. This Cloud Storage bucket is referred to in this document as `DUMPER_BUCKET` .
+Run `gcloud alpha bq migration metadata extract` to [extract metadata](https://docs.cloud.google.com/bigquery/docs/hadoop-metadata#extracting_metadata_for_migration) for Apache Hive. The linked examples write a file named `hive-metadata.zip` to a Cloud Storage bucket specified with `--output` , referred to in this guide as `METADATA_BUCKET` .
 
-You can also schedule periodic uploads using a script. For more information, see [Automate dumper tool execution with a `cron` job](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#automate-dumper) .
+You can also schedule periodic extractions using a script. For more information, see [Automate metadata extraction with a `cron` job](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#automate-dumper) .
 
 ### Configure Storage Transfer Service
 
@@ -240,7 +240,7 @@ Select one of the following options:
     2.  For **Table name patterns** , specify HDFS data lake tables to transfer by providing table names or patterns that match tables in the HDFS database. You must use Java regular expression syntax to specify table patterns. For example:
         - `db1..*` matches all tables in db1.
         - `db1.table1;db2.table2` matches table1 in db1 and table2 in db2.
-    3.  For **BQMS discovery dump gcs path** , enter the path to the `hive-dumper-output.zip` file that you generated when [creating a metadata file for Apache Hive](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#generate-metadata-dump-for-apache-hive) . If you are using [dumper output automation with `cron`](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#automate-dumper) , provide the Cloud Storage folder path configured in `--gcs-base-path` , which contains dumper output ZIP files.
+    3.  For **BQMS discovery dump gcs path** , enter the path to the `hive-metadata.zip` file that you generated when [creating a metadata file for Apache Hive](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#generate-metadata-dump-for-apache-hive) . If you're using [automated metadata extraction with `cron`](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#automate-dumper) , provide the Cloud Storage folder path configured in `--gcs-base-path` , which contains extracted metadata ZIP files.
         1.  For **Storage type** , select one of the following options. This field is only available if **Transfer strategy** is set to `FULL_TRANSFER` :
         2.  `HDFS` : Select this option if your file storage is `HDFS` . In the **STS agent pool name** field, you must provide the name of the agent pool that you created when you [configured your Storage Transfer Agent](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#configure-sts) .
         3.  `S3` : Select this option if your file storage is `Amazon S3` . In the **Access key ID** and **Secret access key** fields, you must provide the access key ID and secret access key that you created when you [set up your access credentials](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#configure-sts) .
@@ -264,7 +264,7 @@ bq mk --transfer_config
   --params='{
     "transfer_strategy":"TRANSFER_STRATEGY",
     "table_name_patterns":"LIST_OF_TABLES",
-    "table_metadata_path":"gs://DUMPER_BUCKET/hive-dumper-output.zip",
+    "table_metadata_path":"gs://METADATA_BUCKET/hive-metadata.zip",
     "target_gcs_file_path":"gs://MIGRATION_BUCKET",
     "metastore":"METASTORE",
     "destination_bigquery_dataset":"BIGLAKE_METASTORE_DATASET",
@@ -291,8 +291,8 @@ Replace the following:
 - ` ``LIST_OF_TABLES`` ` : a list of entities to be transferred. Use a hierarchical naming spec - `database `` . `` table` . This field supports RE2 regular expression to specify tables. For example:
   - `db1..*` : specifies all tables in the database
   - `db1.table1;db2.table2` : a list of tables
-- ` ``DUMPER_BUCKET`` ` : the Cloud Storage bucket containing the `hive-dumper-output.zip` file. If you are using [dumper output automation with `cron`](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#automate-dumper) , then change `table_metadata_path` to be the Cloud Storage folder path configured with `--gcs-base-path` in cron setup—for example: `"table_metadata_path":"<var>GCS_PATH_TO_UPLOAD_DUMPER_OUTPUT</var>"` .
-- ` ``MIGRATION_BUCKET`` ` : Destination GCS path to which all underlying files will be loaded. Available only if `transfer_strategy` is `FULL_TRANSFER` .
+- `METADATA_BUCKET` : the Cloud Storage bucket containing the `hive-metadata.zip` file. If you're using [automated metadata extraction with `cron`](https://docs.cloud.google.com/bigquery/docs/hdfs-data-lake-transfer#automate-dumper) , change `table_metadata_path` to the Cloud Storage folder path configured with `--gcs-base-path` in cron setup—for example: `"table_metadata_path":"<var>GCS_PATH_TO_EXTRACTOR_OUTPUT</var>"` .
+- `MIGRATION_BUCKET` : destination Cloud Storage path to which all underlying files are loaded. Available only if `transfer_strategy` is `FULL_TRANSFER` .
 - ` ``METASTORE`` ` : The type of metastore to migrate to. Set this to one of the following values:
   - `BIGLAKE_REST_CATALOG` : To transfer metadata to Lakehouse runtime catalog Iceberg REST Catalog (recommended for Iceberg tables).
   - `BIGLAKE_HIVE_CATALOG` : To transfer metadata to Lakehouse runtime catalog Hive Catalog (recommended for Apache Hive tables) ( [Preview](https://cloud.google.com/products#product-launch-stages) ).
@@ -308,27 +308,25 @@ Run this command to create the transfer configuration and start the Hive managed
 
 When the transfer is complete, your tables in Hadoop cluster will be migrated to `MIGRATION_BUCKET` .
 
-## Automate dumper tool execution with a `cron` job
+## Automate metadata extraction with a `cron` job
 
-You can automate incremental transfers by using a [`cron`](https://man7.org/linux/man-pages/man8/cron.8.html) job to execute the `dwh-migration-dumper` tool. Automating the metadata extraction to ensure that an up-to-date dump from the data source is available for subsequent incremental transfer runs.
+You can automate incremental transfers by using a [`cron`](https://man7.org/linux/man-pages/man8/cron.8.html) job to run `gcloud alpha bq migration metadata extract` . Automating metadata extraction ensures that an up-to-date metadata archive from the data source is available for subsequent incremental transfer runs.
 
 ### Before you begin
 
-Before using this automation script, you must do the following:
+Before using this automation script, do the following:
 
-1.  Complete all [prerequisites for the dumper tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#prerequisites) .
+1.  Complete all [prerequisites](https://docs.cloud.google.com/bigquery/docs/generate-metadata#prerequisites) and [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For more information about command flags and options, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) and the [`gcloud alpha bq migration metadata extract`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract) reference documentation.
 
-2.  [Install the Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk) . The script uses the `gsutil` command-line tool to upload dumper output to Cloud Storage.
-
-3.  To authenticate with Google Cloud to allow `gsutil` to upload files to Cloud Storage, run the following command:
+2.  To authenticate with Google Cloud so `gsutil` can upload files to Cloud Storage, run the following command:
 
     ```
-    gcloud auth application-default login
+    gcloud auth login
     ```
 
 ### Scheduling the automation
 
-1.  Save the following script to a local file. This script is designed to be configured and executed by a `cron` daemon to automate the extraction and upload process of dumper output.
+1.  Save the following script to a local file. This script is designed to be configured and executed by a `cron` daemon to automate the extraction and upload process of metadata output.
 
     ```
     #!/bin/bash
@@ -341,117 +339,111 @@ Before using this automation script, you must do the following:
     set -o pipefail
 
     # These values are used if not overridden by command-line options.
-    DUMPER_EXECUTABLE="DUMPER_PATH/dwh-migration-dumper"
-    GCS_BASE_PATH="gs://PATH_TO_DUMPER_OUTPUT"
+    GCS_BASE_PATH="gs://PATH_TO_EXTRACTOR_OUTPUT"
     LOCAL_BASE_DIR="LOCAL_BASE_DIRECTORY_PATH"
 
     # Optional arguments for cloud environments
-    DUMPER_HOST=""
-    DUMPER_PORT=""
+    EXTRACTOR_HOST=""
+    EXTRACTOR_PORT=""
     HIVE_KERBEROS_URL=""
     HIVEQL_RPC_PROTECTION=""
     KERBEROS_AUTHENTICATION="false"
 
     # Function to display usage information
     usage() {
-      echo "Usage: $0 [options]"
-      echo ""
-      echo "Runs the dwh-migration-dumper tool and uploads its output to provided Cloud Storage path."
-      echo ""
-      echo "Required Options:"
-      echo "  --dumper-executable   The full path to the dumper executable."
-      echo "  --gcs-base-path       The base Cloud Storage folder to upload dumper output files to. The script generates timestamped ZIP files in this folder."
-      echo "  --local-base-dir      The local base directory for logs and temp files."
-      echo ""
-      echo "Optional Hive connection options:"
-      echo "  --host              The hostname for the dumper connection."
-      echo "  --port              The port number for the dumper connection."
-      echo ""
-      echo "To use Kerberos authentication, include the following options."
-      echo "If --kerberos-authentication is specified, then --host, --port,"
-      echo "--hive-kerberos-url and --hiveql-rpc-protection are all required:"
-      echo ""
-      echo "  --kerberos-authentication   Enable Kerberos authentication."
-      echo "  --hive-kerberos-url    The Hive Kerberos URL."
-      echo "  --hiveql-rpc-protection "
-      echo "                            The hiveql-rpc-protection level, equal to the value of"
-      echo "                            'hadoop.rpc.protection' in '/etc/hadoop/conf/core-site.xml',"
-      echo "                            with one of the following values:"
-      echo "                            - authentication"
-      echo "                            - integrity"
-      echo "                            - privacy"
-      echo ""
-      echo "Other Options:"
-      echo "  -h, --help                  Display this help message and exit."
-      exit 1
+        echo "Usage: $0 [options]"
+        echo ""
+        echo "Runs gcloud alpha bq migration metadata extract locally and uploads its output to Cloud Storage."
+        echo "For full documentation, see https://cloud.google.com/bigquery/docs/generate-metadata"
+        echo ""
+        echo "Required Options:"
+        echo "  --gcs-base-path       The base Cloud Storage folder to upload output files to. The script generates timestamped ZIP files in this folder."
+        echo "  --local-base-dir      The local base directory for logs and temporary files."
+        echo ""
+        echo "Optional Hive connection options:"
+        echo "  --host              The hostname for the Hive connection."
+        echo "  --port              The port number for the Hive connection."
+        echo ""
+        echo "To use Kerberos authentication, include the following options."
+        echo "If --kerberos-authentication is specified, then --host, --port,"
+        echo "--hive-kerberos-url and --hiveql-rpc-protection are all required:"
+        echo ""
+        echo "  --kerberos-authentication   Enable Kerberos authentication."
+        echo "  --hive-kerberos-url    The Hive Kerberos URL."
+        echo "  --hiveql-rpc-protection "
+        echo "                            The hiveql-rpc-protection level, equal to the value of"
+        echo "                            'hadoop.rpc.protection' in '/etc/hadoop/conf/core-site.xml',"
+        echo "                            with one of the following values:"
+        echo "                            - authentication"
+        echo "                            - integrity"
+        echo "                            - privacy"
+        echo ""
+        echo "Other Options:"
+        echo "  -h, --help                  Display this help message and exit."
+        exit 1
     }
 
     # This loop processes command-line options and overrides the default configuration.
     while [[ "$#" -gt 0 ]]; do
-      case $1 in
-          --dumper-executable)
-              DUMPER_EXECUTABLE="$2"
-              shift # past argument
-              shift # past value
-              ;;
-          --gcs-base-path)
-              GCS_BASE_PATH="$2"
-              shift
-              shift
-              ;;
-          --local-base-dir)
-              LOCAL_BASE_DIR="$2"
-              shift
-              shift
-              ;;
-          --host)
-              DUMPER_HOST="$2"
-              shift
-              shift
-              ;;
-          --port)
-              DUMPER_PORT="$2"
-              shift
-              shift
-              ;;
-          --hive-kerberos-url)
-              HIVE_KERBEROS_URL="$2"
-              shift
-              shift
-              ;;
-          --hiveql-rpc-protection)
-              HIVEQL_RPC_PROTECTION="$2"
-              shift
-              shift
-              ;;
-          --kerberos-authentication)
-              KERBEROS_AUTHENTICATION="true"
-              shift
-              ;;
-          -h|--help)
-              usage
-              ;;
-          *)
-              echo "Unknown option: $1"
-              usage
-              ;;
-      esac
+        case $1 in
+            --gcs-base-path)
+                GCS_BASE_PATH="$2"
+                shift
+                shift
+                ;;
+            --local-base-dir)
+                LOCAL_BASE_DIR="$2"
+                shift
+                shift
+                ;;
+            --host)
+                EXTRACTOR_HOST="$2"
+                shift
+                shift
+                ;;
+            --port)
+                EXTRACTOR_PORT="$2"
+                shift
+                shift
+                ;;
+            --hive-kerberos-url)
+                HIVE_KERBEROS_URL="$2"
+                shift
+                shift
+                ;;
+            --hiveql-rpc-protection)
+                HIVEQL_RPC_PROTECTION="$2"
+                shift
+                shift
+                ;;
+            --kerberos-authentication)
+                KERBEROS_AUTHENTICATION="true"
+                shift
+                ;;
+            -h|--help)
+                usage
+                ;;
+            *)
+                echo "Unknown option: $1"
+                usage
+                ;;
+        esac
     done
 
     # This runs AFTER parsing arguments to ensure no placeholder values are left.
-    if [[ "$DUMPER_EXECUTABLE" == "DUMPER_PATH"* || "$GCS_BASE_PATH" == "gs://PATH_TO_DUMPER_OUTPUT" || "$LOCAL_BASE_DIR" == "LOCAL_BASE_DIRECTORY_PATH" ]]; then
-      echo "ERROR: One or more configuration variables have not been set. Please provide them as command-line arguments or edit the script." >&2
-      echo "Run with --help for more information." >&2
-      exit 1
+    if [[ "$GCS_BASE_PATH" == "gs://PATH_TO_EXTRACTOR_OUTPUT" || "$LOCAL_BASE_DIR" == "LOCAL_BASE_DIRECTORY_PATH" ]]; then
+        echo "ERROR: One or more configuration variables have not been set. Please provide them as command-line arguments or edit the script." >&2
+        echo "Run with --help for more information." >&2
+        exit 1
     fi
 
     # If Kerberos authentication is enabled, check for required fields.
     if [[ "$KERBEROS_AUTHENTICATION" == "true" ]]; then
-      if [[ -z "$DUMPER_HOST" || -z "$DUMPER_PORT" || -z "$HIVE_KERBEROS_URL" || -z "$HIVEQL_RPC_PROTECTION" ]]; then
-          echo "ERROR: If --kerberos-authentication is enabled, --host, --port, --hive-kerberos-url and --hiveql-rpc-protection must be provided." >&2
-          echo "Run with --help for more information." >&2
-          exit 1
-      fi
+        if [[ -z "$EXTRACTOR_HOST" || -z "$EXTRACTOR_PORT" || -z "$HIVE_KERBEROS_URL" || -z "$HIVEQL_RPC_PROTECTION" ]]; then
+            echo "ERROR: If --kerberos-authentication is enabled, --host, --port, --hive-kerberos-url and --hiveql-rpc-protection must be provided." >&2
+            echo "Run with --help for more information." >&2
+            exit 1
+        fi
     fi
 
     # Remove trailing slashes from GCS_BASE_PATH, if any.
@@ -463,7 +455,8 @@ Before using this automation script, you must do the following:
     mkdir -p "${LOCAL_LOG_DIR}" # Ensures the base and logs directories exist
 
     # Define the unique log and zip file path for this run
-    LOG_FILE="${LOCAL_LOG_DIR}/dumper_execution_${EPOCH}.log"
+    LOG_FILE="${LOCAL_LOG_DIR}/extractor_execution_${EPOCH}.log"
+    # Keep the dts-cron-dumper-output_ prefix required by BigQuery Data Transfer Service.
     ZIP_FILE_NAME="dts-cron-dumper-output_${EPOCH}.zip"
     LOCAL_ZIP_PATH="${LOCAL_BASE_DIR}/${ZIP_FILE_NAME}"
 
@@ -474,101 +467,103 @@ Before using this automation script, you must do the following:
     log() { echo "$(date '+%Y-%m-%d %H:%M:%S') - $@" >> "${LOG_FILE}"; }
 
     cleanup() {
-      local path_to_remove="$1"
-      log "Cleaning up local file/directory: ${path_to_remove}..."
-      rm -rf "${path_to_remove}"
+        local path_to_remove="$1"
+        log "Cleaning up local file/directory: ${path_to_remove}..."
+        rm -rf "${path_to_remove}"
     }
 
     # This function is called when the script exits to ensure cleanup and logging happen reliably.
     handle_exit() {
-      local exit_code=$?
-      # Only run the failure logic if the script is exiting with an error
-      if [[ ${exit_code} -ne 0 ]]; then
-          log "ERROR: Script is exiting with a failure code (${exit_code})."
-          local gcs_log_path_on_failure="${GCS_BASE_PATH}/logs/$(basename "${LOG_FILE}")"
-          log "Uploading log file to ${gcs_log_path_on_failure} for debugging..."
-          # Attempt to upload the log file on failure, but don't let this command cause the script to exit.
-          gsutil cp "${LOG_FILE}" "${gcs_log_path_on_failure}" > /dev/null 2>&1 || log "WARNING: Failed to upload log file to Cloud Storage."
+        local exit_code=$?
+        # Only run the failure logic if the script is exiting with an error
+        if [[ ${exit_code} -ne 0 ]]; then
+            log "ERROR: Script is exiting with a failure code (${exit_code})."
+            local gcs_log_path_on_failure="${GCS_BASE_PATH}/logs/$(basename "${LOG_FILE}")"
+            log "Uploading log file to ${gcs_log_path_on_failure} for debugging..."
+            # Attempt to upload the log file on failure, but don't let this command cause the script to exit.
+            gsutil cp "${LOG_FILE}" "${gcs_log_path_on_failure}" > /dev/null 2>&1 || log "WARNING: Failed to upload log file to Cloud Storage."
+        else
+            log "Script finished successfully. Cleaning up local zip file..."
+            cleanup "${LOCAL_ZIP_PATH}"
+        fi
 
-      else
-          # SUCCESS PATH
-          log "Script finished successfully. Now cleaning up local zip file...."
-          # Clean up the local zip file ONLY on success
-          cleanup "${LOCAL_ZIP_PATH}"
-      fi
-
-      log "*****Script End*****"
-      exit ${exit_code}
+        log "*****Script End*****"
+        exit ${exit_code}
     }
 
     # Trap the EXIT signal to run the handle_exit function, ensuring cleanup always happens.
     trap handle_exit EXIT
 
-    # Validates the dumper log file based on a strict set of rules.
-    validate_dumper_output() {
-      local log_file_to_check="$1"
+    # Validates the extractor log file before uploading the archive.
+    validate_extractor_output() {
+        local log_file_to_check="$1"
 
-      # Check for the specific success message from the dumper tool.
-      if grep -q "Dumper execution: SUCCEEDED" "${log_file_to_check}"; then
-          log "Validation Successful: Found 'Dumper execution: SUCCEEDED' message."
-          return 0 # Success
-      else
-          log "ERROR: Validation failed. The 'Dumper execution: SUCCEEDED' message was not found."
-          return 1 # Failure
-      fi
+        if grep -q "Dumper execution: SUCCEEDED" "${log_file_to_check}"; then
+            log "Validation successful: Found 'Dumper execution: SUCCEEDED' message."
+            return 0
+        else
+            log "ERROR: Validation failed. 'Dumper execution: SUCCEEDED' was not found."
+            return 1
+        fi
     }
 
     # --- Main Script Logic ---
 
     log "*****Script Start*****"
-    log "Dumper Executable: ${DUMPER_EXECUTABLE}"
     log "Cloud Storage Base Path: ${GCS_BASE_PATH}"
     log "Local Base Directory: ${LOCAL_BASE_DIR}"
 
-    # Use an array to build the command safely
-    dumper_command_args=(
-      "--connector" "hiveql"
-      "--output" "${LOCAL_ZIP_PATH}"
-    )
+    # Use an array to build the forwarded extractor arguments safely
+    extractor_args=()
 
     # Add optional arguments if they are provided
-    if [[ -n "${DUMPER_HOST}" ]]; then
-    dumper_command_args+=("--host" "${DUMPER_HOST}")
-    log "Using Host: ${DUMPER_HOST}"
+    if [[ -n "${EXTRACTOR_HOST}" ]]; then
+      extractor_args+=("--host" "${EXTRACTOR_HOST}")
+      log "Using Host: ${EXTRACTOR_HOST}"
     fi
-    if [[ -n "${DUMPER_PORT}" ]]; then
-    dumper_command_args+=("--port" "${DUMPER_PORT}")
-    log "Using Port: ${DUMPER_PORT}"
+    if [[ -n "${EXTRACTOR_PORT}" ]]; then
+      extractor_args+=("--port" "${EXTRACTOR_PORT}")
+      log "Using Port: ${EXTRACTOR_PORT}"
     fi
     if [[ -n "${HIVE_KERBEROS_URL}" ]]; then
-    dumper_command_args+=("--hive-kerberos-url" "${HIVE_KERBEROS_URL}")
-    log "Using Hive Kerberos URL: ${HIVE_KERBEROS_URL}"
+      extractor_args+=("--hive-kerberos-url" "${HIVE_KERBEROS_URL}")
+      log "Using Hive Kerberos URL: ${HIVE_KERBEROS_URL}"
     fi
     if [[ -n "${HIVEQL_RPC_PROTECTION}" ]]; then
-    dumper_command_args+=("-Dhiveql.rpc.protection=${HIVEQL_RPC_PROTECTION}")
-    log "Using HiveQL RPC Protection: ${HIVEQL_RPC_PROTECTION}"
+      extractor_args+=("-Dhiveql.rpc.protection=${HIVEQL_RPC_PROTECTION}")
+      log "Using HiveQL RPC Protection: ${HIVEQL_RPC_PROTECTION}"
     fi
 
-    log "Starting dumper tool execution..."
-    log "COMMAND: JAVA_OPTS=\"-Djavax.security.auth.useSubjectCredsOnly=false\" ${DUMPER_EXECUTABLE} ${dumper_command_args[*]}"
+    cmd=(
+      gcloud alpha bq migration metadata extract
+      --connector=hiveql
+      --output="${LOCAL_ZIP_PATH}"
+    )
+    if (( ${#extractor_args[@]} > 0 )); then
+      cmd+=(-- "${extractor_args[@]}")
+    fi
 
-    JAVA_OPTS="-Djavax.security.auth.useSubjectCredsOnly=false" "${DUMPER_EXECUTABLE}" "${dumper_command_args[@]}" >> "${LOG_FILE}" 2>&1
+    log "Starting metadata extraction..."
+    log "COMMAND: JAVA_OPTS=\"-Djavax.security.auth.useSubjectCredsOnly=false\" ${cmd[*]}"
 
-    log "Dumper process finished."
-
-    # Validate the output from the dumper execution for success or failure.
-    validate_dumper_output "${LOG_FILE}"
-
-    # Upload the ZIP file to Cloud Storage
-    gcs_zip_path="${GCS_BASE_PATH}/${ZIP_FILE_NAME}"
-    log "Uploading ${LOCAL_ZIP_PATH} to ${gcs_zip_path}..."
-
-    if [ ! -f "${LOCAL_ZIP_PATH}" ]; then
-      log "ERROR: Expected ZIP file ${LOCAL_ZIP_PATH} not found after dumper execution."
-      # The script will exit here with an error code, and the trap will run.
+    if ! JAVA_OPTS="-Djavax.security.auth.useSubjectCredsOnly=false" \
+        "${cmd[@]}" >> "${LOG_FILE}" 2>&1; then
+      log "ERROR: Metadata extraction command failed."
+      validate_extractor_output "${LOG_FILE}" || true
       exit 1
     fi
 
+    log "Metadata extraction process finished."
+
+    validate_extractor_output "${LOG_FILE}"
+
+    if [[ ! -f "${LOCAL_ZIP_PATH}" ]]; then
+        log "ERROR: Expected ZIP file ${LOCAL_ZIP_PATH} not found after extraction."
+        exit 1
+    fi
+
+    gcs_zip_path="${GCS_BASE_PATH}/${ZIP_FILE_NAME}"
+    log "Uploading ${LOCAL_ZIP_PATH} to ${gcs_zip_path}..."
     gsutil cp "${LOCAL_ZIP_PATH}" "${gcs_zip_path}" >> "${LOG_FILE}" 2>&1
     log "Upload to Cloud Storage successful."
 
@@ -586,35 +581,35 @@ Before using this automation script, you must do the following:
     If you are running on a host that has direct access to Hive Metastore and doesn't require Kerberos authentication, run the following command:
 
     ```
-    # Run the Hive dumper daily at 2:30 AM for incremental BigQuery transfer.
+    # Run the Hive metadata extractor daily at 2:30 AM for incremental BigQuery
+    # transfer.
     30 2 * * * PATH_TO_SCRIPT \
-      --dumper-executable PATH_TO_DUMPER_EXECUTABLE \
-      --gcs-base-path GCS_PATH_TO_UPLOAD_DUMPER_OUTPUT \
-      --local-base-dir LOCAL_PATH_TO_SAVE_INTERMEDIARY_FILES
+        --gcs-base-path GCS_PATH_TO_EXTRACTOR_OUTPUT \
+        --local-base-dir LOCAL_PATH_TO_SAVE_INTERMEDIARY_FILES
     ```
 
     If your Hive Metastore instance requires Kerberos authentication, run the following command:
 
     ```
-    # Run the Hive dumper daily at 2:30 AM for incremental BigQuery transfer with Kerberos authentication.
+    # Run the Hive metadata extractor daily at 2:30 AM for incremental BigQuery
+    # transfer with Kerberos authentication.
     30 2 * * * PATH_TO_SCRIPT \
-      --dumper-executable PATH_TO_DUMPER_EXECUTABLE \
-      --gcs-base-path GCS_PATH_TO_UPLOAD_DUMPER_OUTPUT \
-      --local-base-dir LOCAL_PATH_TO_SAVE_INTERMEDIARY_FILES \
-      --kerberos-authentication \
-      --host HIVE_HOST \
-      --port HIVE_PORT \
-      --hive-kerberos-url HIVE_KERBEROS_URL \
-      --hiveql-rpc-protection HIVEQL_RPC_PROTECTION
+        --gcs-base-path GCS_PATH_TO_EXTRACTOR_OUTPUT \
+        --local-base-dir LOCAL_PATH_TO_SAVE_INTERMEDIARY_FILES \
+        --kerberos-authentication \
+        --host HIVE_HOST \
+        --port HIVE_PORT \
+        --hive-kerberos-url HIVE_KERBEROS_URL \
+        --hiveql-rpc-protection HIVEQL_RPC_PROTECTION
     ```
 
-> **Note:** When creating the transfer, verify that the `table_metadata_path` field is set to the same Cloud Storage path you configured for `GCS_PATH_TO_UPLOAD_DUMPER_OUTPUT` . This is the path containing the dumper output ZIP files.
+> **Note:** When creating the transfer, verify that the `table_metadata_path` field is set to the same Cloud Storage path you configured for `GCS_PATH_TO_EXTRACTOR_OUTPUT` . This is the path containing the extracted metadata ZIP files.
 
 ### Scheduling considerations
 
-To avoid data staleness, run the dumper tool before your scheduled data transfer.
+To avoid data staleness, run the extraction script before your scheduled data transfer.
 
-We recommend performing a few trial runs of the script manually to determine the average time it takes for the dumper tool to generate its output. Use this timing to set a `cron` job schedule that precedes your transfer run to ensure data freshness.
+We recommend performing a few trial runs of the script manually to determine the average time it takes for the extraction to finish. Use this timing to set a `cron` job schedule that precedes your transfer run to ensure data freshness.
 
 ## Monitor and view transfer status
 

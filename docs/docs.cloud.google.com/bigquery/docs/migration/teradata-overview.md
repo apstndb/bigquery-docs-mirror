@@ -81,11 +81,9 @@ If you don't specify any schema configuration, the BigQuery Data Transfer Servic
 
 The BigQuery Data Transfer Service uses the output of the BigQuery translation engine for schema mapping during the migration of Teradata tables to BigQuery. To use this option, ensure the following prerequisites are met:
 
-1.  Generate metadata for translation. Execute the dumper tool to generate metadata for translation, adhering to the Teradata source guidelines. For more information, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
+1.  Generate metadata for translation. Run `gcloud alpha bq migration metadata extract` to generate metadata for translation and upload it to a Cloud Storage bucket, adhering to the Teradata source guidelines. For more information, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
-2.  Upload the generated metadata file (For example, `metadata.zip` ) to a Cloud Storage bucket. This bucket serves as the input location for the translation engine.
-
-3.  Initiate a batch translation job to create the BigQuery Data Transfer Service mapping, which defines the schema for the target BigQuery tables. For information on how to do this, see [Create a batch translation](https://docs.cloud.google.com/bigquery/docs/api-sql-translator#create_a_batch_translation) . The following example generates the BigQuery Data Transfer Service mapping by specifying `target_types = "dts_mapping"` :
+2.  Initiate a batch translation job to create the BigQuery Data Transfer Service mapping, which defines the schema for the target BigQuery tables. For information on how to do this, see [Create a batch translation](https://docs.cloud.google.com/bigquery/docs/api-sql-translator#create_a_batch_translation) . The following example generates the BigQuery Data Transfer Service mapping by specifying `target_types = "dts_mapping"` :
 
     ```
     curl -d "{
@@ -114,7 +112,7 @@ The BigQuery Data Transfer Service uses the output of the BigQuery translation e
 
     To generate a token, use the `gcloud auth print-access-token` command or the [OAuth 2.0 Playground](https://developers.google.com/oauthplayground/) with the scope `https://www.googleapis.com/auth/cloud-platform` .
 
-4.  In your Teradata data transfer configuration, specify the path to the Cloud Storage folder where the mapping file from the previous step is stored. The BigQuery Data Transfer Service uses this mapping to define the schema of your target BigQuery tables.
+3.  In your Teradata data transfer configuration, specify the path to the Cloud Storage folder where the mapping file from the previous step is stored. The BigQuery Data Transfer Service uses this mapping to define the schema of your target BigQuery tables.
 
 #### Custom schema file
 

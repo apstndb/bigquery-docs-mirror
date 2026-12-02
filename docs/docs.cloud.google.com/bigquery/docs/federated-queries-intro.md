@@ -113,7 +113,7 @@ Federated queries are subject to the following limitations:
 
   The query performance also varies based on the proximity between the dataset and the external data source. For more information, see [Supported regions](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro#supported_regions) .
 
-- **Federated queries are read-only** . The external query that is executed in the source database must be read-only. Therefore, DML or DDL statements are not supported.
+- **Data modification** . Data manipulation language (DML) and data definition language (DDL) statements aren't supported in external queries. However, BigQuery doesn't guarantee that external queries are read-only. To help protect your data, only give connection users read access to your tables.
 
 - **Unsupported data types** . If your external query contains a data type that is unsupported in BigQuery, the query fails immediately. You can cast the unsupported data type to a different supported data type.
 

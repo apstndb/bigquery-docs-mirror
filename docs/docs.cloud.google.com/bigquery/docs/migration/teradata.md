@@ -34,6 +34,8 @@ Ensure that the principal creating the transfer has the following roles in the p
   - `bigquery.transfers.get`
   - `bigquery.transfers.update`
 
+Additionally, the calling principal that creates a transfer with an agent service account, or changes an existing transfer's agent service account, must have the [Service Account User role](https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.serviceAccountUser) ( `roles/iam.serviceAccountUser` ) on that agent service account (this role includes the `iam.serviceAccounts.actAs` permission). This applies to the calling principal, not to the transfer's credential service account. When initializing a transfer directly with `Agent --initialize` using a service account in the same project, same-project self-binding is allowed without granting the service account `roles/iam.serviceAccountUser` on itself.
+
 ### Create a dataset
 
 [Create a BigQuery dataset](https://docs.cloud.google.com/bigquery/docs/datasets) to store your data. You don't need to create any tables.
@@ -234,7 +236,7 @@ If you are creating a recurring transfer, we strongly recommend that you specify
 
       > **Note:** For information about regular expression syntax for Teradata transfers, see the [re2 library](https://github.com/google/re2/wiki/Syntax) .
 
-    - For **Service account email** , enter the email address associated with the service account's credentials used by a migration agent.
+    - For **Service account email** , enter the email address of the service account from the credentials used by the migration agent. The calling principal must have the Service Account User role on this service account.
 
     - Optional: For **Schema file path** , enter the path and filename of a custom schema file. For more information about creating a custom schema file, see [Custom schema file](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#custom_schema_file) . You can leave this field blank to have BigQuery [automatically detect your source table schema](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#default_schema_detection) for you.
 
@@ -246,6 +248,7 @@ If you are creating a recurring transfer, we strongly recommend that you specify
 
     - If you signed in with a [federated identity](https://docs.cloud.google.com/iam/docs/workforce-identity-federation) , then a service account is required to create a transfer. If you signed in with a [Google Account](https://docs.cloud.google.com/iam/docs/principals-overview#google-account) , then a service account for the transfer is optional.
     - The service account must have the [required permissions](https://docs.cloud.google.com/bigquery/docs/migration/teradata#set_required_permissions) .
+    - If you specify both a transfer service account and an agent service account, the calling principal must have the Service Account User role ( `roles/iam.serviceAccountUser` ) on both service accounts.
 
 7.  Optional: In the **Notification options** section, do the following:
 
@@ -292,7 +295,7 @@ Where:
   - For Teradata migrations, use the following parameters:
     - `bucket` is the Cloud Storage bucket that will act as a staging area during the migration.
     - `database_type` is Teradata.
-    - `agent_service_account` is the email address associated with the service account that you created.
+    - `agent_service_account` is the email address of the service account that the migration agent uses. The calling principal must have the Service Account User role ( `roles/iam.serviceAccountUser` ) on this service account.
     - `database_name` is the name of the source database in Teradata.
     - `table_name_patterns` is a pattern(s) for matching the table names in the source database. You can use regular expressions to specify the pattern. The pattern should follow Java regular expression syntax. For example:
       - `sales|expenses` matches tables that are named `sales` and `expenses` .
@@ -310,7 +313,7 @@ bq mk \
 --display_name='My Migration' \
 --params='{"bucket": "mybucket", "database_type": "Teradata",
 "database_name":"mydatabase", "table_name_patterns": ".*",
-"agent_service_account":"myemail@mydomain.com", "schema_file_path":
+"agent_service_account":"my-agent-sa@myproject.iam.gserviceaccount.com", "schema_file_path":
 "gs://mybucket/myschemafile.json", "is_direct_gcs_unload_enabled": true}' \
 --data_source=on_premises
 ```

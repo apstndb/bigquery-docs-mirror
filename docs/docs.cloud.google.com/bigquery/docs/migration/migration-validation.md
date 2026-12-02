@@ -175,11 +175,11 @@ The validation service is subject to the following limitations:
 - Your target BigQuery dataset, the results dataset ( `validation_results` by default, or the custom dataset configured under `results` in `settings.yaml` ), your Cloud Storage staging bucket, and the validation workflow location ( `BQMS_VALIDATION_LOCATION` ) must be in the same location. When the validation service creates the results dataset, it defaults the dataset location to the region used by your Cloud Storage staging bucket and target BigQuery dataset, or `results.location` if explicitly set.
 - Data type support varies by source. Columns with unsupported types are excluded from validation. For details, see [Supported data warehouses](https://docs.cloud.google.com/bigquery/docs/migration/migration-validation#supported-data-warehouses) .
 - Per-run comparison tables created in BigQuery expire automatically based on `resultTtlHours` in `settings.yaml` , which defaults to `168.0` hours, or seven days. Don't configure a dataset-level default table expiration on the `validation_results` dataset, because doing so also expires long-lived audit tables such as `run_history` , `run_metrics` , and `column_history` .
-- BigQuery table names are case-sensitive. When `generate-config` creates configurations from a `dwh-migration-dumper` tool tool metadata archive without a translation `tables.yaml` mapping, target table names preserve the source identifier casing. For example, uppercase table names from Oracle or Snowflake. Verify that `targetTable.name` matches the exact case of your table in BigQuery.
+- BigQuery table names are case-sensitive. When `generate-config` creates configurations from a migration extractor tool metadata archive without a translation `tables.yaml` mapping, target table names preserve the source identifier casing. For example, uppercase table names from Oracle or Snowflake. Verify that `targetTable.name` matches the exact case of your table in BigQuery.
 
 ## Supported data warehouses
 
-The validation service supports the following source databases. Each section includes what JDBC driver is bundled with the installation, whether or not you can generate table configurations automatically from a `dwh-migration-dumper` tool tool metadata archive, the partitioning types supported for large tables from this database, and the supported data types for validation.
+The validation service supports the following source databases. Each section includes what JDBC driver is bundled with the installation, whether or not you can generate table configurations automatically from a migration extractor tool metadata archive, the partitioning types supported for large tables from this database, and the supported data types for validation.
 
 - Teradata
 - Snowflake
@@ -211,7 +211,7 @@ Validations for Teradata migrations are supported as follows:
 
 - **`dialect` value** : `teradata`
 - **JDBC driver** : User-supplied. Download the Teradata JDBC driver JAR, such as `terajdbc4.jar` or `terajdbc.jar` , from Teradata and copy it into the `drivers/` directory or the directory specified by `BQMS_DRIVER_DIR` .
-- **Automatic configuration generation** : Supported from a `dwh-migration-dumper` tool metadata archive ( `--connector teradata` ).
+- **Automatic configuration generation** : Supported from a migration extractor tool metadata archive ( `--connector=teradata` ).
 - **Partitioned extraction** : `INTEGER_RANGE` , `PHYSICAL`
 
 | Category      | Data types                                                                                                                               |
@@ -233,7 +233,7 @@ Validations for Snowflake migrations are supported as follows:
 
 - **`dialect` value** : `snowflake`
 - **JDBC driver** : Automatically downloaded on first use ( `net.snowflake:snowflake-jdbc` ), or user-supplied in the `drivers/` directory for offline environments.
-- **Automatic configuration generation** : Supported from a `dwh-migration-dumper` tool metadata archive ( `--connector snowflake` ).
+- **Automatic configuration generation** : Supported from a migration extractor tool metadata archive ( `--connector=snowflake` ).
 - **Partitioned extraction** : `INTEGER_RANGE` , `DATE_RANGE`
 
 The validation service supports the following data types for Snowflake migrations:
@@ -256,7 +256,7 @@ Validations for Amazon Redshift migrations are supported as follows:
 
 - **`dialect` value** : `redshift`
 - **JDBC driver** : Automatically downloaded on first use ( `com.amazon.redshift:redshift-jdbc42` ), or user-supplied in the `drivers/` directory for offline environments.
-- **Automatic configuration generation** : Supported from a `dwh-migration-dumper` tool metadata archive ( `--connector redshift` ).
+- **Automatic configuration generation** : Supported from a migration extractor tool metadata archive ( `--connector=redshift` ).
 - **Partitioned extraction** : `INTEGER_RANGE` , `PHYSICAL`
 
 The validation service supports the following data types for Amazon Redshift migrations:
@@ -306,7 +306,7 @@ Validations for Apache Hive migrations are supported as follows:
 
 - **`dialect` value** : `hive`
 - **JDBC driver** : Automatically downloaded on first use ( `org.apache.hive:hive-jdbc` standalone JAR), or user-supplied in the `drivers/` directory for offline environments.
-- **Automatic configuration generation** : Supported from a `dwh-migration-dumper` tool metadata archive ( `--connector hiveql` ).
+- **Automatic configuration generation** : Supported from a migration extractor tool metadata archive ( `--connector=hiveql` ).
 - **Partitioned extraction** : `INTEGER_RANGE`
 
 The validation service supports the following data types for Hive migrations:
@@ -331,7 +331,7 @@ Validations for SQL Server migrations are supported as follows:
 
 - **`dialect` value** : `sqlserver`
 - **JDBC driver** : Automatically downloaded on first use ( `com.microsoft.sqlserver:mssql-jdbc` ), or user-supplied in the `drivers/` directory for offline environments.
-- **Automatic configuration generation** : Supported from a `dwh-migration-dumper` tool metadata archive ( `--connector sqlserver` ).
+- **Automatic configuration generation** : Supported from a migration extractor tool metadata archive ( `--connector=sqlserver` ).
 - **Partitioned extraction** : `INTEGER_RANGE`
 
 The validation service supports the following data types for SQL Server migrations:
@@ -389,7 +389,7 @@ Validations for Oracle migrations are supported as follows:
 
 - **`dialect` value** : `oracle`
 - **JDBC driver** : Automatically downloaded on first use ( `com.oracle.database.jdbc:ojdbc11` ), or user-supplied in the `drivers/` directory for offline environments.
-- **Automatic configuration generation** : Supported from a `dwh-migration-dumper` tool metadata archive ( `--connector oracle` ).
+- **Automatic configuration generation** : Supported from a migration extractor tool metadata archive ( `--connector=oracle` ).
 - **Partitioned extraction** : `INTEGER_RANGE` , `PHYSICAL`
 
 The validation service supports the following data types for Oracle migrations:
@@ -411,7 +411,7 @@ Validations for PostgreSQL migrations are supported as follows:
 
 - **`dialect` value** : `postgresql`
 - **JDBC driver** : Automatically downloaded on first use ( `org.postgresql:postgresql` ), or user-supplied in the `drivers/` directory for offline environments.
-- **Automatic configuration generation** : Supported from a `dwh-migration-dumper` tool metadata archive ( `--connector postgres` ).
+- **Automatic configuration generation** : Supported from a migration extractor tool metadata archive ( `--connector=postgresql` ).
 - **Partitioned extraction** : `INTEGER_RANGE` , `DATE_RANGE` , `PHYSICAL`
 
 The validation service supports the following data types for PostgreSQL migrations:
@@ -791,10 +791,10 @@ Select one of the following options for information about generating table valid
 
 ### Teradata
 
-For Teradata migration validations, do the following to generate a `dwh-migration-dumper` tool metadata archive of your source schemas:
+For Teradata migration validations, do the following to generate a migration extractor tool metadata archive of your source schemas:
 
-1.  [Install the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
-2.  [Run `dwh-migration-dumper`](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a `dwh-migration-dumper` tool metadata archive.
+1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
+2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
 With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
 
@@ -817,7 +817,7 @@ gcloud bq migration validate generate-config \
 
 The `generate-config` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a `dwh-migration-dumper` tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
 - `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
 - `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
 - `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
@@ -830,10 +830,10 @@ The `generate-config` command supports the following flags:
 
 ### Snowflake
 
-For Snowflake migration validations, do the following to generate a `dwh-migration-dumper` tool metadata archive of your source schemas:
+For Snowflake migration validations, do the following to generate a migration extractor tool metadata archive of your source schemas:
 
-1.  [Install the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
-2.  [Run `dwh-migration-dumper`](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a `dwh-migration-dumper` tool metadata archive.
+1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
+2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
 With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
 
@@ -856,7 +856,7 @@ gcloud bq migration validate generate-config \
 
 The `generate-config` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a `dwh-migration-dumper` tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
 - `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
 - `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
 - `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
@@ -871,8 +871,8 @@ The `generate-config` command supports the following flags:
 
 For Amazon Redshift migration validations, do the following to generate a metadata ZIP archive of your source schemas:
 
-1.  [Install the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
-2.  [Run `dwh-migration-dumper`](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a `dwh-migration-dumper` tool metadata archive.
+1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
+2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
 With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
 
@@ -895,7 +895,7 @@ gcloud bq migration validate generate-config \
 
 The `generate-config` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a `dwh-migration-dumper` tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
 - `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
 - `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
 - `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
@@ -926,8 +926,8 @@ targetTable:
 
 For Apache Hive migration validations, do the following to generate a metadata ZIP archive of your source schemas:
 
-1.  [Install the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
-2.  [Run `dwh-migration-dumper`](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a `dwh-migration-dumper` tool metadata archive.
+1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
+2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
 With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
 
@@ -950,7 +950,7 @@ gcloud bq migration validate generate-config \
 
 The `generate-config` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a `dwh-migration-dumper` tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
 - `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
 - `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
 - `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
@@ -963,10 +963,10 @@ The `generate-config` command supports the following flags:
 
 ### SQL Server
 
-For SQL Server migration validations, do the following to generate a `dwh-migration-dumper` tool metadata archive of your source schemas:
+For SQL Server migration validations, do the following to generate a migration extractor tool metadata archive of your source schemas:
 
-1.  [Install the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
-2.  [Run `dwh-migration-dumper`](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a `dwh-migration-dumper` tool metadata archive.
+1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
+2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
 With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
 
@@ -989,7 +989,7 @@ gcloud bq migration validate generate-config \
 
 The `generate-config` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a `dwh-migration-dumper` tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
 - `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
 - `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
 - `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
@@ -1034,10 +1034,10 @@ targetTable:
 
 ### Oracle
 
-For Oracle migration validations, do the following to generate a `dwh-migration-dumper` tool metadata archive of your source schemas:
+For Oracle migration validations, do the following to generate a migration extractor tool metadata archive of your source schemas:
 
-1.  [Install the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
-2.  [Run `dwh-migration-dumper`](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a `dwh-migration-dumper` tool metadata archive.
+1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
+2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
 With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
 
@@ -1060,7 +1060,7 @@ gcloud bq migration validate generate-config \
 
 The `generate-config` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a `dwh-migration-dumper` tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
 - `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
 - `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
 - `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
@@ -1073,10 +1073,10 @@ The `generate-config` command supports the following flags:
 
 ### PostgreSQL
 
-For PostgreSQL migration validations, do the following to generate a `dwh-migration-dumper` tool metadata archive of your source schemas:
+For PostgreSQL migration validations, do the following to generate a migration extractor tool metadata archive of your source schemas:
 
-1.  [Install the `dwh-migration-dumper` tool](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
-2.  [Run `dwh-migration-dumper`](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a `dwh-migration-dumper` tool metadata archive.
+1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
+2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
 With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
 
@@ -1099,7 +1099,7 @@ gcloud bq migration validate generate-config \
 
 The `generate-config` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a `dwh-migration-dumper` tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
 - `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
 - `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
 - `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
@@ -1481,6 +1481,6 @@ The validation service uses the following resources in your project:
 
 ## What's next
 
-- Learn how to [generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) using the `dwh-migration-dumper` tool.
+- Learn how to [generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) using the migration extractor tool.
 - [Translate SQL queries in batch](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) to convert your source SQL scripts and DDL into GoogleSQL.
 - [Plan a migration with migration lineage](https://docs.cloud.google.com/bigquery/docs/migration/migration-lineage) to visualize data dependencies in your source data warehouse.

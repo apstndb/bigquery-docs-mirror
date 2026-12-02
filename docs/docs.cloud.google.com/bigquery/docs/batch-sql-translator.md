@@ -60,9 +60,9 @@ For Databricks workloads, export SQL cells from notebooks into SQL files, remove
 
 To help the service generate more accurate translation results, we recommend that you provide metadata files. However, this isn't mandatory.
 
-You can use the `dwh-migration-dumper` command-line extraction tool to generate the metadata information. After you prepare the metadata files, you can include them along with the source files in the translation source folder. The translator automatically detects them and leverages them to translate source files, you don't need to configure any extra settings to enable this.
+You can use the BigQuery migration extractor tool to generate the metadata information. After you prepare the metadata files, you can include them along with the source files in the translation source folder. The translator automatically detects them and leverages them to translate source files, you don't need to configure any extra settings to enable this.
 
-To generate metadata information by using the `dwh-migration-dumper` tool, see [Generate metadata for translation](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
+To generate metadata information by using the migration extractor tool, see [Generate metadata for translation](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
 ### Create configuration YAML files
 
@@ -266,7 +266,7 @@ When you use this prompt, the MCP client calls the [`translate_batch_queries` to
 
 As well as translating SQL scripts, you can translate the metadata that describes your source data warehouse. A metadata translation job reads the metadata files that you extracted from your source system and writes GoogleSQL data definition language (DDL) statements that recreate those objects in BigQuery.
 
-The input is one or more metadata ZIP files. To learn how to produce these files with the `dwh-migration-dumper` tool, see [Generate metadata for translation](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
+The input is one or more metadata ZIP files. To learn how to produce these files with the migration extractor tool, see [Generate metadata for translation](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
 You can translate metadata using the Google Cloud console, the gcloud CLI, or the BigQuery Migration Service MCP server. Select one of the following options:
 
@@ -345,7 +345,7 @@ When you use this prompt, the MCP client calls the [`translate_metadata` tool](h
 
 When your source SQL references tables whose definitions you don't have, the translator can't always resolve the objects, which leads to `RelationNotFound` or `AttributeNotFound` issues.
 
-The best way to resolve these issues is to supply the real definitions of your source objects. Run the `dwh-migration-dumper` tool against your source system and include the resulting metadata ZIP file in the translation inputs. For instructions, see [Generate metadata for translation](https://docs.cloud.google.com/bigquery/docs/generate-metadata) . Extracted metadata describes your objects exactly, so the translator resolves them with no guesswork.
+The best way to resolve these issues is to supply the real definitions of your source objects. Run the migration extractor tool against your source system and include the resulting metadata ZIP file in the translation inputs. For instructions, see [Generate metadata for translation](https://docs.cloud.google.com/bigquery/docs/generate-metadata) . Extracted metadata describes your objects exactly, so the translator resolves them with no guesswork.
 
 If you can't extract metadata, for example when you no longer have access to the source system, then you can ask Gemini to infer the missing DDL statements from your source SQL instead. Gemini infers these DDL statements from how the objects are used in your queries, so always review and verify these statements before using them.
 

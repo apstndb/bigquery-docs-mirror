@@ -6,13 +6,9 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-In this tutorial, you use a [linear regression model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm) in BigQuery ML to predict the weight of a penguin based on the penguin's demographic information. A linear regression is a type of regression model that generates a continuous value from a linear combination of input features.
-
-This tutorial uses the [`bigquery-public-data.ml_datasets.penguins`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=ml_datasets&t=penguins&page=table) dataset.
+You can use a [linear regression model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm) in BigQuery ML to generate a continuous value from a linear combination of input features. This tutorial teaches you how to create and evaluate a linear regression model with the [`bigquery-public-data.ml_datasets.penguins`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=ml_datasets&t=penguins&page=table) dataset. You use this dataset to train the model and generate predictions about the weight of a penguin based on demographic information.
 
 ## Objectives
-
-In this tutorial, you will perform the following tasks:
 
 - Create a linear regression model.
 - Evaluate the model.
@@ -40,7 +36,7 @@ For more information on BigQuery ML costs, see [BigQuery ML pricing](https://clo
 
     > **Note** : If you don't plan to keep the resources that you create in this procedure, create a project instead of selecting an existing project. After you finish these steps, you can delete the project, removing all resources associated with the project.
 
-2.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+2.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 3.  Enable the BigQuery API, if it is not already enabled.
 

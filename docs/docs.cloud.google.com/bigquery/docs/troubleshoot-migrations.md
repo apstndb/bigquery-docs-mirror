@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Troubleshoot migration issues
 
-You can diagnose and resolve common errors when migrating your data warehouse from sources such as Teradata, Amazon Redshift, Oracle, Databricks, Apache Spark, or Apache Hive to BigQuery. These troubleshooting steps cover migration assessment, interactive and batch SQL translation, and metadata generation using the `dwh-migration-dumper` command-line extraction tool.
+You can diagnose and resolve common errors when migrating your data warehouse from sources such as Teradata, Amazon Redshift, Oracle, Databricks, Apache Spark, or Apache Hive to BigQuery. These troubleshooting steps cover migration assessment, interactive and batch SQL translation, and metadata generation using the BigQuery migration extractor tool.
 
 To inspect job execution details, error codes, and slot usage for migrated queries and jobs, you can also query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) .
 
@@ -16,9 +16,9 @@ To inspect job execution details, error codes, and slot usage for migrated queri
 
 The following sections explain common issues and troubleshooting techniques for migrating your data warehouse to BigQuery.
 
-### `dwh-migration-dumper` tool errors
+### Metadata and query log extraction errors
 
-To troubleshoot errors and warnings in the `dwh-migration-dumper` tool terminal output that occurred during metadata or query logs extraction, see [generate metadata troubleshooting](https://docs.cloud.google.com/bigquery/docs/generate-metadata#troubleshooting) .
+To troubleshoot errors and warnings in the migration extractor tool terminal output from metadata or query log extraction, see [Troubleshooting](https://docs.cloud.google.com/bigquery/docs/generate-metadata#troubleshooting) .
 
 ### Hive migration errors
 
@@ -230,11 +230,11 @@ To resolve this issue, provide the UDF definitions to the translator by using on
 
 ## Generate metadata for translation and assessment
 
-The following sections explain some common issues and troubleshooting techniques for the `dwh-migration-dumper` tool.
+The following sections explain some common issues and troubleshooting techniques for the migration extractor tool.
 
 ### Out of memory error
 
-The `java.lang.OutOfMemoryError` error in the `dwh-migration-dumper` tool terminal output is often related to insufficient memory for processing retrieved data. To address this issue, increase available memory or reduce the number of processing threads.
+The `java.lang.OutOfMemoryError` error in the migration extractor tool terminal output is often related to insufficient memory for processing retrieved data. To address this issue, increase available memory or reduce the number of processing threads.
 
 You can increase maximum memory by exporting the `JAVA_OPTS` environment variable:
 
@@ -250,42 +250,27 @@ export JAVA_OPTS="-Xmx4G"
 set JAVA_OPTS="-Xmx4G"
 ```
 
-You can reduce the number of processing threads (the default is 32) by including the `--thread-pool-size` flag value. This option is supported for `hiveql` and `redshift*` connectors only:
+You can reduce the number of processing threads (the default is 32) by including the `--thread-pool-size` flag. On `hiveql` , `redshift` , `redshift-raw-logs` , and `hdfs` , this flag sets the worker thread pool size; on `redshift-serverless-logs` , it sets only the JDBC connection pool size:
 
 ```
-dwh-migration-dumper --thread-pool-size=1
+gcloud alpha bq migration metadata extract \
+    --connector=CONNECTOR \
+    --output=gs://BUCKET/PATH \
+    -- \
+    --thread-pool-size=1
 ```
+
+For query log connectors ( `redshift-raw-logs` and `redshift-serverless-logs` ), use `gcloud alpha bq migration query-logs extract` instead of `metadata extract` .
+
+Replace the following:
+
+- `CONNECTOR` : the connector name for your source system.
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `PATH` : the path of the output ZIP file in the bucket.
 
 ### Handling a `WARN...Task failed` error
 
-You might sometimes see a `WARN [main] o.c.a.d.MetadataDumper [MetadataDumper.java:107] Task failed: …` error in the `dwh-migration-dumper` tool terminal output. The extraction tool submits multiple queries to the source system, and the output of each query is written to its own file. Seeing this issue indicates that one of these queries failed. However, the failure of one query doesn't prevent the execution of the other queries. If you see more than a couple of `WARN` errors, review the issue details and see if there is anything that you need to correct for the query to run appropriately. For example, if the database user you specified when running the extraction tool lacks permissions to read all metadata, try again with a user with the correct permissions.
-
-### Corrupted ZIP file
-
-To validate the `dwh-migration-dumper` tool ZIP file, download the [`SHA256SUMS.txt` file](https://github.com/google/dwh-migration-tools/releases/latest/download/SHA256SUMS.txt) and run the following command:
-
-### Bash
-
-```
-sha256sum --check SHA256SUMS.txt
-```
-
-The `OK` result confirms successful checksum verification. Any other message indicates a verification error:
-
-- `FAILED: computed checksum did NOT match` : the ZIP file is corrupted and must be downloaded again.
-- `FAILED: listed file could not be read` : the ZIP file version can't be located. Download the checksum and ZIP files from the same release version and place them in the same directory.
-
-### Windows PowerShell
-
-```
-(Get-FileHash RELEASE_ZIP_FILENAME).Hash -eq ((Get-Content SHA256SUMS.txt) -Split " ")[0]
-```
-
-Replace `RELEASE_ZIP_FILENAME` with the downloaded ZIP filename of the `dwh-migration-dumper` command-line extraction tool release—for example, `dwh-migration-tools-v1.0.52.zip` .
-
-The `True` result confirms successful checksum verification.
-
-The `False` result indicates a verification error. Download the checksum and ZIP files from the same release version and place them in the same directory.
+You might sometimes see a `WARN [main] o.c.a.d.MetadataDumper [MetadataDumper.java:107] Task failed: ...` error in the migration extractor tool terminal output. The migration extractor tool submits multiple queries to the source system, and the output of each query is written to its own file. Seeing this issue indicates that one of these queries failed. However, the failure of one query doesn't prevent the execution of the other queries. If you see more than a couple of `WARN` errors, review the issue details and see if there's anything that you need to correct for the query to run appropriately. For example, if the database user you specified when running the migration extractor tool lacks permissions to read all metadata, try again with a user with the correct permissions.
 
 ### Teradata query logs extraction is slow
 
@@ -296,24 +281,45 @@ The following example shows how to use the `-Dteradata-logs.log-date-column` fla
 ### Bash
 
 ```
-dwh-migration-dumper \
-  -Dteradata-logs.query-logs-table=historicdb.ArchivedQryLogV \
-  -Dteradata-logs.sql-logs-table=historicdb.ArchivedDBQLSqlTbl \
-  -Dteradata-logs.log-date-column=ArchiveLogDate
+gcloud alpha bq migration query-logs extract \
+    --connector=teradata-logs \
+    --output=gs://BUCKET/teradata-logs.zip \
+    -- \
+    --driver PATH/terajdbc4.jar \
+    --host HOST \
+    --user USER \
+    --password \
+    -Dteradata-logs.query-logs-table=historicdb.ArchivedQryLogV \
+    -Dteradata-logs.sql-logs-table=historicdb.ArchivedDBQLSqlTbl \
+    -Dteradata-logs.log-date-column=ArchiveLogDate
 ```
 
 ### Windows PowerShell
 
 ```
-dwh-migration-dumper `
-  "-Dteradata-logs.query-logs-table=historicdb.ArchivedQryLogV" `
-  "-Dteradata-logs.sql-logs-table=historicdb.ArchivedDBQLSqlTbl" `
-  "-Dteradata-logs.log-date-column=ArchiveLogDate"
+gcloud alpha bq migration query-logs extract `
+    --connector=teradata-logs `
+    --output=gs://BUCKET/teradata-logs.zip `
+    -- `
+    --driver PATH\terajdbc4.jar `
+    --host HOST `
+    --user USER `
+    --password `
+    "-Dteradata-logs.query-logs-table=historicdb.ArchivedQryLogV" `
+    "-Dteradata-logs.sql-logs-table=historicdb.ArchivedDBQLSqlTbl" `
+    "-Dteradata-logs.log-date-column=ArchiveLogDate"
 ```
+
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `PATH` : the absolute or relative path to the driver JAR file for this connection.
+- `HOST` : the host address of your Teradata server.
+- `USER` : the username for the database connection.
 
 ### Teradata row size limit exceeded
 
-Teradata version 15 has a 64 KB row size limit. If the limit is exceeded, the extraction tool fails with the following message:
+Teradata version 15 has a 64 KB row size limit. If the limit is exceeded, the migration extractor tool fails with the following message:
 
 ```
 [Error 9804] [SQLState HY000] Response Row size or Constant Row size overflow
@@ -329,17 +335,29 @@ The following command shows how to use the `-Dteradata.metadata.max-text-length`
 ### Bash
 
 ```
-dwh-migration-dumper \
-  --connector teradata \
-  -Dteradata.metadata.max-text-length=10000
+gcloud alpha bq migration metadata extract \
+    --connector=teradata \
+    --output=gs://BUCKET/teradata.zip \
+    -- \
+    --driver PATH/terajdbc4.jar \
+    --host HOST \
+    --user USER \
+    --password \
+    -Dteradata.metadata.max-text-length=10000
 ```
 
 ### Windows PowerShell
 
 ```
-dwh-migration-dumper `
-  --connector teradata `
-  "-Dteradata.metadata.max-text-length=10000"
+gcloud alpha bq migration metadata extract `
+    --connector=teradata `
+    --output=gs://BUCKET/teradata.zip `
+    -- `
+    --driver PATH\terajdbc4.jar `
+    --host HOST `
+    --user USER `
+    --password `
+    "-Dteradata.metadata.max-text-length=10000"
 ```
 
 The following command shows how to use the `-Dteradata-logs.max-sql-length` flag to split long query text into multiple rows of at most 10,000 characters each:
@@ -347,40 +365,76 @@ The following command shows how to use the `-Dteradata-logs.max-sql-length` flag
 ### Bash
 
 ```
-dwh-migration-dumper \
-  --connector teradata-logs \
-  -Dteradata-logs.max-sql-length=10000
+gcloud alpha bq migration query-logs extract \
+    --connector=teradata-logs \
+    --output=gs://BUCKET/teradata-logs.zip \
+    -- \
+    --driver PATH/terajdbc4.jar \
+    --host HOST \
+    --user USER \
+    --password \
+    -Dteradata-logs.max-sql-length=10000
 ```
 
 ### Windows PowerShell
 
 ```
-dwh-migration-dumper `
-  --connector teradata-logs `
-  "-Dteradata-logs.max-sql-length=10000"
+gcloud alpha bq migration query-logs extract `
+    --connector=teradata-logs `
+    --output=gs://BUCKET/teradata-logs.zip `
+    -- `
+    --driver PATH\terajdbc4.jar `
+    --host HOST `
+    --user USER `
+    --password `
+    "-Dteradata-logs.max-sql-length=10000"
 ```
+
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `PATH` : the absolute or relative path to the driver JAR file for this connection.
+- `HOST` : the host address of your Teradata server.
+- `USER` : the username for the database connection.
 
 ### Oracle connection issue
 
-In common cases such as an invalid password or hostname, `dwh-migration-dumper` tool prints a meaningful error message describing the root issue. However, in some cases, the error message returned by the Oracle server might be generic and difficult to investigate.
+In common cases such as an invalid password or hostname, the migration extractor tool prints a meaningful error message describing the root issue. However, in some cases, the error message returned by the Oracle server might be generic and difficult to investigate.
 
-One of these issues is `IO Error: Got minus one from a read call` . This error indicates that the connection to the Oracle server was established, but the server didn't accept the client and closed the connection. This issue typically occurs when the server accepts `TCPS` connections only. By default, `dwh-migration-dumper` tool uses the `TCP` protocol. To solve this issue, you must override the Oracle JDBC connection URL.
+One of these issues is `IO Error: Got minus one from a read call` . This error indicates that the connection to the Oracle server was established, but the server didn't accept the client and closed the connection. This issue typically occurs when the server accepts only `TCPS` connections. By default, the migration extractor tool uses the `TCP` protocol. To solve this issue, you must override the Oracle JDBC connection URL.
 
 Instead of providing the `oracle-service` , `host` , and `port` flags, you can resolve this issue by providing the `url` flag in the following format: `jdbc:oracle:thin:@tcps:// `` HOST_NAME `` : `` PORT `` / `` ORACLE_SERVICE` . Typically, the `TCPS` port number used by the Oracle server is `2484` .
 
 The following example shows how to specify the connection URL in the command:
 
 ```
-dwh-migration-dumper \
-  --connector oracle-stats \
-  --url "jdbc:oracle:thin:@tcps://HOST_NAME:PORT/ORACLE_SERVICE" \
-  --assessment \
-  --driver "JDBC_DRIVER_PATH" \
-  --user "USER" \
-  --password
+gcloud alpha bq migration metadata extract \
+    --connector=oracle-stats \
+    --output=gs://BUCKET/oracle-stats.zip \
+    -- \
+    --url "jdbc:oracle:thin:@tcps://HOST_NAME:PORT/ORACLE_SERVICE" \
+    --assessment \
+    --user "USER" \
+    --password
 ```
 
-In addition to changing the connection protocol to `TCPS` , you might need to provide the trustStore SSL configuration that is required to verify the Oracle server certificate. A missing SSL configuration results in an `Unable to find valid certification path` error message. To resolve this issue, set the `JAVA_OPTS` environment variable:
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `HOST_NAME` : the hostname or IP address of the Oracle server.
+- `PORT` : the `TCPS` port number of the Oracle server (typically `2484` ).
+- `ORACLE_SERVICE` : the Oracle service name.
+- `USER` : the username for the database connection.
+
+In addition to changing the connection protocol to `TCPS` , you might need to provide the trustStore SSL configuration that is required to verify the Oracle server certificate. A missing SSL configuration results in an `Unable to find valid certification path` error message. To resolve this issue in local mode ( `--run-mode=local` ), set the `JAVA_OPTS` environment variable:
+
+### Linux
+
+```
+export JAVA_OPTS='-Djavax.net.ssl.trustStore="JKS_FILE_LOCATION" -Djavax.net.ssl.trustStoreType=JKS -Djavax.net.ssl.trustStorePassword="PASSWORD"'
+```
+
+### Windows
 
 ```
 set JAVA_OPTS=-Djavax.net.ssl.trustStore="JKS_FILE_LOCATION" -Djavax.net.ssl.trustStoreType=JKS -Djavax.net.ssl.trustStorePassword="PASSWORD"
@@ -388,17 +442,17 @@ set JAVA_OPTS=-Djavax.net.ssl.trustStore="JKS_FILE_LOCATION" -Djavax.net.ssl.tru
 
 Depending on your Oracle server configuration, you might also need to provide the keyStore configuration. For more information about configuration options, see [Oracle Database JDBC Developer's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/19/jjdbc/client-side-security.html) .
 
-### `dwh-migration-dumper` tool returns fewer tables than expected from Databricks Unity Catalog
+### Databricks Unity Catalog extraction returns fewer tables than expected
 
-When extracting metadata from Databricks Unity Catalog, the `dwh-migration-dumper` tool returns only the catalogs, schemas, and tables that the authenticating user or service principal has permission to browse.
+When extracting metadata from Databricks Unity Catalog, the migration extractor tool returns only the catalogs, schemas, and tables that the authenticating user or service principal has permission to browse.
 
-To resolve this issue, grant the authenticating principal metastore administrator privileges, or grant the `USE CATALOG` , `USE SCHEMA` , and `BROWSE` privileges on each catalog that you want to extract, and then rerun the `dwh-migration-dumper` tool. For more information about required permissions, see [Required Databricks permissions](https://docs.cloud.google.com/bigquery/docs/generate-metadata#databricks-permissions) .
+To resolve this issue, grant the authenticating principal metastore administrator privileges, or grant the `USE CATALOG` , `USE SCHEMA` , and `BROWSE` privileges on each catalog that you want to extract, and then rerun the migration extractor tool. For more information about required permissions, see [Required Databricks permissions](https://docs.cloud.google.com/bigquery/docs/generate-metadata#databricks-permissions) .
 
-### `dwh-migration-dumper` tool fails with HTTP 429 rate-limit errors on Databricks
+### Databricks extraction fails with HTTP 429 rate-limit errors
 
-When extracting metadata from a large Databricks Unity Catalog or legacy Hive metastore, the `dwh-migration-dumper` tool might encounter `HTTP 429 Too Many Requests` responses from the Databricks REST API.
+When extracting metadata from a large Databricks Unity Catalog or legacy Hive metastore, the migration extractor tool might encounter `HTTP 429 Too Many Requests` responses from the Databricks REST API.
 
-By default, the `dwh-migration-dumper` tool throttles requests and retries rate-limited calls with exponential backoff. If the extraction still fails with `HTTP 429` errors, rerun the `dwh-migration-dumper` tool during a period of lower API activity or use the `--database` flag to filter the extraction to specific catalogs.
+By default, the migration extractor tool throttles requests and retries rate-limited calls with exponential backoff. If the extraction still fails with `HTTP 429` errors, rerun the migration extractor tool during a period of lower API activity or use the `--database` flag to filter the extraction to specific catalogs.
 
 ## What's next
 

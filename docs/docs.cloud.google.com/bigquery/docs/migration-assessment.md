@@ -126,76 +126,60 @@ You must meet the following requirements in order to extract metadata and query 
 - Snowflake user with `IMPORTED PRIVILEGES` access on the database `Snowflake` . We recommend creating a [`SERVICE`](https://docs.snowflake.com/en/user-guide/admin-user-management#types-of-users) user with a key-pair based authentication. This provides the secure method for accessing Snowflake data platform without a need to generate MFA tokens.
   - To create a new service user follow the [official Snowflake guide](https://docs.snowflake.com/en/user-guide/key-pair-auth#configuring-key-pair-authentication) . You will have to generate the RSA key-pair and assign public key to the Snowflake user.
   - Service user should have the `ACCOUNTADMIN` role, or be [granted a role with the `IMPORTED PRIVILEGES` privileges on the database `Snowflake`](https://docs.snowflake.com/en/sql-reference/account-usage#enabling-snowflake-database-usage-for-other-roles) by an account administrator.
-  - Alternatively to key-pair authentication, you can use the password-based authentication. However, starting from August 2025, Snowflake enforces MFA on all password-based users. This requires you to approve the MFA push notification when using our extraction tool.
+  - Alternatively to key-pair authentication, you can use the password-based authentication. However, starting from August 2025, Snowflake enforces MFA on all password-based users. This requires you to approve the MFA push notification when using the migration extractor tool.
 
-### Run the `dwh-migration-dumper` tool
+### Extract metadata and query logs
 
-Download the [`dwh-migration-dumper` command-line extraction tool](https://github.com/google/dwh-migration-tools/releases/latest) .
+Before you begin, [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For details about how to use the migration extractor tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
-Download the [`SHA256SUMS.txt` file](https://github.com/google/dwh-migration-tools/releases/latest/download/SHA256SUMS.txt) and run the following command to verify zip correctness:
-
-### Bash
-
-```
-sha256sum --check SHA256SUMS.txt
-```
-
-### Windows PowerShell
-
-```
-(Get-FileHash RELEASE_ZIP_FILENAME).Hash -eq ((Get-Content SHA256SUMS.txt) -Split " ")[0]
-```
-
-Replace the `RELEASE_ZIP_FILENAME` with the downloaded zip filename of the `dwh-migration-dumper` command-line extraction tool release—for example, `dwh-migration-tools-v1.0.52.zip`
-
-The `True` result confirms successful checksum verification.
-
-The `False` result indicates verification error. Make sure the checksum and zip files are downloaded from the same release version and placed in the same directory.
-
-For details about how to use the `dwh-migration-dumper` tool, see the [generate metadata](https://docs.cloud.google.com/bigquery/docs/generate-metadata) page.
-
-Use the `dwh-migration-dumper` tool to extract logs and metadata from your Snowflake data warehouse as two zip files. Run the following commands on a machine with access to the source data warehouse to generate the files.
+Use the migration extractor tool to extract logs and metadata from your Snowflake data warehouse as two zip files. Run the following commands on a machine with access to the source data warehouse and the private key file at `PRIVATE_KEY_PATH` —key-pair authentication with `--private-key-file` requires `--run-mode=local` .
 
 Generate the metadata zip file:
 
 ```
-dwh-migration-dumper \
-  --connector snowflake \
-  --host HOST_NAME \
-  --user USER_NAME \
-  --role ROLE_NAME \
-  --warehouse WAREHOUSE \
-  --assessment \
-  --private-key-file PRIVATE_KEY_PATH \
-  --private-key-password PRIVATE_KEY_PASSWORD
+gcloud alpha bq migration metadata extract \
+    --connector=snowflake \
+    --output=gs://BUCKET/FOLDER/snowflake-metadata.zip \
+    -- \
+    --host HOST_NAME \
+    --user USER_NAME \
+    --role ROLE_NAME \
+    --warehouse WAREHOUSE \
+    --assessment \
+    --private-key-file PRIVATE_KEY_PATH \
+    --private-key-password PRIVATE_KEY_PASSWORD
 ```
 
 Generate the zip file containing query logs:
 
 ```
-dwh-migration-dumper \
-  --connector snowflake-logs \
-  --host HOST_NAME \
-  --user USER_NAME \
-  --role ROLE_NAME \
-  --warehouse WAREHOUSE \
-  --query-log-start STARTING_DATE \
-  --query-log-end ENDING_DATE \
-  --assessment \
-  --private-key-file PRIVATE_KEY_PATH \
-  --private-key-password PRIVATE_KEY_PASSWORD
+gcloud alpha bq migration query-logs extract \
+    --connector=snowflake-logs \
+    --output=gs://BUCKET/FOLDER/snowflake-logs.zip \
+    -- \
+    --host HOST_NAME \
+    --user USER_NAME \
+    --role ROLE_NAME \
+    --warehouse WAREHOUSE \
+    --query-log-start STARTING_DATE \
+    --query-log-end ENDING_DATE \
+    --assessment \
+    --private-key-file PRIVATE_KEY_PATH \
+    --private-key-password PRIVATE_KEY_PASSWORD
 ```
 
 Replace the following:
 
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `FOLDER` : the folder in your Cloud Storage bucket to store both output files.
 - `HOST_NAME` : the hostname of your Snowflake instance.
 - `USER_NAME` : the username to use for the database connection, where the user must have the access permissions as detailed in the [requirements section](https://docs.cloud.google.com/bigquery/docs/migration-assessment#requirements-snowflake) .
-- `PRIVATE_KEY_PATH` : the path to the RSA private key used for authentication.
-- `PRIVATE_KEY_PASSWORD` : (Optional) the password that was used when creating the RSA private key. It is required only if private key is encrypted.
-- `ROLE_NAME` : (Optional, but highly recommended) the user role when running the `dwh-migration-dumper` tool—for example, `ACCOUNTADMIN` . While technically optional if your default role has sufficient privileges, specifying a role ensures that the session has access to the `SNOWFLAKE.ACCOUNT_USAGE` schema.
-- `WAREHOUSE` : the warehouse used to execute the dumping operations. If you have multiple virtual warehouses, you can specify any warehouse to execute this query. Running this query with the access permissions detailed in the [requirements section](https://docs.cloud.google.com/bigquery/docs/migration-assessment#requirements-snowflake) extracts all warehouse artifacts in this account.
+- `ROLE_NAME` : (Optional, but highly recommended) the user role when running the migration extractor tool—for example, `ACCOUNTADMIN` . While technically optional if your default role has sufficient privileges, specifying a role ensures that the session has access to the `SNOWFLAKE.ACCOUNT_USAGE` schema.
+- `WAREHOUSE` : the warehouse used to execute the extraction queries. If you have multiple virtual warehouses, you can specify any warehouse to execute this query. Running this query with the access permissions detailed in the [requirements section](https://docs.cloud.google.com/bigquery/docs/migration-assessment#requirements-snowflake) extracts all warehouse artifacts in this account.
 - `STARTING_DATE` : (Optional) used to indicate the start date in a date range of query logs, written in the format `YYYY-MM-DD` .
 - `ENDING_DATE` : (Optional) used to indicate the end date in a date range of query logs, written in the format `YYYY-MM-DD` .
+- `PRIVATE_KEY_PATH` : the path to the RSA private key used for authentication.
+- `PRIVATE_KEY_PASSWORD` : (Optional) the password that was used when creating the RSA private key. It is required only if private key is encrypted.
 
 You can also generate multiple zip files containing query logs covering non-overlapping periods and provide all of them for assessment.
 
@@ -217,25 +201,17 @@ You must have the following to extract metadata from Cloudera:
 - A Google Cloud account with a Cloud Storage bucket to store the data.
 - An empty BigQuery dataset to store the results. Alternatively, you can create a BigQuery dataset when you create the assessment job.
 
-### Run the `dwh-migration-dumper` tool
+### Extract metadata and query logs
 
-1.  Download the [`dwh-migration-dumper` command-line extraction tool](https://github.com/google/dwh-migration-tools/releases/latest) .
+1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For details about how to use the migration extractor tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
-2.  Download the [`SHA256SUMS.txt` file](https://github.com/google/dwh-migration-tools/releases/latest/download/SHA256SUMS.txt) .
-
-3.  In your command-line environment, verify zip correctness:
+2.  Use the migration extractor tool to extract metadata and performance statistics to the zip file:
 
     ```
-    sha256sum --check SHA256SUMS.txt
-    ```
-
-    For details about how to use the `dwh-migration-dumper` tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
-
-4.  Use the `dwh-migration-dumper` tool to extract metadata and performance statistics to the zip file:
-
-    ```
-    dwh-migration-dumper \
-        --connector cloudera-manager \
+    gcloud alpha bq migration metadata extract \
+        --connector=cloudera-manager \
+        --output=gs://BUCKET/cloudera-metadata.zip \
+        -- \
         --user USER_NAME \
         --password PASSWORD \
         --url URL_PATH \
@@ -249,22 +225,25 @@ You must have the following to extract metadata from Cloudera:
 
     Replace the following:
 
-    - ` ``USER_NAME`` ` : the name of the user to connect to your Cloudera Manager instance.
-    - ` ``PASSWORD`` ` : the password for your Cloudera Manager instance.
-    - ` ``URL_PATH`` ` : the URL path to the Cloudera Manager API, for example, `https://localhost:7183/api/v55/` .
-    - ` ``APP_TYPES`` ` (optional): the comma-separated YARN application types that are dumped from the cluster. The default value is `MAPREDUCE,SPARK,Oozie Launcher` .
-    - ` ``SPARK_HISTORY_SERVICE_NAMES`` ` (optional): the comma-separated list of service names for your Spark History Server, used to query Spark event logs through Apache Knox for application metadata extraction. If not provided, the default value is `sparkhistory,spark3history` .
-    - ` ``PAGE_SIZE`` ` (optional): the number of records per Cloudera response. The default value is `1000` .
-    - ` ``START_DATE`` ` (optional): the start date for your history dump in ISO 8601 format, for example `2025-05-29` . The default value is 90 days before the current date.
-    - ` ``END_DATE`` ` (optional): the end date for your history dump in ISO 8601 format, for example `2025-05-30` . The default value is the current date.
+    - `BUCKET` : the name of your Cloud Storage bucket.
+    - `USER_NAME` : the name of the user to connect to your Cloudera Manager instance.
+    - `PASSWORD` : the password for your Cloudera Manager instance.
+    - `URL_PATH` : the URL path to the Cloudera Manager API, for example, `https://localhost:7183/api/v55/` .
+    - `APP_TYPES` (optional): the comma-separated YARN application types extracted from the cluster. The default value is `MAPREDUCE,SPARK,Oozie Launcher` .
+    - `SPARK_HISTORY_SERVICE_NAMES` (optional): the comma-separated list of service names for your Spark History Server, used to query Spark event logs through Apache Knox for application metadata extraction. If not provided, the default value is `sparkhistory,spark3history` .
+    - `PAGE_SIZE` (optional): the number of records per Cloudera response. The default value is `1000` .
+    - `START_DATE` (optional): the start date for your history extraction in ISO 8601 format, for example `2025-05-29` . The default value is 90 days before the current date.
+    - `END_DATE` (optional): the end date for your history extraction in ISO 8601 format, for example `2025-05-30` . The default value is the current date.
 
 #### Extract HDFS storage metadata
 
-You can also analyze storage footprints, directory structures, and file permissions on the Apache Hadoop Distributed File System (HDFS) by running the `dwh-migration-dumper` tool with the `hdfs` connector on a node with access to the HDFS NameNode.
+You can also analyze storage footprints, directory structures, and file permissions on the Apache Hadoop Distributed File System (HDFS) by running the migration extractor tool with the `hdfs` connector on a node with access to the HDFS NameNode.
 
 ```
-dwh-migration-dumper \
-    --connector hdfs \
+gcloud alpha bq migration metadata extract \
+    --connector=hdfs \
+    --output=gs://BUCKET/hdfs-metadata.zip \
+    -- \
     --host HDFS_NAMENODE_HOST \
     --port 8020 \
     --kerberos-auth-for-hadoop \
@@ -275,35 +254,39 @@ dwh-migration-dumper \
 
 Replace the following:
 
-- ` ``HDFS_NAMENODE_HOST`` ` : the hostname or IP address of your active HDFS NameNode. The default port is `8020` .
-- ` ``CORE_SITE_XML_PATH`` ` : the path to your cluster's `core-site.xml` file. For example, `/etc/hadoop/conf/core-site.xml` .
-- ` ``HDFS_SITE_XML_PATH`` ` : the path to your cluster's `hdfs-site.xml` file. For example, `/etc/hadoop/conf/hdfs-site.xml` .
-
-Upload the generated `dwh-migration-hdfs-*.zip` file to the same Cloud Storage bucket as your Cloudera Manager metadata zip file.
+- `BUCKET` : the name of your Cloud Storage bucket containing your Cloudera Manager metadata zip file.
+- `HDFS_NAMENODE_HOST` : the hostname or IP address of your active HDFS NameNode. The default port is `8020` .
+- `CORE_SITE_XML_PATH` : the path to your cluster's `core-site.xml` file. For example, `/etc/hadoop/conf/core-site.xml` .
+- `HDFS_SITE_XML_PATH` : the path to your cluster's `hdfs-site.xml` file. For example, `/etc/hadoop/conf/hdfs-site.xml` .
 
 #### Use Oozie in your Cloudera cluster
 
-If you use Oozie in your Cloudera cluster, you can dump Oozie job history with the Oozie connector. You can use Oozie with Kerberos authentication or basic authentication.
+If you use Oozie in your Cloudera cluster, you can extract Oozie job history with the Oozie connector. You can use Oozie with Kerberos authentication or basic authentication.
 
 For Kerberos authentication, run the following:
 
 ```
 kinit
-dwh-migration-dumper \
-    --connector oozie \
+gcloud alpha bq migration metadata extract \
+    --connector=oozie \
+    --output=gs://BUCKET/oozie-metadata.zip \
+    -- \
     --url URL_PATH \
     --assessment
 ```
 
 Replace the following:
 
-- ` ``URL_PATH`` ` (optional): the Oozie server URL path. If you don't specify the URL path, it's taken from the `OOZIE_URL` environment variable.
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `URL_PATH` (optional): the Oozie server URL path. If you don't specify the URL path, it's taken from the `OOZIE_URL` environment variable.
 
 For basic authentication, run the following:
 
 ```
-dwh-migration-dumper \
-    --connector oozie \
+gcloud alpha bq migration metadata extract \
+    --connector=oozie \
+    --output=gs://BUCKET/oozie-metadata.zip \
+    -- \
     --user USER_NAME \
     --password PASSWORD \
     --url URL_PATH \
@@ -312,17 +295,20 @@ dwh-migration-dumper \
 
 Replace the following:
 
-- ` ``USER_NAME`` ` : the name of the Oozie user.
-- ` ``PASSWORD`` ` : the user password.
-- ` ``URL_PATH`` ` (optional): the Oozie server URL path. If you don't specify the URL path, it's taken from the `OOZIE_URL` environment variable.
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `USER_NAME` : the name of the Oozie user.
+- `PASSWORD` : the user password.
+- `URL_PATH` (optional): the Oozie server URL path. If you don't specify the URL path, it's taken from the `OOZIE_URL` environment variable.
 
 #### Use Airflow in your Cloudera cluster
 
-If you use Airflow in your Cloudera cluster, you can dump DAGs history with the Airflow connector:
+If you use Airflow in your Cloudera cluster, you can extract DAGs history with the Airflow connector:
 
 ```
-dwh-migration-dumper \
-    --connector airflow \
+gcloud alpha bq migration metadata extract \
+    --connector=airflow \
+    --output=gs://BUCKET/airflow-metadata.zip \
+    -- \
     --user USER_NAME \
     --password PASSWORD \
     --url URL \
@@ -334,16 +320,17 @@ dwh-migration-dumper \
 
 Replace the following:
 
-- ` ``USER_NAME`` ` : the name of the Airflow user
-- ` ``PASSWORD`` ` : the user password
-- ` ``URL`` ` : the JDBC string to the Airflow database
-- ` ``DRIVER_PATH`` ` : the path to the JDBC driver
-- ` ``START_DATE`` ` (optional): the start date for your history dump in ISO 8601 format
-- ` ``END_DATE`` ` (optional): the end date for your history dump in ISO 8601 format
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `USER_NAME` : the name of the Airflow user.
+- `PASSWORD` : the user password.
+- `URL` : the JDBC string to the Airflow database.
+- `DRIVER_PATH` : the path to the JDBC driver.
+- `START_DATE` (optional): the start date for your history extraction in ISO 8601 format.
+- `END_DATE` (optional): the end date for your history extraction in ISO 8601 format.
 
 #### Use Hive in your Cloudera cluster
 
-If your Cloudera cluster runs Hive workloads, extract Hive metastore schemas ( `--connector hiveql` ) and query logs ( `hadoop-migration-assessment` logging hook) by completing the steps in the Hive tab.
+If your Cloudera cluster runs Hive workloads, extract Hive metastore schemas ( `--connector=hiveql` ) and query logs ( `hadoop-migration-assessment` logging hook) by completing the steps in the Hive tab.
 
 ### Teradata
 
@@ -353,81 +340,64 @@ If your Cloudera cluster runs Hive workloads, extract Hive metastore schemas ( `
 - A Google Cloud account with a Cloud Storage bucket to store the data
 - An empty BigQuery dataset to store the results
 - Read permissions on the dataset to view the results
-- Recommended: Administrator-level access rights to the source database when using the extraction tool to access system tables
+- Recommended: Administrator-level access rights to the source database when using the migration extractor tool to access system tables
 
 #### Requirement: Enable logging
 
-The `dwh-migration-dumper` tool extracts three types of logs: query logs, utility logs, and resource usage logs. You need to enable logging for the following types of logs to view more thorough insights:
+The migration extractor tool extracts three types of logs: query logs, utility logs, and resource usage logs. You need to enable logging for the following types of logs to view more thorough insights:
 
 - **Query logs:** Extracted from the view `dbc.QryLogV` and from the table `dbc.DBQLSqlTbl` . Enable logging by [specifying the `WITH SQL` option](https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Database-Administration/Tracking-Query-Behavior-with-Database-Query-Logging-Operational-DBAs/SQL-Statements-to-Control-Logging/WITH-Logging-Options) .
 - **Utility logs:** Extracted from the table `dbc.DBQLUtilityTbl` . Enable logging by [specifying the `WITH UTILITYINFO` option](https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Database-Administration/Tracking-Query-Behavior-with-Database-Query-Logging-Operational-DBAs/SQL-Statements-to-Control-Logging/WITH-Logging-Options) .
 - **Resource usage logs:** Extracted from the tables `dbc.ResUsageScpu` and `dbc.ResUsageSpma` . [Enable RSS logging](https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Resource-Usage-Macros-and-Tables/Resource-Usage-and-Procedures/Enabling-RSS-Logging) for these two tables.
 
-### Run the `dwh-migration-dumper` tool
+### Extract metadata and query logs
 
-Download the [`dwh-migration-dumper` tool](https://github.com/google/dwh-migration-tools/releases/latest) .
+Before you begin, [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For details about how to set up and use the migration extractor tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
-Download the [`SHA256SUMS.txt` file](https://github.com/google/dwh-migration-tools/releases/latest/download/SHA256SUMS.txt) and run the following command to verify zip correctness:
-
-### Bash
-
-```
-sha256sum --check SHA256SUMS.txt
-```
-
-### Windows PowerShell
-
-```
-(Get-FileHash RELEASE_ZIP_FILENAME).Hash -eq ((Get-Content SHA256SUMS.txt) -Split " ")[0]
-```
-
-Replace the `RELEASE_ZIP_FILENAME` with the downloaded zip filename of the `dwh-migration-dumper` command-line extraction tool release—for example, `dwh-migration-tools-v1.0.52.zip`
-
-The `True` result confirms successful checksum verification.
-
-The `False` result indicates verification error. Make sure the checksum and zip files are downloaded from the same release version and placed in the same directory.
-
-For details about how to set up and use the extraction tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
-
-Use the extraction tool to extract logs and metadata from your Teradata data warehouse as two zip files. Run the following commands on a machine with access to the source data warehouse to generate the files.
+Use the migration extractor tool to extract logs and metadata from your Teradata data warehouse as two zip files. Run the following commands on a machine with access to the source data warehouse to generate the files.
 
 Generate the metadata zip file:
 
 ```
-dwh-migration-dumper \
-  --connector teradata \
-  --database DATABASES \
-  --driver path/terajdbc4.jar \
-  --host HOST \
-  --assessment \
-  --user USER \
-  --password PASSWORD
+gcloud alpha bq migration metadata extract \
+    --connector=teradata \
+    --output=gs://BUCKET/teradata-metadata.zip \
+    -- \
+    --database DATABASES \
+    --driver PATH/terajdbc4.jar \
+    --host HOST \
+    --assessment \
+    --user USER \
+    --password
 ```
 
-**Note:** The `--database` flag is optional for the `teradata` connector. If omitted, then the metadata for all of the databases is extracted. This flag is only valid for the `teradata` connector and can't be used with `teradata-logs` .
+**Note:** The `--database` flag is optional for the `teradata` connector. If omitted, the metadata for all databases is extracted. This flag is valid only for the `teradata` connector and isn't used with `teradata-logs` .
 
 Generate the zip file containing query logs:
 
 ```
-dwh-migration-dumper \
-  --connector teradata-logs \
-  --driver path/terajdbc4.jar \
-  --host HOST \
-  --assessment \
-  --user USER \
-  --password PASSWORD
+gcloud alpha bq migration query-logs extract \
+    --connector=teradata-logs \
+    --output=gs://BUCKET/teradata-logs.zip \
+    -- \
+    --driver PATH/terajdbc4.jar \
+    --host HOST \
+    --assessment \
+    --user USER \
+    --password
 ```
 
 **Note:** The `--database` flag isn't used when extracting query logs with the `teradata-logs` connector. Query logs are always extracted for all databases.
 
 Replace the following:
 
-- `PATH` : the absolute or relative path to the driver JAR file to use for this connection
-- `VERSION` : the version of your driver
-- `HOST` : the host address
-- `USER` : the username to use for the database connection
+- `BUCKET` : the name of your Cloud Storage bucket.
 - `DATABASES` : (Optional) the comma-separated list of database names to extract. If not provided, all databases are extracted.
-- `PASSWORD` : (Optional) the password to use for the database connection. If left empty, the user is prompted for their password.
+- `PATH` : the absolute or relative path to the driver JAR file to use for this connection.
+- `HOST` : the host address.
+- `USER` : the username to use for the database connection.
+
+When running in local mode ( `--run-mode=local` ), `--password` prompts you to enter the password without echoing it to the terminal.
 
 By default, the query logs are extracted from the view `dbc.QryLogV` and from the table `dbc.DBQLSqlTbl` . If you need to extract the query logs from an alternative location, you can specify the names of the tables or views by using the `-Dteradata-logs.query-logs-table` and `-Dteradata-logs.sql-logs-table` flags.
 
@@ -442,51 +412,57 @@ For example:
 ### Bash
 
 ```
-dwh-migration-dumper \
-  --connector teradata-logs \
-  --driver path/terajdbc4.jar \
-  --host HOST \
-  --assessment \
-  --user USER \
-  --password PASSWORD \
-  -Dteradata-logs.query-logs-table=pdcrdata.QryLogV_hst \
-  -Dteradata-logs.sql-logs-table=pdcrdata.DBQLSqlTbl_hst \
-  -Dteradata-logs.log-date-column=LogDate \
-  -Dteradata-logs.utility-logs-table=pdcrdata.DBQLUtilityTbl_hst \
-  -Dteradata-logs.res-usage-scpu-table=pdcrdata.ResUsageScpu_hst \
-  -Dteradata-logs.res-usage-spma-table=pdcrdata.ResUsageSpma_hst
+gcloud alpha bq migration query-logs extract \
+    --connector=teradata-logs \
+    --output=gs://BUCKET/teradata-logs.zip \
+    -- \
+    --driver PATH/terajdbc4.jar \
+    --host HOST \
+    --assessment \
+    --user USER \
+    --password \
+    -Dteradata-logs.query-logs-table=pdcrdata.QryLogV_hst \
+    -Dteradata-logs.sql-logs-table=pdcrdata.DBQLSqlTbl_hst \
+    -Dteradata-logs.log-date-column=LogDate \
+    -Dteradata-logs.utility-logs-table=pdcrdata.DBQLUtilityTbl_hst \
+    -Dteradata-logs.res-usage-scpu-table=pdcrdata.ResUsageScpu_hst \
+    -Dteradata-logs.res-usage-spma-table=pdcrdata.ResUsageSpma_hst
 ```
 
 ### Windows PowerShell
 
 ```
-dwh-migration-dumper `
-  --connector teradata-logs `
-  --driver path\terajdbc4.jar `
-  --host HOST `
-  --assessment `
-  --user USER `
-  --password PASSWORD `
-  "-Dteradata-logs.query-logs-table=pdcrdata.QryLogV_hst" `
-  "-Dteradata-logs.sql-logs-table=pdcrdata.DBQLSqlTbl_hst" `
-  "-Dteradata-logs.log-date-column=LogDate" `
-  "-Dteradata-logs.utility-logs-table=pdcrdata.DBQLUtilityTbl_hst" `
-  "-Dteradata-logs.res-usage-scpu-table=pdcrdata.ResUsageScpu_hst" `
-  "-Dteradata-logs.res-usage-spma-table=pdcrdata.ResUsageSpma_hst"
+gcloud alpha bq migration query-logs extract `
+    --connector=teradata-logs `
+    --output=gs://BUCKET/teradata-logs.zip `
+    -- `
+    --driver PATH\terajdbc4.jar `
+    --host HOST `
+    --assessment `
+    --user USER `
+    --password `
+    "-Dteradata-logs.query-logs-table=pdcrdata.QryLogV_hst" `
+    "-Dteradata-logs.sql-logs-table=pdcrdata.DBQLSqlTbl_hst" `
+    "-Dteradata-logs.log-date-column=LogDate" `
+    "-Dteradata-logs.utility-logs-table=pdcrdata.DBQLUtilityTbl_hst" `
+    "-Dteradata-logs.res-usage-scpu-table=pdcrdata.ResUsageScpu_hst" `
+    "-Dteradata-logs.res-usage-spma-table=pdcrdata.ResUsageSpma_hst"
 ```
 
-By default, the `dwh-migration-dumper` tool extracts the last seven days of query logs. Google recommends that you provide at least two weeks of query logs to be able to view more thorough insights. You can specify a custom time range by using the `--query-log-start` and `--query-log-end` flags. For example:
+By default, the migration extractor tool extracts the last seven days of query logs. Google recommends that you provide at least two weeks of query logs to view more thorough insights. You can specify a custom time range by using the `--query-log-start` and `--query-log-end` flags. For example:
 
 ```
-dwh-migration-dumper \
-  --connector teradata-logs \
-  --driver path/terajdbc4.jar \
-  --host HOST \
-  --assessment \
-  --user USER \
-  --password PASSWORD \
-  --query-log-start "2023-01-01 00:00:00" \
-  --query-log-end "2023-01-15 00:00:00"
+gcloud alpha bq migration query-logs extract \
+    --connector=teradata-logs \
+    --output=gs://BUCKET/teradata-logs.zip \
+    -- \
+    --driver PATH/terajdbc4.jar \
+    --host HOST \
+    --assessment \
+    --user USER \
+    --password \
+    --query-log-start "2023-01-01 00:00:00" \
+    --query-log-end "2023-01-15 00:00:00"
 ```
 
 You can also generate multiple zip files containing query logs covering different periods and provide all of them for assessment.
@@ -499,92 +475,73 @@ You can also generate multiple zip files containing query logs covering differen
 - A Google Cloud account with a Cloud Storage bucket to store the data
 - An empty BigQuery dataset to store the results
 - Read permissions on the dataset to view the results
-- Recommended: Super user access to the database when using the extraction tool to access system tables
+- Recommended: Super user access to the database when using the migration extractor tool to access system tables
 
-### Run the `dwh-migration-dumper` tool
+### Extract metadata and query logs
 
-Download the [`dwh-migration-dumper` command-line extraction tool](https://github.com/google/dwh-migration-tools/releases/latest) .
+Before you begin, [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For details about how to use the migration extractor tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
-Download the [`SHA256SUMS.txt` file](https://github.com/google/dwh-migration-tools/releases/latest/download/SHA256SUMS.txt) and run the following command to verify zip correctness:
-
-### Bash
-
-```
-sha256sum --check SHA256SUMS.txt
-```
-
-### Windows PowerShell
-
-```
-(Get-FileHash RELEASE_ZIP_FILENAME).Hash -eq ((Get-Content SHA256SUMS.txt) -Split " ")[0]
-```
-
-Replace the `RELEASE_ZIP_FILENAME` with the downloaded zip filename of the `dwh-migration-dumper` command-line extraction tool release—for example, `dwh-migration-tools-v1.0.52.zip`
-
-The `True` result confirms successful checksum verification.
-
-The `False` result indicates verification error. Make sure the checksum and zip files are downloaded from the same release version and placed in the same directory.
-
-For details about how to use the `dwh-migration-dumper` tool, see the [generate metadata](https://docs.cloud.google.com/bigquery/docs/generate-metadata) page.
-
-Use the `dwh-migration-dumper` tool to extract logs and metadata from your Amazon Redshift data warehouse as two zip files. Run the following commands on a machine with access to the source data warehouse to generate the files.
+Use the migration extractor tool to extract logs and metadata from your Amazon Redshift data warehouse as two zip files. Run the following commands on a machine with access to the source data warehouse to generate the files.
 
 Generate the metadata zip file:
 
 ```
-dwh-migration-dumper \
-  --connector redshift \
-  --database DATABASE \
-  --driver PATH/redshift-jdbc42-VERSION.jar \
-  --host host.region.redshift.amazonaws.com \
-  --assessment \
-  --user USER \
-  --iam-profile IAM_PROFILE_NAME
+gcloud alpha bq migration metadata extract \
+    --connector=redshift \
+    --output=gs://BUCKET/redshift-metadata.zip \
+    -- \
+    --database DATABASE \
+    --host HOST.REGION.redshift.amazonaws.com \
+    --assessment \
+    --user USER \
+    --password
 ```
 
 Generate the zip file containing query logs:
 
 ```
-dwh-migration-dumper \
-  --connector redshift-raw-logs \
-  --database DATABASE \
-  --driver PATH/redshift-jdbc42-VERSION.jar \
-  --host host.region.redshift.amazonaws.com \
-  --assessment \
-  --user USER \
-  --iam-profile IAM_PROFILE_NAME
+gcloud alpha bq migration query-logs extract \
+    --connector=redshift-raw-logs \
+    --output=gs://BUCKET/redshift-logs.zip \
+    -- \
+    --database DATABASE \
+    --host HOST.REGION.redshift.amazonaws.com \
+    --assessment \
+    --user USER \
+    --password
 ```
 
 Replace the following:
 
-- `DATABASE` : the name of the database to connect to
-- `PATH` : the absolute or relative path to the driver JAR file to use for this connection
-- `VERSION` : the version of your driver
-- `USER` : the username to use for the database connection
-- `IAM_PROFILE_NAME` : the [Amazon Redshift IAM profile name](https://docs.aws.amazon.com/redshift/latest/mgmt/connecting-with-authentication-profiles.html) . Required for Amazon Redshift authentication and for AWS API access. To get the description of Amazon Redshift clusters, use the AWS API.
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `DATABASE` : the name of the database to connect to.
+- `HOST` : the Amazon Redshift cluster endpoint host prefix.
+- `REGION` : the AWS Region of your Amazon Redshift cluster.
+- `USER` : the username to use for the database connection.
 
 By default, Amazon Redshift stores three to five days of query logs.
 
-By default, the `dwh-migration-dumper` tool extracts the last seven days of query logs.
+By default, the migration extractor tool extracts the last seven days of query logs.
 
-Google recommends that you provide at least two weeks of query logs to be able to view more thorough insights. You might need to run the extraction tool a few times over the course of two weeks to get the best results. You can specify a custom range by using the `--query-log-start` and `--query-log-end` flags. For example:
+Google recommends that you provide at least two weeks of query logs to be able to view more thorough insights. You might need to run the migration extractor tool a few times over the course of two weeks to get the best results. You can specify a custom range by using the `--query-log-start` and `--query-log-end` flags. For example:
 
 ```
-dwh-migration-dumper \
-  --connector redshift-raw-logs \
-  --database DATABASE \
-  --driver PATH/redshift-jdbc42-VERSION.jar \
-  --host host.region.redshift.amazonaws.com \
-  --assessment \
-  --user USER \
-  --iam-profile IAM_PROFILE_NAME \
-  --query-log-start "2023-01-01 00:00:00" \
-  --query-log-end "2023-01-02 00:00:00"
+gcloud alpha bq migration query-logs extract \
+    --connector=redshift-raw-logs \
+    --output=gs://BUCKET/redshift-logs.zip \
+    -- \
+    --database DATABASE \
+    --host HOST.REGION.redshift.amazonaws.com \
+    --assessment \
+    --user USER \
+    --password \
+    --query-log-start "2023-01-01 00:00:00" \
+    --query-log-end "2023-01-02 00:00:00"
 ```
 
 You can also generate multiple zip files containing query logs covering different periods and provide all of them for assessment.
 
-> **Note:** Earlier versions of the `dwh-migration-dumper` tool preferred the `--password` option over `--iam-profile` . This option still works, but it is deprecated, and it might lead to some gaps in the report.
+> **Note:** Running `--password` in local mode ( `--run-mode=local` ) prompts you to enter the password without echoing it to the terminal. Verify cluster sizing details when reviewing your report, because extracting with `--password` doesn't collect cluster configuration metadata from the AWS API.
 
 ### Redshift Serverless
 
@@ -596,49 +553,50 @@ You can also generate multiple zip files containing query logs covering differen
 - A Google Cloud account with a Cloud Storage bucket to store the data
 - An empty BigQuery dataset to store the results
 - Read permissions on the dataset to view the results
-- Recommended: Super user access to the database when using the extraction tool to access system tables
+- Recommended: Super user access to the database when using the migration extractor tool to access system tables
 
-### Run the `dwh-migration-dumper` tool
+### Extract metadata and query logs
 
-Download the [`dwh-migration-dumper` command-line extraction tool](https://github.com/google/dwh-migration-tools/releases/latest) .
+Before you begin, [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For details about how to use the migration extractor tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
-For details about how to use the `dwh-migration-dumper` tool, see the [Generate metadata](https://docs.cloud.google.com/bigquery/docs/generate-metadata) page.
+Use the migration extractor tool to extract usage logs and metadata from your Amazon Redshift Serverless namespace as two zip files. Run the following commands on a machine with access to the source data warehouse to generate the files.
 
-Use the `dwh-migration-dumper` tool to extract usage logs and metadata from your Amazon Redshift Serverless namespace as two zip files. Run the following commands on a machine with access to the source data warehouse to generate the files.
-
-Generate the metadata zip file:
+Generate the metadata zip file (omit `--assessment` when running `--connector=redshift` against Amazon Redshift Serverless):
 
 ```
-dwh-migration-dumper \
-  --connector redshift \
-  --database DATABASE \
-  --driver PATH/redshift-jdbc42-VERSION.jar \
-  --host host.region.redshift-serverless.amazonaws.com \
-  --assessment \
-  --user USER \
-  --iam-profile IAM_PROFILE_NAME
+gcloud alpha bq migration metadata extract \
+    --connector=redshift \
+    --output=gs://BUCKET/redshift-metadata.zip \
+    -- \
+    --database DATABASE \
+    --host HOST.REGION.redshift-serverless.amazonaws.com \
+    --user USER \
+    --password
 ```
 
 Generate the zip file containing query logs:
 
 ```
-dwh-migration-dumper \
-  --connector redshift-serverless-logs \
-  --database DATABASE \
-  --driver PATH/redshift-jdbc42-VERSION.jar \
-  --host host.region.redshift-serverless.amazonaws.com \
-  --assessment \
-  --user USER \
-  --iam-profile IAM_PROFILE_NAME
+gcloud alpha bq migration query-logs extract \
+    --connector=redshift-serverless-logs \
+    --output=gs://BUCKET/redshift-serverless-logs.zip \
+    -- \
+    --database DATABASE \
+    --host HOST.REGION.redshift-serverless.amazonaws.com \
+    --assessment \
+    --user USER \
+    --password
 ```
 
 Replace the following:
 
-- `DATABASE` : the name of the database to connect to
-- `PATH` : the absolute or relative path to the driver JAR file to use for this connection
-- `VERSION` : the version of your driver
-- `USER` : the username to use for the database connection
-- `IAM_PROFILE_NAME` : the [Amazon Redshift IAM profile name](https://docs.aws.amazon.com/redshift/latest/mgmt/connecting-with-authentication-profiles.html) . Required for Amazon Redshift authentication and for AWS API access. To get the description of Amazon Redshift clusters, use the AWS API.
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `DATABASE` : the name of the database to connect to.
+- `HOST` : the Amazon Redshift Serverless endpoint host prefix.
+- `REGION` : the AWS Region of your Amazon Redshift Serverless workgroup.
+- `USER` : the username to use for the database connection.
+
+When running in local mode ( `--run-mode=local` ), `--password` prompts you to enter the password without echoing it to the terminal.
 
 Amazon Redshift Serverless stores usage logs for seven days. If a wider range is required, Google recommends extracting data multiple times over a longer period.
 
@@ -656,47 +614,40 @@ You must meet the following requirements in order to extract metadata and query 
 
 - Your Oracle database must be version 11g R1 or higher.
 - A machine that can connect to your Oracle instance(s).
-- Java 8 or higher.
+- Java 11 or later.
 - A Google Cloud account with a Cloud Storage bucket to store the data.
 - An empty BigQuery dataset to store the results. Alternatively, you can create a BigQuery dataset when you create the assessment job using the Google Cloud console UI.
 - An Oracle common user with SYSDBA privileges.
 
-### Run the `dwh-migration-dumper` tool
+### Extract metadata and query logs
 
-Download the [`dwh-migration-dumper` command-line extraction tool](https://github.com/google/dwh-migration-tools/releases/latest) .
+Before you begin, [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For details about how to use the migration extractor tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
-Download the [`SHA256SUMS.txt` file](https://github.com/google/dwh-migration-tools/releases/latest/download/SHA256SUMS.txt) and run the following command to verify zip correctness:
+Use the migration extractor tool to extract metadata and performance statistics to the zip file. By default, statistics are extracted from the Oracle AWR that requires the Oracle Tuning and Diagnostics Pack. If this data isn't available, the migration extractor tool uses STATSPACK instead. The `oracle-stats` connector also supports Oracle Exadata.
 
-```
-sha256sum --check SHA256SUMS.txt
-```
-
-For details about how to use the `dwh-migration-dumper` tool, see the [generate metadata](https://docs.cloud.google.com/bigquery/docs/generate-metadata) page.
-
-Use the `dwh-migration-dumper` tool to extract metadata and performance statistics to the zip file. By default, statistics are extracted from the Oracle AWR that requires the Oracle Tuning and Diagnostics Pack. If this data is not available, `dwh-migration-dumper` uses STATSPACK instead. The `oracle-stats` connector also supports Oracle Exadata.
-
-For multitenant databases, the `dwh-migration-dumper` tool must be executed in the root container. Running it in one of the pluggable databases results in missing performance statistics and metadata about other pluggable databases.
+For multitenant databases, the migration extractor tool must be executed in the root container. Running it in one of the pluggable databases results in missing performance statistics and metadata about other pluggable databases.
 
 Generate the metadata zip file:
 
 ```
-dwh-migration-dumper \
-  --connector oracle-stats \
-  --host HOST_NAME \
-  --port PORT \
-  --oracle-service SERVICE_NAME \
-  --assessment \
-  --driver JDBC_DRIVER_PATH \
-  --user USER_NAME \
-  --password
+gcloud alpha bq migration metadata extract \
+    --connector=oracle-stats \
+    --output=gs://BUCKET/oracle-stats.zip \
+    -- \
+    --host HOST_NAME \
+    --port PORT \
+    --oracle-service SERVICE_NAME \
+    --assessment \
+    --user USER_NAME \
+    --password
 ```
 
 Replace the following:
 
+- `BUCKET` : the name of your Cloud Storage bucket.
 - `HOST_NAME` : the hostname of your Oracle instance.
 - `PORT` : the connection port number. The default value is 1521.
 - `SERVICE_NAME` : the Oracle service name to use for the connection.
-- `JDBC_DRIVER_PATH` : the absolute or relative path to the driver JAR file. You can download this file from the [Oracle JDBC driver downloads](https://www.oracle.com/pl/database/technologies/appdev/jdbc-downloads.html) page. You should select the driver version that is compatible with your database version.
 - `USER_NAME` : name of the user used to connect to your Oracle instance. The user must have the access permissions as detailed in the [requirements section](https://docs.cloud.google.com/bigquery/docs/migration-assessment#requirements-oracle) .
 
 ### Apache Hive
@@ -714,71 +665,60 @@ Replace the following:
 - Access to your source Apache Hive data warehouse to configure query logs extraction
 - Up to date tables, partitions, and columns statistics
 
-The BigQuery migration assessment uses tables, partitions, and columns statistics to understand your Apache Hive data warehouse better and provide thorough insights. If the `hive.stats.autogather` configuration setting is set to `false` in your source Apache Hive data warehouse, Google recommends enabling it or updating statistics manually before running the `dwh-migration-dumper` tool.
+The BigQuery migration assessment uses tables, partitions, and columns statistics to understand your Apache Hive data warehouse better and provide thorough insights. If the `hive.stats.autogather` configuration setting is set to `false` in your source Apache Hive data warehouse, Google recommends enabling it or updating statistics manually before running the migration extractor tool.
 
-### Run the `dwh-migration-dumper` tool
+### Extract metadata and query logs
 
-Download the [`dwh-migration-dumper` command-line extraction tool](https://github.com/google/dwh-migration-tools/releases/latest) .
+Before you begin, [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For details about how to use the migration extractor tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
-Download the [`SHA256SUMS.txt` file](https://github.com/google/dwh-migration-tools/releases/latest/download/SHA256SUMS.txt) and run the following command to verify zip correctness:
-
-### Bash
-
-```
-sha256sum --check SHA256SUMS.txt
-```
-
-### Windows PowerShell
-
-```
-(Get-FileHash RELEASE_ZIP_FILENAME).Hash -eq ((Get-Content SHA256SUMS.txt) -Split " ")[0]
-```
-
-Replace the `RELEASE_ZIP_FILENAME` with the downloaded zip filename of the `dwh-migration-dumper` command-line extraction tool release—for example, `dwh-migration-tools-v1.0.52.zip`
-
-The `True` result confirms successful checksum verification.
-
-The `False` result indicates verification error. Make sure the checksum and zip files are downloaded from the same release version and placed in the same directory.
-
-For details about how to use the `dwh-migration-dumper` tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
-
-Use the `dwh-migration-dumper` tool to generate metadata from your Hive data warehouse as a zip file.
+Use the migration extractor tool to generate metadata from your Hive data warehouse as a zip file.
 
 #### Without Authentication
 
 To generate the metadata zip file, run the following command on a machine that has access to the source data warehouse:
 
 ```
-dwh-migration-dumper \
-  --connector hiveql \
-  --database DATABASE \
-  --host hive.cluster.host \
-  --port 9083 \
-  --assessment
+gcloud alpha bq migration metadata extract \
+    --connector=hiveql \
+    --output=gs://BUCKET/hive-metadata.zip \
+    -- \
+    --database DATABASE \
+    --host hive.cluster.host \
+    --port 9083 \
+    --assessment
 ```
 
 #### With Kerberos Authentication
 
-To authenticate to the metastore, sign in as a user that has access to the Apache Hive metastore and generate a Kerberos ticket. Then, generate the metadata zip file with the following command:
+To authenticate to the metastore, sign in as a user that has access to the Apache Hive metastore and generate a Kerberos ticket. Then, generate the metadata zip file in local mode ( `--run-mode=local` ) with the following command:
 
 ```
 JAVA_OPTS="-Djavax.security.auth.useSubjectCredsOnly=false" \
-  dwh-migration-dumper \
-  --connector hiveql \
-  --database DATABASE \
-  --host hive.cluster.host \
-  --port 9083 \
-  --hive-kerberos-url PRINCIPAL/HOST \
-  -Dhiveql.rpc.protection=hadoop.rpc.protection \
-  --assessment
+    gcloud alpha bq migration metadata extract \
+        --connector=hiveql \
+        --output=gs://BUCKET/hive-metadata.zip \
+        --run-mode=local \
+        -- \
+        --database DATABASE \
+        --host hive.cluster.host \
+        --port 9083 \
+        --hive-kerberos-url PRINCIPAL/HOST \
+        -Dhiveql.rpc.protection=HADOOP_RPC_PROTECTION \
+        --assessment
 ```
 
 Replace the following:
 
+- `BUCKET` : the name of your Cloud Storage bucket.
+
 - `DATABASE` (optional): the comma-separated list of database names to extract—for example, `--database db1,db2` . You can omit the `--database` flag to extract all databases in the cluster. Extracting the entire cluster catalog ensures that all tables and cross-database dependencies are captured, letting you perform a more comprehensive migration assessment.
-- `PRINCIPAL` : the kerberos principal that the ticket is issued to
-- `HOST` : the kerberos hostname that the ticket is issued to
-- `hadoop.rpc.protection` : the Quality of Protection (QOP) of the Simple Authentication and Security Layer (SASL) configuration level, equal to the value of `hadoop.rpc.protection` parameter inside the `/etc/hadoop/conf/core-site.xml` file, with one of the following values:
+
+- `PRINCIPAL` : the kerberos principal that the ticket is issued to.
+
+- `HOST` : the kerberos hostname that the ticket is issued to.
+
+- `HADOOP_RPC_PROTECTION` : the Quality of Protection (QOP) of the Simple Authentication and Security Layer (SASL) configuration level, equal to the value of `hadoop.rpc.protection` parameter inside the `/etc/hadoop/conf/core-site.xml` file, with one of the following values:
+
   - `authentication`
   - `integrity`
   - `privacy`
@@ -916,12 +856,12 @@ For more information about creating buckets and uploading files to Cloud Storage
 
 ### Snowflake
 
-Upload the metadata and the zip file(s) containing query logs and usage histories to your Cloud Storage bucket. When uploading these files to Cloud Storage, the following requirements must be met:
+If you wrote the extraction output to a local path instead of directly to Cloud Storage using `--output` , upload the metadata and query log zip files to your Cloud Storage bucket. When uploading these files to Cloud Storage, the following requirements must be met:
 
 - The total uncompressed size of all the files inside the metadata zip file must be less than 50 GB.
 - The metadata zip file and the zip file containing query logs must be uploaded to a Cloud Storage folder. If you have multiple zip files containing non-overlapping query logs, you can upload all of them.
 - You must upload all the files to the same Cloud Storage folder.
-- You must upload all of the metadata and query logs zip files exactly as they are output by `dwh-migration-dumper` tool. Don't extract, combine, or otherwise modify them.
+- You must upload all of the metadata and query logs zip files exactly as they are output by the migration extractor tool. Don't extract, combine, or otherwise modify them.
 - The total uncompressed size of all the query history files must be less than 5 TB.
 - Verify that the location selected for the migration assessment is located in the [same location of the Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/locations) .
 
@@ -935,7 +875,7 @@ For more information about creating buckets and uploading files to Cloud Storage
 
 To request feedback or support for this feature, send email to <bq-edw-migration-support@google.com> .
 
-Upload the zip file containing metadata and performance statistics to a Cloud Storage bucket. By default, the filename for the zip file is `dwh-migration-cloudera-manager- `` RUN_DATE `` .zip` (for example `dwh-migration-cloudera-manager-20250312T145808.zip` ), but you can customize it with the `--output` flag.
+If you wrote the Cloudera Manager extraction output to a local path instead of directly to Cloud Storage using `--output` , upload the zip file—for example, `cloudera-metadata.zip` —to your Cloud Storage bucket with the following requirements:
 
 - The limit for the total uncompressed size of all the files inside the ZIP file is 50 GB.
 - For Hadoop and Cloudera, the migration assessment tool accepts only one ZIP file at a time. The specified path to the Cloud Storage bucket must only contain one ZIP file.
@@ -945,7 +885,7 @@ For more information about creating buckets and uploading files to Cloud Storage
 
 ### Teradata
 
-Upload the metadata and one or more zip files containing query logs to your Cloud Storage bucket.
+If you wrote the extraction output to a local path instead of directly to Cloud Storage using `--output` , upload the metadata and one or more zip files containing query logs to your Cloud Storage bucket.
 
 The entries in all the zip files containing query logs are divided into the following:
 
@@ -963,7 +903,7 @@ For more information about creating buckets and uploading files to Cloud Storage
 
 ### Redshift
 
-Upload the metadata and one or more zip files containing query logs to your Cloud Storage bucket.
+If you wrote the extraction output to a local path instead of directly to Cloud Storage using `--output` , upload the metadata and one or more zip files containing query logs to your Cloud Storage bucket.
 
 The entries in all the zip files containing query logs are divided into the following:
 
@@ -982,7 +922,7 @@ For more information about creating buckets and uploading files to Cloud Storage
 
 > **Preview:** BigQuery Migration Assessment for Amazon Redshift Serverless is in [Preview](https://cloud.google.com/products#product-launch-stages) . To use this feature, you must be added to the allowlist. To request access, fill out the [application form](https://docs.google.com/forms/d/e/1FAIpQLScr8inhgfdAFg5phMFjs9TQRTDuucmQ3vACzKgtRGmjmqlzdA/viewform) or send an email to <bq-edw-migration-support@google.com> .
 
-Upload the metadata and one or more zip files containing query logs to your Cloud Storage bucket. For more information about creating buckets and uploading files to Cloud Storage, see [Create buckets](https://docs.cloud.google.com/storage/docs/creating-buckets) and [Upload objects from a filesystem](https://docs.cloud.google.com/storage/docs/uploading-objects) .
+If you wrote the extraction output to a local path instead of directly to Cloud Storage using `--output` , upload the metadata and one or more zip files containing query logs to your Cloud Storage bucket. For more information about creating buckets and uploading files to Cloud Storage, see [Create buckets](https://docs.cloud.google.com/storage/docs/creating-buckets) and [Upload objects from a file system](https://docs.cloud.google.com/storage/docs/uploading-objects) .
 
 ### Oracle / Oracle Exadata
 
@@ -992,7 +932,7 @@ Upload the metadata and one or more zip files containing query logs to your Clou
 
 To request feedback or support for this feature, send email to <bq-edw-migration-support@google.com> .
 
-Upload the zip file containing metadata and performance statistics to a Cloud Storage bucket. By default, the filename for the zip file is `dwh-migration-oracle-stats.zip` , but you can customize this by specifying it in the `--output` flag. When uploading these files to Cloud Storage, the following requirements must be met:
+If you wrote the extraction output to a local path instead of directly to Cloud Storage using `--output` , upload the zip file—for example, `oracle-stats.zip` —to your Cloud Storage bucket with the following requirements:
 
 - The limit for the total uncompressed size of all the files inside the ZIP file is 50 GB.
 - For Oracle and Oracle Exadata, the migration assessment tool only accepts a single ZIP file at a time. The specified path to the Cloud Storage bucket accepts only one ZIP file at a time.
@@ -1916,9 +1856,9 @@ After inspecting the dataset, if you would like to share it with a user that is 
 
 The following sections explain common issues and troubleshooting techniques for migrating your data warehouse to BigQuery.
 
-### `dwh-migration-dumper` tool errors
+### Metadata and query log extraction errors
 
-To troubleshoot errors and warnings in the `dwh-migration-dumper` tool terminal output that occurred during metadata or query logs extraction, see [generate metadata troubleshooting](https://docs.cloud.google.com/bigquery/docs/generate-metadata#troubleshooting) .
+To troubleshoot errors and warnings in the migration extractor tool terminal output from metadata or query log extraction, see [Troubleshooting](https://docs.cloud.google.com/bigquery/docs/generate-metadata#troubleshooting) .
 
 ### Hive migration errors
 
@@ -2031,7 +1971,7 @@ To resolve this error, check that the provided output path is correct and that t
 
 ## What's next
 
-For more information about the `dwh-migration-dumper` tool, see [dwh-migration-tools](https://github.com/google/dwh-migration-tools) .
+For more information about the migration extractor tool, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
 You can also learn more about the following steps in data warehouse migration:
 

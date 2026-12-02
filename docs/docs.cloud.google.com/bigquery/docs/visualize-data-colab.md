@@ -18,7 +18,7 @@ In this tutorial, you use visualization cells in Colab Enterprise notebooks to a
 
 ## Before you begin
 
-1.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+1.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 2.  Verify that the BigQuery API is enabled.
 

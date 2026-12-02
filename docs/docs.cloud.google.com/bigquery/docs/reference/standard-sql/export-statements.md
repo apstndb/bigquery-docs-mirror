@@ -290,11 +290,11 @@ You aren't billed for the export operation, but you are billed for running the q
 
 The option list specifies options for exporting to AlloyDB.
 
-| Options           |                                                                                                                                                                                                                                                                                                                                                                    |
-|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `format`          | `STRING` Required. When exporting to AlloyDB, the value must always be `ALLOYDB` .                                                                                                                                                                                                                                                                                 |
-| `uri`             | `STRING` Required. The destination URI for the export. For AlloyDB, the URI must be provided in the following format: `https://alloydb.googleapis.com/v1/projects/ `` PROJECT_ID `` /locations/ `` LOCATION `` /clusters/ `` CLUSTER_ID `` /instances/ `` INSTANCE_ID`                                                                                             |
-| `alloydb_options` | `STRING` Required. A JSON string containing configurations related to mapping exported fields to AlloyDB columns, schema, write mode ( `APPEND` or `UPSERT` ), and connection limits. For more information, see [Configure exports with `alloydb_options` .](https://docs.cloud.google.com/bigquery/docs/export-to-alloydb#configure_exports_with_alloydb_options) |
+| Options           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `format`          | `STRING` Required. When exporting to AlloyDB, the value must always be `ALLOYDB` .                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `uri`             | `STRING` Required. The destination URI for the export. For AlloyDB, provide the URI in the following format without a `/v1/` version segment: `https://alloydb.googleapis.com/projects/ `` PROJECT_ID `` /locations/ `` LOCATION `` /clusters/ `` CLUSTER_ID `` /instances/ `` INSTANCE_ID` The URI must match the AlloyDB instance configured in the `WITH CONNECTION` clause. Start the URI with the `https://` prefix instead of the `//alloydb.googleapis.com/` prefix used when you create the connection. |
+| `alloydb_options` | `STRING` Required. A JSON string containing configurations related to mapping exported fields to AlloyDB columns, schema, write mode ( `APPEND` or `UPSERT` ), and connection limits. For more information, see [Configure exports with `alloydb_options` .](https://docs.cloud.google.com/bigquery/docs/export-to-alloydb#configure_exports_with_alloydb_options)                                                                                                                                              |
 
 ### Example
 
@@ -307,7 +307,7 @@ EXPORT DATA
   WITH CONNECTION `myproject.us-central1.my-alloydb-conn`
   OPTIONS (
     format='ALLOYDB',
-    uri="https://alloydb.googleapis.com/v1/projects/myproject/locations/us-central1/clusters/my-cluster/instances/my-instance",
+    uri="https://alloydb.googleapis.com/projects/myproject/locations/us-central1/clusters/my-cluster/instances/my-instance",
     alloydb_options="""{
       "schema": "public",
       "table": "my_target_table",

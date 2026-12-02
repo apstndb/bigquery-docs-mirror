@@ -201,8 +201,10 @@ The following queries create a table of penguin body mass prediction using the [
 CREATE OR REPLACE TABLE mydataset.penguin_body_mass_predictions
 AS (
   WITH prepared_data AS (
-    SELECT *, RAND() <= 0.8 AS training
-    FROM `bigquery-public-data.ml_datasets.penguins`
+    SELECT
+      *,
+      ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+    FROM `bigquery-public-data.ml_datasets.penguins` AS t
     WHERE body_mass_g > 0
   )
   SELECT
@@ -227,11 +229,11 @@ FROM ML.METRICS(
 The result is similar to the following:
 
 ```
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| 158.33734939759032  | 46334.843373493975 | 0.0027285838904596953  | 104.0                 | 0.91609072642998024 | 0.91803270745448851 |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score           | explained_variance |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| 242.77805937500003  | 94772.03591076749  | 0.006140187282635809   | 194.39579999999978    | 0.8714974322070121 | 0.8715847148416938 |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
 ```
 
 ## What's next
