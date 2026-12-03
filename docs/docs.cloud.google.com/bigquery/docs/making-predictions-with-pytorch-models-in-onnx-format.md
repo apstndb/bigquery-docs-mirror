@@ -6,15 +6,9 @@ description: In this tutorial, you import a PyTorch model in ONNX format into a 
 data_source: docs.cloud.google.com
 ---
 
-[Open Neural Network Exchange](https://onnx.ai/) (ONNX) provides a uniform format designed to represent any machine learning framework. BigQuery ML support for ONNX lets you:
+[Open Neural Network Exchange](https://onnx.ai/) (ONNX) provides a uniform format designed to represent machine learning frameworks. This tutorial shows you how to import ONNX models trained with [PyTorch](https://pytorch.org/) into a BigQuery dataset and use them to make predictions from a SQL query.
 
-- Train a model using your favorite framework.
-- Convert the model into ONNX model format.
-- Import the ONNX model into BigQuery and make predictions using BigQuery ML.
-
-This tutorial shows you how to import ONNX models trained with [PyTorch](https://pytorch.org/) into a BigQuery dataset and use them to make predictions from a SQL query.
-
-> **Important:** You must have a reservation in order to run predictions using imported models and object tables. For more information, see the [Limitations](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx#limitations) on imported ONNX models.
+> **Important:** You must have a reservation to run predictions using imported models and object tables. For more information, see the [Limitations](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx#limitations) on imported ONNX models.
 
 ## Objectives
 

@@ -41,7 +41,7 @@ When exporting substantial data from BigQuery, consider the following:
   - Some export methods are free up to a limit, while others always incur costs. For more information, see [Data extraction pricing](https://docs.cloud.google.com/bigquery/pricing#data-extraction-pricing) .
   - Costs can apply if your BigQuery table and destination, such as a Cloud Storage bucket, are in different locations.
 - **Quotas** : some export methods have daily limits. For more information, see [Extract jobs](https://docs.cloud.google.com/bigquery/quotas#export_jobs) .
-- **Multiple files** : large exports split into multiple files. Consider how you will manage these files downstream.
+- **Multiple files** : large exports split into multiple files. Consider how you manage these files downstream. If downstream consumers require write-once immutability or a completion marker, see [Configure write-once exports with a staging prefix](https://docs.cloud.google.com/bigquery/docs/exporting-data#staging-to-outbound-pattern) .
 - **Automation** : for recurring exports, use [BigQuery scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries) or [Dataflow](https://docs.cloud.google.com/dataflow/docs/overview) .
 - **Retention policies** : determine retention periods in your destination dataset and implement lifecycle rules to optimize storage costs.
 - **Security and access control** : implement appropriate IAM permissions and encryption.

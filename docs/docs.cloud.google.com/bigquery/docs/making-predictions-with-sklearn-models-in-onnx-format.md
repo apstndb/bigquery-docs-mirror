@@ -6,13 +6,7 @@ description: In this tutorial, you import a scikit-learn model in ONNX format in
 data_source: docs.cloud.google.com
 ---
 
-This tutorial shows you how to import an [Open Neural Network Exchange](https://onnx.ai/) (ONNX) model that's trained with [scikit-learn](https://scikit-learn.org/stable/index.html) . You import the model into a BigQuery dataset and use it to make predictions using a SQL query.
-
-ONNX provides a uniform format that is designed to represent any machine learning (ML) framework. BigQuery ML support for ONNX lets you do the following:
-
-- Train a model using your favorite framework.
-- Convert the model into the ONNX model format.
-- Import the ONNX model into BigQuery and make predictions using BigQuery ML.
+You can run predictions on [scikit-learn](https://scikit-learn.org/stable/index.html) models directly in BigQuery by importing them in [Open Neural Network Exchange](https://onnx.ai/) (ONNX) format. This tutorial shows you how to create and train a scikit-learn model, convert the model into ONNX format, import the model into a BigQuery dataset, and make predictions by using a SQL query.
 
 ## Objectives
 

@@ -6,19 +6,17 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-This tutorial teaches you how to create a [matrix factorization model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization) and train it on the customer movie ratings in the [`movielens1m`](https://grouplens.org/datasets/movielens/1m/) dataset. You then use the matrix factorization model to generate movie recommendations for users.
+You can use a [matrix factorization model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization) in BigQuery ML to predict user preferences and generate personalized recommendations. This tutorial shows you how to create and train a matrix factorization model on the [`movielens1m`](https://grouplens.org/datasets/movielens/1m/) dataset, evaluate model performance, and produce movie recommendations by using customer ratings as explicit feedback.
 
-Using customer-provided ratings to train the model is called training with *explicit feedback* . Matrix factorization models are trained using the [Alternating Least Squares algorithm](https://en.wikipedia.org/wiki/Matrix_completion#Alternating_least_squares_minimization) when you use explicit feedback as training data.
+When you use explicit feedback as training data, matrix factorization models are trained using the [Alternating Least Squares algorithm](https://en.wikipedia.org/wiki/Matrix_completion#Alternating_least_squares_minimization) .
 
-> **Important:** You must have a reservation in order to use a matrix factorization model. For more information, see [Pricing](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization#pricing) .
+> **Important:** You must have a reservation to use a matrix factorization model. For more information, see [Pricing](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization#pricing) .
 
 ## Objectives
 
-This tutorial guides you through completing the following tasks:
-
-- Creating a matrix factorization model by using the `CREATE MODEL` statement.
-- Evaluating the model by using the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) .
-- Generating movie recommendations for users by using the model with the [`ML.RECOMMEND` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-recommend) .
+- Create a matrix factorization model by using the `CREATE MODEL` statement.
+- Evaluate the model by using the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) .
+- Generate movie recommendations for users by using the model with the [`ML.RECOMMEND` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-recommend) .
 
 ## Costs
 

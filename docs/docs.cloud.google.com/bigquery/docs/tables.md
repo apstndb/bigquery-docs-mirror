@@ -1172,31 +1172,19 @@ To learn how to create a multimodal table, see [Analyze multimodal data with SQL
 
 ## Control access to tables
 
-To configure access to tables and views, you can grant an IAM role to an entity at the following levels, which are listed in order of the range of resources allowed (largest to smallest):
+To configure access to tables and views, you can grant a [predefined or custom IAM role](https://docs.cloud.google.com/iam/docs/roles-overview) to a principal on one of the following resources:
 
-- A high level in the [Google Cloud resource hierarchy](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy) such as the project, folder, or organization level
-- The dataset level
-- The table or view level
+- A Resource Manager resource, such as a project, folder, or organization. All tables and views in the resource inherit the roles granted on the resource. For example, if you grant a role to a principal on a project, that principal has permissions that apply to all datasets, tables, and views in the project. For more information about Resource Manager resources, see [About resource hierarchy](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy) .
+- A dataset. All tables and views in the dataset inherit the roles granted on the dataset.
+- A table or view. The roles granted on the table or view apply only to that specific table or view.
+
+For more information about configuring access to BigQuery resources, see [Control access to resources with IAM](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam) .
 
 You can also restrict data access within tables, by using the following methods:
 
 - [Column-level security](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro)
 - [Column data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro)
 - [Row-level security](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro)
-
-Access to any resource protected by IAM is additive. For example, if an entity does not have access at a high level such as a project, you can grant the entity access at the dataset level, and the entity then has access to the tables and views in the dataset. Similarly, if the entity does not have access at the high level or the dataset level, you can grant the entity access at the table or view level.
-
-Granting IAM roles at a higher level in the [Google Cloud resource hierarchy](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy) such as the project, folder, or organization level gives the entity access to a broad set of resources. For example, granting a role to an entity at the project level gives that entity permissions that apply to all datasets throughout the project.
-
-Granting a role at the dataset level specifies the operations an entity is allowed to perform on tables and views in that specific dataset, even if the entity does not have access at a higher level. For information on configuring dataset-level access controls, see [Controlling access to datasets](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam) .
-
-Granting a role at the table or view level specifies the operations an entity is allowed to perform on specific tables and views, even if the entity does not have access at a higher level. For information on configuring table-level access controls, see [Controlling access to tables and views](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam) .
-
-You can also create [IAM custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) . If you create a custom role, the permissions you grant depend on the specific operations you want the entity to be able to perform.
-
-You can't set a "deny" permission on any resource protected by IAM.
-
-For more information about roles and permissions, see [Understanding roles](https://docs.cloud.google.com/iam/docs/understanding-roles) in the IAM documentation and the BigQuery [IAM roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
 
 ## Get information about tables
 
@@ -3126,10 +3114,6 @@ The content of these objects describes the requested action. For a detailed desc
   - To include all tables in all datasets in the specific project, remove this condition.
 
 For more information on log filtering, see [logging query language](https://docs.cloud.google.com/logging/docs/view/logging-query-language) .
-
-## Table security
-
-To control access to tables in BigQuery, see [Control access to resources with IAM](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam) .
 
 ## What's next
 

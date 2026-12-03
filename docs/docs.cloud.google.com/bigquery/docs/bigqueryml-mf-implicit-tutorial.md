@@ -6,19 +6,17 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-This tutorial teaches you how to create a [matrix factorization model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization) and train it on the Google Analytics 360 user session data in the public [`GA360_test.ga_sessions_sample` table](https://console.cloud.google.com/bigquery?p=cloud-training-demos&d=GA360_test&t=ga_sessions_sample&page=table) . You then use the matrix factorization model to generate content recommendations for site users.
+You can use a [matrix factorization model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization) in BigQuery ML to generate content recommendations based on indirect customer preference information, such as user session duration. This tutorial shows you how to create a matrix factorization model and train it on Google Analytics 360 user session data from the public [`GA360_test.ga_sessions_sample`](https://console.cloud.google.com/bigquery?p=cloud-training-demos&d=GA360_test&t=ga_sessions_sample&page=table) table by using implicit feedback.
 
-Using indirect customer preference information, like user session duration, to train the model is called training with *implicit feedback* . Matrix factorization models are trained using the [Weighted-Alternating Least Squares algorithm](http://yifanhu.net/PUB/cf.pdf) when you use implicit feedback as training data.
+When you use implicit feedback as training data, matrix factorization models are trained using the [Weighted-Alternating Least Squares algorithm](http://yifanhu.net/PUB/cf.pdf)
 
-> **Important:** You must have a reservation in order to use a matrix factorization model. For more information, see [Pricing](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization#pricing) .
+> **Important:** You must have a reservation to use a matrix factorization model. For more information, see [Pricing](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization#pricing) .
 
 ## Objectives
 
-This tutorial guides you through completing the following tasks:
-
-- Creating a matrix factorization model by using the `CREATE MODEL` statement.
-- Evaluating the model by using the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) .
-- Generating content recommendations for users by using the model with the [`ML.RECOMMEND` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-recommend) .
+- Create a matrix factorization model by using the `CREATE MODEL` statement.
+- Evaluate the model by using the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) .
+- Generate content recommendations for users by using the model with the [`ML.RECOMMEND` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-recommend) .
 
 ## Costs
 

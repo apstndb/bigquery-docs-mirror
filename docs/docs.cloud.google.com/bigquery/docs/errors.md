@@ -83,14 +83,17 @@ This section contains a non-exhaustive list of HTTP status and error codes from 
 <tr class="odd">
 <td><code>invalidQuery</code></td>
 <td>400</td>
-<td><p>A SQL query fails validation or execution checks for one of the following reasons:</p>
+<td><p>A query or job fails validation, execution, or concurrency checks for one of the following reasons:</p>
 <ul>
 <li>Invalid SQL syntax, identifiers, or data types.</li>
 <li>Unsatisfied feature options or required partition filters.</li>
 <li>Exceeded view nesting or partition output limits.</li>
 <li>A concurrent DML transaction conflict (such as <code>Concurrent conflicting update to </code><var translate="no"> details</var> ).</li>
+<li>Metadata contention from too many concurrent <code>WRITE_TRUNCATE</code> jobs along the project, dataset, or table resource path ( <code>Too many concurrent WRITE_TRUNCATE jobs causing contention along the resource path (e.g., project, dataset, or table). Please lower the rate of concurrent jobs and retry. Table reference: </code><var translate="no"> TABLE_REFERENCE</var> ).</li>
 </ul></td>
-<td><p>Check the <code>[ </code><var translate="no"> line </var><code> : </code><var translate="no"> column </var><code> ]</code> location for GoogleSQL syntax or type mismatches, satisfy required <code>OPTIONS</code> or partition filters, or roll back stalled sessions and retry conflicting DML jobs. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#ts-invalid-query">Invalid query errors</a> and <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#transaction_aborted_due_to_concurrent_update">Transaction aborted due to concurrent update</a> .</p></td>
+<td><p>Check the <code>[ </code><var translate="no"> line </var><code> : </code><var translate="no"> column </var><code> ]</code> location for GoogleSQL syntax or type mismatches, satisfy required <code>OPTIONS</code> or partition filters, or roll back stalled sessions and retry conflicting DML jobs.</p>
+<p>For concurrent <code>WRITE_TRUNCATE</code> metadata contention, lower the rate of concurrent jobs and retry failed jobs with a new <code>jobId</code> using <a href="https://docs.cloud.google.com/monitoring/api/troubleshooting#exponential-retry">truncated exponential backoff</a> . Update client retry logic to handle this HTTP <code>400</code> error and use <a href="https://docs.cloud.google.com/bigquery/docs/partitioned-tables#dt_partition_shard">partitioned tables</a> instead of sharded tables.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#ts-invalid-query">Invalid query errors</a> , <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#ts-concurrent-write-truncate">Concurrent <code>WRITE_TRUNCATE</code> metadata contention</a> , and <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#transaction_aborted_due_to_concurrent_update">Transaction aborted due to concurrent update</a> .</p></td>
 </tr>
 <tr class="even">
 <td><code>jobBackendError</code></td>

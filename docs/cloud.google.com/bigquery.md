@@ -106,7 +106,7 @@ Streamline end-to-end [data science](https://cloud.google.com/data-science) work
 - [Improve model performance with hyperparameter tuning ](https://cloud.google.com/bigquery/docs/hyperparameter-tuning-tutorial)
 - [Get data insights from a contribution analysis model using a summable metric](https://cloud.google.com/bigquery/docs/get-contribution-analysis-insights)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -136,7 +136,7 @@ Connect Google and partner AI models directly to your multimodal data in BigQuer
 - [Parse PDFs in a retrieval-augmented generation pipeline](https://docs.cloud.google.com/bigquery/docs/rag-pipeline-pdf)
 - [Perform semantic analysis with managed AI functions](https://docs.cloud.google.com/bigquery/docs/semantic-analysis)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -166,7 +166,7 @@ Solve for today’s analytics demands and tomorrow's AI use cases by migrating y
 - [Translate queries with an interactive SQL translator](https://cloud.google.com/bigquery/docs/interactive-sql-translator)
 - [See if you qualify for migration incentives](https://cloud.google.com/resources/offers/ramp-data-cloud-offer)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -196,7 +196,7 @@ ELT is the recommended pattern for bringing data into BigQuery. There are many t
 - [AI-assisted data preparation in BigQuery](https://cloud.google.com/blog/products/data-analytics/ai-assisted-bigquery-data-preparation-now-ga)
 - [Read documentation for loading data into BigQuery](https://cloud.google.com/bigquery/docs/loading-data)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -226,7 +226,7 @@ Respond to business events in real time with event-driven analysis. Built-in str
 - [Real-time data with BigQuery Pub/Sub subscriptions](https://cloud.google.com/pubsub/docs/bigquery)
 - [Real-time analytics database solutions with BigQuery and Bigtable](https://cloud.google.com/solutions/real-time-analytics-for-databases)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -254,7 +254,7 @@ Access a portfolio of rich geospatial data, powerful cloud computing, and built-
 - [Site selection](https://cloud.google.com/solutions/geospatial?hl=en)
 - [Identify infrastructure assets](https://cloud.google.com/solutions/geospatial?hl=en)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 

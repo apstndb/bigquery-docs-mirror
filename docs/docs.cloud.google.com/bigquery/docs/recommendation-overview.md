@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/bigquery/docs/recommendation-overview
 uri: https://docs.cloud.google.com/bigquery/docs/recommendation-overview
 title: Recommendation overview
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Learn how to build recommendation systems in BigQuery ML using matrix factorization with ML.RECOMMEND, or DNN and Wide-and-Deep models with ML.PREDICT.
 data_source: docs.cloud.google.com
 ---
 
 # Recommendation overview
 
-Recommendation systems are one of the most successful and widespread applications of machine learning for businesses. You can use a recommendation system to help your users find compelling content in a large body of content. For example, Google Play Store offers millions of apps, while YouTube offers billions of videos, with more apps and videos added every day. Users can use search to find new content, but that is limited by the search terms they use. A recommendation system can suggest content that users might not have thought to search for on their own. For more information, see [Recommendation Systems Overview](https://developers.google.com/machine-learning/recommendation/overview/types) .
+Recommendation systems suggest relevant items across expansive catalogs where keyword search is inefficient. While search requires specific queries, recommendations surface content that you might not discover independently. For more information about core concepts, see [Recommendation systems overview](https://developers.google.com/machine-learning/recommendation/overview/types) .
 
 Machine learning algorithms in recommendation systems are typically classified into the following categories:
 

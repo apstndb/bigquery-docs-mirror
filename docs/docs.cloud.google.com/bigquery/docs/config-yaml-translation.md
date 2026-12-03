@@ -64,8 +64,8 @@ The following table compares the two types of configuration YAML files:
 </tr>
 <tr class="odd">
 <th>Filename</th>
-<td>File names must end with <code>.config.yaml</code> —for example, <code>rename-tables.config.yaml</code> .</td>
-<td>File names must end with <code>.ai_config.yaml</code> —for example, <code>style-rules.ai_config.yaml</code> .</td>
+<td>Filenames must end with <code>.config.yaml</code> —for example, <code>rename-tables.config.yaml</code> .</td>
+<td>Filenames must end with <code>.ai_config.yaml</code> —for example, <code>style-rules.ai_config.yaml</code> .</td>
 </tr>
 <tr class="even">
 <th>The translation service ignores any YAML file in the input that doesn't end with <code>.config.yaml</code> or <code>.ai_config.yaml</code> and reports the ignored file in the translation log.</th>
@@ -158,7 +158,7 @@ A translation `*.config.yaml` file must meet the following requirements to be co
 - The file size for a single `*.config.yaml` file must not exceed 1 MB.
 - The total file size of all `*.config.yaml` files used in a single SQL translation job must not exceed 4 MB.
 - If you are using `regex` syntax for name matching, use [RE2/J](https://github.com/google/re2j) .
-- All translation configuration file names must end with `.config.yaml` —for example, `change-case.config.yaml` . `config.yaml` alone isn't a valid name for the configuration file.
+- All translation configuration filenames must end with `.config.yaml` —for example, `change-case.config.yaml` . `config.yaml` alone isn't a valid name for the configuration file.
 
 ## Guidelines to create a configuration YAML file
 

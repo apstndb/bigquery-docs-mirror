@@ -6,7 +6,7 @@ description: Import TensorFlow models into a BigQuery ML dataset and use them to
 data_source: docs.cloud.google.com
 ---
 
-In this tutorial, you import TensorFlow models into a BigQuery ML dataset. Then, you use a SQL query to make predictions from the imported models.
+You can run inference on data in BigQuery by importing pre-trained TensorFlow models into BigQuery ML. This tutorial shows you how to import a model from Cloud Storage and make predictions by using a SQL query.
 
 ## Objectives
 

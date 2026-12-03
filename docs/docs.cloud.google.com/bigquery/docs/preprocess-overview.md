@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Feature preprocessing overview
 
-*Feature preprocessing* is one of the most important steps in the machine learning lifecycle. It consists of creating features and cleaning the training data. Creating features is also referred as *feature engineering* .
+BigQuery ML lets you perform *feature preprocessing* directly in SQL to optimize your data and models for better results. During feature preprocessing, you clean training data and create features. Creating features is also referred to as *feature engineering* .
 
 BigQuery ML provides the following feature preprocessing techniques:
 

@@ -300,12 +300,14 @@ SELECT AI.GENERATE(
   connection_id => "us.connection2");
 ```
 
-Inside a VPC Service Controls perimeter, AI functions can't process `ObjectRef` values that use delegated access. Delegated access generates a signed HTTPS URL for the object, and signed URLs cannot cross perimeter boundaries. The function writes one of the following errors to the `status` column in the result:
+Inside a VPC Service Controls perimeter, BigQuery blocks the [`OBJ.GET_ACCESS_URL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_access_url) and [`OBJ.GET_READ_URL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objget_read_url) functions at query planning time, even when the Cloud Storage bucket is in the same project or perimeter, or when you don't specify a connection. There's no SQL workaround to generate signed URLs.
+
+In addition, AI functions can't process `ObjectRef` values that use delegated access inside a perimeter. Delegated access generates a signed HTTPS URL for the object, and signed URLs can't cross perimeter boundaries. When you pass a delegated-access `ObjectRef` value to an AI function, the function writes one of the following errors to the `status` column in the result:
 
 - `INVALID_ARGUMENT: HTTP links are not supported for requests restricted by VPCSC.` This error occurs if your perimeter restricts Agent Platform.
 - `Cannot fetch content from the provided URL` This error occurs if your perimeter restricts Cloud Storage.
 
-Because the `ref` column of an [object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) always uses the object table's connection as the authorizer, passing `ref` to an AI function inside a perimeter always returns this error. To analyze the object, pass a single argument `OBJ.MAKE_REF(uri)` value instead, which uses [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) and sends the Cloud Storage URI to the model without generating a signed URL.
+Because the `ref` column of an [object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) always uses the object table's connection as the authorizer, passing `ref` to an AI function inside a perimeter always returns this error. To analyze the object, pass an `ObjectRef` value without a connection (such as `OBJ.MAKE_REF(uri)` ) instead, which uses [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) and sends the Cloud Storage URI to the model without generating a signed URL.
 
 ### Best practices
 
