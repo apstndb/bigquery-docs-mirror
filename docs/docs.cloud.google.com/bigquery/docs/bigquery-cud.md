@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Committed use discounts
 
-> **Important:** This page describes committed use discounts for BigQuery PAYG capacity. For information about other Google Cloud CUDs, see [Committed use discounts](https://docs.cloud.google.com/billing/docs/resources/multiprice-cuds) .
+> **Important:** This page describes committed use discounts for BigQuery PAYG capacity. For information about other Google Cloud CUDs, see [Committed use discounts](https://docs.cloud.google.com/docs/cuds) .
 
 This page describes how spend-based committed use discounts (CUDs) work with BigQuery.
 
@@ -49,9 +49,9 @@ For a complete list of applicable SKUs, see [BigQuery CUD Eligible SKUs](https:/
 
 ## Purchase BigQuery spend-based CUDs
 
-> After your purchase a CUD, you can't cancel your commitment. Make sure the size and duration of your commitment aligns with both your historical and your expected minimum expenditure on BigQuery capacity. For more information, see [Canceling commitments](https://docs.cloud.google.com/docs/cuds-spend-based#canceling_commitments) .
+> After your purchase a CUD, you can't cancel your commitment. Make sure the size and duration of your commitment aligns with both your historical and your expected minimum expenditure on BigQuery capacity. For more information about canceling commitments, see [How spend-based CUDs work](https://docs.cloud.google.com/docs/cuds-multiprice#how_spend-based_cuds_work) .
 
-To purchase or manage BigQuery committed use discounts for your Cloud Billing account, follow the instructions at [Purchasing spend-based commitments](https://docs.cloud.google.com/docs/cuds-spend-based#purchasing) .
+To purchase or manage BigQuery committed use discounts for your Cloud Billing account, follow the instructions at [Purchase spend-based commitments](https://docs.cloud.google.com/docs/cuds-multiprice#steps_to_purchase) .
 
 ## Calculate the spend-based CUD discount
 
@@ -80,4 +80,4 @@ For more information about BigQuery spend-based CUDs pricing, see [BigQuery pric
 
 ## What's next
 
-- Learn how to purchase spend-based commitments in [Committed use discounts](https://docs.cloud.google.com/docs/cuds-spend-based) .
+- Learn how to [purchase spend-based commitments](https://docs.cloud.google.com/docs/cuds-multiprice#steps_to_purchase) .

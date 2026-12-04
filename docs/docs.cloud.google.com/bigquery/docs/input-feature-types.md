@@ -2,11 +2,13 @@
 name: documents/docs.cloud.google.com/bigquery/docs/input-feature-types
 uri: https://docs.cloud.google.com/bigquery/docs/input-feature-types
 title: Supported input feature types
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Learn which GoogleSQL input feature types each BigQuery ML model supports.
 data_source: docs.cloud.google.com
 ---
 
 # Supported input feature types
+
+A valuable step before training a BigQuery ML model is to check whether it supports your data types to ensure your table columns are compatible with your chosen model. Matching your data types to supervised, unsupervised, and time series models helps you avoid `CREATE MODEL` errors and format complex inputs like embeddings or sparse tensors correctly.
 
 BigQuery ML supports different input feature types for different model types. Supported input feature types are listed in the following table:
 

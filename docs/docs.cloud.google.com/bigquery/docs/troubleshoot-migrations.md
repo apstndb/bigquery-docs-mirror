@@ -20,6 +20,35 @@ The following sections explain common issues and troubleshooting techniques for 
 
 To troubleshoot errors and warnings in the migration extractor tool terminal output from metadata or query log extraction, see [Troubleshooting](https://docs.cloud.google.com/bigquery/docs/generate-metadata#troubleshooting) .
 
+### Change the assessment location or resolve location mismatches
+
+When you start a BigQuery migration assessment in the Google Cloud console, you don't select a separate workflow location. Instead, the Google Cloud console uses the location of the Cloud Storage bucket that contains your input files as the workflow location. This is supported only when the bucket's location is a single region, such as `us-central1` , or the `US` or `EU` multi-region.
+
+If the bucket's location code is a [dual-region](https://docs.cloud.google.com/storage/docs/locations#location-dr) location, such as `NAM4` , or the `ASIA` multi-region, the **Path to input files** field shows an error asking you to select a bucket in a single region, `US` , or `EU` , and you can't create the assessment from that bucket. If the bucket location is supported, but the destination dataset isn't in the workflow location (or in a region within `US` or `EU` when the workflow runs in that multi-region), the workflow is created, and the assessment fails when it starts processing with a location validation error.
+
+To change the assessment location to a supported location or to resolve a location mismatch, you can run the assessment in a different location without downloading or re-uploading your extracted ZIP files from a local machine by doing the following:
+
+1.  [Create a Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/creating-buckets) in a supported target location, such as `us-central1` , `US` , or `EU` .
+
+2.  Copy your existing ZIP archives directly between buckets by using the Google Cloud CLI [`gcloud storage cp`](https://docs.cloud.google.com/sdk/gcloud/reference/storage/cp) command:
+
+    ```
+    gcloud storage cp \
+      gs://SOURCE_BUCKET/SOURCE_FOLDER/*.zip \
+      gs://TARGET_BUCKET/TARGET_FOLDER/
+    ```
+
+    Replace the following:
+
+    - `SOURCE_BUCKET` : the name of the existing Cloud Storage bucket that contains your extracted ZIP files.
+    - `SOURCE_FOLDER` : the folder path in the source bucket where your ZIP files are stored.
+    - `TARGET_BUCKET` : the name of the Cloud Storage bucket in your target location.
+    - `TARGET_FOLDER` : the destination folder path in the target bucket.
+
+    Copying objects between locations can incur Cloud Storage [data transfer charges](https://docs.cloud.google.com/storage/pricing) , and you pay for storage in both buckets until you delete the source objects.
+
+3.  Start a [migration assessment](https://docs.cloud.google.com/bigquery/docs/migration-assessment#run-migration-assessment) using `gs:// `` TARGET_BUCKET `` / `` TARGET_FOLDER `` /` as the input path. Keep **Automatically create the new BigQuery dataset** selected, or select an empty BigQuery dataset in the target location. If the target location is the `US` or `EU` multi-region, select an empty dataset in that multi-region or in a region within it.
+
 ### Hive migration errors
 
 The following sections describe common issues that you might encounter when you plan to migrate your data warehouse from Hive to BigQuery.

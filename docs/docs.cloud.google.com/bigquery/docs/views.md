@@ -41,12 +41,12 @@ Grant Identity and Access Management (IAM) roles that give users the necessary p
 Views are treated as table resources in BigQuery, so creating a view requires the same permissions as creating a table. You must also have permissions to query any tables that are referenced by the view's SQL query.
 
 - To create a dataset, you need `bigquery.datasets.create` IAM permission on the project.
-- To create a view, you need the `bigquery.tables.create` IAM permission on the dataset. The `roles/bigquery.dataEditor` predefined IAM role includes the permissions that you need to create a view.
+- To create a view, you need the `bigquery.tables.create` IAM permission on the dataset. The predefined [BigQuery Data Editor role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.dataEditor) ( `roles/bigquery.dataEditor` ) includes the permissions that you need to create a view.
 - To create a view that queries a table you don't have access to, you must be granted the `bigquery.tables.getData` permission on the table queried by the view.
 
 For more information on IAM roles and permissions in BigQuery, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
 
-> **Note:** To create or update an [authorized view](https://docs.cloud.google.com/bigquery/docs/authorized-views) or a view in an [authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#create_or_update_view) , you need additional permissions. For more information, see [required permissions for authorized views](https://docs.cloud.google.com/bigquery/docs/authorized-views#required_permissions) and [required permissions for views in authorized datasets](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#permissions_datasets) .
+> **Note:** To authorize an [authorized view](https://docs.cloud.google.com/bigquery/docs/authorized-views) or update its SQL query, you need additional permissions on the source dataset. Creating or updating a view in an [authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets) requires the same permissions as a standard view, unless the view is also individually authorized on a source dataset. For more information, see [Required roles for authorized views](https://docs.cloud.google.com/bigquery/docs/authorized-views#required_permissions) and [Create or update a view in an authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#create_or_update_view) .
 
 ## View naming
 

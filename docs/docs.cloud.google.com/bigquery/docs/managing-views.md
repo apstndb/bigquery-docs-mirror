@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/managing-views
 uri: https://docs.cloud.google.com/bigquery/docs/managing-views
 title: Manage logical views
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Update, copy, rename, delete, and restore BigQuery logical views by using SQL, the {{dynamic_data.site_values.cloud_name_short}} console, the bq command-line tool, the API, or client libraries.
 data_source: docs.cloud.google.com
 ---
 
@@ -32,45 +32,38 @@ After creating a view, you can update the following view properties:
 
 To update a view, you need the following IAM permissions:
 
-- `bigquery.tables.update`
-- `bigquery.tables.get`
+- `bigquery.tables.update` on the view.
+- `bigquery.tables.get` on the view when you use the Google Cloud console, the `tables.patch` API method, or the `bq update` command.
+- `bigquery.tables.create` on the dataset that contains the view when you use the `CREATE OR REPLACE VIEW` statement.
+- `bigquery.tables.delete` on the view when you set or change the expiration time.
 
-Each of the following predefined IAM roles includes the permissions that you need in order to update a view:
+Each of the following predefined IAM roles includes the permissions that you need to update a view:
 
-- `roles/bigquery.dataEditor`
-- `roles/bigquery.dataOwner`
-- `roles/bigquery.admin`
+- [BigQuery Data Editor](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.dataEditor) ( `roles/bigquery.dataEditor` )
+- [BigQuery Data Owner](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.dataOwner) ( `roles/bigquery.dataOwner` )
+- [BigQuery Admin](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.admin) ( `roles/bigquery.admin` )
 
 Additionally, if you have the `bigquery.datasets.create` permission, you can update tables and views in the datasets that you create.
 
-To update the view's SQL query, you must also have permissions to query any tables referenced by the view's SQL query.
+To update a view's SQL query, you must also have read permissions on all resources that the SQL query references. For example, you need the `bigquery.tables.getData` permission on referenced tables or views and the `bigquery.routines.get` permission on referenced routines.
 
-> **Note:** To update the SQL of an [authorized view](https://docs.cloud.google.com/bigquery/docs/authorized-views) , or a view in an [authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets) , you must have the `bigquery.datasets.update` permission on the dataset that contains the view. You don't need this permission on the datasets that the view reads from or those that contain referenced UDFs. The methods used to update a view—for example, `CREATE OR REPLACE VIEW` —are identical for both standard and authorized views. Updating a view preserves its authorization status. That is, if a view is already authorized, it remains authorized after the update; if the view isn't authorized, the update results in a standard view. For more information, see the [required permissions for authorized views](https://docs.cloud.google.com/bigquery/docs/authorized-views#required_permissions) and the [required permissions for views in authorized datasets](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#permissions_datasets) .
+Updating a view preserves its authorization status. You can use the same methods—such as the `tables.update` and `tables.patch` API methods or the `CREATE OR REPLACE VIEW` statement—to update standard views, authorized views, and views in authorized datasets. Updating the SQL query of an [authorized view](https://docs.cloud.google.com/bigquery/docs/authorized-views#required_permissions) requires additional permissions on each source dataset that individually authorizes the view. Updating a view in an [authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#create_or_update_view) requires the same permissions as updating a standard view, unless the view is also individually authorized on a source dataset.
 
-For more information on IAM roles and permissions in BigQuery, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
-
-#### Example: View referencing cross-project UDFs and datasets
-
-Consider a setup where you're updating a view in *Project A* ( `authorized_dataset` ). This view query joins tables from *Project B* ( `shared_dataset` ) and calls a UDF in *Project C* ( `udf_dataset` ).
-
-The following permissions are required:
-
-- *Project A* : `bigquery.tables.update` on the specific view resource you update.
-- *Project B* : `bigquery.datasets.get` and `bigquery.tables.getData` on the referenced shared resources.
-- *Project C* : `bigquery.routines.get` on the specific UDF you call.
-
-Crucially, your identity doesn't require the `bigquery.datasets.update` permission on *Project B* or *Project C* to perform this update.
+For more information, see [BigQuery IAM roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
 
 ### Updating a view's SQL query
 
 You can update the SQL query used to define a view by:
 
 - Using the Google Cloud console
+- Running the [`CREATE OR REPLACE VIEW` data definition language (DDL) statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_view_statement)
 - Using the bq command-line tool's `bq update` command
 - Calling the [`tables.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch) API method
 - Using the client libraries
 
 You can change the SQL dialect from legacy SQL to GoogleSQL in the API or bq command-line tool. You cannot update a legacy SQL view to GoogleSQL in the Google Cloud console.
+
+These methods apply to standard views, [authorized views](https://docs.cloud.google.com/bigquery/docs/authorized-views#update-authorized-view) , and views in [authorized datasets](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#create_or_update_view) , and preserve the view's existing authorizations. Updating an individual authorized view's SQL query requires additional [permissions](https://docs.cloud.google.com/bigquery/docs/managing-views#required_permissions) on each source dataset that individually authorizes the view. If the updated query references a new source dataset, you must also [authorize the view](https://docs.cloud.google.com/bigquery/docs/authorized-views#create_an_authorized_view) on that dataset.
 
 To update a view's SQL query:
 
@@ -321,8 +314,6 @@ view.view_query = f"SELECT name, post_abbr FROM `{source_id}` WHERE name LIKE 'M
 view = client.update_table(view, ["view_query"])
 print(f"Updated {view.table_type}: {str(view.reference)}")
 ```
-
-> **Note:** If you update the datasets referenced by the query of an [authorized view](https://docs.cloud.google.com/bigquery/docs/authorized-views) , you must [authorize the view](https://docs.cloud.google.com/bigquery/docs/authorized-views#manage_users_or_groups_for_authorized_views) access to any new underlying datasets.
 
 ### Updating a view's expiration time
 
@@ -769,9 +760,9 @@ To copy a view in the Google Cloud console, you need IAM permissions on the sour
 
 Each of the following predefined IAM roles includes the permissions that you need in order to copy a view:
 
-- `roles/bigquery.dataEditor`
-- `roles/bigquery.dataOwner`
-- `roles/bigquery.admin`
+- BigQuery Data Editor ( `roles/bigquery.dataEditor` )
+- BigQuery Data Owner ( `roles/bigquery.dataOwner` )
+- BigQuery Admin ( `roles/bigquery.admin` )
 
 Additionally, if you have the `bigquery.datasets.create` permission, you can copy views in the datasets that you create. You also need access to the destination dataset unless you created it.
 
@@ -846,9 +837,9 @@ To delete a view, you need the following IAM permissions:
 
 Each of the following predefined IAM roles includes the permissions that you need in order to delete a view:
 
-- `roles/bigquery.dataOwner`
-- `roles/bigquery.dataEditor`
-- `roles/bigquery.admin`
+- BigQuery Data Editor ( `roles/bigquery.dataEditor` )
+- BigQuery Data Owner ( `roles/bigquery.dataOwner` )
+- BigQuery Admin ( `roles/bigquery.admin` )
 
 Additionally, if you have the `bigquery.datasets.create` permission, you can delete views in the datasets that you create.
 

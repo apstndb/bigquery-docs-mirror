@@ -14,9 +14,9 @@ The notebook and third-party tools listed on this page are integrated with BigQu
 
 BigQuery Studio notebooks let you visualize your BigQuery Graph query results by using SQL, Python, and other common packages and APIs. For more information, see [Introduction to notebooks](https://docs.cloud.google.com/bigquery/docs/programmatic-analysis) .
 
-## G.V()
+## gdotv
 
-[G.V()](https://gdotv.com/) is a database client that interacts with BigQuery Graph. G.V() can create visualizations of your BigQuery Graph query results to help you learn about your graph data. You can use the no-code Graph Data Explorer to search and modify your graph data.
+You can use [gdotv](https://gdotv.com/) for AI-first graph visualization, exploration, and analytics with BigQuery Graph. The gdotv product line supports BigQuery Graph workloads with both a developer workbench and a governed, enterprise-ready analytics platform. To try gdotv, see [gdotv Team on Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/gdotv-public/gdotv-team) . For more information, see the [gdotv products page](https://gdotv.com/products/) .
 
 ## Graphistry
 

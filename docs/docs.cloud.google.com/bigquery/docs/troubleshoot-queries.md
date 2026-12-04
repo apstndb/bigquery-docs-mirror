@@ -265,6 +265,22 @@ This error can occur when loading multiple Avro files with different schemas, re
 
 To address this error, ensure that the last alphabetical file in the load job contains the superset (union) of the differing schemas. This is a requirement based on [how Avro handles schema resolution](https://avro.apache.org/docs/1.8.1/spec.html#Schema+Resolution) .
 
+## Concurrent `WRITE_TRUNCATE` metadata contention
+
+Error string: `Too many concurrent WRITE_TRUNCATE jobs causing contention along the resource path (e.g., project, dataset, or table). Please lower the rate of concurrent jobs and retry. Table reference: `` TABLE_REFERENCE`
+
+This HTTP `400 Bad Request` error ( `reason: invalidQuery` ) occurs when too many concurrent `WRITE_TRUNCATE` jobs cause metadata contention along the project, dataset, or table resource path. This error can affect query, load, and copy jobs with the `writeDisposition` property set to `WRITE_TRUNCATE` , as well as data definition language (DDL) statements that replace tables. Contention can occur even when each concurrent job targets a different table in the same dataset.
+
+Although BigQuery reports this failure with `reason: invalidQuery` , the error indicates metadata contention rather than a SQL syntax error. The `jobs.query` and `jobs.getQueryResults` methods surface this error with an HTTP `400 Bad Request` status code. When you poll a job by using the `jobs.get` method, BigQuery returns an HTTP `200 OK` status code with `reason: invalidQuery` in the `status.errorResult` field.
+
+Depending on the language and job type, BigQuery client libraries surface this failure with or without an HTTP `400` status code. For example, query calls and the Python client library surface an HTTP `400` status code. For load and copy jobs, the Go, Java, and Node.js client libraries surface errors from the `status.errorResult` field without an HTTP `400` status code. Retry logic that checks only for `5xx` status codes, or that doesn't retry HTTP `400` `invalidQuery` responses or `status.errorResult` errors, skips these failures.
+
+To resolve this error, do the following:
+
+- **Lower concurrency and retry with a new `jobId` .** Update your retry logic to catch this `WRITE_TRUNCATE` contention error on HTTP `400` ( `invalidQuery` ) responses. When you poll jobs by using the `jobs.get` method or a client library, also check the `status.errorResult` field or job error for this `invalidQuery` failure. Lower the rate of concurrent `WRITE_TRUNCATE` jobs and retry failed jobs with a new `jobId` by using [truncated exponential backoff](https://docs.cloud.google.com/monitoring/api/troubleshooting#exponential-retry) . For query jobs, calling the `jobs.getQueryResults` method again on the failed `jobId` returns the same error. Retrying without lowering concurrency can cause ongoing contention if your workload keeps exceeding metadata update throughput for the dataset or table.
+- **Stagger or limit concurrent `WRITE_TRUNCATE` jobs.** Configure concurrency limits, rate limiting, or staggered schedules in your workflow orchestrator. Limiting concurrent writes reduces the number of `WRITE_TRUNCATE` jobs committing metadata updates to the same dataset or table at the same time.
+- **Use partitioned tables instead of sharded tables.** Consolidate separate sharded tables in the same dataset into a partitioned table, such as a time-partitioned table. Partitioned tables reduce per-table metadata overhead and help prevent dataset-level metadata contention during concurrent `WRITE_TRUNCATE` operations. For more information, see [Partitioning versus sharding](https://docs.cloud.google.com/bigquery/docs/partitioned-tables#dt_partition_shard) and [Convert date-sharded tables into ingestion-time partitioned tables](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables#convert-date-sharded-tables) .
+
 ## Conflicting concurrent queries
 
 Error strings:
@@ -463,7 +479,7 @@ To resolve this error, do one of the following:
 
 ## Invalid query errors
 
-When BigQuery returns an HTTP `400 Bad Request` error with the `invalidQuery` error reason, the SQL query failed validation or execution checks. Use the specific error message returned by BigQuery to diagnose the issue across the following four categories:
+When BigQuery returns an HTTP `400 Bad Request` error with the `invalidQuery` error reason, a query or job failed validation, execution, or concurrency checks. Use the specific error message returned by BigQuery to diagnose the issue across the following four categories:
 
 ### Syntax and grammar errors
 
@@ -536,11 +552,13 @@ Error strings:
 
 - `Concurrent conflicting update to DML transaction conflict` or `Could not serialize access to table `` TABLE_NAME `` due to concurrent update`
 - `Transaction is aborted due to concurrent update against table `` TABLE_NAME`
+- `Too many concurrent WRITE_TRUNCATE jobs causing contention along the resource path (e.g., project, dataset, or table). Please lower the rate of concurrent jobs and retry. Table reference: `` TABLE_REFERENCE`
 - `UPDATE or DELETE statement over table `` TABLE_NAME `` would affect rows in the streaming buffer, which is not supported`
 
 To resolve execution state and concurrency errors, see the dedicated section for your error message:
 
 - **Concurrent DML or transaction conflicts.** See [Conflicting DML statements](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#could_not_serialize) and [Transaction aborted due to concurrent update](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#transaction_aborted_due_to_concurrent_update) .
+- **Too many concurrent `WRITE_TRUNCATE` jobs.** See [Concurrent `WRITE_TRUNCATE` metadata contention](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#ts-concurrent-write-truncate) .
 - **DML on tables with active streaming buffers.** See [DML statements on tables with a streaming buffer](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#streaming-dml) .
 
 ## Invalid snapshot time

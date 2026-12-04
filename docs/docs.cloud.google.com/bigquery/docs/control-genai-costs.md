@@ -8,9 +8,7 @@ data_source: docs.cloud.google.com
 
 # Control costs with token quotas
 
-This document describes how you can define and manage daily limits on the number of input and output tokens consumed by generative AI functions.
-
-BigQuery generative AI functions use large language models (LLMs) to perform advanced analysis within your SQL queries. Because LLM usage is typically billed based on the number of tokens processed, BigQuery provides token quotas to help you manage and control the costs associated with using these functions.
+You can set daily quotas on the number of input and output tokens consumed by generative AI functions in BigQuery. BigQuery generative AI functions use large language models (LLMs) to perform advanced analysis within your SQL queries. Because LLM usage is typically billed based on the number of tokens processed, BigQuery provides token quotas to help you manage and control the costs associated with using these functions.
 
 The token quotas apply to BigQuery SQL functions designed for generative AI inference tasks that use Gemini LLMs, such as the [`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify) and [`AI.GENERATE_TEXT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text) functions. The token quotas don't apply to embedding generation and semantic search functions, such as [`AI.EMBED`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed) , which have different billing structures.
 

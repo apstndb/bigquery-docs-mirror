@@ -185,6 +185,7 @@ In the Google Cloud console, find each output in the following locations of the 
 - Rewritten source SQL: the **Preview suggested changes** dialog that appears after you run the translation, or click **Assist** \> **View suggestions** in the left pane. For more information, see [Create and apply Gemini-enhanced translation rules](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#create-apply-rules) .
 - Rewritten target SQL: click **Assist** \> **View suggestions** in the right pane. For more information, see [Create and apply Gemini-enhanced translation rules](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#create-apply-rules) .
 - Translation explanation: click **Assist** \> **Explain this translation** . For more information, see [Explain a translation](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#explain_a_translation) .
+- Query optimization suggestions ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ): in the **Translation results** pane, click the **Log messages** tab, and then click **View optimization** in the **Action** column. For more information, see [Optimize a GoogleSQL query](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#optimize-translated-queries) .
 
 ### gcloud
 
@@ -198,6 +199,73 @@ By default, the `gcloud alpha bq migration translate` command prints the transla
 - `--source-sql-suggestion-output-file` : a local file that receives the rewritten source SQL that Gemini produces before translation by applying `SOURCE_SQL` rules in `*.ai_config.yaml` files to the input SQL.
 - `--target-sql-suggestion-output-file` : a local file that receives the rewritten target SQL that Gemini produces by applying `TARGET_SQL` rules in `*.ai_config.yaml` files to the translated SQL.
 - `--explanation-output-file` : a local file that receives a Gemini-generated explanation of the translation. The command generates an explanation only when you specify this flag, and it doesn't print the explanation to standard output.
+
+## Optimize a GoogleSQL query
+
+> **Preview**
+>
+> This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+> **Note:** To request support or provide feedback for this feature, contact <bq-edw-migration-support@google.com> .
+
+You can use the interactive SQL translator in the Google Cloud console to optimize existing GoogleSQL queries in BigQuery. When you run an interactive translation on a GoogleSQL query, the interactive SQL translator suggests optional, deterministic SQL transformations that can reduce slot consumption and bytes scanned. Examples of supported optimizations include the following:
+
+- Materializing repeated common table expressions (CTEs) into temporary tables.
+- Extracting independent scalar subqueries or complex constants into `DECLARE` variables to improve partition and cluster pruning.
+- Rewriting function-wrapped date or timestamp filters into contiguous range filters for partition pruning.
+
+The performance effect of each transformation depends on your data distribution and workload. Evaluate the proposed SQL against your original query before you deploy it to production.
+
+### Prerequisites and catalog metadata
+
+If you haven't used the interactive SQL translator before, then [enable SQL translations and get the required permissions](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#before_you_begin) .
+
+Query optimization suggestions target queries where you select **GoogleSQL** as the source dialect. If you don't configure a [translation metadata ZIP file](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#translate-with-additional-configs) , then the interactive SQL translator automatically loads catalog metadata from BigQuery.
+
+To load catalog metadata automatically, you need the `bigquery.tables.get` and `bigquery.routines.get` permissions on the referenced datasets, tables, or routines. The predefined [BigQuery Metadata Viewer role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.metadataViewer) ( `roles/bigquery.metadataViewer` ) includes these permissions.
+
+### Review and apply optimization suggestions
+
+To review and apply query optimization suggestions in the Google Cloud console, do the following:
+
+1.  If SQL translation isn't already enabled, then in the **Editor** pane, click **Tools \> Enable SQL translation** .
+
+2.  In the **Translating from** list, select **GoogleSQL** .
+
+3.  In the left pane, enter your GoogleSQL query, and then click **Translate** . For full interactive translation instructions, see [Translate a query into GoogleSQL](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#translate_a_query_into_standard_sql) .
+
+4.  In the **Translation results** pane, click the **Log messages** tab.
+
+5.  Find a row that has `OptimizationTransform` in the **Category** column, a message that starts with `Potential optimization available: `` RULE_NAME` , and **View optimization** in the **Action** column.
+
+    In the message, `RULE_NAME` is the optimization name, such as `REWRITE_CTE_TO_TEMP_TABLE` . If no matching row appears, then no supported optimizations apply to your query. You can grant the translator [access to catalog metadata](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#optimize-prerequisites) to increase optimization opportunities.
+
+6.  In that row, click **View optimization** .
+
+    The **Query optimization suggestions** dialog opens with that rule preselected and all other detected rules listed in the **Available Optimizations** pane.
+
+7.  In the **Available Optimizations** pane, select or clear optimization rules.
+
+    The side-by-side comparison between the **Translated query (Current)** and **Optimized query (Proposed)** panes updates automatically. To read a rule description, hold the pointer over **Show optimization description** next to the rule. You can also edit the query in the **Optimized query (Proposed)** pane directly before you click **Apply** .
+
+8.  To replace the translated query in the editor with the optimized GoogleSQL query, click **Apply** .
+
+    If you reopen the dialog for the same translation, then previously applied rules remain selected and can't be cleared, and you can select additional rules to apply.
+
+9.  Optional: To test the optimized query, click **Run** .
+
+    To compare slot usage with the original query, see [Query plan and timeline](https://docs.cloud.google.com/bigquery/docs/query-plan-explanation) .
+
+### Limitations
+
+Query optimization suggestions in the Google Cloud console have the following limitations:
+
+- The **Query optimization suggestions** dialog loads metadata only from the BigQuery catalog and doesn't use [configured translation metadata](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#translate-with-additional-configs) from Cloud Storage.
+- For other source dialects, if referenced tables don't exist in BigQuery, then schema-dependent rules might not apply, and unknown column types can reduce output quality.
+- Suggestions apply only selected query-level transformations and exclude DDL transformations, such as the `REWRITE_ZERO_SCALE_NUMERIC_AS_INTEGER` and `APPROXIMATE_RANGE_PARTITIONS` rules.
+- Suggestions don't accept custom parameters and always run with default parameter values.
+
+For the full set of optimization capabilities, including other source dialects, DDL transformations, and custom parameters, you can use optimizer rules in a configuration YAML file during translation. For more information, see [Optimize and improve the performance of translated SQL](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#optimize_and_improve_the_performance_of_translated_sql) .
 
 ## Use Gemini with the interactive SQL translator
 
@@ -325,7 +393,7 @@ To specify translation configurations by providing a location to the translation
 
 2.  In the **Translation Configuration Source Location** field, specify the path to the translation configuration files stored in a Cloud Storage folder.
 
-    The BigQuery interactive SQL translator supports metadata ZIP files containing [translation metadata](https://docs.cloud.google.com/bigquery/docs/generate-metadata) and [object name mapping](https://docs.cloud.google.com/bigquery/docs/output-name-mapping) . For information on how to upload files to Cloud Storage, see [Upload objects from a filesystem](https://docs.cloud.google.com/storage/docs/uploading-objects) .
+    The BigQuery interactive SQL translator supports metadata ZIP files containing [translation metadata](https://docs.cloud.google.com/bigquery/docs/generate-metadata) and [object name mapping](https://docs.cloud.google.com/bigquery/docs/output-name-mapping) . For information on how to upload files to Cloud Storage, see [Upload objects from a file system](https://docs.cloud.google.com/storage/docs/uploading-objects) .
 
 3.  Click **Save** .
 

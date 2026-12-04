@@ -8,13 +8,7 @@ data_source: docs.cloud.google.com
 
 # Get data insights from a contribution analysis model using a summable metric
 
-In this tutorial, you use a [contribution analysis](https://docs.cloud.google.com/bigquery/docs/contribution-analysis) model to analyze sales changes between 2020 and 2021 in the Iowa liquor sales dataset. This tutorial guides you through performing the following tasks:
-
-- Create an input table based on publicly available Iowa liquor data.
-- Create a [contribution analysis model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis) that uses a [summable metric](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis#use_a_summable_metric) . This type of model summarizes a given metric for a combination of one or more dimensions in the data, to determine how those dimensions contribute to the metric value.
-- Get the metric insights from the model by using the [`ML.GET_INSIGHTS` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-get-insights) .
-
-Before starting this tutorial, you should be familiar with the [contribution analysis](https://docs.cloud.google.com/bigquery/docs/contribution-analysis) use case.
+You can use [contribution analysis models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis) in BigQuery ML to evaluate how combinations of dimensions contribute to metric changes between test and control datasets. This tutorial shows you how to prepare data from the `bigquery-public-data.iowa_liquor_sales` dataset, train a contribution analysis model with a [summable metric](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis#use_a_summable_metric) , and inspect output insights by using the [`ML.GET_INSIGHTS` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-get-insights) .
 
 ## Required permissions
 

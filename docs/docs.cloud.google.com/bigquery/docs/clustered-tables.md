@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/clustered-tables
 uri: https://docs.cloud.google.com/bigquery/docs/clustered-tables
 title: Introduction to clustered tables
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Discover how clustered tables sort data by clustered columns to improve query performance and reduce query costs.
 data_source: docs.cloud.google.com
 ---
 
@@ -22,7 +22,7 @@ When you cluster a table using multiple columns, the column order determines whi
 
 ![BigQuery sorts data in clustered tables to improve query performance.](https://docs.cloud.google.com/static/bigquery/images/clustering-tables.png)
 
-## When to use clustering
+## When to cluster or partition tables
 
 Clustering addresses how a table is stored so it's generally a good first option for improving query performance. You should therefore always consider clustering given the following advantages it provides:
 
@@ -38,6 +38,16 @@ You might consider [partitioning](https://docs.cloud.google.com/bigquery/docs/pa
 - You need to continually update your table but still want to [take advantage of long-term storage pricing](https://cloud.google.com/bigquery/pricing#storage-pricing) . Partitioning enables each partition to be considered separately for eligibility for long term pricing. If your table is not partitioned, then your entire table must not be edited for 90 consecutive days to be considered for long term pricing.
 
 For more information, see [Combine clustered and partitioned tables](https://docs.cloud.google.com/bigquery/docs/clustered-tables#combine-clustered-partitioned-tables) .
+
+### Support for partitioning and clustering by table type
+
+The following partitioning and clustering options are available depending on the table type:
+
+- **Standard BigQuery tables.** You can partition, cluster, or both partition and cluster standard tables.
+- **Table clones and table snapshots.** Supported as with standard tables. Table snapshots are read-only and preserve the partitioning and clustering of the base table. Partitions can also help reduce the storage costs of clones and snapshots, because BigQuery only copies modified data within a partition instead of the entire table. If you snapshot a partitioned table that has a partition expiration set, the partition expiration isn't retained in the snapshot. For more information, see [Introduction to table clones](https://docs.cloud.google.com/bigquery/docs/table-clones-intro) and [Introduction to table snapshots](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro) .
+- **External tables.** External tables, including BigLake tables, don't support clustering. They support partitioning in a limited way: if the external data uses an Apache Hive partitioning layout or an Apache Iceberg partition spec, BigQuery can prune partitions when you filter on the partitioning columns. For more information, see [Manage external Hive partitioned data](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-queries) .
+- **Views.** Views are logical tables that don't store data, so you can't partition or cluster a view. However, queries against a view still benefit from the partitioning and clustering of the underlying base tables when a query against the view or the view definition filters on the partitioning or clustering columns.
+- **Materialized views.** Because materialized views store precomputed results in BigQuery storage, you can cluster them and partition them to align with partitioned base tables. A materialized view over a metadata-cached BigLake table can't be partitioned, except for partition-aligned materialized views over partitioned Iceberg external tables. For more information, see [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create) .
 
 ## Cluster column types and ordering
 

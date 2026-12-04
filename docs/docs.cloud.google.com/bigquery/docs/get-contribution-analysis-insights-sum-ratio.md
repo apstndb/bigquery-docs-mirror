@@ -8,13 +8,7 @@ data_source: docs.cloud.google.com
 
 # Get data insights from a contribution analysis model using a summable ratio metric
 
-In this tutorial, you use a [contribution analysis](https://docs.cloud.google.com/bigquery/docs/contribution-analysis) model to analyze the contribution of the cost of sales ratio in the Iowa liquor sales dataset. This tutorial guides you through performing the following tasks:
-
-- Create an input table based on publicly available Iowa liquor data.
-- Create a [contribution analysis model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis) that uses a [summable ratio metric](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis#use_a_summable_ratio_metric) . This type of model summarizes the values of two numeric columns and determines the ratio differences across the control and test dataset for each segment of the data.
-- Get the metric insights from the model by using the [`ML.GET_INSIGHTS` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-get-insights) .
-
-Before starting this tutorial, you should be familiar with the [contribution analysis](https://docs.cloud.google.com/bigquery/docs/contribution-analysis) use case.
+You can use a [contribution analysis](https://docs.cloud.google.com/bigquery/docs/contribution-analysis) model to evaluate how ratios vary across data segments and identify the primary drivers of performance differences. This tutorial shows you how to build a BigQuery ML contribution analysis model using a [summable ratio metric](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis#use_a_summable_ratio_metric) and retrieve segment metrics with the [`ML.GET_INSIGHTS` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-get-insights) .
 
 ## Required permissions
 

@@ -268,8 +268,6 @@ ALTER ASSIGNMENT
 SET OPTIONS (
   scheduling_policy_max_slots = NEW_MAX_SLOTS,
   scheduling_policy_concurrency = NEW_MAX_CONCURRENCY);
--- To remove a scheduling policy setting, set its values to null. To all
-   settings, delete the assignment.
 ```
 
 Replace the following:
@@ -280,6 +278,8 @@ Replace the following:
 - `ASSIGNMENT_ID` : the ID of the assignment
 - `NEW_MAX_SLOTS` : the maximum limit on the slot consumption of queries running in the project
 - `NEW_MAX_CONCURRENCY` : the upper bound on the number of simultaneous queries admitted for the project
+
+To remove a scheduling policy setting, set its value to `NULL` . To remove all scheduling policy settings, delete the assignment.
 
 To view active scheduling policy overrides, check the `scheduling_policy` and `assignment_type` columns in the `INFORMATION_SCHEMA.ASSIGNMENTS` view.
 

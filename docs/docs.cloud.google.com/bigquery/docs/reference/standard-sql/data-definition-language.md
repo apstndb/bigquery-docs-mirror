@@ -2174,13 +2174,15 @@ If the view is not created in the same project used to run the `CREATE VIEW` sta
 
 This statement requires the following [IAM permissions](https://docs.cloud.google.com/bigquery/docs/access-control#bq-permissions) :
 
-| Permission               | Resource                               |
-|--------------------------|----------------------------------------|
-| `bigquery.tables.create` | The dataset where you create the view. |
+| Permission               | Resource                                          |
+|--------------------------|---------------------------------------------------|
+| `bigquery.tables.create` | The dataset where you create or replace the view. |
 
-In addition, the `OR REPLACE` clause requires `bigquery.tables.update` permission.
+You also need read permissions on all resources that the view's SQL query references, such as the `bigquery.tables.getData` permission on referenced tables and views and the `bigquery.routines.get` permission on referenced routines.
 
-If the `OPTIONS` clause includes an expiration time, then the `bigquery.tables.delete` permission is also required.
+In addition, the `OR REPLACE` clause requires the `bigquery.tables.update` permission on the view. Replacing an existing authorized view preserves its authorization and requires additional permissions. For more information, see [Required roles for authorized views](https://docs.cloud.google.com/bigquery/docs/authorized-views#required_permissions) .
+
+If the `OPTIONS` clause includes an expiration time, you also need the `bigquery.tables.delete` permission on the view.
 
 ### Examples
 

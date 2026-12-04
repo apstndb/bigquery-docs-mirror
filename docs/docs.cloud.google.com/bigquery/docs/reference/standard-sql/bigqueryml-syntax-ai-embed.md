@@ -330,6 +330,52 @@ Use the following table to help you choose an embedding model for your data:
 | `endpoint => 'text-multilingual-embedding-002'` | up to 768        | 2048 tokens         | [Supported text languages](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api#supported_text_languages) | Best for embedding long strings. Specialized in multilingual tasks.                                                                         | Agent Platform endpoint | Incurs Agent Platform charges. Might require Agent Platform permission setup depending on your project settings.                                    |
 | `endpoint => 'gemini-embedding-2'`              | up to 3072       | 8192 tokens         | [Supported text languages](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#expandable-4)                                          | Best for embedding long strings, including multilingual and unstructured data. Supports a mix of text, images, audio, video, and PDF files. | Agent Platform endpoint | Incurs Agent Platform charges. Might require Agent Platform permission setup depending on your project settings.                                    |
 
+## Best practices
+
+When you run the `AI.EMBED` function with the `embeddinggemma-2` model, follow these best practices:
+
+- Call the function in a single query run on a large table rather than in multiple queries split across smaller tables. A single large job improves scalability and scheduling efficiency and reduces overhead.
+
+- If your input data spans multiple source tables with the same schema, combine them into a single SQL query by using the `UNION ALL` operator rather than running one job per table.
+
+- Save the results of long-running jobs to a destination table. Query jobs time out after 6 hours. As a query approaches the 6-hour limit, the `AI.EMBED` function stops processing new rows early so that it can finish with partial results instead of timing out. Completed rows contain embeddings and an empty status, while the remaining rows contain an empty array in the `result` field and a non-empty status. You can run a follow-up query to identify and process the remaining rows.
+
+  For example, the following query combines data from two tables, generates embeddings for the combined data, and writes the results to a new table:
+
+  ```
+  CREATE OR REPLACE TABLE mydataset.all_embeddings AS
+  WITH combined_inputs AS (
+    SELECT 'table_a' AS source_table, id, content FROM mydataset.table_a
+    UNION ALL
+    SELECT 'table_b' AS source_table, id, content FROM mydataset.table_b
+  )
+  SELECT
+    source_table,
+    id,
+    content,
+    AI.EMBED(content, model => 'embeddinggemma-2') AS embedding
+  FROM combined_inputs
+  WHERE content IS NOT NULL AND content != '';
+  ```
+
+  The following query identifies rows that are missing embeddings and retries them:
+
+  ```
+  MERGE
+    mydataset.all_embeddings AS target
+  USING (
+    SELECT
+      source_table,
+      id,
+      AI.EMBED(content, model => 'embeddinggemma-2') AS embedding
+    FROM mydataset.all_embeddings
+    WHERE embedding.status != ''
+  ) AS src
+    ON target.source_table = src.source_table AND target.id = src.id
+  WHEN MATCHED THEN
+    UPDATE SET target.embedding = src.embedding;
+  ```
+
 ## Billing and permissions
 
 Billing and required permissions depend on whether you specify a built-in model with the `model` argument or a remote model with the `endpoint` argument.

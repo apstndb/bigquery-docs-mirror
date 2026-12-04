@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Choose a text generation function
 
-This document provides a comparison of the BigQuery ML [`AI.GENERATE_TEXT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text) and [`AI.GENERATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate) text generation functions. You can use the information in this document to help you decide which function to use in cases where the functions have overlapping capabilities.
+BigQuery ML text generation functions let you pass prompts to large language models (LLMs) to generate text directly from your data. Comparing the overlapping capabilities of the [`AI.GENERATE_TEXT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text) and [`AI.GENERATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate) functions helps you select the most efficient method for your specific AI integration needs.
 
 ## Function similarities
 

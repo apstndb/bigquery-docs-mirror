@@ -26,23 +26,21 @@ If you want to give a *collection of views* access to a dataset, without having 
 
 A dataset that has access to another dataset is called an *authorized dataset* . The dataset that authorizes another dataset to access its data is called the *shared dataset.*
 
-> **Note:** Because all current and future views in an authorized dataset have access to the tables in the shared dataset, BigQuery requires additional permissions to create or update the views in an authorized dataset, beyond the permissions that are required to create or update views in a standard dataset. For more information, see [Create or update a view in an authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#create_or_update_view) .
+> **Note:** All current and future views in an authorized dataset can read data from the shared dataset. Principals who have permission to create or update views in the authorized dataset and read the shared tables don't need additional dataset-level permissions on the shared dataset. For more information, see [Create or update a view in an authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#create_or_update_view) .
 
 ## Required permissions and roles
 
-To authorize a dataset, or to revoke a dataset's authorization, you must have the following [Identity and Access Management (IAM) permissions](https://docs.cloud.google.com/bigquery/docs/access-control#bq-permissions) , which let you update the access control list of the dataset you are sharing.
+To authorize a dataset, or to revoke a dataset's authorization, you must have the following [Identity and Access Management (IAM) permissions](https://docs.cloud.google.com/bigquery/docs/access-control#bq-permissions) on the shared dataset:
 
-| **Permission**             | **Resource**                 |
-|----------------------------|------------------------------|
-| `bigquery.datasets.get`    | The dataset you are sharing. |
-| `bigquery.datasets.update` | The dataset you are sharing. |
+- `bigquery.datasets.get` : required to read the dataset's existing metadata and access control list, unless you call the `datasets.get` API method with `datasetView=ACL` or run the `bq show --dataset_view=ACL` command.
+- `bigquery.datasets.getIamPolicy` : required when you view or update the access control list in the Google Cloud console, when you opt into the `enable_fine_grained_dataset_acls_option` configuration for [dataset-level access controls](https://docs.cloud.google.com/bigquery/docs/dataset-access-control) , or when you read the access control list with `datasetView=ACL` or `--dataset_view=ACL` .
+- `bigquery.datasets.update` : required to update the dataset's access control list, unless you opt into the `enable_fine_grained_dataset_acls_option` configuration and update only the access control list by using the `datasets.patch` API method with `updateMode=UPDATE_ACL` or the `bq update --update_mode=UPDATE_ACL` command.
+- `bigquery.datasets.setIamPolicy` : required when you authorize a dataset or revoke its authorization in the Google Cloud console or on a dataset managed by Knowledge Catalog, or when you opt into the `enable_fine_grained_dataset_acls_option` configuration for [dataset-level access controls](https://docs.cloud.google.com/bigquery/docs/dataset-access-control) .
 
-The following predefined [IAM roles](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery) provide the required permissions.
+Each of the following predefined IAM roles includes the permissions that you need to authorize a dataset or revoke its authorization:
 
-| **Role**             | **Description**     |
-|----------------------|---------------------|
-| `bigquery.dataOwner` | BigQuery Data Owner |
-| `bigquery.admin`     | BigQuery Admin      |
+- [BigQuery Data Owner](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.dataOwner) ( `roles/bigquery.dataOwner` )
+- [BigQuery Admin](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.admin) ( `roles/bigquery.admin` )
 
 After a dataset is authorized, you can create or update views in the authorized dataset. For more information and required permissions, see [Create or update a view in an authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#create_or_update_view) .
 
@@ -68,7 +66,7 @@ You can authorize a dataset's current and future views to access another dataset
 
 3.  In the **Explorer** pane, expand your project, click **Datasets** , and then click a dataset.
 
-4.  In the details pane that appears, click **Sharing** and select the **Authorize Datasets** option.
+4.  In the details pane that appears, click **Share** and select the **Authorize Datasets** option.
 
     ![Authorize a dataset in the Google Cloud console](https://docs.cloud.google.com/static/bigquery/images/authorize-datasets.png)
 
@@ -179,7 +177,7 @@ To revoke the access granted to the views in an authorized dataset, remove the a
 
 3.  In the **Explorer** pane, expand your project, click **Datasets** , and then click a dataset.
 
-4.  In the details pane that appears, click **Sharing** and select the **Authorize Datasets** option.
+4.  In the details pane that appears, click **Share** and select the **Authorize Datasets** option.
 
     ![Authorize a dataset in the Google Cloud console](https://docs.cloud.google.com/static/bigquery/images/authorize-datasets.png)
 
@@ -259,28 +257,39 @@ To revoke the access granted to the views in an authorized dataset, remove the a
 
 ## Create or update a view in an authorized dataset
 
-To create or update a view that is in an authorized dataset, you must have the permissions for the shared dataset that are listed in [Required permissions and roles](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#permissions_datasets) , in addition to the permissions that are required to [create](https://docs.cloud.google.com/bigquery/docs/views#required_permissions) or [update](https://docs.cloud.google.com/bigquery/docs/managing-views#update_a_view) a view in a standard dataset.
+To create or update a view in an authorized dataset, you need the same permissions as for [creating a standard view](https://docs.cloud.google.com/bigquery/docs/views#required_permissions) or [updating a standard view](https://docs.cloud.google.com/bigquery/docs/managing-views#update_a_view) . Unlike when you create or update an individual authorized view, you don't need dataset-level update or access-control permissions—such as the `bigquery.datasets.update` permission or the applicable `setIamPolicy` permission—on the authorized dataset, the shared dataset, or other referenced datasets.
 
-The following table summarizes the necessary [Identity and Access Management (IAM) permissions](https://docs.cloud.google.com/bigquery/docs/access-control#bq-permissions) to create or update a view that is in an authorized dataset:
+The following table summarizes the [IAM permissions](https://docs.cloud.google.com/bigquery/docs/access-control#bq-permissions) required to create or update a view in an authorized dataset:
 
-| **Permission**            | **Resource**                                                                                                  |
-|---------------------------|---------------------------------------------------------------------------------------------------------------|
-| `bigquery.datasets.get`   | The dataset you are sharing.                                                                                  |
-| `bigquery.tables.getData` | Any tables or views from the shared dataset that are referenced in the new view you are creating or updating. |
-| `bigquery.tables.create`  | The authorized dataset in which you are creating a view.                                                      |
-| `bigquery.tables.update`  | The authorized dataset in which you are updating a view.                                                      |
+| **Permission**            | **Resource**                                                                                                                 |
+|---------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| `bigquery.tables.create`  | The authorized dataset where you create a view, or where you replace a view by using the `CREATE OR REPLACE VIEW` statement. |
+| `bigquery.tables.update`  | The view that you update, or the authorized dataset that contains the view.                                                  |
+| `bigquery.tables.get`     | The view that you update when you use the Google Cloud console, the `tables.patch` API method, or the `bq update` command.   |
+| `bigquery.tables.getData` | Any tables or views that the view's SQL query references.                                                                    |
+| `bigquery.routines.get`   | Any user-defined functions (UDFs) or routines that the view's SQL query references.                                          |
+
+In contrast, you need the `bigquery.datasets.update` permission or the applicable `setIamPolicy` permission on the shared dataset when you [authorize a dataset or revoke its authorization](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#permissions_datasets) .
+
+If a view in an authorized dataset is also individually listed as an [authorized view](https://docs.cloud.google.com/bigquery/docs/authorized-views#required_permissions) on the shared dataset, updating its SQL query still requires the `bigquery.datasets.update` permission or the applicable `setIamPolicy` permission on the shared dataset.
+
+If you want to require dataset-level update or access-control permissions on the shared dataset before a principal can change a view's SQL query, use individual [authorized views](https://docs.cloud.google.com/bigquery/docs/authorized-views) instead of an authorized dataset.
 
 You don't need any additional permissions to [delete a view](https://docs.cloud.google.com/bigquery/docs/managing-views#delete_views) from an authorized dataset.
 
-> **Note:** The `bigquery.datasets.update` permission isn't required on the shared dataset (or any other referenced datasets) to create or update a view within an authorized dataset. This permission is strictly reserved for administrative management of the dataset's authorization list, including the following:
+> **Note:** View-update operations such as the `CREATE OR REPLACE VIEW` statement use the same syntax for standard views, views in authorized datasets, and individual authorized views. Before you update an existing view's SQL query, you can check the shared dataset's access control list—for example, under **Share \> Authorize Datasets** and **Share \> Authorize Views** in the Google Cloud console—to confirm whether the view is authorized through an authorized dataset or as an individual authorized view.
 
-- Authorizing a dataset: initially granting a dataset access to a shared dataset.
+### Example: Update a view referencing cross-project datasets and UDFs
 
-- Managing individual authorized views: adding or removing a specific view from a shared dataset's authorized list.
+In this example, you update a view's SQL query in the `authorized_dataset` dataset in Project A by using the `tables.patch` API method. The view query joins tables from the `shared_dataset` dataset in Project B and calls a UDF in the `udf_dataset` dataset in Project C.
 
-  For more information, see [Required roles](https://docs.cloud.google.com/bigquery/docs/authorized-views#required_permissions) .
+To perform this update, you need the following permissions:
 
-> **Note:** Statements that manage views, such as `ALTER VIEW` , can apply to both regular views and authorized views. Verify that you are managing the correct view when running these statements.
+- Project A: the `bigquery.tables.get` and `bigquery.tables.update` permissions on the view that you update.
+- Project B: the `bigquery.tables.getData` permission on the referenced tables in the `shared_dataset` dataset.
+- Project C: the `bigquery.routines.get` permission on the referenced UDF in the `udf_dataset` dataset.
+
+You don't need the `bigquery.datasets.update` or `setIamPolicy` permissions on the datasets in Project A, Project B, or Project C.
 
 ## Query a view in an authorized dataset
 
@@ -296,13 +305,13 @@ Assume you have two datasets, named `private_dataset` and `public_dataset` . The
 
 You can give a user access to the data returned by the `private_table_filtered` view, but not all of the data in the `private_table` table, as follows:
 
-1.  Grant the `bigquery.dataViewer` role to the user for the `public_dataset` dataset. This role includes the `bigquery.tables.getData` permission, which lets the user query the views in the `public_dataset` dataset. For information about how to grant a role to a user for a dataset, see [Work with dataset access controls](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#work_with_dataset_access_controls) .
+1.  Grant the [BigQuery Data Viewer role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.dataViewer) ( `roles/bigquery.dataViewer` ) to the user for the `public_dataset` dataset. This role includes the `bigquery.tables.getData` permission, which lets the user query the views in the `public_dataset` dataset. For information about how to grant a role to a user for a dataset, see [Work with dataset access controls](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#work_with_dataset_access_controls) .
 
     The user now has permission to query views in the `public_dataset` , but they still cannot access the `private_table` table in `private_dataset` . If the user tries to query the `private_table` table directly, or if they try to access the `private_table` table indirectly by querying the `private_table_filtered` view, they get an error message similar to the following:
 
     `Access Denied: Table `` PROJECT `` :private_dataset.private_table: User does not have permission to query table `` PROJECT `` :private_dataset.private_table.`
 
-2.  In the **BigQuery** page of the Google Cloud console, open the `private_dataset` dataset, click **Sharing** , and then select **Authorize Datasets** .
+2.  In the **BigQuery** page of the Google Cloud console, open the `private_dataset` dataset, click **Share** , and then select **Authorize Datasets** .
 
 3.  In the **Authorized dataset** pane that appears, enter `PROJECT `` .public_dataset` in the **Dataset ID** field, and then click **Add Authorization** .
 

@@ -179,7 +179,7 @@ The validation service is subject to the following limitations:
 
 ## Supported data warehouses
 
-The validation service supports the following source databases. Each section includes what JDBC driver is bundled with the installation, whether or not you can generate table configurations automatically from a migration extractor tool metadata archive, the partitioning types supported for large tables from this database, and the supported data types for validation.
+The validation service supports the following source databases. Each section includes how the JDBC driver is acquired, whether or not you can generate table configurations automatically from a migration extractor tool metadata archive, the partitioning types supported for large tables from this database, and the supported data types for validation.
 
 - Teradata
 - Snowflake
@@ -194,11 +194,11 @@ The validation service supports the following source databases. Each section inc
 
 Parameterized variants of the supported data types, such as `VARCHAR(255)` or `DECIMAL(10,2)` , are also supported.
 
-The validation service loads any JAR files in the `drivers/` directory before the automatically downloaded drivers, so you can also use `drivers/` to override a bundled driver version.
+The validation service loads any JAR files in the `drivers/` directory before the automatically downloaded drivers, so you can also use `drivers/` to override an automatically downloaded driver version.
 
 If you automatically generate a validation configuration file, columns with unsupported data types are automatically added to `columnSettings.exclude` . For manual configurations, you must explicitly exclude them in `columnSettings.exclude` .
 
-For most supported source databases, the validation tool automatically downloads the required JDBC driver from Maven Central on first use, verifies its SHA-256 checksum, and caches it locally in `~/.cache/google-cloud-bqms/drivers/` (or `$XDG_CACHE_HOME/google-cloud-bqms/drivers/` ). For data warehouses that use proprietary drivers, such as Teradata, or when running in an offline or air-gapped environment, do the following:
+For most supported source databases, the validation tool automatically downloads the required JDBC driver from Maven Central on first use, verifies its SHA-256 checksum, and caches it locally in `~/.cache/google-cloud-bqms/drivers/` (or `$XDG_CACHE_HOME/google-cloud-bqms/drivers/` ). For data warehouses that require user-supplied drivers, such as Teradata and Hive, or when running in an offline or air-gapped environment, do the following:
 
 1.  Place the required driver JAR file in `./drivers/` , `<sdk_root>/platform/bqms/drivers/` , or the directory specified by the `BQMS_DRIVER_DIR` environment variable. Any driver JAR placed in these local directories takes precedence over automatic Maven Central downloads.
 2.  To disable automatic network downloads completely in air-gapped environments, set `BQMS_AUTO_DOWNLOAD_DRIVERS=false` , or set `BQMS_MAVEN_MIRROR` to point to an internal Maven repository mirror.
@@ -305,7 +305,7 @@ When validating migrations from Databricks, consider the following:
 Validations for Apache Hive migrations are supported as follows:
 
 - **`dialect` value** : `hive`
-- **JDBC driver** : Automatically downloaded on first use ( `org.apache.hive:hive-jdbc` standalone JAR), or user-supplied in the `drivers/` directory for offline environments.
+- **JDBC driver** : User-supplied. Obtain a standalone, self-contained Hive JDBC uber-JAR that provides the driver `org.apache.hive.jdbc.HiveDriver` that matches your cluster and Java runtime version. For example, `hive-jdbc- `` VERSION `` -standalone.jar` or a compatible distribution uber-JAR, optionally renamed to `hive-jdbc.jar` . Copy this driver into the `drivers/` directory or the directory specified by `BQMS_DRIVER_DIR` .
 - **Automatic configuration generation** : Supported from a migration extractor tool metadata archive ( `--connector=hiveql` ).
 - **Partitioned extraction** : `INTEGER_RANGE`
 

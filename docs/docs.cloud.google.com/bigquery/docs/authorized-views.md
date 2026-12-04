@@ -135,47 +135,63 @@ The following YAML file shows the set of egress rules for `PROJECT_B` (source). 
 
 ### Required roles
 
-To create or update an authorized view, you need permissions to the dataset that contains the view and to the dataset that provides access to the view.
+To create, authorize, or update the SQL query of an authorized view, you need permissions on the dataset that contains the view and on the dataset that contains the source data.
 
-You also need to grant users or groups access to the project and dataset that contain the view.
-
-> **Note:** You can't change the SQL query of an authorized view unless you're a data owner.
+You also need to grant principals roles that give them access to query the authorized view.
 
 #### Permissions on the dataset that contains the view
 
 Views are treated as table resources in BigQuery, so creating a view requires the same permissions as creating a table. You must also have permissions to query any tables that are referenced by the view's SQL query.
 
 - To create a dataset, you need `bigquery.datasets.create` IAM permission on the project.
-- To create a view, you need the `bigquery.tables.create` IAM permission on the dataset. The `roles/bigquery.dataEditor` predefined IAM role includes the permissions that you need to create a view.
+- To create a view, you need the `bigquery.tables.create` IAM permission on the dataset. The predefined [BigQuery Data Editor role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.dataEditor) ( `roles/bigquery.dataEditor` ) includes the permissions that you need to create a view.
 - To create a view that queries a table you don't have access to, you must be granted the `bigquery.tables.getData` permission on the table queried by the view.
 
 For more information on IAM roles and permissions in BigQuery, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
 
+To update an existing authorized view, you need the following permissions:
+
+- `bigquery.tables.update` on the view.
+- `bigquery.tables.get` on the view when you use the Google Cloud console, the `tables.patch` API method, or the `bq update` command.
+- `bigquery.tables.create` on the dataset that contains the view when you use the `CREATE OR REPLACE VIEW` statement.
+
 #### Permissions on the dataset that contains the source data
 
-To authorize a view, the view is granted read permissions to the dataset the source data.
+Authorizing a view gives the view read access to the source dataset. When you update an authorized view's SQL query, you must have update permissions on each dataset that the query directly references—such as datasets containing referenced tables, views, routines, or models—and that individually authorizes the view.
 
-To perform this authorization, you need the following permissions on the dataset that contains the source data:
+The required permissions on each applicable source dataset depend on whether the `enable_fine_grained_dataset_acls_option` configuration for [dataset-level access controls](https://docs.cloud.google.com/bigquery/docs/dataset-access-control) is enabled:
 
-> **Note:** To create or update an authorized view in an authorized dataset, you don't need the `bigquery.datasets.update` permission.
+- **Default configuration, with `enable_fine_grained_dataset_acls_option` disabled:**
+  - To authorize a view: the `bigquery.datasets.update` and `bigquery.datasets.get` permissions. In the Google Cloud console, you also need the `bigquery.datasets.getIamPolicy` permission. If you retrieve the access list without dataset metadata by calling the `datasets.get` API method with `datasetView=ACL` or running the `bq show --dataset_view=ACL` command, you need the `bigquery.datasets.getIamPolicy` permission instead of `bigquery.datasets.get` .
+  - To update an authorized view's SQL query: the `bigquery.datasets.update` permission on each dataset that the query directly references and that individually authorizes the view.
+- **Fine-grained access controls, with `enable_fine_grained_dataset_acls_option` enabled:**
+  - To authorize a view: the `bigquery.datasets.setIamPolicy` and `bigquery.datasets.update` permissions to update the dataset, plus the `bigquery.datasets.getIamPolicy` and `bigquery.datasets.get` permissions to read it. If you update the access list without dataset metadata by calling the `datasets.patch` API method with `updateMode=UPDATE_ACL` or running the `bq update --update_mode=UPDATE_ACL` command, you don't need the `bigquery.datasets.update` permission. If you retrieve the access list without dataset metadata by using `datasetView=ACL` or `--dataset_view=ACL` , you don't need the `bigquery.datasets.get` permission.
+  - To update an authorized view's SQL query: the `bigquery.datasets.setIamPolicy` permission on each dataset that the query directly references and that individually authorizes the view, instead of the `bigquery.datasets.update` permission.
 
-- `bigquery.datasets.update`
-- `datasets.getIamPolicy`
-- `datasets.setIamPolicy`
+For the following dataset types, different source-dataset permissions apply:
 
-For additional permissions needed to update datasets, see the [required permissions](https://docs.cloud.google.com/bigquery/docs/updating-datasets#required_permissions) .
+- **Datasets managed by Knowledge Catalog:** even when the `enable_fine_grained_dataset_acls_option` configuration is disabled, authorizing a view also requires the `bigquery.datasets.setIamPolicy` permission, and updating an authorized view's SQL query requires the `bigquery.datasets.setIamPolicy` permission instead of `bigquery.datasets.update` .
+- **BigLake namespace datasets:** authorizing a view requires the `biglake.namespaces.getIamPolicy` and `biglake.namespaces.setIamPolicy` permissions, and updating an authorized view's SQL query requires the `biglake.namespaces.setIamPolicy` permission, instead of the `bigquery.datasets.*` permissions.
+
+When you create or update the SQL query of an authorized view, you also need permissions such as `bigquery.tables.getData` and `bigquery.routines.get` on any resources that the query references.
+
+Updating only non-SQL metadata on an authorized view—such as its description or labels—doesn't require the `bigquery.datasets.update` or `setIamPolicy` permissions on the source dataset.
+
+> **Note:** A view authorized solely through an [authorized dataset](https://docs.cloud.google.com/bigquery/docs/authorized-datasets#create_or_update_view) doesn't require the `bigquery.datasets.update` or `setIamPolicy` permissions on the source dataset when you create or update its SQL query. However, if a view in an authorized dataset is also individually listed as an authorized view on the source dataset, updating its SQL query still requires the `bigquery.datasets.update` or applicable `setIamPolicy` permission on that dataset.
+
+For additional permissions needed to update datasets, see [Required permissions](https://docs.cloud.google.com/bigquery/docs/updating-datasets#required_permissions) .
 
 #### User permissions on the project and dataset for the view
 
-To share an authorized view with users or groups, you must grant the users or groups the following IAM permissions:
+To share an authorized view with users or groups, you must grant the users or groups the following IAM roles:
 
-- The `roles/bigquery.jobUser` (or `roles/bigquery.user` ) IAM role to the project where the query job runs (the billing or execution project). This role grants the `bigquery.jobs.create` permission which is required to run query jobs against the view.
+- The [BigQuery Job User role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.jobUser) ( `roles/bigquery.jobUser` ) or the [BigQuery User role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.user) ( `roles/bigquery.user` ) on the project where the query job runs (the billing or execution project). These roles include the `bigquery.jobs.create` permission, which is required to run query jobs against the view.
 
-  The `roles/bigquery.jobUser` IAM role is needed only for the project where you want to run the job, regardless of where the view is hosted.
+  The BigQuery Job User role ( `roles/bigquery.jobUser` ) is needed only on the project where you want to run the job, regardless of where the view is hosted.
 
-- The `roles/bigquery.dataViewer` IAM role to the dataset that contains the authorized view. This role grants the `bigquery.tables.getData` permission, which is required to query the view.
+- The [BigQuery Data Viewer role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.dataViewer) ( `roles/bigquery.dataViewer` ) on the dataset that contains the authorized view. This role includes the `bigquery.tables.getData` permission, which is required to query the view.
 
-  If a user queries the authorized view from a separate project, they don't need the `roles/bigquery.jobUser` role on the project that hosts the view. They need the `roles/bigquery.dataViewer` role on the dataset that contains the view, and they need the `roles/bigquery.jobUser` role on the project where the query runs.
+  If a user queries the authorized view from a separate project, they don't need the BigQuery Job User role ( `roles/bigquery.jobUser` ) on the project that hosts the view. They need the BigQuery Data Viewer role ( `roles/bigquery.dataViewer` ) on the dataset that contains the view, and they need the BigQuery Job User role ( `roles/bigquery.jobUser` ) on the project where the query runs.
 
 ## Work with authorized views
 
@@ -346,6 +362,16 @@ Each Terraform configuration file must have its own directory (also called a *ro
 3.  [Open your Google Cloud project](https://console.cloud.google.com/) to view the results. In the Google Cloud console, navigate to your resources in the UI to make sure that Terraform has created or updated them.
 
 > **Note:** Terraform samples typically assume that the required APIs are enabled in your Google Cloud project.
+
+### Update an authorized view
+
+To update an authorized view, use the same methods as for a standard view—such as the `CREATE OR REPLACE VIEW` statement, the Google Cloud console, the `bq update --view` command, or the `tables.patch` API method. BigQuery doesn't use separate SQL syntax or API methods for authorized views. For step-by-step instructions, see [Update a view's SQL query](https://docs.cloud.google.com/bigquery/docs/managing-views#update-sql) .
+
+Updating an authorized view in place preserves its existing authorizations:
+
+- Updating an authorized view's SQL query requires permissions on both the view and each directly referenced source dataset that individually authorizes the view. For details, see [Required roles](https://docs.cloud.google.com/bigquery/docs/authorized-views#required_permissions) .
+- If the updated SQL query references resources in a new source dataset that doesn't yet authorize the view or its dataset, authorize the view on that source dataset so principals without direct access to the source data can query the view.
+- Updating only non-SQL options—such as the description, expiration time, or labels by using the `ALTER VIEW SET OPTIONS` statement—doesn't require permissions on the source dataset.
 
 ### Manage users or groups for authorized views
 

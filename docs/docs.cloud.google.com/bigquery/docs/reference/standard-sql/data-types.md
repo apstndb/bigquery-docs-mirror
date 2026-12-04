@@ -449,9 +449,9 @@ See [Parameterized Data Types](https://docs.cloud.google.com/bigquery/docs/refer
 |--------|---------------------------|
 | `DATE` | 0001-01-01 to 9999-12-31. |
 
-The date type represents a Gregorian calendar date, independent of time zone. A date value doesn't represent a specific 24-hour time period. Rather, a given date value represents a different 24-hour period when interpreted in different time zones, and may represent a shorter or longer day during daylight saving time (DST) transitions. To represent an absolute point in time, use a [timestamp](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#timestamp_type) .
+A date value represents a Gregorian calendar date, independent of time zone. A date value doesn't correspond to a specific 24-hour period. When you interpret a date value in different time zones, the value covers a different time span in each. During daylight saving time (DST) transitions, a day might also be shorter or longer than 24 hours. To represent an absolute point in time, use a [timestamp](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#timestamp_type) .
 
-##### Canonical format
+### Canonical format
 
 ```
 YYYY-[M]M-[D]D
@@ -901,7 +901,7 @@ Decimal type values are numeric values with fixed decimal precision and scale. P
 
 This type can represent decimal fractions exactly, and is suitable for financial calculations.
 
-| Name                      | Precision, Scale, and Range                                                                                                                                                                                                                                                                                                                                               |
+| Name                      | Precision, scale, and range                                                                                                                                                                                                                                                                                                                                               |
 |---------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `NUMERIC` `DECIMAL`       | Precision: 38 Scale: 9 Minimum value greater than 0 that can be handled: 1e-9 Min: -9.9999999999999999999999999999999999999E+28 Max: 9.9999999999999999999999999999999999999E+28                                                                                                                                                                                          |
 | `BIGNUMERIC` `BIGDECIMAL` | Precision: approximately 76.8 digits (the 77th digit is partial) Scale: 38 Minimum value greater than 0 that can be handled: 1e-38 Min: <span class="small">-5.7896044618658097711785492504343953926634992332820282019728792003956564819968E+38</span> Max: <span class="small">5.7896044618658097711785492504343953926634992332820282019728792003956564819967E+38</span> |
@@ -918,7 +918,7 @@ To learn more about how BigQuery rounds values stored as a `DECIMAL` type, see [
 
 #### Parameterized decimal type
 
-| Parameterized Type                        | Description                                                                                                                                                                                                                                                                               |
+| Parameterized type                        | Description                                                                                                                                                                                                                                                                               |
 |-------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `NUMERIC(P[,S])` `DECIMAL(P[,S])`         | A `NUMERIC` or `DECIMAL` type with a maximum precision of ` P ` and maximum scale of ` S ` , where ` P ` and ` S ` are `INT64` types. ` S ` is interpreted to be 0 if unspecified. Maximum scale range: 0 ≤ ` S ` ≤ 9 Maximum precision range: max(1, ` S ` ) ≤ ` P ` ≤ ` S ` + 29        |
 | `BIGNUMERIC(P[, S])` `BIGDECIMAL(P[, S])` | A `BIGNUMERIC` or `BIGDECIMAL` type with a maximum precision of ` P ` and maximum scale of ` S ` , where ` P ` and ` S ` are `INT64` types. ` S ` is interpreted to be 0 if unspecified. Maximum scale range: 0 ≤ ` S ` ≤ 38 Maximum precision range: max(1, ` S ` ) ≤ ` P ` ≤ ` S ` + 38 |
@@ -943,43 +943,43 @@ To learn more about the literal representation of a floating point type, see [Fl
 
 #### Floating point semantics
 
-When working with floating point numbers, there are special non-numeric values that need to be considered: `NaN` and `+/-inf`
+When you work with floating point numbers, you need to consider special non-numeric values: `NaN` and `+/-inf` .
 
 Arithmetic operators provide standard IEEE-754 behavior for all finite input values that produce finite output and for all operations for which at least one input is non-finite. You can perform arithmetic operations with signed zeros but you can't store a negative zero, `-0.0` , in a table.
 
-Function calls and operators return an overflow error if the input is finite but the output would be non-finite. If the input contains non-finite values, the output can be non-finite. In general functions don't introduce `NaN` s or `+/-inf` . However, specific functions like `IEEE_DIVIDE` can return non-finite values on finite input. All such cases are noted explicitly in [Mathematical functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/mathematical_functions) .
+Function calls and operators return an overflow error if the input is finite but the output would be non-finite. If the input contains non-finite values, the output can be non-finite. In general, functions don't introduce `NaN` or `+/-inf` values. However, specific functions such as `IEEE_DIVIDE` can return non-finite values on finite input. All such cases are noted explicitly in [Mathematical functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/mathematical_functions) .
 
 Floating point values are approximations.
 
-- The binary format used to represent floating point values can only represent a subset of the numbers between the most positive number and most negative number in the value range. This enables efficient handling of a much larger range than would be possible otherwise. Numbers that aren't exactly representable are approximated by utilizing a close value instead. For example, `0.1` can't be represented as an integer scaled by a power of `2` . When this value is displayed as a string, it's rounded to a limited number of digits, and the value approximating `0.1` might appear as `"0.1"` , hiding the fact that the value isn't precise. In other situations, the approximation can be visible.
-- Summation of floating point values might produce surprising results because of [limited precision](https://en.wikipedia.org/wiki/Floating-point_arithmetic#Accuracy_problems) . For example, `(1e30 + 1) - 1e30 = 0` , while `(1e30 - 1e30) + 1 = 1.0` . This is because the floating point value doesn't have enough precision to represent `(1e30 + 1)` , and the result is rounded to `1e30` . This example also shows that the result of the `SUM` aggregate function of floating points values depends on the order in which the values are accumulated. In general, this order isn't deterministic and therefore the result isn't deterministic. Thus, the resulting `SUM` of floating point values might not be deterministic and two executions of the same query on the same tables might produce different results.
-- If the above points are concerning, use a [decimal type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#decimal_types) instead.
+- The binary format used to represent floating point values can only represent a subset of the numbers between the most positive number and most negative number in the value range. This representation enables efficient handling of a much larger range than would be possible otherwise. Numbers that aren't exactly representable are approximated by using a close value instead. For example, `0.1` can't be represented as an integer scaled by a power of `2` . When this value is displayed as a string, it's rounded to a limited number of digits, and the value approximating `0.1` might appear as `"0.1"` , hiding the fact that the value isn't precise. In other situations, the approximation can be visible.
+- Summation of floating point values might produce surprising results because of [limited precision](https://en.wikipedia.org/wiki/Floating-point_arithmetic#Accuracy_problems) . For example, `(1e30 + 1) - 1e30 = 0` , while `(1e30 - 1e30) + 1 = 1.0` . This is because the floating point value doesn't have enough precision to represent `(1e30 + 1)` , and the result is rounded to `1e30` . This example also shows that the result of the `SUM` aggregate function of floating point values depends on the order in which the values are accumulated. Because this order isn't deterministic, the `SUM` result might not be deterministic. Two executions of the same query on the same tables might produce different results.
+- If this imprecision matters for your use case, use a [decimal type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#decimal_types) instead.
 
 ##### Mathematical function examples
 
-| Left Term               | Operator | Right Term              | Returns                |
-|-------------------------|----------|-------------------------|------------------------|
-| Any value               | `+`      | `NaN`                   | `NaN`                  |
-| 1.0                     | `+`      | `+inf`                  | `+inf`                 |
-| 1.0                     | `+`      | `-inf`                  | `-inf`                 |
-| `-inf`                  | `+`      | `+inf`                  | `NaN`                  |
-| Maximum `FLOAT64` value | `+`      | Maximum `FLOAT64` value | Overflow error         |
-| Minimum `FLOAT64` value | `/`      | 2.0                     | 0.0                    |
-| 1.0                     | `/`      | `0.0`                   | "Divide by zero" error |
+| Left term                                   | Operator | Right term              | Returns                |
+|---------------------------------------------|----------|-------------------------|------------------------|
+| Any non- `NULL` value                       | `+`      | `NaN`                   | `NaN`                  |
+| 1.0                                         | `+`      | `+inf`                  | `+inf`                 |
+| 1.0                                         | `+`      | `-inf`                  | `-inf`                 |
+| `-inf`                                      | `+`      | `+inf`                  | `NaN`                  |
+| Maximum `FLOAT64` value                     | `+`      | Maximum `FLOAT64` value | Overflow error         |
+| Smallest positive subnormal `FLOAT64` value | `/`      | 2.0                     | 0.0                    |
+| 1.0                                         | `/`      | `0.0`                   | "Divide by zero" error |
 
 Comparison operators provide standard IEEE-754 behavior for floating point input.
 
 ##### Comparison operator examples
 
-| Left Term | Operator | Right Term | Returns |
-|-----------|----------|------------|---------|
-| `NaN`     | `=`      | Any value  | `FALSE` |
-| `NaN`     | `<`      | Any value  | `FALSE` |
-| Any value | `<`      | `NaN`      | `FALSE` |
-| -0.0      | `=`      | 0.0        | `TRUE`  |
-| -0.0      | `<`      | 0.0        | `FALSE` |
+| Left term             | Operator | Right term            | Returns |
+|-----------------------|----------|-----------------------|---------|
+| `NaN`                 | `=`      | Any non- `NULL` value | `FALSE` |
+| `NaN`                 | `<`      | Any non- `NULL` value | `FALSE` |
+| Any non- `NULL` value | `<`      | `NaN`                 | `FALSE` |
+| -0.0                  | `=`      | 0.0                   | `TRUE`  |
+| -0.0                  | `<`      | 0.0                   | `FALSE` |
 
-For more information on how these values are ordered and grouped so they can be compared, see [Ordering floating point values](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#orderable_floating_points) .
+For more information about how these values are ordered and grouped, see [Ordering floating points](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#orderable_floating_points) and [Grouping with floating point types](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#grouping_with_floating_point_types) .
 
 ## Range type
 
@@ -1057,24 +1057,24 @@ See [Parameterized Data Types](https://docs.cloud.google.com/bigquery/docs/refer
 
 To learn more about the literal representation of a struct type, see [Struct literals](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#struct_literals) .
 
-### Declaring a struct type
+### Struct type declaration
 
 ```
 STRUCT<T>
 ```
 
-Struct types are declared using the angle brackets ( `<` and `>` ). The type of the elements of a struct can be arbitrarily complex.
+Struct types are declared using the angle brackets ( `<` and `>` ). The type of each field in a struct can be arbitrarily complex.
 
 **Examples**
 
-| Type Declaration                     | Meaning                                                                                                                            |
+| Type declaration                     | Meaning                                                                                                                            |
 |--------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
 | `STRUCT<INT64>`                      | Simple struct with a single unnamed 64-bit integer field.                                                                          |
 | `STRUCT<x STRING(10)>`               | Simple struct with a single parameterized string field named x.                                                                    |
 | `STRUCT<x STRUCT<y INT64, z INT64>>` | A struct with a nested struct named `x` inside it. The struct `x` has two fields, `y` and `z` , both of which are 64-bit integers. |
 | `STRUCT<inner_array ARRAY<INT64>>`   | A struct containing an array named `inner_array` that holds 64-bit integer elements.                                               |
 
-### Constructing a struct
+### Struct construction
 
 You can construct a struct using tuple syntax, typeless struct syntax, or typed struct syntax.
 
@@ -1088,11 +1088,11 @@ The output type is an anonymous struct type with anonymous fields with types mat
 
 **Examples**
 
-| Syntax     | Output Type   | Notes                                                                                                                                                                                                                                                         |
+| Syntax     | Output type   | Notes                                                                                                                                                                                                                                                         |
 |------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `(x, x+y)` | `STRUCT<?,?>` | If column names are used (unquoted strings), the struct field data type is derived from the column data type. `x` and `y` are columns, so the data types of the struct fields are derived from the column types and the output type of the addition operator. |
 
-This syntax can also be used with struct comparison for comparison expressions using multi-part keys, e.g., in a `WHERE` clause:
+You can also use tuple syntax to compare multipart keys, for example, in a `WHERE` clause:
 
 ```
 WHERE (Key1,Key2) IN ( (12,34), (56,78) )
@@ -1104,11 +1104,11 @@ WHERE (Key1,Key2) IN ( (12,34), (56,78) )
 STRUCT( expr1 [AS field_name] [, ... ])
 ```
 
-Duplicate field names are allowed. Fields without names are considered anonymous fields and can't be referenced by name. struct values can be `NULL` , or can have `NULL` field values.
+Duplicate field names are allowed. Fields without names are considered anonymous fields and can't be referenced by name. Struct values can be `NULL` or can have `NULL` field values.
 
 **Examples**
 
-| Syntax                       | Output Type                     |
+| Syntax                       | Output type                     |
 |------------------------------|---------------------------------|
 | `STRUCT(1,2,3)`              | `STRUCT<int64,int64,int64>`     |
 | `STRUCT()`                   | `STRUCT<>`                      |
@@ -1123,27 +1123,27 @@ Duplicate field names are allowed. Fields without names are considered anonymous
 STRUCT<[field_name] field_type, ...>( expr1 [, ... ])
 ```
 
-Typed syntax allows constructing structs with an explicit struct data type. The output type is exactly the `field_type` provided. The input expression is coerced to `field_type` if the two types aren't the same, and an error is produced if the types aren't compatible. `AS alias` isn't allowed on the input expressions. The number of expressions must match the number of fields in the type, and the expression types must be coercible or literal-coercible to the field types.
+Typed syntax lets you construct structs with an explicit struct data type. The output type is exactly the `field_type` provided. The input expression is coerced to `field_type` if the two types aren't the same, and an error is produced if the types aren't compatible. `AS alias` isn't allowed on the input expressions. The number of expressions must match the number of fields in the type, and the expression types must be coercible or literal-coercible to the field types.
 
 **Examples**
 
-| Syntax                                    | Output Type                             |
-|-------------------------------------------|-----------------------------------------|
-| `STRUCT<int64>(5)`                        | `STRUCT<int64>`                         |
-| `STRUCT<date>("2011-05-05")`              | `STRUCT<date>`                          |
-| `STRUCT<x int64, y string>(1, t.str_col)` | `STRUCT<x int64, y string>`             |
-| `STRUCT<int64>(int_col)`                  | `STRUCT<int64>`                         |
-| `STRUCT<x int64>(5 AS x)`                 | Error - Typed syntax doesn't allow `AS` |
+| Syntax                                    | Output type                                     |
+|-------------------------------------------|-------------------------------------------------|
+| `STRUCT<int64>(5)`                        | `STRUCT<int64>`                                 |
+| `STRUCT<date>("2011-05-05")`              | `STRUCT<date>`                                  |
+| `STRUCT<x int64, y string>(1, t.str_col)` | `STRUCT<x int64, y string>`                     |
+| `STRUCT<int64>(int_col)`                  | `STRUCT<int64>`                                 |
+| `STRUCT<x int64>(5 AS x)`                 | Error: typed syntax doesn't allow `AS` aliases. |
 
 ### Limited comparisons for structs
 
 Structs can be directly compared using equality operators:
 
 - Equal ( `=` )
-- Not Equal ( `!=` or `<>` )
+- Not equal ( `!=` or `<>` )
 - \[ `NOT` \] `IN`
 
-Notice, though, that these direct equality comparisons compare the fields of the struct pairwise in ordinal order ignoring any field names. If instead you want to compare identically named fields of a struct, you can compare the individual fields directly.
+These operators compare the fields of two structs pairwise in ordinal order and ignore field names. To compare fields by name, compare the individual fields directly.
 
 ## Time type
 

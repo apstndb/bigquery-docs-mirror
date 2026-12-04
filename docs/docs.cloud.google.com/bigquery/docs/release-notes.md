@@ -14,6 +14,20 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 03, 2026
+
+Feature
+
+The BigQuery Migration Service interactive SQL translator provides [query optimization suggestions](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#optimize-translated-queries) in the Google Cloud console to help reduce slot consumption and bytes scanned. This feature is in [Preview](https://cloud.google.com/products#product-launch-stages) .
+
+## December 02, 2026
+
+Feature
+
+You can view the data products that a Delta Sharing connection catalog has published to SAP Business Data Cloud (BDC), and unpublish them, in the Google Cloud console or with the `gcloud biglake data-product-sharing unpublish` command. Unpublishing deletes the share in SAP BDC and revokes SAP BDC's access to the shared Apache Iceberg tables. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
+
+For more information, see [View and unpublish data products](https://docs.cloud.google.com/lakehouse/docs/publish-data-to-sap-bdc#unpublish) .
+
 ## December 01, 2026
 
 Feature

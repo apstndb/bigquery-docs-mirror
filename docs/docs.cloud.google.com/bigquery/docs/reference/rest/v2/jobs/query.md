@@ -572,7 +572,10 @@ Describes the format of the jobs.query request.
 <tr class="even">
 <td><code>secureContext</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/SecureContext"><code>SecureContext</code></a><code> )</code></p>
-<p>Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query.</p></td>
+<p>Optional. Request-scoped, key-value parameters supplied by a trusted backend and evaluated by the <a href="https://cloud.google.com/bigquery/docs/reference/standard-sql/security_functions#secure_context"><code>SECURE_CONTEXT</code> SQL function</a> .</p>
+<p>Only trusted backends should populate this field after authenticating the caller on the server. Don't let untrusted clients or AI agents directly supply or modify these parameter values.</p>
+<p>This field is input-only and is omitted from subsequent <code>Job</code> responses ( <code>jobs.get</code> and <code>jobs.list</code> ), <code>INFORMATION_SCHEMA.JOBS*</code> views, and query execution plans. Parameter keys and values are recorded in Cloud Audit Logs Data Access logs in the <code>secureContextValues</code> field. Values might be truncated if the log entry exceeds audit log size limits.</p>
+<p>When creating a session ( <code>createSession</code> is <code>true</code> ), this field is bound once at session creation and remains immutable for the lifetime of the session. Setting this field on subsequent requests in the same session returns an error.</p></td>
 </tr>
 <tr class="odd">
 <td><code>jobTimeoutMs</code></td>

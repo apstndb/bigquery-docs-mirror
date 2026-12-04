@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Set permissions for generative AI functions that call Gemini Enterprise Agent Platform LLMs
 
-This document shows you how to set up permissions for running generative AI queries. Generative AI queries contain `AI.*` functions that call foundation models in Gemini Enterprise Agent Platform; for example, `AI.GENERATE` .
+You can run generative AI ( `AI.*` ) functions in BigQuery that call Gemini Enterprise Agent Platform foundation models. This document shows you how to configure permissions that let you run functions like `AI.GENERATE` using your Google Account for interactive queries, or set up a dedicated BigQuery connection for long-running jobs.
 
 There are two ways to set up permissions to run queries that use `AI.*` functions:
 

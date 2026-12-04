@@ -18,7 +18,7 @@ In a partitioned table, data is stored in physical blocks, each of which holds o
 
 > **Note:** The information in [Managing table data](https://docs.cloud.google.com/bigquery/docs/managing-table-data) also applies to partitioned tables.
 
-## When to use partitioning
+## When to cluster or partition tables
 
 Consider partitioning a table in the following scenarios:
 
@@ -43,6 +43,16 @@ Consider [clustering](https://docs.cloud.google.com/bigquery/docs/clustered-tabl
 In such cases, table clustering lets you accelerate queries by clustering data in specific columns based on user-defined sort properties.
 
 You can also combine clustering and table partitioning to achieve finer-grained sorting. For more information about this approach, see [Combining clustered and partitioning tables](https://docs.cloud.google.com/bigquery/docs/partitioned-tables#combining_clustered_and_partitioned_tables) .
+
+### Support for partitioning and clustering by table type
+
+The following partitioning and clustering options are available depending on the table type:
+
+- **Standard BigQuery tables.** You can partition, cluster, or both partition and cluster standard tables.
+- **Table clones and table snapshots.** Supported as with standard tables. Table snapshots are read-only and preserve the partitioning and clustering of the base table. Partitions can also help reduce the storage costs of clones and snapshots, because BigQuery only copies modified data within a partition instead of the entire table. If you snapshot a partitioned table that has a partition expiration set, the partition expiration isn't retained in the snapshot. For more information, see [Introduction to table clones](https://docs.cloud.google.com/bigquery/docs/table-clones-intro) and [Introduction to table snapshots](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro) .
+- **External tables.** External tables, including BigLake tables, don't support clustering. They support partitioning in a limited way: if the external data uses an Apache Hive partitioning layout or an Apache Iceberg partition spec, BigQuery can prune partitions when you filter on the partitioning columns. For more information, see [Manage external Hive partitioned data](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-queries) .
+- **Views.** Views are logical tables that don't store data, so you can't partition or cluster a view. However, queries against a view still benefit from the partitioning and clustering of the underlying base tables when a query against the view or the view definition filters on the partitioning or clustering columns.
+- **Materialized views.** Because materialized views store precomputed results in BigQuery storage, you can cluster them and partition them to align with partitioned base tables. A materialized view over a metadata-cached BigLake table can't be partitioned, except for partition-aligned materialized views over partitioned Iceberg external tables. For more information, see [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create) .
 
 ## Types of partitioning
 
@@ -143,7 +153,7 @@ If you previously created date-sharded tables, you can convert them into an inge
 
 Partition decorators enable you to reference a partition in a table. For example, you can use them to [write data](https://docs.cloud.google.com/bigquery/docs/load-data-partitioned-tables#write-to-partition) to a specific partition.
 
-A partition decorator has the form `table_name$partition_id` where the format of the `partition_id` segment depends on the type of partitioning:
+A partition decorator includes the table name followed by a dollar sign and the partition ID: `table_name$partition_id` . The format of the `partition_id` segment depends on the type of partitioning:
 
 | Partitioning type | Format        | Example               |
 |-------------------|---------------|-----------------------|
@@ -165,7 +175,7 @@ For example, the following command lists all fields in the first 10 rows of `my_
 
 ## Export table data
 
-Exporting all data from a partitioned table is the same process as exporting data from a non-partitioned table. For more information, see [Exporting table data](https://docs.cloud.google.com/bigquery/docs/exporting-data) .
+Exporting all data from a partitioned table is the same process as exporting data from a non-partitioned table. For more information, see [Introduction to data export](https://docs.cloud.google.com/bigquery/docs/export-intro) .
 
 To export data from an individual partition, use the `bq extract` command and append the partition decorator to the table name. For example, `my_table$20160201` . You can also export data from the [`__NULL__` and `__UNPARTITIONED__`](https://docs.cloud.google.com/bigquery/docs/partitioned-tables#date_timestamp_partitioned_tables) partitions by appending the partition names to the table name. For example, `my_table$__NULL__` or `my_table$__UNPARTITIONED__` .
 
@@ -248,7 +258,7 @@ When you create and use partitioned tables in BigQuery, your charges are based o
 
 Many partitioned table operations are free, including loading data into partitions, copying partitions, and exporting data from partitions. Though free, these operations are subject to BigQuery's [Quotas and limits](https://docs.cloud.google.com/bigquery/quotas) . For information on all free operations, see [Free operations](https://cloud.google.com/bigquery/pricing#free) on the pricing page.
 
-For best practices for controlling costs in BigQuery, see [Controlling costs in BigQuery](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
+For best practices for controlling costs in BigQuery, see [Controlling costs in BigQuery](https://docs.cloud.google.com/bigquery/docs/best-practices-costs) .
 
 ## Table security
 
