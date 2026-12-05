@@ -25,6 +25,7 @@ The migration lineage service supports the following SQL dialects:
 - Amazon Redshift SQL
 - Snowflake SQL
 - Teradata SQL
+- Vertica SQL
 - GoogleSQL (BigQuery)
 
 ## Limitations
@@ -81,6 +82,13 @@ To trace and view a migration lineage on an Teradata database, do the following:
 
 1.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/migration-assessment#run-extraction-tool-teradata) from your source system.
 2.  [Upload metadata and query logs to Cloud Storage](https://docs.cloud.google.com/bigquery/docs/migration-assessment#upload) .
+
+### Vertica
+
+To trace and view a migration lineage on a Vertica database, do the following:
+
+1.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#vertica) from your source system.
+2.  Upload metadata and query logs to a Cloud Storage bucket. For more information about creating buckets and uploading files to Cloud Storage, see [Create a bucket](https://docs.cloud.google.com/storage/docs/creating-buckets) and [Upload objects from a file system](https://docs.cloud.google.com/storage/docs/uploading-objects) .
 
 ### BigQuery
 

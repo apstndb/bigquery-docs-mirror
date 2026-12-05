@@ -179,8 +179,6 @@ To turn off Gemini in BigQuery for a Google Cloud project, an administrator must
 
 To turn off Gemini in BigQuery for a specific user, an administrator needs to revoke the [Gemini for Google Cloud User](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudaicompanion#cloudaicompanion.user) ( `roles/cloudaicompanion.user` ) role for that user. See [Revoke a single IAM role](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#revoke-single-role) .
 
-> **Note:** To opt out of using the Data Science Agent without turning off other Gemini features, contact <vertex-notebooks-previews-external@google.com> , or complete the [Data Science Agent opt-out form](https://forms.gle/KuTAunuLT2YmFAcs8) . To learn more about how to turn off Data Science Agent, see [Turn off Gemini in Colab Enterprise](https://docs.cloud.google.com/colab/docs/use-data-science-agent#turn-off) .
-
 ## Pricing
 
 Data Science Agent pricing is based on your input and output data. For more information, see Agents pricing at [How BigQuery pricing works](https://cloud.google.com/bigquery#pricing) .

@@ -106,7 +106,7 @@ https://docs.cloud.google.com/bigquery/docs/clustering-overview	2026-11-17T18:39
 https://docs.cloud.google.com/bigquery/docs/code-asset-folders	2026-10-02T03:43:30Z
 https://docs.cloud.google.com/bigquery/docs/colab-agent-tutorial	2026-10-04T03:48:10Z
 https://docs.cloud.google.com/bigquery/docs/colab-data-apps	2026-11-12T06:26:25Z
-https://docs.cloud.google.com/bigquery/docs/colab-data-science-agent	2026-11-11T04:23:03Z
+https://docs.cloud.google.com/bigquery/docs/colab-data-science-agent	2026-12-05T04:32:42Z
 https://docs.cloud.google.com/bigquery/docs/column-aliases	2026-10-20T18:06:21Z
 https://docs.cloud.google.com/bigquery/docs/column-data-masking	2026-11-18T19:50:08Z
 https://docs.cloud.google.com/bigquery/docs/column-data-masking-audit-logging	2026-10-27T13:05:39Z
@@ -312,7 +312,7 @@ https://docs.cloud.google.com/bigquery/docs/identity-columns	2026-10-02T03:43:09
 https://docs.cloud.google.com/bigquery/docs/image-analysis	2026-12-02T03:08:53Z
 https://docs.cloud.google.com/bigquery/docs/inference-overview	2026-11-17T18:18:13Z
 https://docs.cloud.google.com/bigquery/docs/inference-tutorial-mobilenet	2026-11-11T04:19:46Z
-https://docs.cloud.google.com/bigquery/docs/inference-tutorial-resnet	2026-11-11T04:19:46Z
+https://docs.cloud.google.com/bigquery/docs/inference-tutorial-resnet	2026-12-04T23:06:23Z
 https://docs.cloud.google.com/bigquery/docs/info-schema-troubleshoot	2026-10-02T03:43:09Z
 https://docs.cloud.google.com/bigquery/docs/information-schema-ai-index-columns	2026-11-19T18:29:04Z
 https://docs.cloud.google.com/bigquery/docs/information-schema-ai-indexes	2026-11-19T18:29:04Z
@@ -479,7 +479,7 @@ https://docs.cloud.google.com/bigquery/docs/migration/databricks-sql	2026-12-02T
 https://docs.cloud.google.com/bigquery/docs/migration/external-metastore-lakehouse-migration	2026-11-16T14:02:29Z
 https://docs.cloud.google.com/bigquery/docs/migration/hive	2026-11-24T15:15:47Z
 https://docs.cloud.google.com/bigquery/docs/migration/hive-sql	2026-11-17T14:45:50Z
-https://docs.cloud.google.com/bigquery/docs/migration/migration-lineage	2026-12-02T03:14:32Z
+https://docs.cloud.google.com/bigquery/docs/migration/migration-lineage	2026-12-04T20:47:50Z
 https://docs.cloud.google.com/bigquery/docs/migration/migration-validation	2026-12-04T02:22:16Z
 https://docs.cloud.google.com/bigquery/docs/migration/netezza	2026-10-02T03:48:01Z
 https://docs.cloud.google.com/bigquery/docs/migration/netezza-sql	2026-10-16T17:26:58Z
@@ -1017,7 +1017,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/DmlStats	2026-02-1
 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/EncryptionConfiguration	2025-10-17T21:04:20Z
 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/ErrorProto	2026-05-20T17:33:51Z
 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/GetPolicyOptions	2025-10-17T21:04:49Z
-https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job	2026-12-04T04:12:42Z
+https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job	2026-12-04T23:18:47Z
 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/JobCreationReason	2025-10-17T21:03:48Z
 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/JobReference	2025-10-17T21:04:42Z
 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Policy	2026-03-25T00:03:33Z
@@ -1218,10 +1218,10 @@ https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/collation-con
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/compression-functions	2026-11-09T18:15:22Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions	2026-10-08T18:27:29Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conversion_functions	2026-10-11T03:47:10Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conversion_rules	2026-10-27T16:42:15Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conversion_rules	2026-12-04T18:36:22Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language	2026-10-02T03:48:05Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language	2026-12-04T03:53:31Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types	2026-12-03T23:06:14Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types	2026-12-04T23:44:54Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions	2026-10-22T16:41:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/datetime_functions	2026-10-22T16:41:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/debugging-statements	2026-10-02T03:48:05Z

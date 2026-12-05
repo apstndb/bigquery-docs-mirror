@@ -12,7 +12,7 @@ This page provides an overview of all GoogleSQL for BigQuery data types, includi
 
 | Name                                                                                                                   | Summary                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Array type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#array_type)                 | An ordered list of zero or more elements of non-array values. SQL type name: `ARRAY`                                                                                                                                                                                                                                                                                                                                                                                                      |
+| [Array type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#array_type)                 | An ordered list of zero or more elements of any non-array type. SQL type name: `ARRAY`                                                                                                                                                                                                                                                                                                                                                                                                    |
 | [Boolean type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#boolean_type)             | A value that can be either `TRUE` or `FALSE` . SQL type name: `BOOL` SQL aliases: `BOOLEAN`                                                                                                                                                                                                                                                                                                                                                                                               |
 | [Bytes type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#bytes_type)                 | Variable-length binary data. SQL type name: `BYTES`                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | [Date type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#date_type)                   | A Gregorian calendar date, independent of time zone. SQL type name: `DATE`                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -211,11 +211,11 @@ SELECT x + y;
 
 ## Array type
 
-| Name    | Description                                                  |
-|---------|--------------------------------------------------------------|
-| `ARRAY` | Ordered list of zero or more elements of any non-array type. |
+| Name    | Description                                                     |
+|---------|-----------------------------------------------------------------|
+| `ARRAY` | An ordered list of zero or more elements of any non-array type. |
 
-An array is an ordered list of zero or more elements of non-array values. Elements in an array must share the same type.
+Elements in an array must share the same type.
 
 Arrays of arrays aren't allowed. Queries that would produce an array of arrays return an error. Instead, a struct must be inserted between the arrays using the `SELECT AS STRUCT` construct.
 
@@ -295,7 +295,7 @@ Currently, GoogleSQL for BigQuery has the following rules with respect to `NULL`
   SELECT [1, NULL, 3] as numbers;
   ```
 
-### Declaring an array type
+### Declare an array type
 
 ```
 ARRAY<T>
@@ -305,19 +305,19 @@ Array types are declared using the angle brackets ( `<` and `>` ). The type of t
 
 **Examples**
 
-| Type Declaration                      | Meaning                                                                                                                                                                                                 |
-|---------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ARRAY<INT64>`                        | Simple array of 64-bit integers.                                                                                                                                                                        |
-| `ARRAY<BYTES(5)>`                     | Simple array of parameterized bytes.                                                                                                                                                                    |
-| `ARRAY<STRUCT<INT64, INT64>>`         | An array of structs, each of which contains two 64-bit integers.                                                                                                                                        |
-| `ARRAY<ARRAY<INT64>>` (not supported) | This is an **invalid** type declaration which is included here just in case you came looking for how to create a multi-level array. Arrays can't contain arrays directly. Instead see the next example. |
-| `ARRAY<STRUCT<ARRAY<INT64>>>`         | An array of arrays of 64-bit integers. Notice that there is a struct between the two arrays because arrays can't hold other arrays directly.                                                            |
+| Type declaration                      | Meaning                                                                                                                                      |
+|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| `ARRAY<INT64>`                        | Simple array of 64-bit integers.                                                                                                             |
+| `ARRAY<BYTES(5)>`                     | Simple array of parameterized bytes.                                                                                                         |
+| `ARRAY<STRUCT<INT64, INT64>>`         | An array of structs, each of which contains two 64-bit integers.                                                                             |
+| `ARRAY<ARRAY<INT64>>` (not supported) | Invalid. Arrays can't contain arrays. See the next row.                                                                                      |
+| `ARRAY<STRUCT<ARRAY<INT64>>>`         | An array of arrays of 64-bit integers. Notice that there is a struct between the two arrays because arrays can't hold other arrays directly. |
 
-### Constructing an array
+### Construct an array
 
 You can construct an array using array literals or array functions.
 
-#### Using array literals
+#### Use array literals
 
 You can build an array literal in GoogleSQL using brackets ( `[` and `]` ). Each element in an array is separated by a comma.
 
@@ -361,11 +361,11 @@ SELECT [1, 2, 3] AS numbers;
 
 You can write an empty array of a specific type using `ARRAY<type>[]` . You can also write an untyped empty array using `[]` , in which case GoogleSQL attempts to infer the array type from the surrounding context. If GoogleSQL can't infer a type, the default type `ARRAY<INT64>` is used.
 
-#### Using generated values
+#### Use generated values
 
 You can also construct an `ARRAY` with generated values.
 
-##### Generating arrays of integers
+##### Generate arrays of integers
 
 [`GENERATE_ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#generate_array) generates an array of values from a starting and ending value and a step value. For example, the following query generates an array that contains all of the odd integers from 11 to 33, inclusive:
 
@@ -391,7 +391,7 @@ SELECT GENERATE_ARRAY(21, 14, -1) AS countdown;
  +----------------------------------*/
 ```
 
-##### Generating arrays of dates
+##### Generate arrays of dates
 
 [`GENERATE_DATE_ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#generate_date_array) generates an array of `DATE` s from a starting and ending `DATE` and a step `INTERVAL` .
 
@@ -813,7 +813,7 @@ Expect these canonicalization behaviors when creating a value of JSON type:
 - The order of the members of an object isn't guaranteed or preserved.
 - If an object has duplicate keys, the first key that's found is preserved.
 - Up to 500 levels can be nested.
-- The format of the original string representation of a JSON number may not be preserved.
+- The original formatting of a JSON number might not be preserved.
 
 To learn more about the literal representation of a JSON type, see [JSON literals](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#json_literals) .
 

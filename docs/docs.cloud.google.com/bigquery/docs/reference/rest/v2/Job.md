@@ -72,6 +72,10 @@ data_source: docs.cloud.google.com
 - [StoredColumnsUnusedReason](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#StoredColumnsUnusedReason)
   - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#StoredColumnsUnusedReason.SCHEMA_REPRESENTATION)
 - [Code](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#Code_2)
+- [SearchIndexingStats](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#SearchIndexingStats)
+  - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#SearchIndexingStats.SCHEMA_REPRESENTATION)
+- [VectorSearchIndexingStats](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#VectorSearchIndexingStats)
+  - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#VectorSearchIndexingStats.SCHEMA_REPRESENTATION)
 - [PerformanceInsights](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#PerformanceInsights)
   - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#PerformanceInsights.SCHEMA_REPRESENTATION)
 - [StagePerformanceStandaloneInsight](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#StagePerformanceStandaloneInsight)
@@ -1409,6 +1413,12 @@ Statistics for a query job.
   "vectorSearchStatistics": {
     object (VectorSearchStatistics)
   },
+  "searchIndexingStats": {
+    object (SearchIndexingStats)
+  },
+  "vectorSearchIndexingStats": {
+    object (VectorSearchIndexingStats)
+  },
   "performanceInsights": {
     object (PerformanceInsights)
   },
@@ -1722,6 +1732,16 @@ Statistics for a query job.
 <td><code>vectorSearchStatistics</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#VectorSearchStatistics"><code>VectorSearchStatistics</code></a><code> )</code></p>
 <p>Output only. Vector Search query specific statistics.</p></td>
+</tr>
+<tr class="even">
+<td><code>searchIndexingStats</code></td>
+<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#SearchIndexingStats"><code>SearchIndexingStats</code></a><code> )</code></p>
+<p>Output only. Search indexing specific statistics.</p></td>
+</tr>
+<tr class="odd">
+<td><code>vectorSearchIndexingStats</code></td>
+<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#VectorSearchIndexingStats"><code>VectorSearchIndexingStats</code></a><code> )</code></p>
+<p>Output only. Vector Search indexing specific statistics.</p></td>
 </tr>
 <tr class="even">
 <td><code>performanceInsights</code></td>
@@ -2339,6 +2359,46 @@ Indicates the high-level reason for the scenario when stored columns cannot be u
 | `UNSUPPORTED_PREFILTER`             | If the provided prefilter is not supported.                                                                                                |
 | `INTERNAL_ERROR`                    | If an internal error is preventing stored columns from being used.                                                                         |
 | `OTHER_REASON`                      | Indicates that the reason stored columns cannot be used in the query is not covered by any of the other StoredColumnsUnusedReason options. |
+
+## SearchIndexingStats
+
+Statistics for a search indexing job. Populated as part of JobStatistics2.
+
+**JSON representation**
+
+```
+{
+  "baseTable": {
+    object (TableReference)
+  },
+  "indexName": string
+}
+```
+
+| Fields      |                                                                                                                                                                                                       |
+|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `baseTable` | `object ( `[`TableReference`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/TableReference)` )` Output only. The base table for which the search index is being created or refreshed. |
+| `indexName` | `string` Output only. The name of the search index.                                                                                                                                                   |
+
+## VectorSearchIndexingStats
+
+Statistics for a vector search indexing job. Populated as part of JobStatistics2.
+
+**JSON representation**
+
+```
+{
+  "baseTable": {
+    object (TableReference)
+  },
+  "indexName": string
+}
+```
+
+| Fields      |                                                                                                                                                                                                       |
+|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `baseTable` | `object ( `[`TableReference`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/TableReference)` )` Output only. The base table for which the vector index is being created or refreshed. |
+| `indexName` | `string` Output only. The name of the vector index.                                                                                                                                                   |
 
 ## PerformanceInsights
 
