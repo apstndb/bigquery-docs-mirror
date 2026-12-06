@@ -1099,7 +1099,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-sy
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify	2026-12-01T04:07:51Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-count-tokens	2026-10-27T20:25:50Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-detect-anomalies	2026-12-02T03:05:26Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed	2026-12-04T03:48:43Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed	2026-12-06T07:30:59Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-evaluate	2026-12-02T03:05:26Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-forecast	2026-12-02T03:05:26Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate	2026-12-01T04:07:51Z
@@ -1358,7 +1358,7 @@ https://docs.cloud.google.com/bigquery/docs/sqlserver-transfer-intro	2026-10-15T
 https://docs.cloud.google.com/bigquery/docs/storage_overview	2026-10-16T17:26:58Z
 https://docs.cloud.google.com/bigquery/docs/stripe-transfer	2026-11-11T04:20:25Z
 https://docs.cloud.google.com/bigquery/docs/supported-data-types	2026-10-24T03:38:39Z
-https://docs.cloud.google.com/bigquery/docs/tabfm-model	2026-11-24T02:56:32Z
+https://docs.cloud.google.com/bigquery/docs/tabfm-model	2026-12-06T07:30:59Z
 https://docs.cloud.google.com/bigquery/docs/table-clones-create	2026-11-11T04:20:25Z
 https://docs.cloud.google.com/bigquery/docs/table-clones-intro	2026-10-02T03:43:51Z
 https://docs.cloud.google.com/bigquery/docs/table-decorators	2026-10-02T03:43:43Z

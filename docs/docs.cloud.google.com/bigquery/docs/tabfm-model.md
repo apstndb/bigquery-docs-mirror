@@ -28,7 +28,7 @@ To evaluate predicted values from the TabFM model against the actual values, use
 
 ## TabFM 1.1 capabilities
 
-TabFM 1.1 is the default model used by the `AI.PREDICT` and `AI.EVALUATE` functions, providing improved accuracy, lower latency, and higher scale for tabular workloads. The following table lists the capabilities of the TabFM 1.1 model:
+TabFM 1.1 is the default model used by the `AI.PREDICT` and `AI.EVALUATE` functions. It runs on BigQuery-managed Tensor Processing Units (TPUs) with automatic scaling to deliver improved accuracy, low latency, and high throughput for tabular workloads, and requires no manual setup. The following table lists the capabilities of the TabFM 1.1 model:
 
 | Capability                    | TabFM 1.1                                              |
 |-------------------------------|--------------------------------------------------------|
