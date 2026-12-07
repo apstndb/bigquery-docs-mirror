@@ -64,6 +64,8 @@ You can use the BigQuery migration extractor tool to generate the metadata infor
 
 To generate metadata information by using the migration extractor tool, see [Generate metadata for translation](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
+Before translating your SQL scripts, you can also run metadata translation ( [Preview](https://cloud.google.com/products#product-launch-stages) ) on your metadata archive and `*.config.yaml` files to define target schemas once for data transfer, SQL translation, and validation. For more information, see [Create a schema mapping with metadata translation](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping) .
+
 ### Create configuration YAML files
 
 You can optionally create and use configuration [configuration YAML files](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation) to customize your batch translations. These files can be used to transform your translation output in various ways. For example, you can [create a configuration YAML file to change the case of a SQL object](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#change_object-name_case) during translation.
@@ -264,7 +266,7 @@ When you use this prompt, the MCP client calls the [`translate_batch_queries` to
 >
 > This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-As well as translating SQL scripts, you can translate the metadata that describes your source data warehouse. A metadata translation job reads the metadata files that you extracted from your source system and writes GoogleSQL data definition language (DDL) statements that recreate those objects in BigQuery.
+As well as translating SQL scripts, you can translate the metadata that describes your source data warehouse. A metadata translation job reads the metadata files that you extracted from your source system and writes GoogleSQL data definition language (DDL) statements and per-table schema mapping files. To customize target names, data types, and partitioning by using rules in `*.config.yaml` files, see [Create a schema mapping](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping#create) .
 
 The input is one or more metadata ZIP files. To learn how to produce these files with the migration extractor tool, see [Generate metadata for translation](https://docs.cloud.google.com/bigquery/docs/generate-metadata) .
 
@@ -401,7 +403,7 @@ When you run a batch translation job, the batch SQL translator writes the transl
 The translation job writes output files to the destination Cloud Storage path under the following directories:
 
 - `sql/` : the translated SQL files that the translation engine produces after applying any rules in `*.config.yaml` files. If `SOURCE_SQL` rules in `*.ai_config.yaml` files apply, then the engine translates the rewritten SQL files from `source_sql_query_customization_suggestion/` instead of the original input SQL files.
-- `metadata/` : SQL files that contain the [translated DDL statements](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator#translate_metadata) for the tables and views in your input metadata ZIP files when you enable metadata translation. This directory also includes a `config/` subdirectory that contains the translated table metadata in YAML format.
+- `metadata/` : subdirectories for metadata translation outputs, including the `relations/` subdirectory for [translated DDL statements](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator#translate_metadata) and the `config/` subdirectory for per-table schema mapping files in YAML format. For more information, see [Schema mapping file reference](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping#reference) .
 - `report/` : job-level report files. This directory includes the [`translation_report.csv` summary report](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator#summary_report) .
 - `source_sql_query_customization_suggestion/` : rewritten source SQL files that Gemini produces before translation by applying `SOURCE_SQL` rules in `*.ai_config.yaml` files to the original input SQL files.
 - `target_sql_query_customization_suggestion/` : rewritten target SQL files that Gemini produces by applying `TARGET_SQL` rules in `*.ai_config.yaml` files to the translated SQL files in `sql/` .

@@ -35,7 +35,7 @@ https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data	2026-12-02T2
 https://docs.cloud.google.com/bigquery/docs/annotate-image	2026-11-11T04:24:44Z
 https://docs.cloud.google.com/bigquery/docs/anomaly-detection-overview	2026-11-23T14:42:03Z
 https://docs.cloud.google.com/bigquery/docs/api-performance	2026-10-02T03:43:03Z
-https://docs.cloud.google.com/bigquery/docs/api-sql-translator	2026-11-24T15:14:26Z
+https://docs.cloud.google.com/bigquery/docs/api-sql-translator	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/arima-multiple-time-series-forecasting-tutorial	2026-11-11T04:24:44Z
 https://docs.cloud.google.com/bigquery/docs/arima-plus-xreg-multiple-time-series-forecasting-tutorial	2026-11-11T04:24:44Z
 https://docs.cloud.google.com/bigquery/docs/arima-plus-xreg-single-time-series-forecasting-tutorial	2026-11-11T04:24:44Z
@@ -57,7 +57,7 @@ https://docs.cloud.google.com/bigquery/docs/autonomous-embedding-generation	2026
 https://docs.cloud.google.com/bigquery/docs/aws-vpn-network-attachment	2026-11-11T04:24:44Z
 https://docs.cloud.google.com/bigquery/docs/azure-vpn-network-attachment	2026-11-11T04:20:04Z
 https://docs.cloud.google.com/bigquery/docs/batch-loading-data	2026-11-11T13:58:34Z
-https://docs.cloud.google.com/bigquery/docs/batch-sql-translator	2026-12-02T03:08:56Z
+https://docs.cloud.google.com/bigquery/docs/batch-sql-translator	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/best-practices-costs	2026-11-09T23:36:17Z
 https://docs.cloud.google.com/bigquery/docs/best-practices-for-multi-tenant-workloads-on-bigquery	2026-10-20T18:06:21Z
 https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute	2026-11-04T03:55:48Z
@@ -116,7 +116,7 @@ https://docs.cloud.google.com/bigquery/docs/column-level-security	2026-11-11T04:
 https://docs.cloud.google.com/bigquery/docs/column-level-security-intro	2026-11-09T03:08:16Z
 https://docs.cloud.google.com/bigquery/docs/column-level-security-writes	2026-10-02T03:43:30Z
 https://docs.cloud.google.com/bigquery/docs/conditions	2026-11-11T04:23:03Z
-https://docs.cloud.google.com/bigquery/docs/config-yaml-translation	2026-12-02T13:51:35Z
+https://docs.cloud.google.com/bigquery/docs/config-yaml-translation	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/connect-databricks	2026-11-11T21:29:06Z
 https://docs.cloud.google.com/bigquery/docs/connect-to-alloydb	2026-11-11T04:23:03Z
 https://docs.cloud.google.com/bigquery/docs/connect-to-mysql	2026-11-13T00:49:43Z
@@ -255,7 +255,7 @@ https://docs.cloud.google.com/bigquery/docs/gemini-set-up	2026-11-11T04:34:51Z
 https://docs.cloud.google.com/bigquery/docs/generate-dataset-insights	2026-10-30T08:31:25Z
 https://docs.cloud.google.com/bigquery/docs/generate-embedding-with-tensorflow-models	2026-11-11T04:34:51Z
 https://docs.cloud.google.com/bigquery/docs/generate-embeddings-onnx-format	2026-12-02T03:09:03Z
-https://docs.cloud.google.com/bigquery/docs/generate-metadata	2026-12-04T02:22:16Z
+https://docs.cloud.google.com/bigquery/docs/generate-metadata	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/generate-multimodal-embeddings	2026-12-02T03:09:03Z
 https://docs.cloud.google.com/bigquery/docs/generate-table	2026-11-11T04:20:11Z
 https://docs.cloud.google.com/bigquery/docs/generate-table-insights	2026-11-11T04:20:11Z
@@ -474,8 +474,8 @@ https://docs.cloud.google.com/bigquery/docs/metadata-caching-external-tables	202
 https://docs.cloud.google.com/bigquery/docs/metadata-indexing-managed-tables	2026-11-11T04:20:24Z
 https://docs.cloud.google.com/bigquery/docs/migration-assessment	2026-12-03T18:37:29Z
 https://docs.cloud.google.com/bigquery/docs/migration-custom-org-policies	2026-11-11T04:20:24Z
-https://docs.cloud.google.com/bigquery/docs/migration-intro	2026-11-24T15:15:47Z
-https://docs.cloud.google.com/bigquery/docs/migration/databricks-sql	2026-12-02T03:14:32Z
+https://docs.cloud.google.com/bigquery/docs/migration-intro	2026-12-07T11:11:34Z
+https://docs.cloud.google.com/bigquery/docs/migration/databricks-sql	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/migration/external-metastore-lakehouse-migration	2026-11-16T14:02:29Z
 https://docs.cloud.google.com/bigquery/docs/migration/hive	2026-11-24T15:15:47Z
 https://docs.cloud.google.com/bigquery/docs/migration/hive-sql	2026-11-17T14:45:50Z
@@ -497,12 +497,12 @@ https://docs.cloud.google.com/bigquery/docs/migration/snowflake-migration-intro	
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-network-policies	2026-10-15T05:16:41Z
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-private-connectivity	2026-11-10T16:22:39Z
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-sql	2026-11-04T04:00:57Z
-https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer	2026-11-17T06:02:35Z
+https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer-schema	2026-11-10T17:57:33Z
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-tutorials	2026-10-02T03:48:01Z
 https://docs.cloud.google.com/bigquery/docs/migration/teradata	2026-12-02T04:45:05Z
 https://docs.cloud.google.com/bigquery/docs/migration/teradata-migration-intro	2026-10-20T18:06:21Z
-https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview	2026-12-02T03:05:26Z
+https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/migration/teradata-sql	2026-11-04T03:56:25Z
 https://docs.cloud.google.com/bigquery/docs/migration/teradata-tutorial	2026-12-02T04:45:05Z
 https://docs.cloud.google.com/bigquery/docs/ml-pipelines-overview	2026-11-17T18:24:18Z
@@ -538,7 +538,7 @@ https://docs.cloud.google.com/bigquery/docs/orchestrate-dags	2026-11-11T04:20:24
 https://docs.cloud.google.com/bigquery/docs/orchestrate-data-preparations	2026-11-11T04:20:07Z
 https://docs.cloud.google.com/bigquery/docs/orchestrate-notebooks	2026-11-11T04:20:07Z
 https://docs.cloud.google.com/bigquery/docs/orchestrate-workloads	2026-10-27T06:15:45Z
-https://docs.cloud.google.com/bigquery/docs/output-name-mapping	2026-11-24T15:17:07Z
+https://docs.cloud.google.com/bigquery/docs/output-name-mapping	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/paging-results	2026-11-17T06:02:35Z
 https://docs.cloud.google.com/bigquery/docs/parameterized-queries	2026-10-27T19:11:27Z
 https://docs.cloud.google.com/bigquery/docs/partitioned-tables	2026-12-04T00:21:02Z

@@ -59,7 +59,7 @@ The following table compares the two types of configuration YAML files:
 </tr>
 <tr class="even">
 <th>Where the result appears</th>
-<td>The result appears in the translated SQL itself, such as in the translation response or in the <code>sql/</code> output directory in Cloud Storage.</td>
+<td>The result appears in the translated SQL itself, such as in the translation response or in the <code>sql/</code> output directory in Cloud Storage. During metadata translation ( <a href="https://cloud.google.com/products#product-launch-stages">Preview</a> ), the result also appears in generated GoogleSQL data definition language (DDL) scripts and per-table schema mapping files. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping">Create a schema mapping with metadata translation</a> .</td>
 <td>The result appears as separate Gemini suggestions in the Google Cloud console, in separate suggestion fields or output files in the Google Cloud CLI and MCP server, or in separate <code>*_suggestion/</code> output directories in Cloud Storage. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#translation-outputs">Where to find translation outputs</a> .</td>
 </tr>
 <tr class="odd">
@@ -1170,7 +1170,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 ### UDF specification
 
-In most cases, the BigQuery SQL translator can automatically parse the data definition language (DDL) of external user-defined functions (UDFs) to determine their input and output data types, even if the UDF body is written in an external language. However, for certain source dialects, the translator might not be able to automatically compile the UDF signature. To ensure that SQL statements referencing these UDFs are translated accurately without having to supply the original DDL, you can use a YAML configuration file to explicitly register the UDF signatures.
+In most cases, the BigQuery SQL translator can automatically parse the DDL of external user-defined functions (UDFs) to determine their input and output data types, even if the UDF body is written in an external language. However, for certain source dialects, the translator might not be able to automatically compile the UDF signature. To ensure that SQL statements referencing these UDFs are translated accurately without having to supply the original DDL, you can use a YAML configuration file to explicitly register the UDF signatures.
 
 The following configuration YAML specifies the signature of user-defined functions (UDFs) that are used in the source scripts. Specify each signature in the source dialect as `RETURN_TYPE `` `` FUNCTION_NAME `` ( `` ARG_NAME `` `` ARG_TYPE `` , ...)` , including a name for each parameter. Much like [metadata zip files](https://docs.cloud.google.com/bigquery/docs/generate-metadata) , UDF definitions can help produce a more accurate translation of input scripts.
 

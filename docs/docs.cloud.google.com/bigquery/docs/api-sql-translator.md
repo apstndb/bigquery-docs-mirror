@@ -61,7 +61,7 @@ To restrict specific translation workflow configurations in your organization, s
 
 For batch translation jobs, you must upload the source files containing the queries and scripts you want to translate to Cloud Storage. You can also upload [any metadata files](https://docs.cloud.google.com/bigquery/docs/generate-metadata) or [configuration YAML files](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation) to the same Cloud Storage bucket containing the source files—for example, to [configure a default database or map three-part object names](https://docs.cloud.google.com/bigquery/docs/output-name-mapping) .
 
-For more information about creating buckets and uploading files to Cloud Storage, see [Create buckets](https://docs.cloud.google.com/storage/docs/creating-buckets) and [Upload objects from a filesystem](https://docs.cloud.google.com/storage/docs/uploading-objects) .
+For more information about creating buckets and uploading files to Cloud Storage, see [Create buckets](https://docs.cloud.google.com/storage/docs/creating-buckets) and [Upload objects from a file system](https://docs.cloud.google.com/storage/docs/uploading-objects) .
 
 ### Unsupported SQL functions
 
@@ -89,7 +89,7 @@ curl -d "{
                   \"base_uri\": \"BASE\"
               }
             },
-            \"target_types\": \"TARGET_TYPES\",
+            \"target_types\": [\"TARGET_TYPES\"]
         }
       }
   }
@@ -108,10 +108,11 @@ Replace the following:
 
 - `TARGET_TYPES` (optional): the generated output types. If not specified, SQL is generated.
 
-  - `sql` (default): The translated SQL query files.
-  - `suggestion` : AI generated suggestions.
+  - `sql` (default): the translated SQL query files.
+  - `metadata` ( [Preview](https://cloud.google.com/products#product-launch-stages) ): translated GoogleSQL data definition language (DDL) scripts and per-table schema mapping files generated from input metadata archives. For more information, see [Create a schema mapping with metadata translation](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping) .
+  - `suggestion` : AI-generated suggestions.
 
-  The output is stored in a subfolder in the output directory. The subfolder is named based on the value in `TARGET_TYPES` .
+  The API writes outputs to subdirectories under `TARGET_BASE` : `sql/` for translated SQL files, `*_suggestion/` for AI suggestions, `metadata/` for translated DDL scripts and per-table YAML files, and `report/` for job reports across all batch translation jobs.
 
 - `TOKEN` : the token for authentication. To generate a token, use the `gcloud auth print-access-token` command or the [OAuth 2.0 playground](https://developers.google.com/oauthplayground/) (use the scope `https://www.googleapis.com/auth/cloud-platform` ).
 

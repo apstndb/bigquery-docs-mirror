@@ -199,7 +199,7 @@ When you run the migration extractor tool with the `databricks` connector, the t
 
 Providing this metadata ZIP archive in your interactive or batch translation jobs helps the translator resolve unqualified column references, apply accurate type casts, and preserve table layouts.
 
-You can also use the metadata ZIP archive for [metadata translation](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator#translate_metadata) to generate per-table schema mapping YAML files (commonly referred to as `tables.yaml` files) for the [BigQuery Migration Service validation service](https://docs.cloud.google.com/bigquery/docs/migration/migration-validation#supported-data-warehouses) . The validation service can use these schema mapping files to verify that tables are migrated accurately even when a workload doesn't include SQL scripts.
+You can also use the metadata ZIP archive for [metadata translation](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping) to generate per-table schema mapping YAML files (commonly referred to as `tables.yaml` files) for the [BigQuery Migration Service validation service](https://docs.cloud.google.com/bigquery/docs/migration/migration-validation#supported-data-warehouses) . The validation service can use these schema mapping files to verify that tables are migrated accurately even when a workload doesn't include SQL scripts.
 
 ## Unity Catalog three-part names
 

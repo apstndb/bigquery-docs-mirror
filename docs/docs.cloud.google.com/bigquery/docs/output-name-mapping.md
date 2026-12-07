@@ -12,7 +12,7 @@ data_source: docs.cloud.google.com
 >
 > This product is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-Name mapping lets you map SQL object names in your source files to target names in BigQuery by using a [configuration YAML](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#output_name_mapping) file. During SQL translation, all references to each source name across your SQL statements update to the target name in the translated output.
+Name mapping lets you map SQL object names in your source files to target names in BigQuery by using a [configuration YAML](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#output_name_mapping) file. During SQL translation, all references to each source name across your SQL statements update to the target name in the translated output. You can also apply the same rules during metadata translation to generate per-table schema mapping files for downstream tools. For more information, see [Create a schema mapping with metadata translation](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping) .
 
 You can use some or all of the following components to configure name mapping for an object:
 

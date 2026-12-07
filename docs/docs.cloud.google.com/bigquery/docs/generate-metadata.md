@@ -1547,4 +1547,8 @@ By default, the migration extractor tool throttles requests and retries rate-lim
 
 ## What's next
 
-After the migration extractor tool writes the output archive to Cloud Storage (or a local path), you can use the archive to [translate SQL queries](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) or [run a migration assessment](https://docs.cloud.google.com/bigquery/docs/migration-assessment) .
+After the migration extractor tool writes the output archive to Cloud Storage or a local path, you can use the archive for any of the following tasks:
+
+- [Create a schema mapping with metadata translation](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping)
+- [Migrate code with the batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator)
+- [Run a migration assessment](https://docs.cloud.google.com/bigquery/docs/migration-assessment)
