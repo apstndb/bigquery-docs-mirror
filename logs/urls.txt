@@ -316,8 +316,8 @@ https://docs.cloud.google.com/bigquery/docs/inference-tutorial-resnet	2026-12-04
 https://docs.cloud.google.com/bigquery/docs/info-schema-troubleshoot	2026-10-02T03:43:09Z
 https://docs.cloud.google.com/bigquery/docs/information-schema-ai-index-columns	2026-11-19T18:29:04Z
 https://docs.cloud.google.com/bigquery/docs/information-schema-ai-indexes	2026-11-19T18:29:04Z
-https://docs.cloud.google.com/bigquery/docs/information-schema-assignments	2026-11-11T07:21:38Z
-https://docs.cloud.google.com/bigquery/docs/information-schema-assignments-changes	2026-11-11T07:21:38Z
+https://docs.cloud.google.com/bigquery/docs/information-schema-assignments	2026-12-07T17:00:58Z
+https://docs.cloud.google.com/bigquery/docs/information-schema-assignments-changes	2026-12-07T17:00:58Z
 https://docs.cloud.google.com/bigquery/docs/information-schema-bi-capacities	2026-10-02T03:43:09Z
 https://docs.cloud.google.com/bigquery/docs/information-schema-bi-capacity-changes	2026-10-02T03:43:09Z
 https://docs.cloud.google.com/bigquery/docs/information-schema-capacity-commitment-changes	2026-10-02T03:43:09Z
@@ -498,7 +498,7 @@ https://docs.cloud.google.com/bigquery/docs/migration/snowflake-network-policies
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-private-connectivity	2026-11-10T16:22:39Z
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-sql	2026-11-04T04:00:57Z
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer	2026-12-07T11:11:34Z
-https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer-schema	2026-11-10T17:57:33Z
+https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer-schema	2026-12-07T11:11:34Z
 https://docs.cloud.google.com/bigquery/docs/migration/snowflake-tutorials	2026-10-02T03:48:01Z
 https://docs.cloud.google.com/bigquery/docs/migration/teradata	2026-12-02T04:45:05Z
 https://docs.cloud.google.com/bigquery/docs/migration/teradata-migration-intro	2026-10-20T18:06:21Z
@@ -1288,7 +1288,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/system-procedures	2026-11-
 https://docs.cloud.google.com/bigquery/docs/reference/system-variables	2026-10-27T20:45:59Z
 https://docs.cloud.google.com/bigquery/docs/regional-endpoints	2026-11-04T03:55:17Z
 https://docs.cloud.google.com/bigquery/docs/regression-overview	2026-11-23T14:42:03Z
-https://docs.cloud.google.com/bigquery/docs/release-notes	2026-12-03T10:13:14Z
+https://docs.cloud.google.com/bigquery/docs/release-notes	2026-12-07T16:03:56Z
 https://docs.cloud.google.com/bigquery/docs/release-notes-archive	2026-11-11T00:06:04Z
 https://docs.cloud.google.com/bigquery/docs/reliability-intro	2026-10-28T22:36:08Z
 https://docs.cloud.google.com/bigquery/docs/remote-functions	2026-11-11T21:29:14Z

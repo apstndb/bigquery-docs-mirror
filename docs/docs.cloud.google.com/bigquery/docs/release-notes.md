@@ -14,6 +14,12 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 07, 2026
+
+Security
+
+A Path Traversal vulnerability in Git branch handling was discovered and fixed in BigQuery Studio, Colab Enterprise, and Dataform. For more information, see the [GCP-2026-092](https://docs.cloud.google.com/bigquery/docs/security-bulletins#gcp-2026-092) security bulletin.
+
 ## December 03, 2026
 
 Feature

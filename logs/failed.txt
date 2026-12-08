@@ -1,2 +1,5 @@
+200 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/lineage
+200 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/lineage/describe
+200 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/lineage/trace
 404 https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/Shared.Types/GetResourceInfoRequest
 404 https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/Shared.Types/ResourceInfo

@@ -87,11 +87,16 @@ The `INFORMATION_SCHEMA.ASSIGNMENTS` view has the following schema:
 <td>Type of assignee resource. Can be <code>organization</code> , <code>folder</code> or <code>project</code> .</td>
 </tr>
 <tr class="even">
+<td><code>principal</code></td>
+<td><code>STRING</code></td>
+<td>The IAM principal identifier the reservation assignment is scoped to, for example, <code>principal://goog/subject/ </code><var translate="no"> USER_EMAIL_ADDRESS</var> for a Google Account or <code>principal://iam.googleapis.com/projects/-/serviceAccounts/ </code><var translate="no"> SA_EMAIL_ADDRESS</var> for a service account. <code>NULL</code> if the assignment applies to all principals in the assignee resource. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/reservations-assignments#user-specific_assignments">User-specific assignments</a> .</td>
+</tr>
+<tr class="odd">
 <td><code>assignment_type</code></td>
 <td><code>STRING</code></td>
 <td>Type of the assignment. Can be <code>RESERVATION_SELECTION</code> for assignments that route jobs to a reservation, or <code>SCHEDULING_POLICY</code> for <a href="https://docs.cloud.google.com/bigquery/docs/reservations-assignments#scheduling-policy-assignments">project caps and scheduling policy overrides</a> . If a reservation-selection assignment was created before <code>assignment_type</code> tracking was supported and hasn't been updated since, this value is <code>NULL</code> .</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>scheduling_policy</code></td>
 <td><code>STRUCT</code></td>
 <td><p>Project-specific <a href="https://docs.cloud.google.com/bigquery/docs/reservations-assignments#scheduling-policy-assignments">project caps and scheduling policy overrides</a> for <code>assignee_id</code> within the reservation, or <code>NULL</code> if <code>assignment_type</code> isn't <code>SCHEDULING_POLICY</code> . Fields include the following:</p>

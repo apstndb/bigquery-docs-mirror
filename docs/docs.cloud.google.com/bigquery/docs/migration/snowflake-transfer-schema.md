@@ -12,7 +12,7 @@ This guide shows you how to define your schema when transferring data from Snowf
 
 ## Enable automatic default schema detection
 
-The Snowflake connector can automatically detect your Snowflake table schema. To use automatic schema detection, you can leave the **Translation output GCS path** field blank when you [set up a Snowflake transfer](https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer#set-up-transfer) .
+The Snowflake connector can automatically detect your Snowflake table schema. To use automatic schema detection when you [set up a Snowflake transfer](https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer#set-up-transfer) , leave the **Use Bigquery Translation Engine Output** checkbox cleared in the Google Cloud console, or omit the `translation_output_gcs_path` parameter in the API and the bq command-line tool.
 
 The following list shows how the Snowflake connector maps your Snowflake data types into BigQuery:
 
@@ -68,40 +68,25 @@ For more information, see [BigQuery IAM roles and permissions](https://docs.clou
 
 ### Manually define schema mapping
 
-You can manually define your schema mapping with the following steps:
+To define your schema mapping by using translation engine output, do the following:
 
-1.  Run the `dwh-migration-tool` for Snowflake. For more information, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata#snowflake) .
+1.  Extract a metadata ZIP archive for Snowflake and upload it to a Cloud Storage bucket. For more information, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata#snowflake) .
 
-2.  Upload the generated `metadata.zip` file to a Cloud Storage bucket. The `metadata.zip` file is used as input for the translation engine.
+2.  Run metadata translation ( [Preview](https://cloud.google.com/products#product-launch-stages) ) on your metadata archive to generate per-table schema mapping files. To customize target schemas instead of using source object names and default type conversions, include optional `*.config.yaml` files. For more information, see [Translate metadata](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator#translate_metadata) and [Create a schema mapping](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping#create) .
 
-3.  Run the batch translation service, specifying the `target_types` field as `metadata` . For more information, see [Translate SQL queries with the translation API](https://docs.cloud.google.com/bigquery/docs/api-sql-translator) .
+3.  In your Snowflake transfer configuration, specify the translation output folder by doing one of the following:
 
-    - The following is an example of a command to run a batch translation for Snowflake:
+    - In the Google Cloud console, select the **Use Bigquery Translation Engine Output** checkbox, and then in the **Translation output gcs path** field, enter `BUCKET_NAME `` / `` OUTPUT_PREFIX `` /metadata/config/ `` DATABASE_NAME `` / `` SCHEMA_NAME `` /` without the `gs://` prefix. Alternatively, you can click **Select bucket** to browse to the folder.
+    - In the API or the bq tool, set the `translation_output_gcs_path` parameter to `gs:// `` BUCKET_NAME `` / `` OUTPUT_PREFIX `` /metadata/config/ `` DATABASE_NAME `` / `` SCHEMA_NAME `` /` . Optionally, set the `specify_translation_output` parameter to `true` so that the path appears in the Google Cloud console.
 
-    ```
-      curl -d "{
-      \"name\": \"sf_2_bq_translation\",
-      \"displayName\": \"Snowflake to BigQuery Translation\",
-      \"tasks\": {
-          string: {
-            \"type\": \"Snowflake2BigQuery_Translation\",
-            \"translation_details\": {
-                \"target_base_uri\": \"gs://sf_test_translation/output\",
-                \"source_target_mapping\": {
-                  \"source_spec\": {
-                      \"base_uri\": \"gs://sf_test_translation/input\"
-                  }
-                },
-                \"target_types\": \"metadata\",
-            }
-          }
-      },
-      }" \
-      -H "Content-Type:application/json" \
-      -H "Authorization: Bearer TOKEN" -X POST https://bigquerymigration.googleapis.com/v2/projects/project_id/locations/location/workflows
-    ```
+    Replace the following:
 
-    - You can check the status of this command in the [SQL Translation page](https://console.cloud.google.com/bigquery/migrations/batch-translation) in BigQuery. The output of the batch translation job is stored in `gs://translation_target_base_uri/metadata/config/` .
+    - `BUCKET_NAME` : the name of your Cloud Storage output bucket
+    - `OUTPUT_PREFIX` : the Cloud Storage path prefix for translation outputs
+    - `DATABASE_NAME` : the sanitized Snowflake database name
+    - `SCHEMA_NAME` : the sanitized Snowflake schema name
+
+    The transfer uses the mapped table and column definitions from those files to write tables to your configured destination dataset. For more information, see [Set up a Snowflake transfer](https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer#set-up-transfer) and [Output directory structure](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping#output) .
 
 ## Custom schema file
 
