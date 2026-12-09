@@ -705,17 +705,17 @@ Error: `[NOT_FOUND] Your app doesn't have a publication for this shop.`
     3.  Install the custom app.
 3.  With the custom app reinstalled, rerun the data transfer.
 
-Error: `PERMISSION_DENIED: Permission denied. Your API key may lack required access to the provided account. Please also check for typos like whitespace or if the provided accountId even exists`  
-**Resolution:** Verify that the Shopify Admin API access token is correct, and verify that the Shopify app has all the [required access roles](https://docs.cloud.google.com/bigquery/docs/shopify-transfer#shopify-prerequisites) .
+Error: `PERMISSION_DENIED: Permission denied. Your credentials may lack required access.`  
+**Resolution:** Verify that the Shopify client ID and client secret are correct, and verify that the Shopify app has all the [required access roles](https://docs.cloud.google.com/bigquery/docs/shopify-transfer#shopify-prerequisites) .
 
 Error: `INVALID_ARGUMENT: Table ' `` NAME `` ' does not exist in asset " `` ASSET `` "`  
 **Resolution:** Check that the specified asset name is valid and does not contain any leading or trailing spaces. When [creating a Shopify transfer](https://docs.cloud.google.com/bigquery/docs/shopify-transfer#shopify-transfer-setup) , we recommend that you click **Browse** to select the asset from the list of available objects.
 
-Error: `UNAUTHENTICATED: Authentication failed. Please verify your Shopify access token.`  
-**Resolution:** Check that your Shopify Admin API access token is correct. For more information, see [Shopify prerequisites](https://docs.cloud.google.com/bigquery/docs/shopify-transfer#shopify-prerequisites) .
+Error: `UNAUTHENTICATED: Authentication failed. Please verify your Shopify credentials.`  
+**Resolution:** Verify that your Shopify client ID and client secret are correct. For more information, see [Shopify prerequisites](https://docs.cloud.google.com/bigquery/docs/shopify-transfer#shopify-prerequisites) .
 
 Error: `UNKNOWN: An unknown error occurred while processing the request.`  
-**Resolution:** Verify that the Shopify Admin API access token and the shop name is correct, and then retry the transfer job. If the issue persists, [contact Cloud Customer Care](https://docs.cloud.google.com/bigquery/docs/getting-support) .
+**Resolution:** Verify that the Shopify client ID, client secret, and shop name are correct, and then retry the transfer job. If the issue persists, [contact Cloud Customer Care](https://docs.cloud.google.com/bigquery/docs/getting-support) .
 
 ## Stripe transfer issues
 

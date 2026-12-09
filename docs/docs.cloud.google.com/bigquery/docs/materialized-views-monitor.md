@@ -8,15 +8,29 @@ data_source: docs.cloud.google.com
 
 # Monitor materialized views
 
-You can monitor [materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) by using tools that include information schema and log monitoring.
+You can monitor [materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) in BigQuery by querying `INFORMATION_SCHEMA` views and configuring log-based alerts in [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) :
 
-To create a list of materialized views, see [List materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#list) .
+- **Refresh health and status** : Query [`INFORMATION_SCHEMA.MATERIALIZED_VIEWS`](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#view_last_refresh_status) and [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#list_automatic_refresh_jobs) to check the latest refresh watermark, slot usage, and refresh errors.
+- **Automated failure alerts** : Configure [log-based metrics and alerting policies](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_failed_materialized_views_refresh) to notify your team when background refresh jobs fail.
+- **Smart tuning and query usage** : Query [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_materialized_view_usage) to inspect `materialized_view_statistics` , `total_bytes_billed` , and `query_info.performance_insights` so you can verify whether queries are rewritten to use your materialized views.
 
-## Materialized view information schema view
+To create a list of materialized views in a dataset, see [List materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#list) .
+
+## Before you begin
+
+Grant Identity and Access Management (IAM) roles that give users the necessary permissions to perform each monitoring task in this document:
+
+- **Query `INFORMATION_SCHEMA.MATERIALIZED_VIEWS` , `TABLES` , and `TABLE_OPTIONS`** : `bigquery.tables.get` and `bigquery.tables.list` (included in the `roles/bigquery.metadataViewer` , `roles/bigquery.dataViewer` , and `roles/bigquery.admin` predefined roles).
+- **Query `INFORMATION_SCHEMA.JOBS` and `JOBS_BY_PROJECT`** : `bigquery.jobs.listAll` (included in the `roles/bigquery.resourceViewer` and `roles/bigquery.admin` predefined roles).
+- **Create log-based metrics and alerting policies** : `roles/logging.configWriter` and `roles/monitoring.alertPolicyEditor` .
+
+For more information about IAM roles and permissions in BigQuery, see [Access control with IAM](https://docs.cloud.google.com/bigquery/docs/access-control) .
+
+## Materialized view `INFORMATION_SCHEMA` views
 
 To discover materialized views, query the [`INFORMATION_SCHEMA.TABLES` view](https://docs.cloud.google.com/bigquery/docs/information-schema-tables) . To retrieve the properties of a materialized view, query the [`INFORMATION_SCHEMA.TABLE_OPTIONS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-table-options) .
 
-Materialized views are not listed in the [`INFORMATION_SCHEMA.VIEWS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-views) table.
+Materialized views aren't listed in the [`INFORMATION_SCHEMA.VIEWS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-views) .
 
 ## Monitor automatic refresh
 
@@ -32,14 +46,14 @@ For example:
 SELECT
   table_name, last_refresh_time, refresh_watermark, last_refresh_status
 FROM
-  `DATASET`.INFORMATION_SCHEMA.MATERIALIZED_VIEWS;
+  `DATASET_ID`.INFORMATION_SCHEMA.MATERIALIZED_VIEWS;
 ```
 
-If the value for `last_refresh_status` is not `NULL` , the last automatic refresh job failed. Manual refresh requests are not reflected here. Changes to base tables can invalidate a materialized view definition, resulting in an error during automatic refresh. For more information, see [Incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) . For example, if a column that is referenced by the materialized view gets dropped from the base table, the `last_refresh_status` field returns an `invalidQuery` error. For more information, see [Error messages](https://docs.cloud.google.com/bigquery/docs/error-messages) .
+If the value for `last_refresh_status` isn't `NULL` , the last automatic refresh job failed. Manual refresh requests aren't reflected here. Changes to base tables can invalidate a materialized view definition, resulting in an error during automatic refresh. For more information, see [Incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) . For example, if a column that is referenced by the materialized view gets dropped from the base table, the `last_refresh_status` field returns an `invalidQuery` error. For more information, see [Error messages](https://docs.cloud.google.com/bigquery/docs/error-messages) .
 
 ### List automatic refresh jobs
 
-To list materialized view automatic refresh jobs, call the [`jobs.list` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/list) . To retrieve details about the jobs, call the [`jobs.get` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get) . You can also query the [`INFORMATION_SCHEMA.JOBS_BY_*` views](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) to retrieve job details. Automatic refresh jobs contain the `materialized_view_refresh` prefix within the [job ID](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#FIELDS.id) and are started by a BigQuery administrator account.
+To list materialized view automatic refresh jobs, call the [`jobs.list` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/list) . To retrieve details about the jobs, call the [`jobs.get` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get) . You can also query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) to retrieve job details. Automatic refresh jobs contain the `materialized_view_refresh` prefix within the [job ID](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#FIELDS.id) and are started by a BigQuery administrator account.
 
 For example:
 
@@ -49,7 +63,7 @@ SELECT
   materialized_view_statistics.materialized_view[SAFE_OFFSET(0)].rejected_reason
   AS full_refresh_reason
 FROM
-  `region-us.INFORMATION_SCHEMA.JOBS_BY_PROJECT`
+  `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
 WHERE
   job_id LIKE '%materialized_view_refresh_%'
 LIMIT 10;
@@ -57,21 +71,21 @@ LIMIT 10;
 
 To monitor the cost of refresh jobs and adjust the automatic refresh interval if needed, view the `total_bytes_processed` and `total_slot_ms` fields.
 
-For example, if the ingestion rate in the base tables is relatively small, it makes sense to refresh the view less often. If the underlying data changes quickly, it makes sense to refresh more often.
+For example, if the ingestion rate in the base tables is relatively small, consider refreshing the view less frequently. If the underlying data changes rapidly, consider refreshing more frequently.
 
 If the base tables ingest data at predefined points in time, such as by using a nightly extract, transform, and load (ETL) pipeline, consider taking control of the materialized view maintenance schedule as follows:
 
 1.  [Disable automatic refresh](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#automatic-refresh) .
 
-2.  [Perform a manual refresh](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#manual-refresh) , either as part of the ETL pipeline, or by configuring a scheduled query at specific times of the day.
+2\. [Perform a manual refresh](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#manual-refresh) , either as part of the ETL pipeline, or by configuring a scheduled query at specific times of the day.
 
-Table truncation, partition truncation, partition expiration, and `UPDATE` , `DELETE` , and `MERGE` data manipulation language (DML) statements on a base table can all invalidate their materialized views. If the materialized view is partitioned, the modified partitions are invalidated; otherwise, the entire materialized view is invalidated. Therefore, you might want to batch your DML statements and perform the manual refresh at the end of your query.
+Table truncation, partition truncation, partition expiration, and `UPDATE` , `DELETE` , and `MERGE` data manipulation language (DML) statements on a base table can all invalidate their materialized views. If the materialized view is partitioned, the modified partitions are invalidated; otherwise, the entire materialized view is invalidated. Therefore, batch your DML statements and run the manual refresh at the end of your data pipeline or batch script.
 
-For more information on pricing for materialized views, see [materialized views pricing](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#materialized_views_pricing) .
+For more information about pricing and BigQuery editions slot behavior for refresh jobs, see [Materialized views pricing and BigQuery editions](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#pricing) .
 
-### Monitor failed materialized views refresh
+### Monitor failed materialized view refreshes
 
-You can create automation to monitor failed materialized view refreshes and send alerts using [BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) in [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) . BigQuery creates log entries for materialized views refresh jobs, including failures. [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface) in the Google Cloud console helps you retrieve, view, and analyze log entries. These entries are stored in [log buckets](https://docs.cloud.google.com/logging/docs/store-log-entries) , which are the containers that Cloud Logging uses to store your log data.
+You can create automation to monitor failed materialized view refreshes and send alerts using [BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) in [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) . BigQuery creates log entries for materialized view refresh jobs, including failures. [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface) in the Google Cloud console helps you retrieve, view, and analyze log entries. These entries are stored in [log buckets](https://docs.cloud.google.com/logging/docs/store-log-entries) , which are the containers that Cloud Logging uses to store your log data.
 
 To create a metric and an alert, follow these steps:
 
@@ -85,7 +99,7 @@ Follow these steps to create a log-based metric that sends an alert when more th
 
 2.  In Logs Explorer, confirm that the **Show query** setting is toggled on.
 
-    When you use the Google Cloud console, the scope of the project is the single project that is selected in the Google Cloud console project picker. To learn how to add additional projects, see [Add projects to a metrics scope](https://docs.cloud.google.com/monitoring/settings/multiple-projects#add-monitored-project) .
+    When you use the Google Cloud console, the scope of the project is the single project that is selected in the console project picker. To learn how to add additional projects, see [Add projects to a metrics scope](https://docs.cloud.google.com/monitoring/settings/multiple-projects#add-monitored-project) .
 
 3.  In the **Query** pane, paste the following query to capture all failed automatic materialized view refresh jobs in the current project's logging scope:
 
@@ -100,14 +114,12 @@ Follow these steps to create a log-based metric that sends an alert when more th
 
 5.  Click **Actions** , and then select **Create metric** .
 
-6.  To create an alert based on the number of errors, for the metric type select **Counter** and enter a **Log-based metric name** and **Description** for your metric. The **Units** field can be left blank.
+6.  To create an alert based on the number of errors, for the metric type select **Counter** and enter a **Log-based metric name** and **Description** for your metric. You can leave the **Units** field blank.
 
 7.  To define your metric filter in the **Filter selection** section, apply the following settings:
 
     - Use the **Select project or log bucket** menu to choose whether the metric counts the log entries in your Google Cloud project or only those log entries in a specific log bucket.
-
     - Create a filter that collects only the log entries that you want to count in your metric using the [logging query language](https://docs.cloud.google.com/logging/docs/view/logging-query-language) . You can also use regular expressions to create your metric's filters.
-
     - To see which log entries match your filter, click **Preview logs** .
 
 8.  Click **Add label** .
@@ -132,7 +144,7 @@ For more information about counter metrics, see [Configure counter metrics](http
 
 **Create an alert**
 
-Complete the following steps to create an alert policy that specifies the conditions and sends an email when three materialized view refresh jobs fail within a ten-minute period. This option provides added flexibility when configuring an alerting policy. If you create a logs-based metric directly, an alert is sent each time a failed materialized view refresh error is present in the logs.
+Complete the following steps to create an alert policy that specifies the conditions and sends an email when three materialized view refresh jobs fail within a 10-minute period. This option provides added flexibility when configuring an alerting policy. If you create a logs-based metric directly, an alert is sent each time a failed materialized view refresh error is present in the logs.
 
 1.  In the Google Cloud console, go to the **Log-based Metrics** page.
 
@@ -154,6 +166,8 @@ Complete the following steps to create an alert policy that specifies the condit
 
 8.  Click **Create policy** .
 
+9.  In the **Policies** section of the **Alerting** page, verify that your alert policy appears with its status set to **Enabled** .
+
 When the number of failed materialized view refreshes exceeds your threshold, your notification channel is alerted.
 
 ### Terraform
@@ -162,69 +176,69 @@ You can create a custom metric, alert policy, notification channel, and logging 
 
 ```
 resource "google_logging_metric" "failed_mv_refresh_metric" {
-project = var.project_id
-name    = var.logging_metric_name
-filter = trimspace(<<EOT
-  severity="ERROR"
-  AND protoPayload.metadata.jobChange.after="DONE"
-  AND protoPayload.metadata.jobChange.job.jobConfig.queryConfig.query=~"CALL BQ.REFRESH_MATERIALIZED_VIEW\('.*'\)"
-  AND protoPayload.resourceName=~".*materialized_view_refresh_[\\w]"
-  EOT
-  )
-metric_descriptor {
-  metric_kind  = "DELTA"
-  value_type   = "INT64"
-  unit         = "1"
-  display_name = "Failed Materialized View Refresh Count"
+  project = var.project_id
+  name    = var.logging_metric_name
+  filter = trimspace(<<EOT
+    severity="ERROR"
+    AND protoPayload.metadata.jobChange.after="DONE"
+    AND protoPayload.metadata.jobChange.job.jobConfig.queryConfig.query=~"CALL BQ.REFRESH_MATERIALIZED_VIEW\('.*'\)"
+    AND protoPayload.resourceName=~".*materialized_view_refresh_[\\w]"
+    EOT
+    )
+  metric_descriptor {
+    metric_kind  = "DELTA"
+    value_type   = "INT64"
+    unit         = "1"
+    display_name = "Failed Materialized View Refresh Count"
 
-  labels {
-    key          = "materialized_view_name"
-    value_type   = "STRING"
-    description  = "The name of the materialized view that failed to refresh."
+    labels {
+      key          = "materialized_view_name"
+      value_type   = "STRING"
+      description  = "The name of the materialized view that failed to refresh."
+    }
   }
-}
-label_extractors = {
-  "materialized_view_name" = "REGEXP_EXTRACT(protoPayload.metadata.jobChange.job.jobConfig.queryConfig.query, \"CALL BQ\\.REFRESH_MATERIALIZED_VIEW\\('(.*)'\\)\")"
-}
+  label_extractors = {
+    "materialized_view_name" = "REGEXP_EXTRACT(protoPayload.metadata.jobChange.job.jobConfig.queryConfig.query, \"CALL BQ\\.REFRESH_MATERIALIZED_VIEW\\('(.*)'\\)\")"
+  }
 }
 ```
 
-The following sample creates an alert which can be used to send an email when the number of failed materialized view refresh jobs exceeds a threshold.
+The following sample creates an alert that sends an email when the number of failed materialized view refresh jobs exceeds a threshold.
 
 ```
 resource "google_monitoring_alert_policy" "failed_mv_refresh_alert" {
-project      = var.project_id
-display_name = var.alert_policy_display_name
-combiner     = "OR"
+  project      = var.project_id
+  display_name = var.alert_policy_display_name
+  combiner     = "OR"
 
-conditions {
-  display_name = "Condition: Materialized View Refresh Failure Count Exceeds Threshold"
+  conditions {
+    display_name = "Condition: Materialized View Refresh Failure Count Exceeds Threshold"
 
-  condition_threshold {
-    filter = "metric.type=\"logging.googleapis.com/user/${google_logging_metric.failed_mv_refresh_metric.name}\" AND resource.type=\"bigquery_project\""
+    condition_threshold {
+      filter = "metric.type=\"logging.googleapis.com/user/${google_logging_metric.failed_mv_refresh_metric.name}\" AND resource.type=\"bigquery_project\""
 
-    duration = "${var.alert_duration_seconds}s"
+      duration = "${var.alert_duration_seconds}s"
 
-    comparison = "COMPARISON_GT"
+      comparison = "COMPARISON_GT"
 
-    threshold_value = var.alert_threshold_count
+      threshold_value = var.alert_threshold_count
 
-    aggregations {
-      alignment_period   = "${var.alert_rolling_window_seconds}s"
-      per_series_aligner = "ALIGN_DELTA"
-      cross_series_reducer = "REDUCE_SUM"
-      group_by_fields        = []
-    }
+      aggregations {
+        alignment_period   = "${var.alert_rolling_window_seconds}s"
+        per_series_aligner = "ALIGN_DELTA"
+        cross_series_reducer = "REDUCE_SUM"
+        group_by_fields        = []
+      }
 
-    trigger {
-      count = 1
+      trigger {
+        count = 1
+      }
     }
   }
-}
 
-notification_channels = [
-  google_monitoring_notification_channel.email_channel.id,
-]
+  notification_channels = [
+    google_monitoring_notification_channel.email_channel.id,
+  ]
 }
 ```
 
@@ -239,49 +253,88 @@ For more information about counter metrics, see [Log-based metrics overview](htt
 
 ## Monitor materialized view usage
 
-To view the materialized view usage for a query job, you can call the [`jobs.get` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get) or query the [`INFORMATION_SCHEMA.JOBS_BY_*` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) , and view the `materialized_view_statistics` field, which provides details about the use of materialized views by the query, including the following details:
+To verify whether a query job used a materialized view (either directly or through [smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning) ) and to inspect billed bytes and performance insights, call the [`jobs.get` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get) or query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) .
 
-- Whether the materialized view was used.
-- If the materialized view was not used, [the reason it was rejected](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#rejectedreason) .
+The `materialized_view_statistics` column in `INFORMATION_SCHEMA.JOBS` contains a repeated `materialized_view` record for each candidate materialized view evaluated by the query optimizer, including the following fields:
 
-For example:
+- `chosen` : a Boolean value that indicates whether the query used the materialized view ( `true` ) or didn't use it ( `false` ).
+- `rejected_reason` : if `chosen` is `false` , the [reason the optimizer rejected the materialized view](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#rejectedreason) .
 
-```
-SELECT
-  job_id, materialized_view_statistics
-FROM
-  region-US.INFORMATION_SCHEMA.JOBS_BY_PROJECT
-WHERE
-  job_id = '<my-query-job-id>';
-```
+### Audit a single query job
 
-To view the usage of a materialized view over time, query the [`INFORMATION_SCHEMA.JOBS_BY_*` views](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) .
-
-For example, the following query returns a summary of recent query jobs that use the target materialized view:
+The following query inspects `total_bytes_billed` , `total_bytes_processed` , `query_info.performance_insights` , and the unnested `materialized_view_statistics` fields for a specific query job:
 
 ```
 SELECT
-  mv.table_reference.dataset_id,
-  mv.table_reference.table_id,
-  MAX(job.creation_time) latest_job_time,
-  COUNT(job_id) job_count
+  job.job_id,
+  job.total_bytes_processed,
+  job.total_bytes_billed,
+  job.query_info.performance_insights,
+  mv.table_reference.dataset_id AS mv_dataset,
+  mv.table_reference.table_id AS mv_name,
+  mv.chosen,
+  mv.rejected_reason
 FROM
-  region-US.INFORMATION_SCHEMA.JOBS_BY_PROJECT job,
-  UNNEST(materialized_view_statistics.materialized_view) mv
+  `region-REGION`.INFORMATION_SCHEMA.JOBS AS job,
+  UNNEST(job.materialized_view_statistics.materialized_view) AS mv
 WHERE
-  job.creation_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP, INTERVAL 7 DAY)
-  AND mv.table_reference.dataset_id = 'MY_DATASET'
-  AND mv.table_reference.table_id = 'MY_MATERIALIZED_VIEW'
-  AND mv.chosen = TRUE
-GROUP BY 1, 2;
+  job.creation_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
+  AND job.job_id = 'QUERY_JOB_ID';
 ```
+
+Replace the following:
+
+- `REGION` : the dataset region—for example, `us` .
+- `QUERY_JOB_ID` : the ID of the query job that you want to inspect.
+
+### Audit materialized view usage over time
+
+To track how frequently queries use a materialized view and the bytes billed for those queries over a multiday window, query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) and exclude `SCRIPT` parent rows to avoid double-counting.
+
+The following query summarizes total rewrites, rejections, and bytes billed for a materialized view over the past 7 days:
+
+```
+SELECT
+  mv.table_reference.dataset_id AS mv_dataset,
+  mv.table_reference.table_id AS mv_name,
+  COUNTIF(mv.chosen) AS chosen_job_count,
+  COUNTIF(NOT COALESCE(mv.chosen, FALSE)) AS rejected_job_count,
+  MAX(IF(mv.chosen, job.creation_time, NULL)) AS latest_chosen_time,
+  SUM(IF(mv.chosen, job.total_bytes_billed, 0))
+    AS total_bytes_billed_when_chosen
+FROM
+  `region-REGION`.INFORMATION_SCHEMA.JOBS AS job,
+  UNNEST(job.materialized_view_statistics.materialized_view) AS mv
+WHERE
+  job.creation_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+  AND job.statement_type = 'SELECT'
+  AND mv.table_reference.dataset_id = 'DATASET_ID'
+  AND mv.table_reference.table_id = 'MATERIALIZED_VIEW_NAME'
+GROUP BY
+  mv_dataset,
+  mv_name;
+```
+
+Replace the following:
+
+- `REGION` : the dataset region—for example, `us` .
+- `DATASET_ID` : the ID of the dataset containing the materialized view.
+- `MATERIALIZED_VIEW_NAME` : the name of the materialized view.
 
 ## Troubleshoot slow queries with materialized views
 
-If your query uses materialized views and is running slower than expected, do the following:
+If your query uses materialized views and runs slower than expected, do the following:
 
 1.  Verify that the intended materialized views are actually being used by the query. For detailed instructions, see [Monitor materialized view usage](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_materialized_view_usage) .
 2.  [Check the freshness of your materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#view_last_refresh_status) .
 3.  Review the materialized view definition and the data it references and consider [techniques to optimize your materialized view usage](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#best_practices_when_creating_materialized_views) .
 
 For comprehensive troubleshooting of creation errors, refresh failures, and query performance issues, see [Troubleshoot materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot) .
+
+## What's next
+
+- [Introduction to materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro)
+- [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create)
+- [Use materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-use)
+- [Manage materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage)
+- [Troubleshoot materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot)

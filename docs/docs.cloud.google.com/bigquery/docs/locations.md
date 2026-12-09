@@ -337,7 +337,17 @@ Vertex AI Model Registry integration is supported only for single region integra
 
 #### Processing locations
 
-For models other than remote models, BigQuery ML processes and stages data in the same location as the dataset that contains the data.
+For most models other than remote models, BigQuery ML processes and stages data in the same location as the dataset that contains the data. This includes CPU-backed models such as `TimesFM 2.5` and `embeddinggemma-300m` .
+
+##### Accelerator-hosted built-in foundation models
+
+For accelerator-hosted built-in foundation models, such as `TabFM` , `TimesFM 3.0` , and `embeddinggemma-2` , you can run queries that reference these models in all supported BigQuery ML locations. However, data processing and residency depend on your query location:
+
+- Queries run in the `us` multi-region or any US single region are processed in the US.
+- Queries run in the `eu` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Zürich) are processed in the EU.
+- All other locations, including `europe-west2` (London) and `europe-west6` (Zürich), have no data residency commitment, and data might be processed outside your query region.
+
+Accelerator-hosted built-in foundation models can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 BigQuery ML stores your data in the selected location in accordance with the [Service Specific Terms](https://cloud.google.com/terms/service-terms#13-google-bigquery-service) .
 

@@ -57,6 +57,8 @@ WHERE
   _PARTITIONTIME BETWEEN TIMESTAMP('2016-01-01') AND TIMESTAMP('2016-01-02')
 ```
 
+Filtering strictly on `_PARTITIONTIME` or `_PARTITIONDATE` prunes the `__UNPARTITIONED__` partition and excludes data that currently resides in the streaming buffer because those pseudocolumns have `NULL` values for rows in the `__UNPARTITIONED__` partition. To include data from both a specific partition and the streaming buffer, include `OR _PARTITIONTIME IS NULL` or `OR _PARTITIONDATE IS NULL` in the `WHERE` clause. For more information, see [Query data in the write-optimized storage](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables#query_data_in_the_streaming_buffer) .
+
 To select the `_PARTITIONTIME` pseudocolumn, you must use an alias. For example, the following query selects `_PARTITIONTIME` by assigning the alias `pt` to the pseudocolumn:
 
 ```
@@ -190,17 +192,44 @@ The `__UNPARTITIONED__` partition temporarily holds data that is streamed to a p
 
 Data in the write-optimized storage has `NULL` values in the `_PARTITIONTIME` and `_PARTITIONDATE` columns.
 
-To query data in the `__UNPARTITIONED__` partition, use the `_PARTITIONTIME` pseudocolumn with the `NULL` value. For example:
+Because data in the write-optimized storage has `NULL` partition values, filtering strictly on `_PARTITIONTIME` or `_PARTITIONDATE` (for example, `WHERE _PARTITIONTIME = TIMESTAMP('2026-11-13')` ) prunes the `__UNPARTITIONED__` partition and excludes rows that reside in the streaming buffer.
+
+To query only data in the `__UNPARTITIONED__` partition, filter for the `NULL` value:
 
 ```
 SELECT
   column
-FROM dataset.table
+FROM
+  dataset.table
 WHERE
   _PARTITIONTIME IS NULL
 ```
 
-For more information, see [Streaming into partitioned tables](https://docs.cloud.google.com/bigquery/docs/streaming-data-into-bigquery#streaming_into_partitioned_tables) .
+To query a specific partition and include unpartitioned rows in the streaming buffer, combine the partition filter with an `OR _PARTITIONTIME IS NULL` condition:
+
+```
+SELECT
+  column
+FROM
+  dataset.table
+WHERE
+  _PARTITIONTIME = TIMESTAMP('2026-11-13')
+  OR _PARTITIONTIME IS NULL
+```
+
+If you use daily partitioning with `_PARTITIONDATE` , use `_PARTITIONDATE IS NULL` :
+
+```
+SELECT
+  column
+FROM
+  dataset.table
+WHERE
+  _PARTITIONDATE = '2026-11-13'
+  OR _PARTITIONDATE IS NULL
+```
+
+For more information about streaming data availability and partition decorators, see [Streaming into partitioned tables](https://docs.cloud.google.com/bigquery/docs/write-api-rest#streaming_into_partitioned_tables) .
 
 ## Best practices for partition pruning
 

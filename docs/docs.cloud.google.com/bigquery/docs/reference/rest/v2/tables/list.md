@@ -12,7 +12,6 @@ data_source: docs.cloud.google.com
 - [Request body](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list#body.request_body)
 - [Response body](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list#body.response_body)
   - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list#body.TableList.SCHEMA_REPRESENTATION)
-    - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list#body.TableList.SCHEMA_REPRESENTATION.tables.SCHEMA_REPRESENTATION)
 - [Authorization scopes](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list#body.aspect)
 - [Try it!](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list#try-it)
 

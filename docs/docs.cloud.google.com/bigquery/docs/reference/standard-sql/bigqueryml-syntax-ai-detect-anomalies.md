@@ -212,11 +212,24 @@ FROM
 
 ## Limitations
 
-Only the most recent 1,024 time points are evaluated for anomalies. If you need to evaluate more data points, reach out to <bqml-feedback@google.com> .
+The following limitations apply to `AI.DETECT_ANOMALIES` :
+
+- Only the most recent 1,024 time points are evaluated for anomalies. If you need to evaluate more data points, reach out to <bqml-feedback@google.com> .
+- The `TimesFM 3.0` model can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 ## Locations
 
-`AI.DETECT_ANOMALIES` and the TimesFM model are available in all [supported BigQuery ML locations](https://docs.cloud.google.com/bigquery/docs/locations#bqml-loc) .
+`AI.DETECT_ANOMALIES` and the TimesFM model are available in all [supported BigQuery ML locations](https://docs.cloud.google.com/bigquery/docs/locations#locations-for-non-remote-models) .
+
+### Data processing and residency
+
+If you specify `model => 'TimesFM 3.0'` , then data processing and residency depend on your query location:
+
+- Queries run in the `us` multi-region or any US single region are processed in the US.
+- Queries run in the `eu` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
+- All other locations, including `europe-west2` (London) and `europe-west6` (Switzerland), have no data residency commitment, and data might be processed outside your query region.
+
+Queries that use CPU-backed models, such as `TimesFM 2.5` , process and stage data in the same location as the dataset that contains the data.
 
 ## Pricing
 

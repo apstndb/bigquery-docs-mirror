@@ -8,9 +8,7 @@ data_source: docs.cloud.google.com
 
 # BigQuery agent skills
 
-BigQuery provides agent skills that can help your agent accomplish common tasks. Agents that use these skills can then accomplish tasks with higher fidelity than an agent without the skills.
-
-Agent skills are a standardized way to give AI agents specific knowledge and instructions they can reuse. They contain resources like scripts, reference materials, and templates that help the agent complete tasks accurately and reliably. For more information about skills, see [Agent Skills Overview](https://agentskills.io/home) .
+BigQuery provides agent skills, which give your agent reusable instructions and reference materials for tasks such as creating a dataset or running a query and machine learning workflows. You can also pair these skills with the Developer Knowledge MCP server so that your agent can verify SQL syntax, function signatures, and bq command-line tool flags against official documentation. For more information about agent skills, see [Agent Skills Overview](https://agentskills.io/home) .
 
 ## The BigQuery basics skill
 

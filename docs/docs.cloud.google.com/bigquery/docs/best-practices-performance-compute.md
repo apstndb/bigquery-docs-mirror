@@ -8,18 +8,13 @@ data_source: docs.cloud.google.com
 
 # Optimize query computation
 
-This document provides the best practices for optimizing your query performance.
+Optimizing query computation in BigQuery can accelerate SQL execution and reduce slot consumption across analytical workloads. You can optimize query performance by applying targeted SQL practices, such as reducing data scanned, tuning join or aggregation operations, and avoiding expensive anti-patterns. To identify execution stages that consume excess resources before modifying your SQL, view your execution details with [query performance insights](https://docs.cloud.google.com/bigquery/docs/query-insights) .
+
+## Assess query execution with the query plan
 
 When you run a query, you can [view the query plan](https://docs.cloud.google.com/bigquery/docs/query-insights) in the Google Cloud console. You can also request execution details by using the [`INFORMATION_SCHEMA.JOBS*` views](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) or the [`jobs.get` REST API method](https://docs.cloud.google.com/bigquery/docs/query-plan-explanation#api_sample_representation) .
 
 The query plan includes details about query stages and steps. These details can help you identify ways to improve query performance. For example, if you notice a stage that writes a lot more output than other stages, it might mean that you need to filter earlier in the query.
-
-To learn more about the query plan and see examples of how the query plan information can help you to improve query performance, see [Get query performance insights](https://docs.cloud.google.com/bigquery/docs/query-insights) . After addressing the query performance insights, you can further optimize your query by performing the following tasks:
-
-- [Reduce data that is to be processed](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute#reduce-data-processed)
-- [Optimize query operations](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute#optimize-query-operations)
-- [Reduce the output of your query](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute#reduce-query-output)
-- [Avoid anti-SQL patterns](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute#avoid-anti-sql-patterns)
 
 ## Reduce data processed
 

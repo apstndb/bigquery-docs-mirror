@@ -8,11 +8,7 @@ data_source: docs.cloud.google.com
 
 # Managing policy tags across locations
 
-This document describes how to manage policy tags across regional locations for column-level security and dynamic data masking in BigQuery.
-
-BigQuery provides [fine-grained access control](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) and [dynamic data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro) for sensitive table columns through policy tags, supporting type-based classification of data.
-
-After creating a data-classification taxonomy and applying policy tags to your data, you can further manage the policy tags across locations.
+Replicating policy tags across regional locations in BigQuery lets you maintain consistent column-level access control and dynamic data masking across multiregional environments. By synchronizing taxonomies across locations, you can apply identical data classification standards to distributed datasets without manually recreating policy tags in each region. For foundational concepts, see [Introduction to column-level access control](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) and [Introduction to data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro) .
 
 ## Location considerations
 

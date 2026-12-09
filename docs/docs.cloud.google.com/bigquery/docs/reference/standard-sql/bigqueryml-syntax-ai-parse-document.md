@@ -36,7 +36,7 @@ To use the `AI.PARSE_DOCUMENT` function, you must enable the Document AI API ( `
 The `AI.PARSE_DOCUMENT` function accepts the following input sources:
 
 - A Cloud Storage URI string.
-- An [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) , such as from the [`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or [`OBJ.LIST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist) functions, or from an [object table](https://docs.cloud.google.com/bigquery/docs/object-tables) .
+- An [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) , such as from the [`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) or [`OBJ.LIST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist) functions.
 
 The `AI.PARSE_DOCUMENT` function supports the [file formats](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk#parser-types) handled by the Document AI layout parser and is subject to the [layout parser limitations](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk#limitations) , along with the following limitations:
 
@@ -62,11 +62,11 @@ The `AI.PARSE_DOCUMENT` function takes the following arguments:
 
   - A `STRING` value that specifies a Cloud Storage URI, such as `'gs://my-bucket/docs/doc.pdf'` .
 
-  - An [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) , for example from `OBJ.MAKE_REF` , `OBJ.LIST` , or an object table.
+  - An [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) , for example from `OBJ.MAKE_REF` or `OBJ.LIST` .
 
-    - Drive files must be passed as an `ObjectRef` value.
-    - The function doesn't use the `ObjectRef` authorizer for access.
-    - Access to the object is authenticated by using the `connection_id` value if specified. Otherwise, Google Account user credentials are used. We recommend that the `connection_id` value match the `ObjectRef` authorizer.
+    - Drive files must be passed as an `ObjectRef` value and are always read using Google Account user credentials.
+    - `ObjectRef` values with an authorizer aren't supported. If you are querying an object table, directly pass the `uri` instead.
+    - For Cloud Storage objects, the function reads the object with the same credentials it uses to call Document AI. For more information, see [Authentication](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-parse-document#authentication) .
 
 - `CONNECTION_ID` : a `STRING` value that specifies the BigQuery Cloud resource connection ID used to call Document AI and access Cloud Storage, in the format `PROJECT_ID `` . `` LOCATION `` . `` CONNECTION_ID` , `LOCATION `` . `` CONNECTION_ID` , or `projects/ `` PROJECT_ID `` /locations/ `` LOCATION `` /connections/ `` CONNECTION_ID` . For example, `'myproject.us.my_connection'` . If omitted, BigQuery uses Google Account user credentials by default. For more information, see [Authentication](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-parse-document#authentication) .
 
@@ -323,7 +323,11 @@ BigQuery query slot usage is billed normally.
 
 ## Locations
 
-The `AI.PARSE_DOCUMENT` function is supported in the `US` and `EU` multi-regions, and in all single regions within the US and EU except `europe-west2` and `europe-west6` .
+The `AI.PARSE_DOCUMENT` function is supported in all BigQuery locations. Document AI processes documents in the `us` or `eu` multi-region:
+
+- The `us` multi-region and US single regions use `us` .
+- The `eu` multi-region and EU single regions, except `europe-west2` and `europe-west6` , use `eu` .
+- All other locations use `us` .
 
 ## What's next
 

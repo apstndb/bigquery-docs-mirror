@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 The BigQuery Reservation API lets you purchase dedicated slots (called [*commitments*](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#slot_commitments) ), create pools of slots (called [*reservations*](https://docs.cloud.google.com/bigquery/docs/reservations-intro#reservations) ), and assign projects, folders, and organizations to those reservations.
 
-This document explains how to create, find, move, and delete reservation assignments for organizations, folders, projects, and individual principals. It also shows how to perform tasks, such as configuring project caps and scheduling policy overrides. For conceptual details, see [Understand reservations](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management) .
+This document explains how to create, find, update, move, and delete reservation assignments for organizations, folders, projects, and individual principals. It also shows how to route jobs using [conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) , and how to configure project caps and scheduling policy overrides. For conceptual details, see [Understand reservations](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management) .
 
 ## Create reservation assignments
 
@@ -20,15 +20,15 @@ To use the slots that you purchase, you create an *assignment* which assigns a p
 
 ### Assignment logic and criteria
 
-Projects use the single most specific reservation in the resource hierarchy to which they are assigned. BigQuery uses the following evaluation logic to select the correct reservation:
+When a job starts, BigQuery selects a reservation from matching assignments across the resource hierarchy by using the following evaluation order, unless the job specifies an explicit [job-level reservation override](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#reservation) :
 
-1.  **Resource hierarchy priority:** BigQuery evaluates assignments based on the assignee resource ancestry (project \> folder \> organization). Folder and organization assignments aren't available to [standard edition](https://docs.cloud.google.com/bigquery/docs/editions-intro) reservations.
+1.  **Assignment precedence and conditions ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ):** Every assignment has a numeric `precedence` and can include an optional `condition` expression that matches jobs by label or job ID. Among all matching assignments across the project, parent folders, and organization, BigQuery applies the assignment with the highest `precedence` value, regardless of the resource hierarchy level. For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) .
 
-2.  **User-specific assignments using the `principal` property:** BigQuery reservation assignments support an optional `principal` property, which lets administrators route queries to specific reservations based on the identity of the user or service account executing the job. Within a specific assignee resource, an assignment with a matching principal takes priority over a generic assignment where the principal is unset.
+2.  **Resource hierarchy priority:** When matching assignments have the same precedence, BigQuery evaluates assignments based on their position in the resource hierarchy (project \> folder \> organization). [Standard edition](https://docs.cloud.google.com/bigquery/docs/editions-intro) reservations support only project-level assignments.
+
+3.  **User-specific assignments using the `principal` property:** BigQuery reservation assignments support an optional `principal` property, which lets administrators route queries to specific reservations based on the identity of the user or service account running the job. If assignments for a resource have the same precedence value, a conditional assignment takes priority over an unconditional assignment, and an assignment with a matching `principal` takes priority over an assignment without a `principal` .
 
     The default per-project limit of user-specific assignments is 100. For help changing the default limit, contact <bigquery-wlm-feedback@google.com> .
-
-    > **Tip:** To ensure that a specific user is routed correctly despite a project-level generic assignment, create another user-specific assignment at that same project level.
 
 To create an assignment on a reservation, the reservation must fulfill at least one of the following criteria:
 
@@ -514,7 +514,7 @@ When resolving which reservation to use for a job, BigQuery evaluates assignment
 3.  If no assignment matches the principal at that level, check for a general assignment without a principal at the same level.
 4.  If no assignment is found, move to the next level in the hierarchy.
 
-A project-level assignment without a principal overrides a folder-level assignment with a principal.
+By default, a project-level assignment without a principal takes priority over a folder-level assignment with a principal. To give a folder-level or organization-level assignment priority over a project-level assignment, assign a higher [precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#routing-and-precedence) value to the folder-level or organization-level assignment.
 
 #### Supported principal formats
 
@@ -850,6 +850,20 @@ To specify a reservation using the API, [insert a new job](https://docs.cloud.go
 
 > **Caution:** A query can use a reservation declared in another project. However, the query and the reservation must be in the same organization and in the same location.
 
+#### VPC Service Controls considerations
+
+When you override a reservation on a query, BigQuery runs a [VPC Service Controls](https://docs.cloud.google.com/bigquery/docs/vpc-sc) check for the `bigquery.reservations.use` permission against the reservation's [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) . This check uses the BigQuery API ( `bigquery.googleapis.com` ), not the BigQuery Reservation API ( `bigqueryreservation.googleapis.com` ).
+
+When a query uses a standard project, folder, organization, or principal assignment, or when the assignment is to `none` , BigQuery doesn't run a VPC Service Controls check against the administration project.
+
+If you use VPC Service Controls to protect `bigquery.googleapis.com` , the following requirements apply when you override a reservation on a query:
+
+- If the query project, any data projects accessed by the query, and the administration project are in the same service perimeter, no additional [ingress or egress rules](https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules) are required between them.
+- If the caller's network, the query project, or a data project is inside a service perimeter that doesn't include the administration project, configure an egress rule on that perimeter to allow outbound access to `bigquery.googleapis.com` targeting the administration project.
+- If the administration project is inside a service perimeter, configure an ingress rule for callers outside that perimeter to access `bigquery.googleapis.com` on the administration project. If the query project or a data project is outside that perimeter, also configure an egress rule on the administration project's perimeter to allow outbound access to `bigquery.googleapis.com` targeting those projects.
+
+Because the `bigquery.reservations.use` permission isn't listed in [Supported service method restrictions](https://docs.cloud.google.com/vpc-service-controls/docs/supported-method-restrictions) , `operations` -based ingress and egress rules that target the administration project must allow all methods ( `method: '*'` ) on the `bigquery.googleapis.com` service. Alternatively, you can use [IAM roles in ingress and egress rules](https://docs.cloud.google.com/vpc-service-controls/docs/configure-iam-roles) ( `roles:` ) with a predefined or organization-level custom role that includes the `bigquery.reservations.use` permission, subject to the [limitations](https://docs.cloud.google.com/vpc-service-controls/docs/configure-iam-roles#limitations) . Egress rules on the administration project's perimeter that target query or data projects evaluate those projects' query and data permissions, such as `bigquery.jobs.create` and `bigquery.tables.getData` , which you can restrict without allowing all methods.
+
 ### Assign slots to BigQuery ML workloads
 
 The following sections provide information on reservation assignment requirements for BigQuery ML models. You can create these reservation assignments by following the procedures in [Assign an organization to a reservation](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#assign-organization) or [Assign a project or folder to a reservation](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#assign_my_prod_project_to_prod_reservation) .
@@ -876,6 +890,370 @@ To create a matrix factorization model you must [create a reservation](https://d
 #### Other model types
 
 For BigQuery ML models that aren't external models or matrix factorization models, you can assign reserved slots to queries using these services by creating a reservation assignment that uses the `QUERY` job type. If no reservation assignment with a `QUERY` job type is found, the query job runs using [on-demand pricing](https://cloud.google.com/bigquery/pricing#on_demand_pricing) .
+
+## Conditional assignments and precedence
+
+> **Preview**
+>
+> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+> **Note:** To get support or provide feedback for this feature, contact <bigquery-wlm-feedback@google.com> .
+
+BigQuery reservation assignments let you route jobs using *conditions* and *precedence* :
+
+**Conditions**  
+Match jobs based on their [labels](https://docs.cloud.google.com/bigquery/docs/labels-intro) or job IDs using short boolean expressions written in [Common Expression Language (CEL)](https://cel.dev/) .
+
+**Precedence**  
+Assigns a numeric priority ( `0` by default) so you can control which assignment applies when multiple rules match the same job.
+
+When multiple teams, pipelines, or business intelligence (BI) tools share a single Google Cloud project, conditional assignments and precedence let you route workloads centrally without splitting projects or modifying client code. You can match job labels and job IDs configured through the bq command-line tool, SQL, the BigQuery API, or other client tools.
+
+Common use cases include the following:
+
+- Route production pipeline jobs to a dedicated reservation and ad hoc queries to a shared reservation within one project.
+- Isolate batch workloads from interactive queries by matching job ID prefixes (such as Airflow DAGs versus BigQuery Studio queries).
+- Enforce organization-level or folder-level routing for labeled workloads over project-level default assignments.
+- Send selected batch or backfill jobs to [on-demand pricing](https://docs.cloud.google.com/bigquery/pricing#on_demand_pricing) while keeping other project workloads on reserved slots.
+
+### How routing and precedence work
+
+When a BigQuery job starts, BigQuery selects a reservation by evaluating the following criteria in order:
+
+- **Job-level overrides:** If the job specifies an explicit [reservation override](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#reservation) , BigQuery routes the job to that reservation.
+- **Highest precedence:** Among all matching assignments across the project, folders, and organization, BigQuery applies the assignment with the highest numeric `precedence` value.
+- **Resource hierarchy:** If multiple matching assignments have the same `precedence` value, BigQuery applies the assignment closest to the job in the resource hierarchy (project takes priority over folder, which takes priority over organization).
+- **Specificity:** If matching assignments at the same hierarchy level have the same `precedence` value, conditional assignments take priority over unconditional assignments, and assignments matching a specific `principal` take priority over generic assignments.
+
+> **Tip:** Leave default catch-all assignments at precedence `0` , and number conditional rules in increments of `10` or `100` (such as `10` , `20` , or `100` ) so you can insert new rules later without renumbering existing ones. Negative numbers (such as `-10` ) also work for low-priority fallback rules. If a conditional rule and an unconditional user-specific rule have the same precedence value, the conditional rule takes priority; assign a higher precedence value to the user-specific rule if you want it to apply first.
+
+#### Route selected jobs to on-demand billing
+
+You can set conditions and precedence on [`none` assignments](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#assign-project-to-none) (for `QUERY` jobs) to route matching jobs to on-demand billing instead of reserved slots:
+
+- Because precedence is evaluated before the project, folder, and organization hierarchy, a project-level `none` assignment at precedence `0` doesn't override a matching folder or organization rule with a positive precedence (such as `50` ). Set a higher precedence (such as `60` ) on the `none` assignment when it needs to take priority.
+- You can't update `none` assignments in place. To change the condition or precedence on a `none` assignment, delete it and create a new one.
+
+### Write condition expressions
+
+Condition expressions use a boolean subset of [Common Expression Language (CEL)](https://cel.dev/) to match jobs based on their labels and job IDs.
+
+#### Supported fields
+
+You can reference the following fields in a condition expression:
+
+| Field        | Description                                                                                                                                                                                                                                                                |
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `job.labels` | Key-value [labels](https://docs.cloud.google.com/bigquery/docs/adding-labels) attached to the BigQuery job (using SQL `SET @@query_label` , `--label` in the bq command-line tool, or the job configuration API). Label keys and values in BigQuery are lowercase strings. |
+| `job.id`     | The short BigQuery job ID, without any project or location prefix.                                                                                                                                                                                                         |
+
+#### Supported operators and string functions
+
+The following table lists the supported operators and string functions for condition expressions:
+
+| Operation                | Syntax                                        | Example                                                    |
+|--------------------------|-----------------------------------------------|------------------------------------------------------------|
+| Equals or not equals     | `==` , `!=`                                   | `job.labels['env'] == 'prod'`                              |
+| Label key exists         | `'key' in job.labels` , `has(job.labels.key)` | `'env' in job.labels && job.labels['env'] == 'prod'`       |
+| Prefix or suffix match   | `startsWith(...)` , `endsWith(...)`           | `job.id.startsWith('airflow_etl_')`                        |
+| Substring match          | `contains(...)`                               | `job.id.contains('_backfill_')`                            |
+| Regular expression (RE2) | `matches(...)`                                | `job.id.matches('^dbt_(prod|staging)_.*')`                 |
+| Boolean logic            | `&&` , `||` , `!` , `()`                      | `job.labels['team'] == 'fin' && !job.id.contains('adhoc')` |
+
+#### Condition examples
+
+The following table provides examples of condition expressions for common routing scenarios:
+
+| Goal                                        | Condition expression                                                                     |
+|---------------------------------------------|------------------------------------------------------------------------------------------|
+| Match a single label value                  | `job.labels['env'] == 'prod'`                                                            |
+| Match either of two label values            | `'env' in job.labels && (job.labels['env'] == 'prod' || job.labels['env'] == 'staging')` |
+| Match any job that has a specific label key | `'cost_center' in job.labels`                                                            |
+| Match unlabeled or non-prod jobs            | `!('env' in job.labels) || job.labels['env'] != 'prod'`                                  |
+| Match interactive BigQuery Studio queries   | `job.id.startsWith('bquxjob_')`                                                          |
+| Match BigQuery scheduled queries            | `job.id.startsWith('scheduled_query_')`                                                  |
+| Combine a label and a job ID prefix         | `job.labels['pipeline'] == 'nightly' && job.id.startsWith('airflow_')`                   |
+
+#### Guidelines for condition expressions
+
+BigQuery validates every condition expression when you create or update an assignment:
+
+- **Keep expressions simple and boolean:** every condition must evaluate to `true` or `false` , use literal string label keys (such as `job.labels['env']` ), and reference only `job.labels` and `job.id` . Loops and comprehension macros (such as `all` and `exists` ) and Resource Manager tags aren't supported. If you set a condition `title` or `description` , the `expression` can't be empty.
+- **Check whether a label exists when using `!=` or `!` :** if a job doesn't have an `env` label, `job.labels['env'] != 'prod'` evaluates to `false` (not matching) rather than `true` , because BigQuery treats missing-key lookups as non-matching instead of failing the job.
+  - To match jobs where `env` is either missing or not `prod` , write: `!('env' in job.labels) || job.labels['env'] != 'prod'`
+  - To match jobs that have an `env` label set to anything except `prod` , write: `'env' in job.labels && job.labels['env'] != 'prod'`
+- **Omit project and location prefixes from `job.id` :** tools and logs often display full job identifiers such as `my-project:US.my_job_id` , but inside a condition `job.id` holds only `my_job_id` . BigQuery generates a random UUID for `job.id` unless your client or orchestration tool sets a custom job ID or prefix.
+
+### Required roles
+
+To get the permissions that you need to create, update, list, or delete conditional assignments, ask your administrator to grant you the [BigQuery Resource Editor](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.resourceEditor) ( `roles/bigquery.resourceEditor` ) IAM role on the [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) and the assignee (for create, update, and delete operations). For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+This predefined role contains the permissions required to create, update, list, or delete conditional assignments. To see the exact permissions that are required, expand the **Required permissions** section:
+
+#### Required permissions
+
+The following permissions are required to create, update, list, or delete conditional assignments:
+
+- `bigquery.reservationAssignments.create`
+- `bigquery.reservationAssignments.update`
+- `bigquery.reservationAssignments.list`
+- `bigquery.reservationAssignments.delete`
+
+You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+
+For more information about IAM roles in BigQuery, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
+
+### Create, update, and manage conditional assignments
+
+Select one of the following options to create, update, list, or delete conditional assignments:
+
+### SQL
+
+You can create, update, and delete conditional assignments using the [`CREATE ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) , `ALTER ASSIGNMENT` , and [`DROP ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_assignment_statement) DDL statements. Pass the condition as a JSON value (for example, using `JSON_OBJECT` ).
+
+- **Create a conditional assignment:**
+
+  ```
+  CREATE ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
+  OPTIONS (
+    assignee = 'projects/PROJECT_ID',
+    job_type = 'QUERY',
+    precedence = 20,
+    condition = JSON_OBJECT(
+      'expression', "job.labels['env'] == 'prod' && job.id.startsWith('airflow_')",
+      'title', 'Prod Airflow Queries',
+      'description', 'Routes production Airflow queries to the ETL reservation'
+    )
+  );
+  ```
+
+- **Update an assignment:**
+
+  ```
+  ALTER ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
+  SET OPTIONS (
+    precedence = 30,
+    condition = JSON_OBJECT(
+      'expression', "job.labels['env'] == 'prod'",
+      'title', 'All Prod Queries'
+    )
+  );
+  ```
+
+- **Clear a condition:**
+
+  ```
+  ALTER ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
+  SET OPTIONS (
+    condition = NULL
+  );
+  ```
+
+- **Delete an assignment:**
+
+  ```
+  DROP ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`;
+  ```
+
+Replace the following:
+
+- `ADMIN_PROJECT_ID` : the project ID of the [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) that owns the reservation.
+- `LOCATION` : the [location](https://docs.cloud.google.com/bigquery/docs/locations) of the reservation.
+- `RESERVATION_NAME` : the name of the reservation.
+- `ASSIGNMENT_ID` : the ID of the assignment.
+- `PROJECT_ID` : the ID of the project assigned to the reservation.
+
+### bq
+
+Conditional assignment flags require the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) version `581.0.0` or later (check your version with `gcloud version` ). You can specify condition fields individually ( `--condition_expression` , `--condition_title` , `--condition_description` ) or pass a single JSON string with `--condition` . You can't combine `--condition` with the individual condition flags.
+
+- **Create a conditional assignment:**
+
+  ```
+  bq mk \
+    --project_id=ADMIN_PROJECT_ID \
+    --location=LOCATION \
+    --reservation_assignment \
+    --reservation_id=RESERVATION_NAME \
+    --job_type=QUERY \
+    --assignee_type=PROJECT \
+    --assignee_id=PROJECT_ID \
+    --precedence=20 \
+    --condition_expression="job.labels['env'] == 'prod' && job.id.startsWith('airflow_')" \
+    --condition_title="Prod Airflow Queries" \
+    --condition_description="Routes production Airflow queries to the ETL reservation"
+  ```
+
+- **Update an assignment:**
+
+  ```
+  bq update \
+    --reservation_assignment \
+    --precedence=30 \
+    --condition_expression="job.labels['env'] == 'prod'" \
+    --condition_title="All Prod Queries" \
+    ADMIN_PROJECT_ID:LOCATION.RESERVATION_NAME.ASSIGNMENT_ID
+  ```
+
+- **Clear a condition:**
+
+  ```
+  bq update \
+    --reservation_assignment \
+    --condition="" \
+    ADMIN_PROJECT_ID:LOCATION.RESERVATION_NAME.ASSIGNMENT_ID
+  ```
+
+- **List or delete assignments:**
+
+  ```
+  bq ls \
+    --reservation_assignment \
+    --project_id=ADMIN_PROJECT_ID \
+    --location=LOCATION \
+    --format=prettyjson
+
+  bq rm \
+    --project_id=ADMIN_PROJECT_ID \
+    --location=LOCATION \
+    --reservation_assignment RESERVATION_NAME.ASSIGNMENT_ID
+  ```
+
+Replace the following:
+
+- `ADMIN_PROJECT_ID` : the project ID of the [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) that owns the reservation.
+- `LOCATION` : the [location](https://docs.cloud.google.com/bigquery/docs/locations) of the reservation.
+- `RESERVATION_NAME` : the name of the reservation.
+- `PROJECT_ID` : the ID of the project assigned to the reservation.
+- `ASSIGNMENT_ID` : the ID of the assignment.
+
+### API
+
+Use the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments) to create, update, and search conditional assignments:
+
+- **Create a conditional assignment:** Use the [`assignments.create`](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments/create) method:
+
+  ```
+  curl -X POST \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    -H "Content-Type: application/json" \
+    "https://bigqueryreservation.googleapis.com/v1/projects/ADMIN_PROJECT_ID/locations/LOCATION/reservations/RESERVATION_NAME/assignments" \
+    -d '{
+      "assignee": "projects/PROJECT_ID",
+      "jobType": "QUERY",
+      "precedence": "20",
+      "condition": {
+        "expression": "job.labels[\"env\"] == \"prod\"",
+        "title": "Prod Queries",
+        "description": "Routes env:prod queries to the ETL reservation"
+      }
+    }'
+  ```
+
+- **Update an assignment:** Use the [`assignments.patch`](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments/patch) method to update `precedence` and `condition` :
+
+  ```
+  curl -X PATCH \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    -H "Content-Type: application/json" \
+    "https://bigqueryreservation.googleapis.com/v1/projects/ADMIN_PROJECT_ID/locations/LOCATION/reservations/RESERVATION_NAME/assignments/ASSIGNMENT_ID?updateMask=precedence,condition" \
+    -d '{
+      "precedence": "50",
+      "condition": {
+        "expression": "job.labels[\"env\"] == \"prod\" && job.labels[\"tier\"] == \"gold\"",
+        "title": "Gold Prod Queries"
+      }
+    }'
+  ```
+
+  To clear a condition and make the assignment unconditional again, send a `PATCH` request with `?updateMask=condition` and an empty JSON body ( `-d '{}'` ), omitting the `condition` field.
+
+- **List assignments across the resource hierarchy:** List all assignments that apply to a project across its folders and organization:
+
+  ```
+  curl -X GET \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    "https://bigqueryreservation.googleapis.com/v1/projects/ADMIN_PROJECT_ID/locations/LOCATION:searchAllAssignments?query=assignee%3Dprojects%2FPROJECT_ID"
+  ```
+
+Replace the following:
+
+- `ADMIN_PROJECT_ID` : the project ID of the [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) that owns the reservation.
+- `LOCATION` : the [location](https://docs.cloud.google.com/bigquery/docs/locations) of the reservation.
+- `RESERVATION_NAME` : the name of the reservation.
+- `PROJECT_ID` : the ID of the project assigned to the reservation.
+- `ASSIGNMENT_ID` : the ID of the assignment.
+
+### Verify which reservation ran a job
+
+Run a test query with a label or custom job ID, then confirm which reservation ran it:
+
+```
+bq query \
+  --use_legacy_sql=false \
+  --location=LOCATION \
+  --label=env:prod \
+  --job_id="airflow_smoke_test_$(date +%s)" \
+  'SELECT 1'
+```
+
+You can confirm the assigned reservation in three places:
+
+- **Google Cloud console:**
+  - In **BigQuery \> Studio** , open **Personal history** or **Project history** , click the job, and view the **Reservation** field in the **Query job details** pane.
+  - In **BigQuery \> Administration \> Jobs explorer** , view the **Reservation ID** column in the jobs table, or click a job and view the **Reservation** field on the **Job information** tab.
+
+- **bq command-line tool:** Run `bq show --format=prettyjson -j `` PROJECT_ID `` : `` LOCATION `` . `` JOB_ID` and check `statistics.reservation_id` .
+
+- **[`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :**
+
+  ```
+  SELECT
+    creation_time,
+    job_id,
+    job_type,
+    reservation_id,
+    labels
+  FROM
+    `PROJECT_ID`.`region-LOCATION`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
+  WHERE
+    creation_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR)
+  ORDER BY
+    creation_time DESC
+  LIMIT 20;
+  ```
+
+Replace the following:
+
+- `PROJECT_ID` : the ID of the project where the job ran.
+- `LOCATION` : the [location](https://docs.cloud.google.com/bigquery/docs/locations) where the job ran.
+- `JOB_ID` : the short ID of the job.
+
+### Surface support and limitations
+
+Conditional assignments and precedence support a subset of interfaces during Preview and are subject to default limits and edition requirements.
+
+#### Surface support
+
+The following table summarizes surface support during Preview:
+
+| Surface                                                                                                                             | Preview status | Notes                                                                                                                                                                             |
+|-------------------------------------------------------------------------------------------------------------------------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| SQL DDL                                                                                                                             | Supported      | Create, update, clear, and drop conditional or prioritized assignments using `CREATE ASSIGNMENT` , `ALTER ASSIGNMENT` , and `DROP ASSIGNMENT` .                                   |
+| bq command-line tool ( `581.0.0` or later)                                                                                          | Supported      | Create, update, list, and delete conditional or prioritized assignments.                                                                                                          |
+| BigQuery Reservation API ( `v1` )                                                                                                   | Supported      | Create, list, search across the hierarchy, move, update, and delete assignments with conditions and precedence.                                                                   |
+| Google Cloud console                                                                                                                | Not in Preview | Use SQL DDL, the bq command-line tool, or the BigQuery Reservation API during Preview.                                                                                            |
+| Job history ( `INFORMATION_SCHEMA.JOBS` )                                                                                           | Supported      | Shows the resolved reservation and labels for every completed or running job.                                                                                                     |
+| Assignment views ( [`INFORMATION_SCHEMA.ASSIGNMENTS`](https://docs.cloud.google.com/bigquery/docs/information-schema-assignments) ) | Not in Preview | Condition and precedence columns aren't exposed in assignment or assignment-change views during Preview. Use `bq ls` or the BigQuery Reservation API to inspect rule definitions. |
+| Terraform                                                                                                                           | Not in Preview | Use SQL DDL, the bq command-line tool, or the BigQuery Reservation API during Preview.                                                                                            |
+
+#### Limitations of conditional assignments
+
+- **Up to 100 conditional assignments per assignee:** Each project, folder, or organization can have up to 100 conditional assignments per location by default.
+- **No duplicate conditions on the same assignee:** Two assignments on the same assignee, job type, and principal scope can't have the exact same condition expression.
+- **Up to 2 minutes to take effect:** Creating, updating, moving, or deleting an assignment can take up to about 2 minutes to apply to new jobs in that location.
+- **Supported editions and reservations:** Available across all BigQuery regions and multi-regions on Enterprise and Enterprise Plus editions and flat-rate commitments. Not available on the Standard edition, latency-optimized reservations, or assignments that set a per-assignment scheduling policy.
+- **System-managed background jobs:** Internal BigQuery maintenance jobs (such as automatic materialized view refreshes, change data capture, search index refreshes, and metadata indexing) don't carry user job labels or custom job IDs. Route those workloads with unconditional assignments scoped to their job type instead of conditions.
 
 ## Find reservation assignments
 
@@ -978,6 +1356,8 @@ Replace the following:
 To view active user-specific assignment rules, check the `principal` column in the `INFORMATION_SCHEMA.ASSIGNMENTS` view or execute `bq ls --reservation_assignment` . Additionally, you can verify which reservation executed a specific job by querying the `INFORMATION_SCHEMA.JOBS` view. When using the `bq show --reservation_assignment` command, you can include the optional `--principal` flag to filter for a specific user assignment.
 
 ## Update reservation assignments
+
+You can update a reservation assignment by moving it to another reservation, or by modifying its [precedence or condition expressions](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#manage-conditional-assignments) ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ).
 
 ### Move an assignment to a different reservation
 

@@ -12,11 +12,9 @@ Querying materialized views in BigQuery lets you retrieve consistently fresh dat
 
 Before you read this document, familiarize yourself with [Introduction to materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) and [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create) .
 
-## Query materialized views
+## Before you begin
 
-You can query your materialized views directly, the same way you query a regular table or standard view. Queries against materialized views are always consistent with queries against the view's base tables, even if those tables have changed since the last time the materialized view was refreshed. Querying does not automatically trigger a materialized refresh.
-
-> **Note:** If you delete a base table without first deleting the materialized view, queries over the materialized view fail. You must recreate the materialized view after you recreate the base table to query it again.
+Before you query materialized views or rely on smart tuning, ensure that you have the required permissions.
 
 ### Required roles
 
@@ -33,15 +31,23 @@ The following permissions are required to query a materialized view:
 
 You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
-These permissions are required for queries in order to benefit from [smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning) .
+These permissions are required for queries to benefit from [smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning) .
 
-For more information about IAM roles in BigQuery, see [Introduction to IAM](https://docs.cloud.google.com/bigquery/docs/access-control) .
+For more information about Identity and Access Management (IAM) roles in BigQuery, see [Introduction to IAM](https://docs.cloud.google.com/bigquery/docs/access-control) .
+
+## Query materialized views
+
+You can query your materialized views directly, the same way you query a regular table or standard view. Queries against materialized views are always consistent with queries against the view's base tables, even if those tables have changed since the last time the materialized view was refreshed. Querying doesn't automatically trigger a materialized view refresh.
+
+For a complete step-by-step walkthrough with copy-pasteable queries over a public dataset and a change data capture (CDC) base table, see [End-to-end scenario: Accelerate analytics and reduce query costs](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#e2e_scenario) .
+
+> **Note:** If you delete a base table without first deleting the materialized view, queries over the materialized view fail. You must re-create the materialized view after you re-create the base table to query it again.
 
 ### Incremental updates
 
-Incremental updates occur when BigQuery combines the cached view's data with new data to provide consistent query results while still using the materialized view. For single-table materialized views, this is possible if the base table is unchanged since the last refresh, or if only new data was added. For `JOIN` views, only tables on the left side of the `JOIN` can have appended data. If one of the tables on the right side of a `JOIN` has changed, then the view cannot be incrementally updated.
+Incremental updates occur when BigQuery combines the cached view's data with new data to provide consistent query results while still using the materialized view. For single-table materialized views, an incremental update is possible if the base table is unchanged since the last refresh, or if only new data was added. For `JOIN` views, only tables on the left side of the `JOIN` can have appended data. If one of the tables on the right side of a `JOIN` has changed, then the view can't be incrementally updated.
 
-If the base table had updates or deletions since the last refresh, or if the materialized view's base tables on the right side of the `JOIN` have changed, then BigQuery doesn't use incremental updates and instead automatically reverts to the original query. For more information about joins and materialized views, see [Joins](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#joins) . The following are examples of Google Cloud console, bq command-line tool, and API actions that can cause an update or deletion:
+If the base table had updates or deletions since the last refresh, or if the materialized view's base tables on the right side of the `JOIN` have changed, then BigQuery doesn't use incremental updates and instead automatically reverts to the original query. For more information about joins and materialized views, see [Joins](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#joins_in_materialized_views) . The following are examples of Google Cloud console, bq command-line tool, and API actions that can cause an update or deletion:
 
 - Data manipulation language (DML) `UPDATE` , `MERGE` , or `DELETE` statements
 - Truncation
@@ -52,21 +58,49 @@ The following metadata operations also prevent a materialized view from being in
 - Changing partition expiration
 - Updating or dropping a column
 
-If a materialized view can't be incrementally updated, then its cached data is not used by queries until the view is automatically or manually refreshed. For details about why a job didn't use materialized view data, see [Understand why materialized views were rejected](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#understand-rejected) . Additionally, materialized views cannot be incrementally updated if its base table has accumulated unprocessed changes for a time period greater than the table's [time travel interval](https://docs.cloud.google.com/bigquery/docs/time-travel#configure_the_time_travel_window) .
+If a materialized view can't be incrementally updated, then its cached data isn't used by queries until the view is automatically or manually refreshed. For details about why a job didn't use materialized view data, see [Understand why materialized views were rejected](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#understand-rejected) . Additionally, a materialized view can't be incrementally updated if its base table has accumulated unprocessed changes for a time period greater than the table's [time travel interval](https://docs.cloud.google.com/bigquery/docs/time-travel#configure_the_time_travel_window) .
+
+### Query with `allow_non_incremental_definition`
+
+You can query non-incremental materialized views as you would query any other materialized view, logical view, or table.
+
+For example:
+
+```
+SELECT * FROM `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`;
+```
+
+If the data isn't older than the `max_staleness` parameter, then this query returns data from the last refresh. For details about the staleness and freshness of data, see [Data staleness](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#data_staleness) .
 
 ## Partition alignment
 
-If a materialized view is partitioned, BigQuery ensures that its partitions are aligned with the partitions of the base table's partitioning column. *Aligned* means that the data from a particular partition of the base table contributes to the same partition of the materialized view. For example, a row from partition `20220101` of the base table would contribute only to partition `20220101` of the materialized view.
+If a materialized view is partitioned, BigQuery ensures that its partitions are aligned with the partitions of the base table's partitioning column. *Aligned* means that the data from a particular partition of the base table contributes to the same partition of the materialized view. For example, a row from partition `20220101` of the base table contributes only to partition `20220101` of the materialized view.
 
 When a materialized view is partitioned, the behavior described in [Incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) occurs for each individual partition independently. For example, if data is deleted in one partition of the base table, then BigQuery can still use the materialized view's other partitions without requiring a full refresh of the entire materialized view.
 
-Materialized views with inner joins can only be aligned with one of their base tables. If one of the non-aligned base tables changes, it affects the entire view.
+Materialized views with inner joins can only be aligned with one of their base tables. If one of the non-aligned base tables changes, the change affects the entire view.
 
 For partitioned incremental materialized views that use `UNION ALL` , all base tables must have the same partition expiration date (TTL) settings to maintain partition alignment.
 
+### Query with `max_staleness`
+
+You can query materialized views with the `max_staleness` option as you would query any other materialized view, logical view, or table.
+
+For example:
+
+```
+SELECT * FROM `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`;
+```
+
+This query returns data from the last refresh if the data isn't older than the `max_staleness` parameter. If the materialized view hasn't been refreshed within the `max_staleness` interval, BigQuery merges the results of the latest available refresh with the base table changes to return results within the `max_staleness` interval.
+
+#### Data streaming and `max_staleness` results
+
+If you stream data into the base tables of a materialized view with the `max_staleness` option, then the query of the materialized view might exclude records that were streamed into its tables before the beginning of the staleness interval. As a result, a materialized view that includes data from multiple tables and uses the `max_staleness` option might not represent a point-in-time snapshot of those tables.
+
 ## Smart tuning
 
-BigQuery automatically rewrites queries to use materialized views whenever possible. Automatic rewriting improves query performance and reduces costs without changing query results. Querying does not automatically trigger a materialized refresh. For a query to be rewritten using smart-tuning, the materialized view must meet the following conditions:
+BigQuery automatically rewrites queries to use materialized views whenever possible. Automatic rewriting improves query performance and reduces costs without changing query results. Querying doesn't automatically trigger a materialized view refresh. For a query to be rewritten using smart tuning, the materialized view must meet the following conditions:
 
 - Belong to the same project as one of its base tables or the project that the query is running in.
 - Use the same set of base tables as the query.
@@ -76,46 +110,140 @@ BigQuery automatically rewrites queries to use materialized views whenever possi
 Smart tuning isn't supported for the following:
 
 - Materialized views that [reference logical views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#reference_logical_views) .
-- Materialized views with [union all or left outer join](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#left-union) .
+- Materialized views with [`UNION ALL` or `LEFT OUTER JOIN`](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#left-union) .
 - [Non-incremental materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#limitations_specific_to_non-incremental_materialized_views) .
 - Materialized views that reference [change data capture-enabled](https://docs.cloud.google.com/bigquery/docs/change-data-capture) tables.
+- Queries run in a project assigned to a [Standard reservation](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#editions_support) .
 
 ### Smart tuning examples
 
-Consider the following materialized view query example:
+Consider a materialized view defined with the following query:
 
 ```
 SELECT
   store_id,
-  CAST(sold_datetime AS DATE) AS sold_date
+  CAST(sold_datetime AS DATE) AS sold_date,
   SUM(net_profit) AS sum_profit
-FROM dataset.store_sales
+FROM `DATASET_ID`.store_sales
 WHERE
   CAST(sold_datetime AS DATE) >= '2021-01-01' AND
   promo_id IS NOT NULL
 GROUP BY 1, 2
 ```
 
-The following examples show queries and why those queries are or aren't automatically rewritten using this view:
+The following table shows example queries against `DATASET_ID `` .store_sales` and explains whether smart tuning rewrites each query to use the materialized view:
 
-| Query                                                                                                                                                                     | Rewrite? | Reason                                                                                                                              |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------------------------|
-| SELECT **SUM(net_paid) AS sum_paid** , SUM(net_profit) AS sum_profit FROM dataset.store_sales WHERE CAST(sold_datetime AS DATE) \>= '2021-01-01' AND promo_id IS NOT NULL | No       | The view must include all columns being read. The view does not include 'SUM(net_paid)'.                                            |
-| SELECT SUM(net_profit) AS sum_profit FROM dataset.store_sales WHERE CAST(sold_datetime AS DATE) \>= '2021-01-01' AND promo_id IS NOT NULL                                 | Yes      |                                                                                                                                     |
-| SELECT SUM(net_profit) AS sum_profit FROM dataset.store_sales WHERE CAST(sold_datetime AS DATE) \>= '2021-01-01' AND promo_id IS NOT NULL AND **customer_id = 12345**     | No       | The view must include all columns being read. The view does not include 'customer'.                                                 |
-| SELECT SUM(net_profit) AS sum_profit FROM dataset.store_sales WHERE **sold_datetime** = '2021-01-01' AND promo_id IS NOT NULL                                             | No       | The view must include all columns being read. 'sold_datetime' is not an output (but 'CAST(sold_datetime AS DATE)' is).              |
-| SELECT SUM(net_profit) AS sum_profit FROM dataset.store_sales WHERE CAST(sold_datetime AS DATE) \>= '2021-01-01' AND promo_id IS NOT NULL AND store_id = 12345            | Yes      |                                                                                                                                     |
-| SELECT SUM(net_profit) AS sum_profit FROM dataset.store_sales WHERE CAST(sold_datetime AS DATE) \>= '2021-01-01' AND **promo_id = 12345**                                 | No       | The view must include all rows being read. 'promo_id' is not an output so the more restrictive filter can't be applied to the view. |
-| SELECT SUM(net_profit) AS sum_profit FROM dataset.store_sales WHERE **CAST(sold_datetime AS DATE) \>= '2020-01-01'**                                                      | No       | The view must include all rows being read. The view filter for dates in 2021 and after, but the query reads dates from 2020.        |
-| SELECT SUM(net_profit) AS sum_profit FROM dataset.store_sales WHERE CAST(sold_datetime AS DATE) \>= '2022-01-01' AND promo_id IS NOT NULL                                 | Yes      |                                                                                                                                     |
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Query</th>
+<th>Rewritten?</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><pre data-fenced=""><code>SELECT
+  SUM(net_paid) AS sum_paid,
+  SUM(net_profit) AS sum_profit
+FROM DATASET_ID.store_sales
+WHERE
+  CAST(sold_datetime AS DATE) &gt;= &#39;2021-01-01&#39;
+  AND promo_id IS NOT NULL</code></pre></td>
+<td>No</td>
+<td>The view must include all columns being read. The view doesn't include <code>SUM(net_paid)</code> .</td>
+</tr>
+<tr class="even">
+<td><pre data-fenced=""><code>SELECT
+  SUM(net_profit) AS sum_profit
+FROM DATASET_ID.store_sales
+WHERE
+  CAST(sold_datetime AS DATE) &gt;= &#39;2021-01-01&#39;
+  AND promo_id IS NOT NULL</code></pre></td>
+<td>Yes</td>
+<td>All required columns and rows are precomputed in the materialized view.</td>
+</tr>
+<tr class="odd">
+<td><pre data-fenced=""><code>SELECT
+  SUM(net_profit) AS sum_profit
+FROM DATASET_ID.store_sales
+WHERE
+  CAST(sold_datetime AS DATE) &gt;= &#39;2021-01-01&#39;
+  AND promo_id IS NOT NULL
+  AND customer_id = 12345</code></pre></td>
+<td>No</td>
+<td>The view must include all columns being read. The view doesn't include <code>customer_id</code> .</td>
+</tr>
+<tr class="even">
+<td><pre data-fenced=""><code>SELECT
+  SUM(net_profit) AS sum_profit
+FROM DATASET_ID.store_sales
+WHERE
+  sold_datetime = &#39;2021-01-01&#39;
+  AND promo_id IS NOT NULL</code></pre></td>
+<td>No</td>
+<td>The view must include all columns being read. <code>sold_datetime</code> isn't an output column (only <code>CAST(sold_datetime AS DATE)</code> is).</td>
+</tr>
+<tr class="odd">
+<td><pre data-fenced=""><code>SELECT
+  SUM(net_profit) AS sum_profit
+FROM DATASET_ID.store_sales
+WHERE
+  CAST(sold_datetime AS DATE) &gt;= &#39;2021-01-01&#39;
+  AND promo_id IS NOT NULL
+  AND store_id = 12345</code></pre></td>
+<td>Yes</td>
+<td><code>store_id</code> is a grouping column in the view, so the filter can be applied to the view.</td>
+</tr>
+<tr class="even">
+<td><pre data-fenced=""><code>SELECT
+  SUM(net_profit) AS sum_profit
+FROM DATASET_ID.store_sales
+WHERE
+  CAST(sold_datetime AS DATE) &gt;= &#39;2021-01-01&#39;
+  AND promo_id = 12345</code></pre></td>
+<td>No</td>
+<td>The view must include all columns being filtered. <code>promo_id</code> isn't an output column, so the more restrictive filter can't be applied to the view.</td>
+</tr>
+<tr class="odd">
+<td><pre data-fenced=""><code>SELECT
+  SUM(net_profit) AS sum_profit
+FROM DATASET_ID.store_sales
+WHERE
+  CAST(sold_datetime AS DATE) &gt;= &#39;2020-01-01&#39;</code></pre></td>
+<td>No</td>
+<td>The view must include all rows being read. The view filters for dates in 2021 and after, but the query reads dates starting in 2020.</td>
+</tr>
+<tr class="even">
+<td><pre data-fenced=""><code>SELECT
+  SUM(net_profit) AS sum_profit
+FROM DATASET_ID.store_sales
+WHERE
+  CAST(sold_datetime AS DATE) &gt;= &#39;2022-01-01&#39;
+  AND promo_id IS NOT NULL</code></pre></td>
+<td>Yes</td>
+<td>The query's date range is a subset of the materialized view's date filter.</td>
+</tr>
+</tbody>
+</table>
 
 ### Understand whether a query was rewritten
 
-To understand if a query was rewritten by smart tuning to use a materialized view, inspect the [query plan](https://docs.cloud.google.com/bigquery/docs/query-plan-explanation) . If the query was rewritten, then the query plan contains a `READ my_materialized_view` step, where `my_materialized_view` is the name of the materialized view used. To understand why a query didn't use a materialized view, see [Understand why materialized views were rejected](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#understand-rejected) .
+You can verify whether smart tuning rewrote a query to use a materialized view in two ways:
+
+- **Inspect the execution query plan** : View the [query plan](https://docs.cloud.google.com/bigquery/docs/query-plan-explanation) in the Google Cloud console. If the query was rewritten, the query plan contains a `READ` step with a `FROM` substep referencing `MATERIALIZED_VIEW_NAME` that shows the materialized view scanned.
+- **Query `INFORMATION_SCHEMA.JOBS` programmatically** : Query the `materialized_view_statistics` , `total_bytes_billed` , and `query_info.performance_insights` fields in `INFORMATION_SCHEMA.JOBS` to audit which materialized views were chosen or rejected and how many bytes were billed. For a ready-to-use SQL template, see [Monitor materialized view usage](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_materialized_view_usage) .
+
+To understand why a query didn't use a materialized view, see [Understand why materialized views were rejected](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#understand-rejected) .
 
 ### Understand why materialized views were rejected
 
-If you have disabled automatic refresh for your materialized view and the table has unprocessed changes, then the query might be faster for several days but then start revert to the original query resulting in slower processing speed. To benefit from materialized views, enable automatic refresh or manually refresh regularly, and monitor materialized view refresh jobs to confirm they succeed.
+If you disable automatic refresh for your materialized view and the base table accumulates unprocessed changes, queries might run fast for several days and then revert to scanning the base table directly. To continue benefiting from materialized views, enable automatic refresh or run manual refreshes regularly, and [monitor materialized view refresh jobs](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_failed_materialized_views_refresh) to confirm they succeed.
 
 The steps to understand why a materialized view was rejected depend on the type of query that you used:
 
@@ -126,69 +254,86 @@ The following sections provide steps to help you understand why a materialized v
 
 #### Direct query of materialized views
 
-Direct queries of materialized views might not use cached data in certain circumstances. The following steps can help you understand why the materialized view data was not used:
+Direct queries of materialized views might not use cached data in certain circumstances. The following steps can help you understand why the materialized view data wasn't used:
 
-1.  Follow the steps in [Monitor materialized view use](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_materialized_view_usage) and find the target materialized view in the [`materialized_view_statistics` field](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#MaterializedViewStatistics) for the query.
-2.  If `chosen` is present in the statistics and its value is `TRUE` , then the materialized view is used by the query.
+1.  Follow the steps in [Monitor materialized view usage](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_materialized_view_usage) and find the target materialized view in the [`materialized_view_statistics` field](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#MaterializedViewStatistics) for the query.
+2.  If `chosen` is present in the statistics and its value is `TRUE` , then the materialized view was used by the query.
 3.  Review the `rejected_reason` field to find next steps. In most cases, you can [manually refresh](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#manual-refresh) the materialized view or wait for the next [automatic refresh](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#automatic-refresh) .
 
 #### Query with smart tuning
 
-1.  Follow the steps in [Monitor materialized view use](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_materialized_view_usage) and find the target materialized view in the [`materialized_view_statistics`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#MaterializedViewStatistics) for the query.
+1.  Follow the steps in [Monitor materialized view usage](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_materialized_view_usage) and find the target materialized view in the [`materialized_view_statistics`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#MaterializedViewStatistics) for the query.
 2.  Review the `rejected_reason` to find next steps. For example, if the `rejected_reason` value is `COST` , then smart tuning identified more efficient data sources for cost and performance.
-3.  If the materialized view is not present, try a direct query of the materialized view and follow the steps in [Direct query of materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#direct_query_of_materialized_views) .
-4.  If the direct query does not use the materialized view, then the shape of the materialized view does not match the query. For more information about smart tuning and how queries are rewritten using materialized views, see [Smart tuning examples](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning_examples) .
+3.  If the materialized view isn't present, try a direct query of the materialized view and follow the steps in [Direct query of materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#direct_query_of_materialized_views) .
+4.  Compare the query's projection, aggregation, and filter expressions against the materialized view definition to verify that the shape of the materialized view matches the query. For examples of how queries are rewritten using materialized views, see [Smart tuning examples](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning_examples) .
 
 ## Frequently asked questions
 
-### When should I use scheduled queries versus materialized views?
+This section answers common questions about using materialized views.
+
+### When to use scheduled queries versus materialized views
 
 [Scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries) are a convenient way to run arbitrarily complex calculations periodically. Each time the query runs, it runs fully, with no benefit from previous results, and you pay the full compute cost for the query. Scheduled queries are ideal when you don't need the freshest data and have a high tolerance for data staleness.
 
-Materialized views are best suited for when you need to query the latest data with minimized latency and cost by reusing the previously computed result. You can use materialized views as *pseudo-indexes* , accelerating queries to the base table without updating any existing workflows. The [`--max_staleness` option](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#max_staleness) lets you define acceptable staleness for your materialized views, providing consistently high performance with controlled costs when processing large, frequently changing datasets.
+Materialized views are best suited when you need to query the latest data with minimized latency and cost by reusing the previously computed result. You can use materialized views as *pseudo-indexes* , accelerating queries to the base table without updating any existing workflows. The [`max_staleness` option](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#max_staleness) lets you define acceptable staleness for your materialized views, providing consistently high performance with controlled costs when processing large, frequently changing datasets.
 
-As a general guideline, whenever possible and if you are not running arbitrarily complex calculations, use materialized views.
+As a general guideline, whenever possible and if you aren't running arbitrarily complex calculations, use materialized views. For a visual decision tree and comparison table, see [Choose the right optimization pattern](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#choose_pattern) .
 
-### Some queries over materialized views are slower than same queries over manually materialized tables. Why is that?
+### Why are some queries over materialized views slower than the same queries over manually materialized tables?
 
-In general, a query over a materialized view isn't always as performant as a query over the equivalent materialized table. The reason is that materialized views always return fresh results, and must account for changes to their base tables since the last view refresh.
+In general, a query over a materialized view isn't always as fast as a query over the equivalent materialized table. This difference occurs because materialized views always return fresh results and must account for changes to their base tables since the last view refresh.
 
-Consider this scenario:
+Consider the following scenario:
 
 ```
-CREATE MATERIALIZED VIEW my_dataset.my_mv AS
-SELECT date, customer_id, region, SUM(net_paid) as total_paid
-FROM my_dataset.sales
+CREATE MATERIALIZED VIEW `DATASET_ID.MATERIALIZED_VIEW_NAME` AS
+SELECT date, customer_id, region, SUM(net_paid) AS total_paid
+FROM `DATASET_ID`.sales
 GROUP BY 1, 2, 3;
 
-CREATE TABLE my_dataset.my_materialized_table AS
-SELECT date, customer_id, region, SUM(net_paid) as total_paid
-FROM my_dataset.sales
+CREATE TABLE `DATASET_ID.MATERIALIZED_TABLE_NAME` AS
+SELECT date, customer_id, region, SUM(net_paid) AS total_paid
+FROM `DATASET_ID`.sales
 GROUP BY 1, 2, 3;
 ```
 
-For example, this query:
+For example, the following query:
 
 ```
-SELECT * FROM my_dataset.my_mv LIMIT 10
+SELECT *
+FROM `DATASET_ID.MATERIALIZED_VIEW_NAME`
+LIMIT 10;
 ```
 
-typically runs much more slowly than this query:
+typically runs more slowly than the following query:
 
 ```
-SELECT * FROM my_dataset.my_materialized_table LIMIT 10
+SELECT *
+FROM `DATASET_ID.MATERIALIZED_TABLE_NAME`
+LIMIT 10;
 ```
 
-In order to provide consistently up-to-date results, BigQuery must query new rows in the base table and merge them into the materialized view before applying the 'LIMIT 10' predicate. As a result, slowness remains, even if the materialized view is fully up-to-date.
+To provide consistently up-to-date results, BigQuery must query new rows in the base table and merge them into the materialized view before applying the `LIMIT 10` predicate. As a result, additional latency remains, even if the materialized view is fully up to date.
 
-On the other hand, aggregations over materialized views are typically as fast as queries against the materialized table. For example, the following:
-
-```
-SELECT SUM(total_paid) FROM my_dataset.my_mv WHERE date > '2020-12-01'
-```
-
-Should be as fast as this:
+On the other hand, aggregations over materialized views are typically as fast as queries against the materialized table. For example, the following query:
 
 ```
-SELECT SUM(total_paid) FROM my_dataset.my_materialized_table WHERE date > '2020-12-01'
+SELECT SUM(total_paid)
+FROM `DATASET_ID.MATERIALIZED_VIEW_NAME`
+WHERE date > '2020-12-01';
 ```
+
+runs as fast as the following query:
+
+```
+SELECT SUM(total_paid)
+FROM `DATASET_ID.MATERIALIZED_TABLE_NAME`
+WHERE date > '2020-12-01';
+```
+
+## What's next
+
+- [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create)
+- [Manage materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage)
+- [Monitor materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor)
+- [Troubleshoot materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot)

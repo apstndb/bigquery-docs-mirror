@@ -8,11 +8,7 @@ data_source: docs.cloud.google.com
 
 # Build ELT pipeline for marketing analytics data
 
-This tutorial shows you how to set up an ELT workflow that extracts, loads, and transforms marketing analytics data in BigQuery.
-
-A typical ELT workflow periodically extracts new customer data from your data source and loads it into BigQuery. The unstructured data is then processed into meaningful metrics. In this tutorial, you create an ELT workflow by setting up a marketing analytics data transfer by using the BigQuery Data Transfer Service. Then, you schedule Dataform to run periodic transformations on the data.
-
-In this tutorial, you use Google Ads as your data source, but you can use any of the [data sources supported by the BigQuery Data Transfer Service](https://docs.cloud.google.com/bigquery/docs/dts-introduction#supported_data_sources) .
+BigQuery integrates with BigQuery Data Transfer Service and Dataform to automate extract, load, and transform (ELT) pipelines for marketing data. In this tutorial, you configure a recurring data transfer from Google Ads into BigQuery and schedule SQLX transformations in Dataform to produce analytics-ready metrics. You can adapt this workflow to any other [supported data source](https://docs.cloud.google.com/bigquery/docs/dts-introduction#supported_data_sources) .
 
 ## Before you begin
 

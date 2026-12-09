@@ -10,6 +10,16 @@ data_source: docs.cloud.google.com
 
 This document helps you troubleshoot common issues related to materialized views in BigQuery, including errors when creating materialized views, refresh failures, and unexpected query performance.
 
+## Before you begin
+
+To run the diagnostic `INFORMATION_SCHEMA` queries in this document, you need the following Identity and Access Management (IAM) permissions:
+
+- `bigquery.tables.get` and `bigquery.tables.list` (to query `INFORMATION_SCHEMA.TABLES` , `TABLE_OPTIONS` , and `MATERIALIZED_VIEWS` )
+- `bigquery.jobs.list` (to query `INFORMATION_SCHEMA.JOBS_BY_USER` for your own queries only)
+- `bigquery.jobs.listAll` (to query `INFORMATION_SCHEMA.JOBS_BY_PROJECT` )
+
+These permissions are available in predefined roles such as `roles/bigquery.metadataViewer` , `roles/bigquery.resourceViewer` , and `roles/bigquery.admin` . For more information, see [Access control with IAM](https://docs.cloud.google.com/bigquery/docs/access-control) .
+
 ## Diagnostic workflow
 
 When you investigate an issue with a materialized view, follow these diagnostic steps to identify the root cause:
@@ -21,16 +31,16 @@ When you investigate an issue with a materialized view, follow these diagnostic 
      table_name,
      table_type
     FROM
-     `PROJECT_ID.DATASET`.INFORMATION_SCHEMA.TABLES
+     `PROJECT_ID.DATASET_ID`.INFORMATION_SCHEMA.TABLES
     WHERE
-     table_name = 'MATERIALIZED_VIEW';
+     table_name = 'MATERIALIZED_VIEW_NAME';
     ```
 
     Replace the following:
 
     - `PROJECT_ID` : the project that contains the materialized view.
-    - `DATASET` : the dataset that contains the materialized view.
-    - `MATERIALIZED_VIEW` : the name of the materialized view.
+    - `DATASET_ID` : the dataset that contains the materialized view.
+    - `MATERIALIZED_VIEW_NAME` : the name of the materialized view.
 
     To inspect configuration options such as `enable_refresh` , `refresh_interval_minutes` , and `max_staleness` , query the [`INFORMATION_SCHEMA.TABLE_OPTIONS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-table-options) :
 
@@ -40,9 +50,9 @@ When you investigate an issue with a materialized view, follow these diagnostic 
      option_name,
      option_value
     FROM
-     `PROJECT_ID.DATASET`.INFORMATION_SCHEMA.TABLE_OPTIONS
+     `PROJECT_ID.DATASET_ID`.INFORMATION_SCHEMA.TABLE_OPTIONS
     WHERE
-     table_name = 'MATERIALIZED_VIEW';
+     table_name = 'MATERIALIZED_VIEW_NAME';
     ```
 
 2.  **Check the last refresh status** . Query the [`INFORMATION_SCHEMA.MATERIALIZED_VIEWS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-materialized-views) to check when the view was last refreshed and whether the last automatic refresh encountered errors:
@@ -54,12 +64,12 @@ When you investigate an issue with a materialized view, follow these diagnostic 
      refresh_watermark,
      last_refresh_status
     FROM
-     `PROJECT_ID.DATASET`.INFORMATION_SCHEMA.MATERIALIZED_VIEWS
+     `PROJECT_ID.DATASET_ID`.INFORMATION_SCHEMA.MATERIALIZED_VIEWS
     WHERE
-     table_name = 'MATERIALIZED_VIEW';
+     table_name = 'MATERIALIZED_VIEW_NAME';
     ```
 
-    If `last_refresh_status` is not `NULL` , the last automatic refresh job failed. If `last_refresh_time` is `NULL` or old, the materialized view has never successfully completed a refresh or has been failing to refresh.
+    If `last_refresh_status` isn't `NULL` , the last automatic refresh job failed. If `last_refresh_time` is `NULL` or old, the materialized view has never successfully completed a refresh or has been failing to refresh.
 
 3.  **Inspect refresh job history and errors** . Query the [`INFORMATION_SCHEMA.JOBS_BY_PROJECT` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) to inspect recent automatic refresh jobs:
 
@@ -83,7 +93,7 @@ When you investigate an issue with a materialized view, follow these diagnostic 
     LIMIT 50;
     ```
 
-    Replace `REGION` with your dataset's region—for example, `us` or `europe-west3` .
+    Replace `REGION` with your dataset's region—for example, `us` or .
 
 4.  **Examine query execution and smart tuning statistics** . If a query is running slower than expected, examine the `materialized_view_statistics` field in the job statistics to verify whether the query optimizer used the materialized view:
 
@@ -96,7 +106,8 @@ When you investigate an issue with a materialized view, follow these diagnostic 
     FROM
      `region-REGION`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
     WHERE
-     job_id = 'JOB_ID';
+     job_id = 'JOB_ID'
+     AND creation_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY);
     ```
 
     Replace `JOB_ID` with the query job ID.
@@ -137,7 +148,7 @@ Incremental materialized views support a restricted subset of SQL syntax to enab
 - If your query requires broader SQL capabilities, consider creating a [non-incremental materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#non-incremental) by setting `allow_non_incremental_definition = true` and defining a `max_staleness` interval:
 
   ```
-  CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW`
+  CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`
   OPTIONS (
   enable_refresh = true,
   refresh_interval_minutes = 60,
@@ -151,8 +162,8 @@ Incremental materialized views support a restricted subset of SQL syntax to enab
   Replace the following:
 
   - `PROJECT_ID` : the project that contains the materialized view.
-  - `DATASET` : the dataset that contains the materialized view.
-  - `MATERIALIZED_VIEW` : the name of the materialized view.
+  - `DATASET_ID` : the dataset that contains the materialized view.
+  - `MATERIALIZED_VIEW_NAME` : the name of the materialized view.
 
   Non-incremental materialized views support a broader set of SQL queries, but they always perform full refreshes and don't support smart tuning.
 
@@ -168,12 +179,12 @@ Materialized view PROJECT_ID:DATASET.MATERIALIZED_VIEW has a CDC table as base t
 
 **Cause:**
 
-When you create a materialized view over a change data capture (CDC) base table, the materialized view's `max_staleness` option must be configured to at least twice the value of the base table's `max_staleness` value.
+When you create a materialized view over a change data capture (CDC) base table, the materialized view's `max_staleness` option must be configured to at least twice the base table's `max_staleness` value.
 
 **Resolution:**
 
 1.  Check the `max_staleness` value of the base CDC table by querying the [`INFORMATION_SCHEMA.TABLE_OPTIONS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-table-options) .
-2.  Set the `max_staleness` option of the materialized view to a value that is at least two times the base table's `max_staleness` value. For example, if the base CDC table has a `max_staleness` value of 15 minutes, set the materialized view's `max_staleness` value to at least 30 minutes. For more information, see " `ALTER MATERIALIZED VIEW SET OPTIONS` statement" in [Data definition language (DDL) statements in GoogleSQL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_materialized_view_set_options_statement) .
+2.  Set the `max_staleness` option of the materialized view to a value that is at least two times the base table's `max_staleness` value. For example, if the base CDC table has a `max_staleness` value of 15 minutes, set the materialized view's `max_staleness` value to at least 30 minutes. For more information, see [`ALTER MATERIALIZED VIEW SET OPTIONS` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_materialized_view_set_options_statement) .
 
 ### Partitioned materialized view over non-partitioned base table
 
@@ -190,7 +201,7 @@ To create a partitioned incremental materialized view, the underlying base table
 **Resolution:**
 
 - If you want the materialized view to be partitioned, ensure the base table is partitioned and configure the materialized view to use the same partitioning column. For more information, see [Partition alignment](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#partition_alignment) .
-- If the base table is not partitioned, create the materialized view without a `PARTITION BY` clause.
+- If the base table isn't partitioned, create the materialized view without a `PARTITION BY` clause.
 - If you need a partitioned view over a non-partitioned table, create a [non-incremental materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#non-incremental) with `allow_non_incremental_definition = true` and `max_staleness` . Non-incremental materialized views don't require partition alignment with base tables.
 
 ### Cross-region dataset replica is read-only
@@ -203,13 +214,13 @@ The dataset replica of the cross region dataset 'PROJECT_ID:DATASET' in region '
 
 **Cause:**
 
-When you use [cross-region dataset replication](https://docs.cloud.google.com/bigquery/docs/data-replication) , secondary replicas are read-only. You cannot create a materialized view in a secondary replica region.
+When you use [cross-region dataset replication](https://docs.cloud.google.com/bigquery/docs/data-replication) , secondary replicas are read-only. You can't create a materialized view in a secondary replica region.
 
 **Resolution:**
 
 Create the materialized view in the primary region of the replicated dataset. If you need the materialized view in the replica region, create a materialized view replica in that region. For more information, see [Manage materialized view replicas](https://docs.cloud.google.com/bigquery/docs/materialized-view-replicas-manage) .
 
-### Exceeding the base table limit
+### Exceeded base table limit
 
 **Error message:**
 
@@ -235,13 +246,13 @@ Resources exceeded during query execution: The data accessed in this query is to
 
 **Cause:**
 
-When you create a materialized view, BigQuery performs an initial full refresh to populate the view. If the underlying base table contains massive amounts of unpartitioned data, or if the view produces high cardinality intermediate aggregations, the initial refresh can exceed slot memory or query limits.
+When you create a materialized view, BigQuery performs an initial full refresh to populate the view. If the underlying base table contains large volumes of unpartitioned data, or if the view produces high cardinality intermediate aggregations, the initial refresh can exceed slot memory or query limits.
 
 **Resolution:**
 
 - Add filter conditions in the `WHERE` clause of the materialized view to limit the scope of scanned data to the required subset.
 - Align the materialized view partitioning with the base table partitioning to prune partitions during refreshes.
-- If using on-demand compute, consider using [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) with dedicated slot reservations to provide sufficient compute capacity for large refreshes.
+- If you use on-demand compute, consider using [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) with dedicated slot reservations to provide sufficient compute capacity for large refreshes.
 
 ### Issues with BigLake tables and metadata caching
 
@@ -319,12 +330,12 @@ If a base table's schema changes—such as dropping a column referenced by the m
 
 **Resolution:**
 
-BigQuery does not support altering the column schema of an existing materialized view. To resolve schema invalidation, do the following:
+BigQuery doesn't support altering the column schema of an existing materialized view. To resolve schema invalidation, do the following:
 
-1.  Recreate the materialized view using the [`CREATE OR REPLACE MATERIALIZED VIEW` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) :
+1.  Re-create the materialized view using the [`CREATE OR REPLACE MATERIALIZED VIEW` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) :
 
     ```
-    CREATE OR REPLACE MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW`
+    CREATE OR REPLACE MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`
     OPTIONS (
      enable_refresh = true,
      refresh_interval_minutes = 30
@@ -336,8 +347,8 @@ BigQuery does not support altering the column schema of an existing materialized
     Replace the following:
 
     - `PROJECT_ID` : the project that contains the materialized view.
-    - `DATASET` : the dataset that contains the materialized view.
-    - `MATERIALIZED_VIEW` : the name of the materialized view.
+    - `DATASET_ID` : the dataset that contains the materialized view.
+    - `MATERIALIZED_VIEW_NAME` : the name of the materialized view.
 
 2.  Verify that the new definition matches the updated base table schema.
 
@@ -362,7 +373,7 @@ When these operations occur, the affected partitions (or the entire materialized
 1.  Manually trigger a refresh to restore the materialized view to a valid state:
 
     ```
-    CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT_ID.DATASET.MATERIALIZED_VIEW');
+    CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME');
     ```
 
 2.  If you run batch ETL pipelines that execute DML statements or truncate data regularly, disable automatic refresh and call `BQ.REFRESH_MATERIALIZED_VIEW` at the end of your ETL pipeline. For more information, see [Automatic refresh](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#automatic-refresh) .
@@ -375,7 +386,7 @@ Refresh jobs fail with a timeout error after running for several hours (up to 12
 
 **Cause:**
 
-As base tables grow, the volume of data processed during a refresh increases. If the materialized view query does not filter rows, or if the view cannot perform incremental updates due to full invalidation, each refresh requires a full scan of the base tables, which can exhaust slot time.
+As base tables grow, the volume of data processed during a refresh increases. If the materialized view query doesn't filter rows, or if the view can't perform incremental updates due to full invalidation, each refresh requires a full scan of the base tables, which can exhaust slot time.
 
 **Resolution:**
 
@@ -407,14 +418,14 @@ Queries against base tables with high-velocity streaming data don't appear in th
 
 **Cause:**
 
-Data streamed into BigQuery using the Storage Write API is initially stored in the write-optimized storage (streaming buffer). The refresh jobs of the materialized view process data after it is committed and converted from the streaming buffer into optimized columnar storage.
+Data streamed into BigQuery using the Storage Write API is initially stored in write-optimized storage (streaming buffer). Materialized view refresh jobs process data after it's committed and converted from the streaming buffer into optimized columnar storage.
 
-To maintain real-time consistency, queries reading from the materialized view read committed data from the materialized view and simultaneously read the delta directly from the base table streaming buffer.
+To maintain real-time consistency, queries reading from the materialized view read committed data from the materialized view and simultaneously read deltas directly from the base table streaming buffer.
 
 **Resolution:**
 
 - If real-time read consistency on streaming data is required, the query planner automatically combines materialized view data with base table deltas.
-- If real-time consistency is not required and you want to avoid scanning the streaming buffer on every query, set `max_staleness` on the materialized view (for example, `max_staleness = INTERVAL "15" MINUTE` ). Queries can then read directly from the precomputed materialized view without delta processing.
+- If real-time consistency isn't required and you want to avoid scanning the streaming buffer on every query, set `max_staleness` on the materialized view (for example, `max_staleness = INTERVAL "30" MINUTE` ). Queries can then read directly from the precomputed materialized view without delta processing.
 
 ## Troubleshoot query performance and smart tuning
 
@@ -439,47 +450,47 @@ FROM
   `region-REGION`.INFORMATION_SCHEMA.JOBS_BY_PROJECT,
   UNNEST(materialized_view_statistics.materialized_view) AS mv
 WHERE
-  job_id = 'JOB_ID';
+  job_id = 'JOB_ID'
+  AND creation_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY);
 ```
 
 Replace the following:
 
-- `REGION` : your dataset's region (for example, `us` or `europe-west3` ).
-- `JOB_ID` : the query job ID.
+\- `REGION` : your dataset's region (for example, `us` or ). - `JOB_ID` : the query job ID.
 
 In the `materialized_view_statistics` object, each entry in the `materialized_view` array contains the following fields:
 
 - `table_reference` : identifies the materialized view candidate.
-- `chosen` : a boolean indicating whether the query optimizer selected the materialized view for execution ( `true` ) or rejected it ( `false` ).
-- `estimated_bytes_saved` : the estimated bytes that the query avoided scanning by using the materialized view.
-- `rejected_reason` : if `chosen` is `false` , specifies the reason why the optimizer rejected the materialized view.
+- `chosen` : a Boolean value that indicates whether the query optimizer selected the materialized view for execution ( `true` ) or rejected it ( `false` ).
+- `rejected_reason` : if `chosen` is `false` , specifies the reason the optimizer rejected the materialized view.
 
 For more information about rejected reasons and the `rejected_reason` enum, see [Understand why materialized views were rejected](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#understand-rejected) .
 
 ### Common reasons a materialized view is rejected
 
-When `chosen` is `false` , examine the value of `rejected_reason` to diagnose the cause:
+When `chosen` is `false` , examine the value of `rejected_reason` in the following table to diagnose the cause:
 
-| `rejected_reason` value                   | Description                                                                                                                                  | Resolution                                                                                                                                                                                                |
-|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `NO_DATA`                                 | The materialized view has no cached data because it hasn't refreshed yet, or the initial refresh failed.                                     | Trigger a manual refresh using `CALL BQ.REFRESH_MATERIALIZED_VIEW(...)` .                                                                                                                                 |
-| `COST`                                    | The query optimizer estimated that querying the base table (or reading from the query cache) is cheaper than querying the materialized view. | Review query filters and partitions. If the base table query scans only a tiny partition while the materialized view spans multiple partitions, querying the base table directly might be more efficient. |
-| `BASE_TABLE_DATA_CHANGE`                  | Data changes in one or more base tables invalidated the cached data outside the configured staleness window.                                 | Perform a manual refresh or configure `max_staleness` to allow queries to read stale data without falling back to base tables.                                                                            |
-| `BASE_TABLE_TRUNCATED`                    | A base table was truncated, invalidating all materialized view data.                                                                         | Refresh the materialized view after data is repopulated.                                                                                                                                                  |
-| `BASE_TABLE_EXPIRED_PARTITION`            | A partition in the base table expired.                                                                                                       | Ensure partition expiration settings match between the base table and the materialized view, and refresh the view.                                                                                        |
-| `BASE_TABLE_PARTITION_EXPIRATION_CHANGE`  | The partition expiration duration of a base table was modified.                                                                              | Refresh the materialized view to realign partition expiration metadata.                                                                                                                                   |
-| `BASE_TABLE_INCOMPATIBLE_METADATA_CHANGE` | A metadata change occurred on a base table (such as a schema modification).                                                                  | Recreate the materialized view using `CREATE OR REPLACE MATERIALIZED VIEW` .                                                                                                                              |
-| `BASE_TABLE_TOO_STALE`                    | A base table's cached metadata (for example, on a BigLake external table) is older than the allowed threshold.                               | Refresh the external table's metadata cache.                                                                                                                                                              |
-| `BASE_TABLE_FINE_GRAINED_SECURITY_POLICY` | The query user lacks access under a row-level or column-level access control policy on a base table.                                         | Verify IAM permissions and data policy grants.                                                                                                                                                            |
-| `TIME_ZONE`                               | The view was refreshed using a time zone different from the time zone of the current query.                                                  | Align time zone settings between your environment and refresh jobs.                                                                                                                                       |
+| `rejected_reason` value                   | Description                                                                                                                                                            | Resolution                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `NO_DATA`                                 | The materialized view has no cached data because it hasn't refreshed yet, or the initial refresh failed.                                                               | Trigger a manual refresh by calling the [`BQ.REFRESH_MATERIALIZED_VIEW` system procedure](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures#bqrefresh_materialized_view) . For more information about manual refreshes, see [Manual refresh](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#manual-refresh) . For more information about troubleshooting failed refreshes, see [Base table partition expiration, truncation, or DML changes](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot#base_table_invalidation) . |
+| `COST`                                    | The query optimizer estimated that querying the base table (or reading from the query cache) is cheaper than querying the materialized view.                           | Review query filters and partitions. If the base table query scans only a small partition while the materialized view spans multiple partitions, querying the base table directly might be more efficient.                                                                                                                                                                                                                                                                                                                                                                                       |
+| `BASE_TABLE_DATA_CHANGE`                  | Data changes in one or more base tables invalidated the cached data outside the configured staleness window.                                                           | Perform a manual refresh or configure `max_staleness` so queries can read precomputed data within your staleness window without falling back to base tables.                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `BASE_TABLE_TRUNCATED`                    | A base table was truncated, invalidating all materialized view data.                                                                                                   | Refresh the materialized view after data is repopulated.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `BASE_TABLE_EXPIRED_PARTITION`            | A partition in the base table expired.                                                                                                                                 | Ensure partition expiration settings match between the base table and the materialized view, and refresh the view.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `BASE_TABLE_PARTITION_EXPIRATION_CHANGE`  | The partition expiration duration of a base table was modified.                                                                                                        | Refresh the materialized view to realign partition expiration metadata.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `BASE_TABLE_INCOMPATIBLE_METADATA_CHANGE` | A metadata change occurred on a base table (such as a schema modification).                                                                                            | Refresh the materialized view to trigger a full refresh and update its schema. If the metadata change invalidated the view query (causing refreshes to fail with `invalidQuery` ), re-create the materialized view by using the [`CREATE OR REPLACE MATERIALIZED VIEW` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) . For more information, see [Base table schema changes ( `invalidQuery` )](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot#schema_changes) .       |
+| `BASE_TABLE_TOO_STALE`                    | A base table's cached metadata (for example, on a BigLake external table) is older than the allowed threshold.                                                         | Refresh the external table's metadata cache.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `BASE_TABLE_FINE_GRAINED_SECURITY_POLICY` | The query user lacks access under a row-level or column-level access control policy on a base table.                                                                   | Verify IAM permissions and data policy grants.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `OUT_OF_TIME_TRAVEL_WINDOW`               | The materialized view's refresh watermark is older than the base table's time travel window (for example, after a 2-day time travel window expires without a refresh). | Run a manual refresh using `CALL BQ.REFRESH_MATERIALIZED_VIEW(...)` or increase the base table's time travel window so incremental changes can be tracked.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `TIME_ZONE`                               | The view was refreshed using a time zone different from the time zone of the current query.                                                                            | Align time zone settings between your environment and refresh jobs.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### Materialized view not considered (query structure mismatch)
 
-If a materialized view is not listed in `materialized_view_statistics` , the query optimizer determined during syntax parsing that the query pattern did not match the materialized view definition.
+If a materialized view isn't listed in `materialized_view_statistics` , the query optimizer determined during syntax parsing that the query pattern didn't match the materialized view definition.
 
 Common causes include the following:
 
-1.  **Aggregation or filter mismatch** . The query uses aggregation functions, grouping columns, or filter predicates that cannot be computed from the precomputed aggregations in the materialized view.
+1.  **Aggregation or filter mismatch** . The query uses aggregation functions, grouping columns, or filter predicates that can't be computed from the precomputed aggregations in the materialized view.
     - *Resolution* : Align aggregate functions and groupings between your queries and the materialized view definition.
 2.  **Non-incremental materialized views** . Views created with `allow_non_incremental_definition = true` don't support smart tuning.
     - *Resolution* : Query non-incremental materialized views directly by specifying the view name in the `FROM` clause.
@@ -495,7 +506,7 @@ Invalid or incompatible sketch in HLL_COUNT.MERGE_PARTIAL
 
 **Cause:**
 
-When you use approximate aggregation functions like `HLL_COUNT.INIT` and `HLL_COUNT.MERGE_PARTIAL` , BigQuery uses HyperLogLog sketches. If the precision parameter specified in the query does not match the precision parameter defined in the materialized view, the sketch merge operation fails.
+When you use approximate aggregation functions like `HLL_COUNT.INIT` and `HLL_COUNT.MERGE_PARTIAL` , BigQuery uses HyperLogLog sketches. If the precision parameter specified in the query doesn't match the precision parameter defined in the materialized view, the sketch merge operation fails.
 
 **Resolution:**
 
@@ -505,22 +516,22 @@ Ensure the precision parameter (for example, `HLL_COUNT.INIT(x, 12)` ) is identi
 
 This section describes issues that you might encounter when modifying the schema or options of a materialized view.
 
-### Editing materialized view schema
+### Edit a materialized view schema
 
 **Issue:**
 
-Attempting to add or modify columns in a materialized view using `ALTER TABLE` or the Google Cloud console results in an error, or the **Edit Schema** option is unavailable.
+Attempting to add or modify columns in a materialized view using `ALTER TABLE` or the Google Cloud console results in an error, or the **Edit schema** option is unavailable.
 
 **Cause:**
 
-BigQuery does not support modifying the column schema of a materialized view directly.
+BigQuery doesn't support modifying the column schema of a materialized view directly.
 
 **Resolution:**
 
 - You can modify materialized view options (such as `enable_refresh` , `refresh_interval_minutes` , and `max_staleness` ) using the `ALTER MATERIALIZED VIEW SET OPTIONS` statement:
 
   ```
-  ALTER MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW`
+  ALTER MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`
   SET OPTIONS (
   enable_refresh = true,
   refresh_interval_minutes = 20
@@ -530,21 +541,21 @@ BigQuery does not support modifying the column schema of a materialized view dir
   Replace the following:
 
   - `PROJECT_ID` : the project that contains the materialized view.
-  - `DATASET` : the dataset that contains the materialized view.
-  - `MATERIALIZED_VIEW` : the name of the materialized view.
+  - `DATASET_ID` : the dataset that contains the materialized view.
+  - `MATERIALIZED_VIEW_NAME` : the name of the materialized view.
 
-- To change the SQL query definition, add columns, or change column data types, recreate the view using `CREATE OR REPLACE MATERIALIZED VIEW` :
+- To change the SQL query definition, add columns, or change column data types, re-create the view using `CREATE OR REPLACE MATERIALIZED VIEW` :
 
   ```
-  CREATE OR REPLACE MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW`
+  CREATE OR REPLACE MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`
   AS SELECT
   ...
   ```
 
 ## What's next
 
-- Learn how to [create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create) .
-- Learn how to [use materialized views and smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use) .
-- Learn how to [manage and refresh materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage) .
-- Learn how to [monitor materialized view refreshes and usage](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor) .
-- Learn how to [troubleshoot general query performance issues](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries) .
+- [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create)
+- [Use materialized views and smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use)
+- [Manage and refresh materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage)
+- [Monitor materialized view refreshes and usage](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor)
+- [Troubleshoot general query performance issues](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries)

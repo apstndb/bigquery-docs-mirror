@@ -8,9 +8,7 @@ data_source: docs.cloud.google.com
 
 # Best practices for row-level security in BigQuery
 
-This document explains best practices when using [row-level security](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro) .
-
-Before you read this document, familiarize yourself with row-level security by reading [Introduction to BigQuery row-level security](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro) and [Working with row-level security](https://docs.cloud.google.com/bigquery/docs/managing-row-level-security) .
+Following best practices for row-level security in BigQuery helps you protect sensitive data, restrict unauthorized access, and maintain query performance. This document provides guidelines for designing row access policies, testing policies by using service account impersonation, and mitigating potential side-channel attacks. For an introduction to row-level security concepts and configuration, see [Introduction to BigQuery row-level security](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro) and [Use row-level security](https://docs.cloud.google.com/bigquery/docs/managing-row-level-security) .
 
 ## Row access policy design considerations
 

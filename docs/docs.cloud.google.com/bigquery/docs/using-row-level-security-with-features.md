@@ -8,9 +8,7 @@ data_source: docs.cloud.google.com
 
 # Using row-level security with other BigQuery features
 
-This document describes how to use row-level access security with other BigQuery features.
-
-Before you read this document, familiarize yourself with row-level security by reading [Introduction to BigQuery row-level security](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro) and [Working with row-level security](https://docs.cloud.google.com/bigquery/docs/managing-row-level-security) .
+Row-level security in BigQuery lets you apply fine-grained row filtering across analytical workflows, integrating with features such as partitioned tables, table snapshots, materialized views, and BigQuery BI Engine. For more information, see [Introduction to BigQuery row-level security](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro) and [Use row-level security](https://docs.cloud.google.com/bigquery/docs/managing-row-level-security) .
 
 > **Note:** When managing access for users in [external identity providers](https://docs.cloud.google.com/iam/docs/workforce-identity-federation) , replace instances of Google Account principal identifiers—like `user:kiran@example.com` , `group:support@example.com` , and `domain:example.com` —with appropriate [Workforce Identity Federation principal identifiers](https://docs.cloud.google.com/iam/docs/principal-identifiers) .
 

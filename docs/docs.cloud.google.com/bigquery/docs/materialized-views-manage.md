@@ -28,25 +28,33 @@ For more information about materialized views, see the following:
 
 ## Before you begin
 
-Grant Identity and Access Management (IAM) roles that give users the necessary permissions to perform each task in this document. The permissions required to perform a task (if any) are listed in the "Required permissions" section of the task.
+Grant Identity and Access Management (IAM) roles that give users the necessary permissions to perform each task in this document:
+
+- **Alter a materialized view** : `bigquery.tables.get` and `bigquery.tables.update`
+- **List materialized views** : `bigquery.tables.list`
+- **Get materialized view metadata** : `bigquery.tables.get` , `bigquery.tables.list` , `bigquery.routines.get` , and `bigquery.routines.list`
+- **Delete a materialized view** : `bigquery.tables.delete`
+- **Manually refresh a materialized view** : `bigquery.tables.getData` , `bigquery.tables.update` , and `bigquery.tables.updateData`
+
+The predefined IAM roles that include these permissions are listed in the "Required permissions" section of each task.
 
 ## Alter materialized views
 
 You can alter a materialized view through the Google Cloud console or the bq command-line tool, by using data definition language (DDL) with `ALTER MATERIALIZED VIEW` and `SET OPTIONS` . For a list of materialized view options, see [`materialized_view_set_options_list`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#materialized_view_set_options_list) .
 
-The following shows an example that sets `enable_refresh` to `true` . Adjust as needed for your use case.
+The following statement shows an example that sets `enable_refresh` to `true` . Adjust as needed for your use case.
 
 ### Required permissions
 
 To alter materialized views, you need the `bigquery.tables.get` and `bigquery.tables.update` IAM permissions.
 
-Each of the following predefined IAM roles includes the permissions that you need in order to alter a materialized view:
+Each of the following predefined IAM roles includes the permissions that you need to alter a materialized view:
 
 - `bigquery.dataEditor`
 - `bigquery.dataOwner`
 - `bigquery.admin`
 
-For more information about BigQuery Identity and Access Management (IAM), see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
+For more information about BigQuery IAM, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
 
 ### SQL
 
@@ -57,15 +65,15 @@ To alter a materialized view, use the [`ALTER MATERIALIZED VIEW SET OPTIONS` DDL
 2.  In the query editor, enter the following statement:
 
     ```
-    ALTER MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+    ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
     SET OPTIONS (enable_refresh = true);
     ```
 
     Replace the following:
 
-    - `PROJECT` : the name of the project that contains the materialized view
-    - `DATASET` : the name of the dataset that contains the materialized view
-    - `MATERIALIZED_VIEW` : the name of the materialized view you want to alter
+    - `PROJECT_ID` : the ID of the project that contains the materialized view
+    - `DATASET_ID` : the name of the dataset that contains the materialized view
+    - `MATERIALIZED_VIEW_NAME` : the name of the materialized view that you want to alter
 
 3.  Click **Run** .
 
@@ -78,9 +86,16 @@ Run the `bq update` command:
 ```
 bq update \
 --enable_refresh=true \
---refresh_interval_ms= \
-PROJECT.DATASET.MATERIALIZED_VIEW
+--refresh_interval_ms=REFRESH_INTERVAL_MS \
+PROJECT_ID:DATASET_ID.MATERIALIZED_VIEW_NAME
 ```
+
+Replace the following:
+
+- `REFRESH_INTERVAL_MS` : the refresh interval in milliseconds—for example, `3600000` (60 minutes).
+- `PROJECT_ID` : the ID of the project that contains the materialized view.
+- `DATASET_ID` : the name of the dataset that contains the materialized view.
+- `MATERIALIZED_VIEW_NAME` : the name of the materialized view that you want to alter.
 
 ### Java
 
@@ -140,7 +155,7 @@ You can list materialized views through the Google Cloud console, the bq command
 
 To list materialized views in a dataset, you need the `bigquery.tables.list` IAM permission.
 
-Each of the following predefined IAM roles includes the permissions that you need in order to list materialized views in a dataset:
+Each of the following predefined IAM roles includes the permissions that you need to list materialized views in a dataset:
 
 - `roles/bigquery.user`
 - `roles/bigquery.metadataViewer`
@@ -149,7 +164,7 @@ Each of the following predefined IAM roles includes the permissions that you nee
 - `roles/bigquery.dataEditor`
 - `roles/bigquery.admin`
 
-For more information on IAM roles and permissions in IAM, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
+For more information about IAM roles and permissions in BigQuery, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
 
 The process to list materialized views is identical to the process for listing tables. To list the materialized views in a dataset:
 
@@ -167,16 +182,16 @@ The process to list materialized views is identical to the process for listing t
 
 ### bq
 
-Issue the `bq ls` command. The `--format` flag can be used to control the output. If you are listing materialized views in a project other than your default project, add the project ID to the dataset in the following format: `project_id:dataset` .
+Issue the `bq ls` command. Use the `--format` flag to control the output. If you are listing materialized views in a project other than your default project, add the project ID to the dataset in the following format: `PROJECT_ID `` : `` DATASET_ID` .
 
 ```
-bq ls --format=pretty project_id:dataset
+bq ls --format=pretty PROJECT_ID:DATASET_ID
 ```
 
-Where:
+Replace the following:
 
-- ` project_id ` is your project ID.
-- ` dataset ` is the name of the dataset.
+- `PROJECT_ID` : your project ID. If you omit `PROJECT_ID` and the colon, the command uses your default project.
+- `DATASET_ID` : the name of the dataset.
 
 When you run the command, the `Type` field displays the table type. For example:
 
@@ -187,20 +202,6 @@ When you run the command, the `Type` field displays the table type. For example:
 | mytable                 | TABLE              | department:shipping  |                   |
 | mymatview               | MATERIALIZED_VIEW  |                      |                   |
 +-------------------------+--------------------+----------------------+-------------------+
-```
-
-Examples:
-
-Enter the following command to list materialized views in dataset `mydataset` in your default project.
-
-```
-bq ls --format=pretty mydataset
-```
-
-Enter the following command to list materialized views in dataset `mydataset` in `myotherproject` .
-
-```
-bq ls --format=pretty myotherproject:mydataset
 ```
 
 ### API
@@ -279,7 +280,7 @@ You can get information about a materialized view by using SQL, the bq command-l
 
 ### Required permissions
 
-To query information about a materialized view, you need the following Identity and Access Management (IAM) permissions:
+To query information about a materialized view, you need the following IAM permissions:
 
 - `bigquery.tables.get`
 - `bigquery.tables.list`
@@ -311,7 +312,7 @@ To get information about materialized views, query the [`INFORMATION_SCHEMA.TABL
 
     Replace the following:
 
-    - `PROJECT_ID` : the name of the project that contains the materialized views
+    - `PROJECT_ID` : the ID of the project that contains the materialized views
     - `DATASET_ID` : the name of the dataset that contains the materialized views
 
 3.  Click **Run** .
@@ -323,22 +324,17 @@ For more information about how to run queries, see [Run an interactive query](ht
 Use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) :
 
 ```
-bq show --project=project_id --format=prettyjson dataset.materialized_view
+bq show \
+    --project=PROJECT_ID \
+    --format=prettyjson \
+    DATASET_ID.MATERIALIZED_VIEW_NAME
 ```
 
 Replace the following:
 
-- ` project_id ` : the project ID. You only need to include this flag to get information about a materialized view in a different project than the default project.
-- ` dataset ` : the name of the dataset that contains the materialized view.
-- ` materialized_view ` : the name of the materialized view that you want information about.
-
-Example:
-
-Enter the following command to show information about the materialized view `my_mv` in the `report_views` dataset in the `myproject` project.
-
-```
-bq show --project=myproject --format=prettyjson report_views.my_mv
-```
+- `PROJECT_ID` : the project ID. You only need to include this flag to get information about a materialized view in a different project than the default project.
+- `DATASET_ID` : the name of the dataset that contains the materialized view.
+- `MATERIALIZED_VIEW_NAME` : the name of the materialized view that you want information about.
 
 ### API
 
@@ -348,21 +344,21 @@ To get materialized view information by using the API, call the [`tables.get`](h
 
 You can delete a materialized view through the Google Cloud console, the bq command-line tool, or the API.
 
-> **Caution:** Deleting a materialized view cannot be undone.
+> **Caution:** Deleting a materialized view can't be undone.
 
-Deleting a materialized view also deletes any permissions associated with this materialized view. When you recreate a deleted materialized view, you must also manually [reconfigure any access permissions](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam) previously associated with it.
+Deleting a materialized view also deletes any permissions associated with this materialized view. When you re-create a deleted materialized view, you must also manually [reconfigure any access permissions](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam) previously associated with it.
 
 ### Required permissions
 
 To delete materialized views, you need the `bigquery.tables.delete` IAM permission.
 
-Each of the following predefined IAM roles includes the permissions that you need in order to delete a materialized view:
+Each of the following predefined IAM roles includes the permissions that you need to delete a materialized view:
 
 - `bigquery.dataEditor`
 - `bigquery.dataOwner`
 - `bigquery.admin`
 
-For more information about BigQuery Identity and Access Management (IAM), see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
+For more information about BigQuery IAM, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
 
 ### SQL
 
@@ -373,14 +369,14 @@ To delete a materialized view, use the [`DROP MATERIALIZED VIEW` DDL statement](
 2.  In the query editor, enter the following statement:
 
     ```
-    DROP MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW;
+    DROP MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME;
     ```
 
     Replace the following:
 
-    - `PROJECT` : the name of the project that contains the materialized view
-    - `DATASET` : the name of the dataset that contains the materialized view
-    - `MATERIALIZED_VIEW` : the name of the materialized view you want to delete
+    - `PROJECT_ID` : the ID of the project that contains the materialized view
+    - `DATASET_ID` : the name of the dataset that contains the materialized view
+    - `MATERIALIZED_VIEW_NAME` : the name of the materialized view you want to delete
 
 3.  Click **Run** .
 
@@ -388,7 +384,17 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 ### bq
 
-Use the [`bq rm` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_rm) to delete the materialized view.
+Use the [`bq rm` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_rm) to delete the materialized view:
+
+```
+bq rm -t -f PROJECT_ID:DATASET_ID.MATERIALIZED_VIEW_NAME
+```
+
+Replace the following:
+
+- `PROJECT_ID` : the ID of the project that contains the materialized view.
+- `DATASET_ID` : the name of the dataset that contains the materialized view.
+- `MATERIALIZED_VIEW_NAME` : the name of the materialized view that you want to delete.
 
 ### API
 
@@ -441,7 +447,7 @@ public class DeleteMaterializedView {
 }
 ```
 
-> **Caution:** If you delete a materialized view's base table without first deleting the materialized view, then any refresh or query of the materialized view will fail. If you decide to recreate the base table, then you must also recreate the materialized view.
+> **Caution:** If you delete a materialized view's base table without first deleting the materialized view, then any refresh or query of the materialized view fails. If you decide to re-create the base table, then you must also re-create the materialized view.
 
 ## Refresh materialized views
 
@@ -456,7 +462,7 @@ This section describes how to do the following:
 - [Configure automatic refresh](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#automatic-refresh)
 - [Manually refresh a materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#manual-refresh)
 
-> **Note:** If you delete a base table without first deleting the materialized view, refreshes of the materialized view will fail. To recreate a base table, you must also recreate the materialized view.
+> **Note:** If you delete a base table without first deleting the materialized view, refreshes of the materialized view fail. To re-create a base table, you must also re-create the materialized view.
 
 ### Automatic refresh
 
@@ -471,7 +477,7 @@ You can set the [refresh frequency cap](https://docs.cloud.google.com/bigquery/d
 To turn automatic refresh off when you create a materialized view, set `enable_refresh` to `false` .
 
 ```
-CREATE MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+CREATE MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 PARTITION BY RANGE_BUCKET(column_name, buckets)
 OPTIONS (enable_refresh = false)
 AS SELECT ...
@@ -480,7 +486,7 @@ AS SELECT ...
 For an existing materialized view, you can modify the `enable_refresh` value using `ALTER MATERIALIZED VIEW` .
 
 ```
-ALTER MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 SET OPTIONS (enable_refresh = true);
 ```
 
@@ -495,29 +501,29 @@ The refresh frequency cap can be changed at any time.
 To set a refresh frequency cap when you create a materialized view, set `refresh_interval_minutes` in DDL (or `refresh_interval_ms` in the API and bq command-line tool), to the value you want.
 
 ```
-CREATE MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+CREATE MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 OPTIONS (enable_refresh = true, refresh_interval_minutes = 60)
 AS SELECT ...
 ```
 
-Similarly, you can set the frequency cap when you modify a materialized view. This example assumes you have already enabled automatic refresh, and just want to change the frequency cap:
+Similarly, you can set the frequency cap when you modify a materialized view. This example assumes you have already enabled automatic refresh, and only want to change the frequency cap:
 
 ```
-ALTER MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 SET OPTIONS (refresh_interval_minutes = 60);
 ```
 
 The minimum refresh frequency cap is 1 minute. The maximum refresh frequency cap is 7 days.
 
-You can perform a manual refresh of a materialized view at any time, and its timing is not subject to the frequency cap.
+You can perform a manual refresh of a materialized view at any time, and its timing isn't subject to the frequency cap.
 
-#### Best-effort
+#### Background scheduling and slot capacity
 
-Automatic refresh is performed on a best-effort basis. BigQuery attempts to start a refresh within 5 minutes of a change in the base table (if the previous refresh was done earlier than 30 minutes ago), but it doesn't guarantee that the refresh will be started at that time, nor does it guarantee when it will complete.
+Automatic refresh runs asynchronously using available background capacity. BigQuery attempts to start a refresh within 5 minutes of a change in the base table (if the previous refresh was done earlier than 30 minutes ago), but it doesn't guarantee that the refresh starts at that time, nor does it guarantee when it completes.
 
 > **Note:** Querying materialized views reflects the latest state of the base tables, but if the view wasn't refreshed recently, the query cost or latency can be higher than expected.
 
-Automatic refresh is treated similarly to a query with [batch](https://docs.cloud.google.com/bigquery/docs/running-queries#batch) priority. If the materialized view's project does not have the capacity at the moment, the refresh is delayed. If the project contains many views whose refresh turns out to be expensive, each individual view might lag significantly relative to its base tables.
+Automatic refresh is treated similarly to a query with [batch](https://docs.cloud.google.com/bigquery/docs/running-queries#batch) priority. If the materialized view's project doesn't have available capacity at that moment, the refresh is delayed. If the project contains many views whose refreshes are expensive, each individual view might lag significantly relative to its base tables. To isolate background refresh workloads in Enterprise or Enterprise Plus, you can assign the project to a `BACKGROUND` reservation assignment. Standard reservations don't support automatic or manual materialized view refreshes. For more details, see [BigQuery editions support and background refresh capacity](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#editions_support) .
 
 ### Manual refresh
 
@@ -527,22 +533,30 @@ You can manually refresh a materialized view at any time.
 
 To manually refresh materialized views, you need the `bigquery.tables.getData` , `bigquery.tables.update` , and `bigquery.tables.updateData` IAM permissions.
 
-Each of the following predefined IAM roles includes the permissions that you need in order to manually refresh a materialized view:
+Each of the following predefined IAM roles includes the permissions that you need to manually refresh a materialized view:
 
 - `bigquery.dataEditor`
 - `bigquery.dataOwner`
 - `bigquery.admin`
 
-For more information about BigQuery Identity and Access Management (IAM), see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
+For more information about BigQuery IAM, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
 
 To update the data in the materialized view, call the [`BQ.REFRESH_MATERIALIZED_VIEW`](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures#bqrefresh_materialized_view) system procedure. When this procedure is called, BigQuery identifies the changes that have taken place in the base tables and applies those changes to the materialized view. The query to run `BQ.REFRESH_MATERIALIZED_VIEW` finishes when the refresh is complete.
 
 ```
-CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT.DATASET.MATERIALIZED_VIEW');
+CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME');
 ```
 
 > **Caution:** Don't perform more than one refresh at a time. If you run multiple refreshes concurrently for the same materialized view, then only the first refresh to complete is successful.
 
 ## Monitor materialized views
 
-You can get information about materialized views and materialized views refresh jobs by using the BigQuery API. For more information, see [Monitor materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor) .
+You can monitor materialized view refresh jobs, configure failure alerts, and audit smart tuning query rewrites by querying `INFORMATION_SCHEMA` views, Cloud Logging, and the BigQuery API. For more information, see [Monitor materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor) .
+
+## What's next
+
+- [Introduction to materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro)
+- [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create)
+- [Use materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-use)
+- [Monitor materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor)
+- [Troubleshoot materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot)

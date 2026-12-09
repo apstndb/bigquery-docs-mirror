@@ -8,9 +8,9 @@ data_source: docs.cloud.google.com
 
 # Automatic feature preprocessing
 
-BigQuery ML performs automatic preprocessing during training by using the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create) . Automatic preprocessing consists of [missing value imputation](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing#imputation) and [feature transformations](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing#feature-transform) .
+BigQuery ML automatic feature preprocessing prepares input data during model creation so that you can train machine learning models without manual feature engineering. When you train a supported model with a [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create) , BigQuery ML imputes missing values and applies default transformations, such as numeric standardization, categorical encoding, and timestamp component extraction.
 
-For information about feature preprocessing support in BigQuery ML, see [Feature preprocessing overview](https://docs.cloud.google.com/bigquery/docs/preprocess-overview) .
+For manual and custom preprocessing options, see [Manual feature preprocessing](https://docs.cloud.google.com/bigquery/docs/manual-preprocessing) .
 
 ## Missing data imputation
 
@@ -54,7 +54,7 @@ The following table shows the components extracted from `TIMESTAMP` columns and 
 
 ## Category feature encoding
 
-For features that are one-hot encoded, you can specify a different default encoding method by using the model option `CATEGORY_ENCODING_METHOD` . For generalized linear models (GLM) models, you can set `CATEGORY_ENCODING_METHOD` to one of the following values:
+For features that are [one-hot encoded](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing#one_hot_encoding) , you can specify a different default encoding method by using the model option `CATEGORY_ENCODING_METHOD` . For generalized linear models (GLM) models, you can set `CATEGORY_ENCODING_METHOD` to one of the following values:
 
 - [`ONE_HOT_ENCODING`](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing#one_hot_encoding)
 - [`DUMMY_ENCODING`](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing#dummy_encoding)

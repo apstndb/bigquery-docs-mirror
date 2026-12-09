@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Restrict access with column-level access control
 
-This page explains how to use BigQuery column-level access control to restrict access to BigQuery data at the column level. For general information about column-level access control, see [Introduction to BigQuery column-level access control](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) .
+Column-level access control in BigQuery lets you restrict access to sensitive data by setting policy tags directly on table columns. You can apply policy tags when you create new tables or when you update existing tables using the Google Cloud console, the bq command-line tool, or the BigQuery API. For more information, see [Introduction to BigQuery column-level access control](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) .
 
 The instructions in this page use both BigQuery and Data Catalog.
 

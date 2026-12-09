@@ -28,6 +28,9 @@ GROUPS
 
 `GROUP` is one of the following:
 
+[`lineage`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/lineage)  
+`(ALPHA)` Trace and inspect BigQuery Migration Service migration lineage.
+
 [`metadata`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata)  
 `(ALPHA)` Manage source metadata for BigQuery migrations.
 

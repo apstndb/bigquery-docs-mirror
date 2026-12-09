@@ -82,6 +82,7 @@ The following table lists the BigQuery sharing resources that you can reference 
 | `resource.requestAccess`                                                    |                                     |
 | `resource.restrictedExportConfig.enabled`                                   |                                     |
 | `resource.restrictedExportConfig.restrictQueryResult`                       |                                     |
+| `resource.storedProcedureConfig.enabled`                                    |                                     |
 
 ## Set up a custom constraint
 

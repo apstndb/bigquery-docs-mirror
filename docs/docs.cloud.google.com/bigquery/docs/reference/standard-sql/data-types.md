@@ -6,7 +6,7 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-This page provides an overview of all GoogleSQL for BigQuery data types, including information about their value domains. For information on data type literals and constructors, see [Lexical Structure and Syntax](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#literals) .
+This page provides an overview of all GoogleSQL for BigQuery data types, including information about their value domains. For information on data type literals and constructors, see [Lexical structure and syntax](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#literals) .
 
 ## Data type list
 
@@ -32,11 +32,11 @@ This page provides an overview of all GoogleSQL for BigQuery data types, includi
 
 ## Data type properties
 
-When storing and querying data, it's helpful to keep the following data type properties in mind:
+When you store and query data, the following properties apply to data types.
 
 ### Nullable data types
 
-For nullable data types, `NULL` is a valid value. Currently, all existing data types are nullable. Conditions apply for [arrays](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#array_nulls) .
+All data types are nullable, which means that `NULL` is a valid value. Conditions apply for [arrays](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#array_nulls) .
 
 ### Orderable data types
 
@@ -118,6 +118,8 @@ Values of the same comparable data type can be compared to each other. All data 
 Notes:
 
 - Equality comparisons for structs are supported field by field, in field order. Field names are ignored. Less than and greater than comparisons aren't supported.
+- Equality comparisons for graph elements are supported. Less than and greater than comparisons aren't supported.
+- Equality comparisons for graph paths are supported. Less than and greater than comparisons aren't supported.
 - To compare geography values, use [ST_Equals](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_equals) .
 - When comparing ranges, the lower bounds are compared. If the lower bounds are equal, the upper bounds are compared, instead.
 - When comparing ranges, `NULL` values are handled as follows:
@@ -125,7 +127,7 @@ Notes:
   - `NULL` upper bounds are sorted after non- `NULL` upper bounds.
   - If two bounds that are being compared are `NULL` , the comparison is `TRUE` .
   - An `UNBOUNDED` bound is treated as a `NULL` bound.
-- All types that support comparisons can be used in a `JOIN` condition. See [JOIN Types](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#join_types) for an explanation of join conditions.
+- All types that support comparisons can be used in a `JOIN` condition. For more information about join conditions, see [Join operation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#join_types) .
 
 ### Collatable data types
 

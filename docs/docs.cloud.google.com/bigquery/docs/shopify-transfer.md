@@ -139,19 +139,21 @@ Where:
 
   - `assets` : the path to the Shopify objects to be transferred to BigQuery.
   - `connector.shopName` : the name of your Shopify shop. For example, if your merchant account ID is `storename.myshopify.com` , then your shop name is `storename` .
-  - `connector.authentication.accessToken` : the Shopify Admin API access token.
+  - `connector.authentication.oauth.clientId` : the client ID for your Shopify app.
+  - `connector.authentication.oauth.clientSecret` : the client secret for your Shopify app.
 
 The following command creates an incremental Shopify data transfer in the default project.
 
 ```
-bq mk
-    --transfer_config
-    --target_dataset=mydataset
-    --data_source=shopify
-    --display_name='My Transfer'
-    --params='{"assets": ["Orders"]
+bq mk \
+    --transfer_config \
+    --target_dataset=mydataset \
+    --data_source=shopify \
+    --display_name='My Transfer' \
+    --params='{"assets": ["Orders"],
         "connector.shopName": "storename",
-        "connector.authentication.accessToken":"sk_test_123456789"}'
+        "connector.authentication.oauth.clientId": "CLIENT_ID",
+        "connector.authentication.oauth.clientSecret": "CLIENT_SECRET"}'
 ```
 
 When you save the transfer configuration, the Shopify connector automatically triggers a transfer run according to your schedule option. With every transfer run, the Shopify connector transfers all available data from Shopify into BigQuery.
@@ -160,121 +162,121 @@ To manually run a data transfer outside of your regular schedule, you can start 
 
 ## Supported objects and required scopes
 
-The following table lists the Shopify data objects that can be transferred to BigQuery and the required scopes for each object.
+The following table lists the Shopify data objects that can be transferred to BigQuery and the required scopes for each object. All listed scopes for an object are required. When alternative scopes are listed on the same line, only one of those alternatives is required.
 
-| Data object                                                                                                               | Required scope                             |     |
-|---------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|-----|
-| [AppFeedbacks](https://shopify.dev/docs/api/admin-graphql/latest/objects/AppFeedback)                                     | No scope required                          |     |
-| [AppSubscriptionLineItems](https://shopify.dev/docs/api/admin-graphql/latest/objects/AppSubscriptionLineItem)             | No scope required                          |     |
-| [AppSubscriptions](https://shopify.dev/docs/api/admin-graphql/latest/objects/AppSubscription)                             | No scope required                          |     |
-| [Catalogs](https://shopify.dev/docs/api/admin-graphql/latest/interfaces/Catalog)                                          | `read_products` or `read_product_listings` |     |
-| `read_publications`                                                                                                       |                                            |     |
-| [Collections](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection)                                       | `read_products`                            |     |
-| `read_publications`                                                                                                       |                                            |     |
-| [Companies](https://shopify.dev/docs/api/admin-graphql/latest/objects/Company)                                            | `read_customers` or `read_companies`       |     |
-| [CompanyContactRoleAssignments](https://shopify.dev/docs/api/admin-graphql/latest/objects/CompanyContactRoleAssignment)   | `read_customers` or `read_companies`       |     |
-| [CompanyContacts](https://shopify.dev/docs/api/admin-graphql/latest/objects/CompanyContact)                               | `read_customers` or `read_companies`       |     |
-| [CompanyLocations](https://shopify.dev/docs/api/admin-graphql/latest/objects/CompanyLocation)                             | `read_customers` or `read_companies`       |     |
-| [Customers](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer)                                           | `read_customers`                           |     |
-| `write_customers`                                                                                                         |                                            |     |
-| `read_customer_merge`                                                                                                     |                                            |     |
-| `read_locations` or `read_inventory`                                                                                      |                                            |     |
-| `read_markets`                                                                                                            |                                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| [DeliveryProfiles](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryProfile)                             | `read_products`                            |     |
-| `read_shipping`                                                                                                           |                                            |     |
-| [DiscountsAutomaticApp](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticApp)                   | `read_discounts`                           |     |
-| [DiscountsAutomaticBasic](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticBasic)               | `read_discounts`                           |     |
-| [DiscountsAutomaticBxgy](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticBxgy)                 | `read_discounts`                           |     |
-| [DiscountsCodeApp](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountCodeApp)                             | `read_discounts`                           |     |
-| [DiscountsCodeBasic](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountCodeBasic)                         | `read_discounts`                           |     |
-| [DiscountsCodeBxgy](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountCodeBxgy)                           | `read_discounts`                           |     |
-| [DraftOrders](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder)                                       | `read_customers`                           |     |
-| `read_draft_orders`                                                                                                       |                                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| `read_payment_terms`                                                                                                      |                                            |     |
-| [Files](https://shopify.dev/docs/api/admin-graphql/latest/interfaces/File)                                                | `read_files`                               |     |
-| [FulfillmentEvents](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentEvent)                           | `read_orders`                              |     |
-| [FulfillmentOrders](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder)                           | `read_locations`                           |     |
-| `read_orders`                                                                                                             |                                            |     |
-| `read_assigned_fulfillment_orders` or `read_merchant_managed_fulfillment_orders` or `read_third_party_fulfillment_orders` |                                            |     |
-| [Fulfillments](https://shopify.dev/docs/api/admin-graphql/latest/objects/Fulfillment)                                     | `read_fulfillments` or `read_products`     |     |
-| `read_locations`                                                                                                          |                                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| [FulfillmentServices](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentService)                       | `read_locations` or `read_inventory`       |     |
-| `read_fulfillments` or `read_products` or `read_custom_fulfillment_services` or `assigned_fulfillment_orders`             |                                            |     |
-| [FulfillmentTrackingInfo](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentTrackingInfo)              | `read_fulfillments` or `read_products`     |     |
-| `read_locations`                                                                                                          |                                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| [GiftCards](https://shopify.dev/docs/api/admin-graphql/latest/objects/GiftCard)                                           | `read_gift_cards`                          |     |
-| `read_orders`                                                                                                             |                                            |     |
-| `read_customers`                                                                                                          |                                            |     |
-| [InventoryItems](https://shopify.dev/docs/api/admin-graphql/latest/objects/InventoryItem)                                 | `read_inventory`                           |     |
-| `read_products`                                                                                                           |                                            |     |
-| [Locations](https://shopify.dev/docs/api/admin-graphql/latest/objects/Location)                                           | `read_locations`                           |     |
-| `read_fulfillments`                                                                                                       |                                            |     |
-| Metafields_Article                                                                                                        | `read_content`                             |     |
-| Metafields_Blog                                                                                                           | `read_content`                             |     |
-| Metafields_Collection                                                                                                     | `read_products`                            |     |
-| `read_publications`                                                                                                       |                                            |     |
-| Metafields_Customer                                                                                                       | `read_customers`                           |     |
-| `write_customers`                                                                                                         |                                            |     |
-| `read_customer_merge`                                                                                                     |                                            |     |
-| `read_locations` or `read_inventory`                                                                                      |                                            |     |
-| `read_markets`                                                                                                            |                                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| Metafields_Draft_Order                                                                                                    | `read_customers`                           |     |
-| `read_draft_orders`                                                                                                       |                                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| `read_payment_terms`                                                                                                      |                                            |     |
-| Metafields_Order                                                                                                          | `read_customers`                           |     |
-| `read_inventory`                                                                                                          |                                            |     |
-| `read_locations`                                                                                                          |                                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| `read_payment_terms`                                                                                                      |                                            |     |
-| Metafields_Page                                                                                                           | `read_content`                             |     |
-| Metafields_Product                                                                                                        | `read_products`                            |     |
-| `read_product_listings`                                                                                                   |                                            |     |
-| `read_publications`                                                                                                       |                                            |     |
-| Metafields_Selling_Plan                                                                                                   | `read_products`                            |     |
-| Metafields_Shop                                                                                                           | No scope required                          |     |
-| Metafields_Variant                                                                                                        | `read_products`                            |     |
-| `read_shipping`                                                                                                           |                                            |     |
-| [OrderLineItems](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem)                                      | `read_orders`                              |     |
-| `read_products`                                                                                                           |                                            |     |
-| [OrderRiskAssessments](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderRiskAssessment)                     | `read_orders`                              |     |
-| [Orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)                                                 | `read_customers`                           |     |
-| `read_inventory`                                                                                                          |                                            |     |
-| `read_locations`                                                                                                          |                                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| `read_payment_terms`                                                                                                      |                                            |     |
-| `read_draft_orders`                                                                                                       |                                            |     |
-| `read_products` or `read_fulfillments`                                                                                    |                                            |     |
-| [OrderTransactions](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction)                           | `read_orders`                              |     |
-| `read_products`                                                                                                           |                                            |     |
-| [PriceLists](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceList)                                         | `read_products`                            |     |
-| [ProductMediaImages](https://shopify.dev/docs/api/admin-graphql/latest/objects/MediaImage)                                | `read_products`                            |     |
-| [ProductOptions](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductOption)                                 | `read_products`                            |     |
-| [ProductOptionValues](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductOptionValue)                       | `read_products`                            |     |
-| [ProductResourceFeedbacks](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductResourceFeedback)             | `read_resource_feedbacks`                  |     |
-| `read_products`                                                                                                           |                                            |     |
-| [Products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)                                             | `read_products`                            |     |
-| `read_product_listings`                                                                                                   |                                            |     |
-| `read_publications`                                                                                                       |                                            |     |
-| [ProductVariants](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant)                               | `read_products`                            |     |
-| `read_shipping`                                                                                                           |                                            |     |
-| [Publications](https://shopify.dev/docs/api/admin-graphql/latest/objects/Publication)                                     | `read_products`                            |     |
-| `read_publications`                                                                                                       |                                            |     |
-| [Refunds](https://shopify.dev/docs/api/admin-graphql/latest/objects/Refund)                                               | `read_products`                            |     |
-| `read_orders`                                                                                                             |                                            |     |
-| `read_returns`                                                                                                            |                                            |     |
-| [Returns](https://shopify.dev/docs/api/admin-graphql/latest/objects/Return)                                               | `read_orders`                              |     |
-| `read_returns`                                                                                                            |                                            |     |
-| [ScriptTags](https://shopify.dev/docs/api/admin-graphql/latest/objects/ScriptTag)                                         | `read_script_tags`                         |     |
-| [Segments](https://shopify.dev/docs/api/admin-graphql/latest/objects/Segment)                                             | `read_customers`                           |     |
-| [SellingPlanGroups](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup)                           | `read_products`                            |     |
-| [StorefrontAccessTokens](https://shopify.dev/docs/api/admin-graphql/latest/objects/StorefrontAccessToken)                 | No scope required                          |     |
-| [UrlRedirects](https://shopify.dev/docs/api/admin-graphql/latest/objects/UrlRedirect)                                     | `read_online_store_navigation`             |     |
+| Data object                                                                                                               | Required scope                             |
+|---------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|
+| [AppFeedbacks](https://shopify.dev/docs/api/admin-graphql/latest/objects/AppFeedback)                                     | No scope required                          |
+| [AppSubscriptionLineItems](https://shopify.dev/docs/api/admin-graphql/latest/objects/AppSubscriptionLineItem)             | No scope required                          |
+| [AppSubscriptions](https://shopify.dev/docs/api/admin-graphql/latest/objects/AppSubscription)                             | No scope required                          |
+| [Catalogs](https://shopify.dev/docs/api/admin-graphql/latest/interfaces/Catalog)                                          | `read_products` or `read_product_listings` |
+| `read_publications`                                                                                                       |                                            |
+| [Collections](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection)                                       | `read_products`                            |
+| `read_publications`                                                                                                       |                                            |
+| [Companies](https://shopify.dev/docs/api/admin-graphql/latest/objects/Company)                                            | `read_customers` or `read_companies`       |
+| [CompanyContactRoleAssignments](https://shopify.dev/docs/api/admin-graphql/latest/objects/CompanyContactRoleAssignment)   | `read_customers` or `read_companies`       |
+| [CompanyContacts](https://shopify.dev/docs/api/admin-graphql/latest/objects/CompanyContact)                               | `read_customers` or `read_companies`       |
+| [CompanyLocations](https://shopify.dev/docs/api/admin-graphql/latest/objects/CompanyLocation)                             | `read_customers` or `read_companies`       |
+| [Customers](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer)                                           | `read_customers`                           |
+| `write_customers`                                                                                                         |                                            |
+| `read_customer_merge`                                                                                                     |                                            |
+| `read_locations` or `read_inventory`                                                                                      |                                            |
+| `read_markets`                                                                                                            |                                            |
+| `read_orders`                                                                                                             |                                            |
+| [DeliveryProfiles](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryProfile)                             | `read_products`                            |
+| `read_shipping`                                                                                                           |                                            |
+| [DiscountsAutomaticApp](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticApp)                   | `read_discounts`                           |
+| [DiscountsAutomaticBasic](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticBasic)               | `read_discounts`                           |
+| [DiscountsAutomaticBxgy](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticBxgy)                 | `read_discounts`                           |
+| [DiscountsCodeApp](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountCodeApp)                             | `read_discounts`                           |
+| [DiscountsCodeBasic](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountCodeBasic)                         | `read_discounts`                           |
+| [DiscountsCodeBxgy](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountCodeBxgy)                           | `read_discounts`                           |
+| [DraftOrders](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder)                                       | `read_customers`                           |
+| `read_draft_orders`                                                                                                       |                                            |
+| `read_orders`                                                                                                             |                                            |
+| `read_payment_terms`                                                                                                      |                                            |
+| [Files](https://shopify.dev/docs/api/admin-graphql/latest/interfaces/File)                                                | `read_files`                               |
+| [FulfillmentEvents](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentEvent)                           | `read_orders`                              |
+| [FulfillmentOrders](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder)                           | `read_locations`                           |
+| `read_orders`                                                                                                             |                                            |
+| `read_assigned_fulfillment_orders` or `read_merchant_managed_fulfillment_orders` or `read_third_party_fulfillment_orders` |                                            |
+| [Fulfillments](https://shopify.dev/docs/api/admin-graphql/latest/objects/Fulfillment)                                     | `read_fulfillments` or `read_products`     |
+| `read_locations`                                                                                                          |                                            |
+| `read_orders`                                                                                                             |                                            |
+| [FulfillmentServices](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentService)                       | `read_locations` or `read_inventory`       |
+| `read_fulfillments` or `read_products` or `read_custom_fulfillment_services` or `assigned_fulfillment_orders`             |                                            |
+| [FulfillmentTrackingInfo](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentTrackingInfo)              | `read_fulfillments` or `read_products`     |
+| `read_locations`                                                                                                          |                                            |
+| `read_orders`                                                                                                             |                                            |
+| [GiftCards](https://shopify.dev/docs/api/admin-graphql/latest/objects/GiftCard)                                           | `read_gift_cards`                          |
+| `read_orders`                                                                                                             |                                            |
+| `read_customers`                                                                                                          |                                            |
+| [InventoryItems](https://shopify.dev/docs/api/admin-graphql/latest/objects/InventoryItem)                                 | `read_inventory`                           |
+| `read_products`                                                                                                           |                                            |
+| [Locations](https://shopify.dev/docs/api/admin-graphql/latest/objects/Location)                                           | `read_locations`                           |
+| `read_fulfillments`                                                                                                       |                                            |
+| Metafields_Article                                                                                                        | `read_content`                             |
+| Metafields_Blog                                                                                                           | `read_content`                             |
+| Metafields_Collection                                                                                                     | `read_products`                            |
+| `read_publications`                                                                                                       |                                            |
+| Metafields_Customer                                                                                                       | `read_customers`                           |
+| `write_customers`                                                                                                         |                                            |
+| `read_customer_merge`                                                                                                     |                                            |
+| `read_locations` or `read_inventory`                                                                                      |                                            |
+| `read_markets`                                                                                                            |                                            |
+| `read_orders`                                                                                                             |                                            |
+| Metafields_Draft_Order                                                                                                    | `read_customers`                           |
+| `read_draft_orders`                                                                                                       |                                            |
+| `read_orders`                                                                                                             |                                            |
+| `read_payment_terms`                                                                                                      |                                            |
+| Metafields_Order                                                                                                          | `read_customers`                           |
+| `read_inventory`                                                                                                          |                                            |
+| `read_locations`                                                                                                          |                                            |
+| `read_orders`                                                                                                             |                                            |
+| `read_payment_terms`                                                                                                      |                                            |
+| Metafields_Page                                                                                                           | `read_content`                             |
+| Metafields_Product                                                                                                        | `read_products`                            |
+| `read_product_listings`                                                                                                   |                                            |
+| `read_publications`                                                                                                       |                                            |
+| Metafields_Selling_Plan                                                                                                   | `read_products`                            |
+| Metafields_Shop                                                                                                           | No scope required                          |
+| Metafields_Variant                                                                                                        | `read_products`                            |
+| `read_shipping`                                                                                                           |                                            |
+| [OrderLineItems](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem)                                      | `read_orders`                              |
+| `read_products`                                                                                                           |                                            |
+| [OrderRiskAssessments](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderRiskAssessment)                     | `read_orders`                              |
+| [Orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)                                                 | `read_customers`                           |
+| `read_inventory`                                                                                                          |                                            |
+| `read_locations`                                                                                                          |                                            |
+| `read_orders`                                                                                                             |                                            |
+| `read_payment_terms`                                                                                                      |                                            |
+| `read_draft_orders`                                                                                                       |                                            |
+| `read_products` or `read_fulfillments`                                                                                    |                                            |
+| [OrderTransactions](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction)                           | `read_orders`                              |
+| `read_products`                                                                                                           |                                            |
+| [PriceLists](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceList)                                         | `read_products`                            |
+| [ProductMediaImages](https://shopify.dev/docs/api/admin-graphql/latest/objects/MediaImage)                                | `read_products`                            |
+| [ProductOptions](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductOption)                                 | `read_products`                            |
+| [ProductOptionValues](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductOptionValue)                       | `read_products`                            |
+| [ProductResourceFeedbacks](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductResourceFeedback)             | `read_resource_feedbacks`                  |
+| `read_products`                                                                                                           |                                            |
+| [Products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)                                             | `read_products`                            |
+| `read_product_listings`                                                                                                   |                                            |
+| `read_publications`                                                                                                       |                                            |
+| [ProductVariants](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant)                               | `read_products`                            |
+| `read_shipping`                                                                                                           |                                            |
+| [Publications](https://shopify.dev/docs/api/admin-graphql/latest/objects/Publication)                                     | `read_products`                            |
+| `read_publications`                                                                                                       |                                            |
+| [Refunds](https://shopify.dev/docs/api/admin-graphql/latest/objects/Refund)                                               | `read_products`                            |
+| `read_orders`                                                                                                             |                                            |
+| `read_returns`                                                                                                            |                                            |
+| [Returns](https://shopify.dev/docs/api/admin-graphql/latest/objects/Return)                                               | `read_orders`                              |
+| `read_returns`                                                                                                            |                                            |
+| [ScriptTags](https://shopify.dev/docs/api/admin-graphql/latest/objects/ScriptTag)                                         | `read_script_tags`                         |
+| [Segments](https://shopify.dev/docs/api/admin-graphql/latest/objects/Segment)                                             | `read_customers`                           |
+| [SellingPlanGroups](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup)                           | `read_products`                            |
+| [StorefrontAccessTokens](https://shopify.dev/docs/api/admin-graphql/latest/objects/StorefrontAccessToken)                 | No scope required                          |
+| [UrlRedirects](https://shopify.dev/docs/api/admin-graphql/latest/objects/UrlRedirect)                                     | `read_online_store_navigation`             |
 
 ## Data type mapping
 

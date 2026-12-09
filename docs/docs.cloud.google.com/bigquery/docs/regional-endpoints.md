@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # BigQuery regional endpoints
 
-This page describes how you can use [Private Service Connect regional endpoints](https://docs.cloud.google.com/vpc/docs/about-accessing-regional-google-apis-endpoints) to access resources in BigQuery. Regional endpoints let you run your workloads in a manner that complies with [data residency](https://docs.cloud.google.com/assured-workloads/docs/data-residency) and data sovereignty requirements, where your request traffic is routed directly to the region specified in the endpoint.
+[Private Service Connect regional endpoints](https://docs.cloud.google.com/vpc/docs/about-accessing-regional-google-apis-endpoints) let you access BigQuery resources while restricting request traffic to a specific geographic region. Using regional endpoints can help you meet [data residency](https://docs.cloud.google.com/assured-workloads/docs/data-residency) and data sovereignty requirements by keeping processing and network routing confined to the region specified in the endpoint.
 
 ## Overview
 

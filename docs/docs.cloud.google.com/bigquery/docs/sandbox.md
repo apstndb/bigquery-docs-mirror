@@ -102,7 +102,7 @@ BigQuery public datasets are available by default in BigQuery Studio in a projec
 
 3.  In the **Data** pane, click **Add data** .
 
-4.  In the **Add data** dialog, click ![Public dataset icon on the Filter by page](https://docs.cloud.google.com/static/bigquery/images/icon-public-dataset.png) **Public datasets** .
+4.  On the **Add data** page, click ![Public Datasets icon in the Filter By panel.](https://docs.cloud.google.com/static/bigquery/images/icon-public-dataset.png) **Public Datasets** .
 
 5.  On the **Marketplace** page, in the **Search Marketplace** field, type `NYC Citi Bike Trips` to narrow your search.
 
@@ -156,8 +156,8 @@ The query uses the [ST_GEOGPOINT function](https://docs.cloud.google.com/bigquer
 7.  In the **Visualization configuration** panel:
 
     1.  Verify that **Visualization type** is set to **Map** .
-    2.  Verify that **Geography column** is set to **`geo_location`** .
-    3.  For **Data column** , choose **`num_trips`** .
+    2.  Verify that **Geography Column** is set to **`geo_location`** .
+    3.  For **Data Column** , select **`num_trips`** .
     4.  Use the **Zoom in** option to reveal the map of Manhattan.
 
     ![A heatmap generated on the Visualization tab](https://docs.cloud.google.com/static/bigquery/images/query-visualization-ui.png)

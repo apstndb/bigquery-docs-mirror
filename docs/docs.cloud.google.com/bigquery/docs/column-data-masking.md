@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Mask column data
 
-This document shows you how to implement data masking in order to selectively obscure sensitive data. By implementing data masking, you can provide different levels of visibility to different groups of users. For general information, see [Introduction to data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro) .
+Data masking in BigQuery lets you selectively obscure sensitive column values by attaching data policies to table columns. By configuring masking rules through the Google Cloud console or the BigQuery Data Policy API, you can control column visibility across different user groups without changing table schemas or query logic. For more information, see [Introduction to data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro) .
 
 You implement data masking by adding a data policy to a column. To add a data masking policy to a column, you must complete the following steps :
 

@@ -59,16 +59,20 @@ AS (
 Using the `ANY TABLE` type in a TVF lets you create generic functions that accept tables of any structure. Unlike fixed tables—where you must define every column and data type—the `ANY TABLE` type acts as a placeholder, making the function reusable with different datasets. However, the table you pass in must still contain the specific columns used inside the function. For example, if your function filters by `created_date` , your input table must have that column, or the query will fail.
 
 ```
--- Simple pass-through (accepts any table, as used in your devstack)
-CREATE OR REPLACE TABLE FUNCTION dataset_test.MyTVF(input_table ANY TABLE)
-AS
-SELECT * FROM input_table;
+-- Pass-through (accepts any table)
+CREATE OR REPLACE TABLE FUNCTION mydataset.my_tvf(input_table ANY TABLE)
+AS (
+  SELECT * FROM input_table
+);
 
--- Generic filter (accepts any table, but implicitly requires a 'status' column)
-CREATE TEMP TABLE FUNCTION FilterByStatus(input_table ANY TABLE, status_val STRING)
-AS
-SELECT * FROM input_table
-WHERE status = status_val;
+-- Generic filter (accepts any table, but requires a 'status' column)
+CREATE OR REPLACE TABLE FUNCTION mydataset.filter_by_status(
+  input_table ANY TABLE, status_val STRING)
+AS (
+  SELECT *
+  FROM input_table
+  WHERE status = status_val
+);
 ```
 
 ### Parameter names

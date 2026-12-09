@@ -545,7 +545,9 @@ When you stream data to a time-partitioned table, each partition has a streaming
 
 When you stream to an ingestion-time partitioned table, BigQuery infers the destination partition from the current UTC time.
 
-Newly arriving data is temporarily placed in the `__UNPARTITIONED__` partition while in the streaming buffer. When there's enough unpartitioned data, BigQuery partitions the data into the correct partition. However, there is no SLA for how long it takes for data to move out of the `__UNPARTITIONED__` partition. A query can exclude data in the streaming buffer from a query by filtering out the `NULL` values from the `__UNPARTITIONED__` partition by using one of the pseudocolumns ( [`_PARTITIONTIME` or `_PARTITIONDATE`](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables#query_an_ingestion-time_partitioned_table) depending on your preferred data type).
+Newly arriving data is temporarily placed in the `__UNPARTITIONED__` partition while in the streaming buffer. When there's enough unpartitioned data, BigQuery partitions the data into the correct partition. However, there is no SLA for how long it takes for data to move out of the `__UNPARTITIONED__` partition.
+
+Filtering strictly on `_PARTITIONTIME` or `_PARTITIONDATE` prunes the `__UNPARTITIONED__` partition and excludes data that currently resides in the streaming buffer because those pseudocolumns have `NULL` values for rows in the `__UNPARTITIONED__` partition. To include data from both a specific partition and the streaming buffer, include `OR _PARTITIONTIME IS NULL` or `OR _PARTITIONDATE IS NULL` in the `WHERE` clause. For example queries, see [Query data in the write-optimized storage](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables#query_data_in_the_streaming_buffer) .
 
 If you are streaming data into a daily partitioned table, then you can override the date inference by supplying a partition decorator as part of the Storage Write API (REST). Include the decorator in the `tableId` parameter. For example, you can stream to the partition corresponding to 2021-03-01 for table `table1` using the partition decorator:
 

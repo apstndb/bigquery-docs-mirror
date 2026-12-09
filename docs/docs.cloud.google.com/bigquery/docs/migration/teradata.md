@@ -240,7 +240,18 @@ If you are creating a recurring transfer, we strongly recommend that you specify
 
     - Optional: For **Schema file path** , enter the path and filename of a custom schema file. For more information about creating a custom schema file, see [Custom schema file](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#custom_schema_file) . You can leave this field blank to have BigQuery [automatically detect your source table schema](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#default_schema_detection) for you.
 
-    - Optional: For **Translation output root directory** , enter the path and filename of the schema mapping file provided by the BigQuery translation engine. For more information about generating a schema mapping file, see [Using translation engine output for schema](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#using_translation_engine_output_for_schema) ( [Preview](https://cloud.google.com/products/#product-launch-stages) ). You can leave this field blank to have BigQuery [automatically detect your source table schema](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#default_schema_detection) for you.
+    - Optional: For **Translation output root directory** , enter the URI of the Cloud Storage folder that contains the schema mapping files from metadata translation. The URI must follow the format `gs:// `` BUCKET_NAME `` / `` OUTPUT_PREFIX `` /metadata/config/ `` DEFAULT_DATABASE `` / `` TERADATA_DATABASE `` /` .
+
+      Replace the following:
+
+      - `BUCKET_NAME` : the name of your Cloud Storage output bucket.
+      - `OUTPUT_PREFIX` : the Cloud Storage path prefix for translation outputs.
+      - `DEFAULT_DATABASE` : the sanitized default database name, which defaults to `default_database` unless you set `session.defaultDatabase` in a `type: environment` configuration YAML file.
+      - `TERADATA_DATABASE` : the sanitized Teradata database name.
+
+      For more information, see [Using translation engine output for schema](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#using_translation_engine_output_for_schema) ( [Preview](https://cloud.google.com/products#product-launch-stages) ) and [Output directory structure](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping#output) .
+
+      To have BigQuery [automatically detect your source table schema](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#default_schema_detection) , leave this field blank.
 
     - Optional: For **Enable direct unload to GCS** , select the checkbox to enable the [access module for Cloud Storage](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview#extraction_method) .
 

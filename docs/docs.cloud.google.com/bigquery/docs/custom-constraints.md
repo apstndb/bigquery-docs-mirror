@@ -105,6 +105,7 @@ The following table lists the BigQuery resources that you can reference in custo
 | `resource.slotCapacity`                                            |                                                   |
 | bigqueryreservation.googleapis.com/ReservationAssignment           | `resource.assignee`                               |
 | `resource.jobType`                                                 |                                                   |
+| `resource.principal`                                               |                                                   |
 | `resource.schedulingPolicy.concurrency`                            |                                                   |
 | `resource.schedulingPolicy.maxSlots`                               |                                                   |
 

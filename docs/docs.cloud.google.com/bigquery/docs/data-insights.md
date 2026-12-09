@@ -210,6 +210,8 @@ Data insights have the following limitations:
 
 - Insights runs don't guarantee the presentation of queries every time. To increase the likelihood of generating more engaging queries, re-initiate the insights pipeline.
 
+- You can't cancel a running or pending `DATA_DOCUMENTATION` scan job.
+
 - For tables with column-level access control and restricted user permissions, you can generate insights if you have read access to all columns of the table. To run the generated queries, you must have sufficient [permissions](https://docs.cloud.google.com/bigquery/docs/generate-table-insights#roles) .
 
 - Gemini generates column descriptions for a maximum of 350 columns in a table.

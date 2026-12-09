@@ -626,7 +626,7 @@ The following is an example of an error response that you receive if you try to 
 <li>A transient backend component issue.</li>
 </ul>
 <p>The error returns: <code>Error encountered during execution. Retrying may solve the problem.</code></p></td>
-<td><p>Retry requests using <a href="https://docs.cloud.google.com/monitoring/api/troubleshooting#retry">truncated exponential backoff</a> , and retry failed jobs with a new <code>jobId</code> . If errors persist across retries, compare your 30-day failure rate against the <a href="https://cloud.google.com/bigquery/sla">BigQuery SLA</a> and <a href="https://cloud.google.com/support">contact Cloud Customer Care</a> ; see <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#troubleshoot-backend-error">Troubleshoot backendError errors</a> .</p></td>
+<td><p>Retry requests using <a href="https://docs.cloud.google.com/monitoring/api/troubleshooting#retry">truncated exponential backoff</a> , and retry failed jobs with a new <code>jobId</code> . For intermittent HTTP <code>500</code> , <code>502</code> , or <code>504</code> proxy or gateway errors, follow the same retry guidance in <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#troubleshoot-backend-error">Troubleshoot backendError errors</a> . If errors persist across retries, compare your 30-day failure rate against the <a href="https://cloud.google.com/bigquery/sla">BigQuery SLA</a> and <a href="https://cloud.google.com/support">contact Cloud Customer Care</a> .</p></td>
 </tr>
 </tbody>
 </table>

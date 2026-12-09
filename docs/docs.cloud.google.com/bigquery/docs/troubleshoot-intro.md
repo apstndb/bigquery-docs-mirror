@@ -12,7 +12,7 @@ This document provides an overview of the diagnostic tools, telemetry interfaces
 
 When you encounter query failures, performance bottlenecks, permission errors, quota limits, or data ingestion issues, BigQuery provides built-in tools to help you identify root causes and resolve issues quickly.
 
-> **Note:** If you have a specific HTTP status code, `ErrorProto` reason string, or API error message, see [Error messages](https://docs.cloud.google.com/bigquery/docs/error-messages) for descriptions and recommended actions.
+> **Note:** If you have a specific HTTP status code or `ErrorProto` reason string, see [HTTP status and error codes](https://docs.cloud.google.com/bigquery/docs/errors) . For client-side, proxy, connectivity, or Google Cloud console error messages, see [Error messages](https://docs.cloud.google.com/bigquery/docs/error-messages) .
 
 ## Troubleshooting workflow
 
@@ -84,7 +84,7 @@ Diagnose queries that fail to run, time out, encounter resource constraints, or 
 
 - **[Troubleshoot query issues](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries) .** Resolve `resourcesExceeded` errors, slow query execution, shuffle spill, out-of-memory conditions, and scheduled query failures.
 - **[Troubleshoot long query queue times](https://docs.cloud.google.com/bigquery/docs/query-queues#troubleshooting_long_queue_times) .** Diagnose concurrency bottlenecks and queries queued due to interactive or batch queue limits.
-- **[Error messages reference](https://docs.cloud.google.com/bigquery/docs/error-messages) .** Look up specific HTTP error codes, error reason strings, and recommended actions.
+- **[HTTP status and error codes](https://docs.cloud.google.com/bigquery/docs/errors) .** Look up specific HTTP error codes, `ErrorProto` reason strings, and recommended actions. For client-side, proxy, and connectivity errors, see [Error messages](https://docs.cloud.google.com/bigquery/docs/error-messages) .
 
 ### Identity and Access Management (IAM) and security
 

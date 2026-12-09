@@ -14,7 +14,7 @@ Some error messages specify quotas or limits that you can increase, while other 
 
 This document organizes error messages and their solutions according to these categories, and the "Overview" section later in this document explains how to read an error message and apply the correct solution for your issue.
 
-If your error message is not listed in this document, then refer to [the list of error messages](https://docs.cloud.google.com/bigquery/docs/error-messages) , which has more generic error information.
+If your error message isn't listed in this document, see [HTTP status and error codes](https://docs.cloud.google.com/bigquery/docs/errors) , or for client, proxy, and connectivity errors, see [Error messages](https://docs.cloud.google.com/bigquery/docs/error-messages) .
 
 ## Overview
 

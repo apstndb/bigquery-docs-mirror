@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Introduction to optimizing query performance
 
-Optimizing your queries in BigQuery lets you reduce execution time, lower resource consumption, and minimize costs and query failures. In general, queries that do less work run faster and consume fewer compute and storage resources.
+BigQuery query optimization techniques can minimize execution latency, lower slot resource consumption, and prevent query failures across analytical workloads. You can improve query efficiency by assessing performance metrics, managing reservation capacity, and inspecting query execution graphs to diagnose bottlenecks. For specific SQL syntax best practices, see [Optimize query computation](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute) .
 
 ## Query performance
 

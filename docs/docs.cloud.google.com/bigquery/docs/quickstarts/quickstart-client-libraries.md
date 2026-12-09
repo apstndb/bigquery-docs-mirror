@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Query a public dataset with the BigQuery client libraries
 
-Learn how to query a public dataset with the BigQuery client libraries.
+BigQuery client libraries provide programmatic access to data warehousing services so that you can run queries and process datasets in your applications. In this quickstart, you install a client library in your preferred programming language, query a public dataset, and print the returned rows.
 
 ------------------------------------------------------------------------
 

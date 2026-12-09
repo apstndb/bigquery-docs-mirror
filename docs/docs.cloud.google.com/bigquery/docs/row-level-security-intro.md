@@ -10,13 +10,11 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature may not be available when using reservations that are created with certain BigQuery editions. For more information about which features are enabled in each edition, see [Introduction to BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
 
-This document explains the concept of row-level security, how it works in BigQuery, when to use row-level security to secure your data, and other details.
+Row-level security in BigQuery lets you filter data and restrict access to specific rows in a table based on qualifying user conditions. By defining row-level access policies, you can enforce the principle of least privilege, ensuring that users and groups see only the subset of data relevant to their roles.
 
 ## What is row-level security?
 
-Row-level security lets you filter data and enables access to specific rows in a table based on qualifying user conditions.
-
-BigQuery supports access controls at the project, dataset, and table levels, as well as [column-level security](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) through policy tags. Row-level security extends the principle of least privilege by enabling fine-grained access control to a subset of data in a BigQuery table, by means of row-level access policies.
+BigQuery supports access controls at the project, dataset, and table levels, as well as [column-level security](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) through policy tags. Row-level security extends the principle of least privilege by enabling fine-grained access control to a subset of data in a BigQuery table through row-level access policies.
 
 One table can have multiple row-level access policies. Row-level access policies can [coexist on a table](https://docs.cloud.google.com/bigquery/docs/using-row-level-security-with-features#example_of_row-level_security_and_column-level_security_interacting) with [column-level security](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) as well as [dataset-level](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#grant_access_to_a_dataset) , [table-level](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#grant_access_to_a_table_or_view) , and [project-level](https://docs.cloud.google.com/bigquery/docs/access-control) access controls.
 

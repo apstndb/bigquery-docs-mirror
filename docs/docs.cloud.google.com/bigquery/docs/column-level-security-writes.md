@@ -8,9 +8,12 @@ data_source: docs.cloud.google.com
 
 # Impact on writes from column-level access control
 
-This page explains the impact to writes when you use BigQuery column-level access control to restrict access to data at the column level. For general information about column-level access control, see [Introduction to BigQuery column-level access control](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) .
+This document explains how BigQuery column-level access control affects write operations (such as `INSERT` , `UPDATE` , `DELETE` , and `MERGE` ). For general information, see [Introduction to BigQuery column-level access control](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) .
 
-Column-level access control requires a user to have read permission for columns that are protected by policy tags. Some write operations need to read column data before actually writing into a column. For those operations, BigQuery checks the user's read permission to ensure the user has access to the column. For example, if a user is updating data that includes writing to a protected column, the user must have read permission for the protected column. If the user is inserting a new data row that includes writing to a protected column, the user doesn't need read access for the protected column. But, the user who writes such a row won't be able to read the newly written data unless the user has read permission for the protected columns.
+Because column-level security relies on Fine-Grained Reader permissions, permission requirements for writes depend on whether the operation needs to read existing column data before writing. Consider the following:
+
+- **Inserts.** These operations generally don't require read permissions on target columns, though writers can't query the newly written data without proper read access.
+- **Updates, deletes, and merges.** These operations require read permissions on scanned or evaluated columns because these operations inspect existing data as part of their execution.
 
 The following sections provide details about different types of write operations. The examples in this topic use `customers` tables with the following schema:
 

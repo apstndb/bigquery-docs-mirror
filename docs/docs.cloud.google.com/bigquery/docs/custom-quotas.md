@@ -66,7 +66,7 @@ For more information about viewing and managing quotas, see [View and manage quo
 
 ## Returned error messages
 
-After you set a custom quota, BigQuery returns a [`quotaExceeded`](https://docs.cloud.google.com/bigquery/docs/error-messages#errortable) error when you exceed it. The message names the quota that you exceeded: `QueryUsagePerDay` for a project-level custom quota, or `QueryUsagePerUserPerDay` for a user-level custom quota:
+After you set a custom quota, BigQuery returns a [`quotaExceeded`](https://docs.cloud.google.com/bigquery/docs/errors#403_Forbidden) error when you exceed it. The message names the quota that you exceeded: `QueryUsagePerDay` for a project-level custom quota, or `QueryUsagePerUserPerDay` for a user-level custom quota:
 
 - `Custom quota exceeded: Your usage exceeded the custom quota for QueryUsagePerDay, which is set by your administrator.`
 - `Custom quota exceeded: Your usage exceeded the custom quota for QueryUsagePerUserPerDay, which is set by your administrator.`

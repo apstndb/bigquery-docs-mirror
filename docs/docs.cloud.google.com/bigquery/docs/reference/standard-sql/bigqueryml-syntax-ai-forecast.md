@@ -435,6 +435,16 @@ The result is similar to the following, with values rounded for clarity. There i
 
 `AI.FORECAST` and the TimesFM model are available in all [supported BigQuery ML locations](https://docs.cloud.google.com/bigquery/docs/locations#locations-for-non-remote-models) .
 
+### Data processing and residency
+
+If you specify `model => 'TimesFM 3.0'` , then data processing and residency depend on your query location:
+
+- Queries run in the `us` multi-region or any US single region are processed in the US.
+- Queries run in the `eu` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
+- All other locations, including `europe-west2` (London) and `europe-west6` (Switzerland), have no data residency commitment, and data might be processed outside your query region.
+
+Queries that use CPU-backed models, such as `TimesFM 2.5` , process and stage data in the same location as the dataset that contains the data.
+
 ## Pricing
 
 `AI.FORECAST` usage is billed at the evaluation, inspection, and prediction rate documented in the **BigQuery ML on-demand pricing** section of the [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing) page.
@@ -445,6 +455,12 @@ During Preview, usage of `TimesFM 3.0` in BigQuery is billed in the following wa
 - If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
 
 `TimesFM 3.0` will use a token based pricing from 01/10/2027 onwards. At that time, you will be charged for tokens consumed by the model in your query and BigQuery slots used or bytes processed for the rest of the query.
+
+## Limitations
+
+The following limitations apply to `AI.FORECAST` :
+
+- The `TimesFM 3.0` model can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 ## What's next
 

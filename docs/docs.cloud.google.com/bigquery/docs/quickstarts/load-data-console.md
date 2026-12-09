@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Load and query data
 
-Get started with BigQuery by creating a dataset, loading data into a table, and querying the table.
+BigQuery provides scalable data warehousing and SQL analytics to help you store, manage, and analyze structured datasets. In this quickstart, you use the Google Cloud console to create a dataset, load data from a file into a table, and run an interactive SQL query.
 
 ------------------------------------------------------------------------
 
