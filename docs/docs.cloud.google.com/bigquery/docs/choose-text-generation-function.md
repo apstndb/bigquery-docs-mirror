@@ -94,7 +94,7 @@ Use the following table to evaluate the differences between the `AI.GENERATE_TEX
 <tr class="even">
 <td>Extended functions</td>
 <td>You can use the <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table"><code>AI.GENERATE_TABLE</code> function</a> to generate output that is structured according to a SQL output schema that you specify.</td>
-<td>You can use the <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-bool"><code>AI.GENERATE_BOOL</code></a> , <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-int"><code>AI.GENERATE_INT</code></a> , and <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-double"><code>AI.GENERATE_DOUBLE</code></a> functions to generate different types of scalar values.</td>
+<td>You can use the <code>output_schema</code> argument in <code>AI.GENERATE</code> to <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate#use_structured_output">generate structured output</a> according to a custom SQL schema.</td>
 </tr>
 </tbody>
 </table>

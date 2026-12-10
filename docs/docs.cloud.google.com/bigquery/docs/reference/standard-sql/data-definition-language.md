@@ -4236,12 +4236,15 @@ The option list specifies options for the dataset. Specify the options in the fo
 
 The following options are supported:
 
-| `NAME`                          | `TYPE`    | Details                                                                                                                                                                                                                                                                                          |
-|---------------------------------|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `assignee`                      | `STRING`  | The ID of the project, folder, or organization to assign to the reservation.                                                                                                                                                                                                                     |
-| `job_type`                      | `STRING`  | The type of job to assign to this reservation. Supported values include `QUERY` , `PIPELINE` , `ML_EXTERNAL` , `CONTINUOUS` , and `BACKGROUND` . For more information, see [Reservation assignments](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#assignments) . |
-| `scheduling_policy_max_slots`   | `INTEGER` | The limit on the slot consumption of queries running for the assignee project within the reservation.                                                                                                                                                                                            |
-| `scheduling_policy_concurrency` | `INTEGER` | The limit on the number of simultaneous queries admitted for the assignee project within the reservation.                                                                                                                                                                                        |
+| `NAME`                          | `TYPE`    | Details                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|---------------------------------|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `assignee`                      | `STRING`  | The ID of the project, folder, or organization to assign to the reservation.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `job_type`                      | `STRING`  | The type of job to assign to this reservation. Supported values include `QUERY` , `PIPELINE` , `ML_EXTERNAL` , `CONTINUOUS` , and `BACKGROUND` . For more information, see [Reservation assignments](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#assignments) .                                                                                                                                                                                                                                                             |
+| `principal`                     | `STRING`  | The principal to assign to this reservation, in the format `principal://goog/subject/EMAIL_ADDRESS` . For more information, see [User-specific assignments](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#user-specific_assignments) .                                                                                                                                                                                                                                                                                                |
+| `precedence`                    | `INTEGER` | The precedence order for evaluating the assignment rule when multiple rules match. An integer value where higher numbers take priority. Defaults to `0` . This option is in [Preview](https://cloud.google.com/products#product-launch-stages) . For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) .                                                                                                                                          |
+| `condition`                     | `JSON`    | A boolean Common Expression Language (CEL) expression formatted as a JSON object with a required `expression` field and optional `title` and `description` fields. The expression evaluates job fields, such as `job.labels` or `job.id` , to determine whether to route jobs to this reservation. This option is in [Preview](https://cloud.google.com/products#product-launch-stages) . For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) . |
+| `scheduling_policy_max_slots`   | `INTEGER` | The limit on the slot consumption of queries running for the assignee project within the reservation.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `scheduling_policy_concurrency` | `INTEGER` | The limit on the number of simultaneous queries admitted for the assignee project within the reservation.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ### Required permissions
 
@@ -4251,7 +4254,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 |------------------------------------------|----------------------------------------------|
 | `bigquery.reservationAssignments.create` | The administration project and the assignee. |
 
-### Example
+### Examples
 
 The following example assigns the project `my_project` to the `prod` reservation for query jobs:
 
@@ -4269,6 +4272,21 @@ CREATE ASSIGNMENT `admin_project.region-us.prod.my_assignment`
 OPTIONS (
   assignee = 'organizations/1234',
   job_type = 'PIPELINE');
+```
+
+The following example creates a conditional assignment with a precedence of `20` that routes `QUERY` jobs with the `env = prod` label and a job ID starting with `etl_` to the `prod` reservation:
+
+```
+CREATE ASSIGNMENT `admin_project.region-us.prod.my_assignment`
+OPTIONS (
+  assignee = 'projects/my_project',
+  job_type = 'QUERY',
+  precedence = 20,
+  condition = JSON_OBJECT(
+    'expression', "job.labels['env'] == 'prod' && job.id.startsWith('etl_')",
+    'title', 'Prod ETL Queries',
+    'description', 'Routes production ETL queries to the prod reservation'
+  ));
 ```
 
 ## `CREATE SEARCH INDEX` statement
@@ -7050,6 +7068,72 @@ ALTER RESERVATION `admin_project.region-us.my-reservation`
 SET OPTIONS (
   slot_capacity = 300,
   autoscale_max_slots = 400);
+```
+
+## `ALTER ASSIGNMENT` statement
+
+Alters an existing reservation assignment.
+
+### Syntax
+
+```
+ALTER ASSIGNMENT `project_id.location_id.reservation_id.assignment_id`
+SET OPTIONS (alter_assignment_option_list);
+```
+
+### Arguments
+
+- `project_id` : the project ID of the administration project where the reservation was created.
+- `location_id` : the [location](https://docs.cloud.google.com/bigquery/docs/locations#supported_locations) of the reservation.
+- `reservation_id` : the reservation ID.
+- `assignment_id` : the ID of the assignment to alter.
+- [`alter_assignment_option_list`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_assignment_option_list) : the options that you can set to alter the assignment.
+
+### `alter_assignment_option_list`
+
+The option list specifies options for the assignment. Specify the options in the following format: `NAME=VALUE, ...`
+
+The following options are supported:
+
+| `NAME`                          | `TYPE`    | Details                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|---------------------------------|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `precedence`                    | `INTEGER` | The precedence order for evaluating the assignment rule when multiple rules match. An integer value where higher numbers take priority. Set to `NULL` to reset to the default precedence of `0` . This option is in [Preview](https://cloud.google.com/products#product-launch-stages) . For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) .                                                                                                            |
+| `condition`                     | `JSON`    | A boolean CEL expression formatted as a JSON object with a required `expression` field and optional `title` and `description` fields. The expression evaluates job fields, such as `job.labels` or `job.id` , to determine whether to route jobs to this reservation. Set to `NULL` to remove the condition. This option is in [Preview](https://cloud.google.com/products#product-launch-stages) . For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) . |
+| `scheduling_policy_concurrency` | `INTEGER` | The limit on the number of simultaneous queries admitted for the assignee project within the reservation. Set to `NULL` to remove the limit.                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `scheduling_policy_max_slots`   | `INTEGER` | The limit on the slot consumption of queries running for the assignee project within the reservation. Set to `NULL` to remove the limit.                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
+### Required permissions
+
+This statement requires the following [IAM permissions](https://docs.cloud.google.com/bigquery/docs/access-control#bq-permissions) :
+
+| Permission                               | Resource                                     |
+|------------------------------------------|----------------------------------------------|
+| `bigquery.reservationAssignments.update` | The administration project and the assignee. |
+
+### Examples
+
+#### Update the precedence and condition
+
+The following example updates an existing assignment with a new precedence and condition:
+
+```
+ALTER ASSIGNMENT `admin_project.region-us.prod.my_assignment`
+SET OPTIONS (
+  precedence = 30,
+  condition = JSON_OBJECT(
+    'expression', "job.labels['env'] == 'prod'",
+    'title', 'All Prod Queries'
+  ));
+```
+
+#### Clear a condition
+
+The following example removes a condition from an assignment:
+
+```
+ALTER ASSIGNMENT `admin_project.region-us.prod.my_assignment`
+SET OPTIONS (
+  condition = NULL);
 ```
 
 ## `ALTER SEARCH INDEX` statement

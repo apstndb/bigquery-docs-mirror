@@ -354,17 +354,19 @@ KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset)
 
 **Description**
 
-Can be used in place of the `keyset` argument to the AEAD and deterministic encryption functions to pass a [Tink](https://github.com/google/tink/blob/master/docs/KEY-MANAGEMENT.md) keyset that's encrypted with a [Cloud KMS key](https://cloud.google.com/kms/docs/resource-hierarchy) . This function lets you use other AEAD functions without including plaintext keys in a query.
+Can be used in place of the `keyset` argument to the AEAD, deterministic encryption, and FPE functions to pass a [Tink](https://github.com/google/tink/blob/master/docs/KEY-MANAGEMENT.md) keyset that's encrypted with a [Cloud KMS key](https://cloud.google.com/kms/docs/resource-hierarchy) . This function lets you use other encryption functions without including plaintext keys in a query.
+
+Pass `KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset)` directly as the first argument to the encryption or decryption function without storing its `STRUCT` output in a variable, CTE, subquery, table column, or UDF parameter.
 
 This function takes the following arguments:
 
-- `kms_resource_name` : A `STRING` literal that contains the resource path to the Cloud KMS key that's used to decrypt `first_level_keyset` . This key must reside in the same Cloud region where this function is executed. A Cloud KMS key looks like this:
+- `kms_resource_name` : A non- `NULL` `STRING` literal, query parameter, or script variable that contains the resource path to the Cloud KMS key used to decrypt `first_level_keyset` . This key must reside in the same Cloud region or multi-region where this function is executed ( `global` isn't supported), and the caller must hold `roles/cloudkms.cryptoKeyDecrypterViaDelegation` ( `cloudkms.cryptoKeyVersions.useToDecryptViaDelegation` ). A Cloud KMS key looks like this:
 
   ```
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
-- `first_level_keyset` : A `BYTES` literal that represents a [keyset](https://docs.cloud.google.com/bigquery/docs/aead-encryption-concepts#keysets) or [wrapped keyset](https://docs.cloud.google.com/bigquery/docs/aead-encryption-concepts#wrapped_keysets) .
+- `first_level_keyset` : A non- `NULL` constant `BYTES` expression or per-statement parameter (literal, `FROM_BASE64('...')` on a literal, query parameter, or script variable) that represents a [wrapped keyset](https://docs.cloud.google.com/bigquery/docs/aead-encryption-concepts#wrapped_keysets) returned by `KEYS.NEW_WRAPPED_KEYSET` , `KEYS.REWRAP_KEYSET` , or `KEYS.ROTATE_WRAPPED_KEYSET` . FPE keysets don't support rotation, so `KEYS.ROTATE_WRAPPED_KEYSET` applies only to AEAD and deterministic encryption keysets. Table columns, UDF parameters, raw keysets from `KEYS.NEW_KEYSET` , and nested `KEYS.NEW_WRAPPED_KEYSET(...)` calls aren't allowed.
 
 **Return Data Type**
 
@@ -443,7 +445,7 @@ SET first_level_keyset = b'\012\044\000\107\275\360\176\264\206\332\235\215\304.
 CREATE TABLE daead.EncryptedCustomerData AS
 SELECT
   customer_id,
-  DETERMINISTC_ENCRYPT(
+  DETERMINISTIC_ENCRYPT(
     KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset),
     favorite_animal,
     CAST(CAST(customer_id AS STRING) AS BYTES)
@@ -467,7 +469,38 @@ SELECT
     encrypted_animal,
     CAST(CAST(customer_id AS STRING) AS BYTES)
   ) AS favorite_animal
-FROM dead.EncryptedCustomerData;
+FROM daead.EncryptedCustomerData;
+```
+
+For `FPE_ENCRYPT` and `FPE_DECRYPT` , you must create the wrapped keyset using the `FPE_FF1` key type. The following script creates a wrapped `FPE_FF1` keyset, then encrypts and decrypts a nine-digit array. In production, persist `wrapped_keyset` in a table rather than regenerating it on every run:
+
+```
+DECLARE kms_resource_name STRING DEFAULT 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
+DECLARE wrapped_keyset BYTES;
+
+SET wrapped_keyset = (
+  SELECT KEYS.NEW_WRAPPED_KEYSET(
+    kms_resource_name,
+    'FPE_FF1',
+    metadata => '{"radix": 10, "input_length": 9}'
+  )
+);
+
+WITH EncryptedData AS (
+  SELECT FPE_ENCRYPT(
+    KEYS.KEYSET_CHAIN(kms_resource_name, wrapped_keyset),
+    [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    b'context_tweak'
+  ) AS encrypted_digits
+)
+SELECT
+  encrypted_digits,
+  FPE_DECRYPT(
+    KEYS.KEYSET_CHAIN(kms_resource_name, wrapped_keyset),
+    encrypted_digits,
+    b'context_tweak'
+  ) AS decrypted_digits
+FROM EncryptedData;
 ```
 
 ## `KEYS.KEYSET_FROM_JSON`
@@ -626,17 +659,24 @@ The result is a `STRING` like the following.
 ## `KEYS.NEW_KEYSET`
 
 ```
-KEYS.NEW_KEYSET(key_type)
+KEYS.NEW_KEYSET(key_type[, metadata => metadata_value])
 ```
 
 **Description**
 
-Returns a serialized keyset containing a new key based on `key_type` . The returned keyset is a serialized `BYTES` representation of [google.crypto.tink.Keyset](https://github.com/google/tink/blob/master/proto/tink.proto) that contains a primary cryptographic key and no additional keys. You can use the keyset with the `AEAD.ENCRYPT` , `AEAD.DECRYPT_BYTES` , and `AEAD.DECRYPT_STRING` functions for encryption and decryption, as well as with the `KEYS` group of key- and keyset-related functions.
+Returns a serialized keyset containing a new key based on `key_type` . The returned keyset is a serialized `BYTES` representation of [google.crypto.tink.Keyset](https://github.com/google/tink/blob/master/proto/tink.proto) that contains a primary cryptographic key and no additional keys. You can use the keyset with the `AEAD.ENCRYPT` , `AEAD.DECRYPT_BYTES` , and `AEAD.DECRYPT_STRING` functions, or with the `FPE_ENCRYPT` and `FPE_DECRYPT` functions, for encryption and decryption, as well as with the `KEYS` group of key- and keyset-related functions (except `KEYS.ROTATE_KEYSET` and `KEYS.ADD_KEY_FROM_RAW_BYTES` , which don't support `FPE_FF1` ).
 
-`key_type` is a `STRING` literal representation of the type of key to create. `key_type` can't be `NULL` . `key_type` can be:
+This function takes the following arguments:
 
-- `AEAD_AES_GCM_256` : Creates a 256-bit key with the pseudo-random number generator provided by [boringSSL](https://boringssl.googlesource.com/boringssl/) . The key uses AES-GCM for encryption and decryption operations.
-- `DETERMINISTIC_AEAD_AES_SIV_CMAC_256` : Creates a 512-bit `AES-SIV-CMAC` key, which contains a 256-bit `AES-CTR` key and 256-bit `AES-CMAC` key. The `AES-SIV-CMAC` key is created with the pseudo-random number generator provided by [boringSSL](https://boringssl.googlesource.com/boringssl/) . The key uses AES-SIV for encryption and decryption operations.
+- `key_type` : A `STRING` literal, query parameter, or script variable that represents the type of key to create. `key_type` can't be a `NULL` literal. If a query parameter or script variable is `NULL` , the function returns `NULL` . `key_type` can be:
+
+  - `AEAD_AES_GCM_256` : Creates a 256-bit key with the pseudo-random number generator provided by [boringSSL](https://boringssl.googlesource.com/boringssl/) . The key uses AES-GCM for encryption and decryption operations.
+
+  - `DETERMINISTIC_AEAD_AES_SIV_CMAC_256` : Creates a 512-bit `AES-SIV-CMAC` key, which contains a 256-bit `AES-CTR` key and 256-bit `AES-CMAC` key. The `AES-SIV-CMAC` key is created with the pseudo-random number generator provided by [boringSSL](https://boringssl.googlesource.com/boringssl/) . The key uses AES-SIV for encryption and decryption operations.
+
+  - `FPE_FF1` : Creates a Format-Preserving Encryption (FPE) key using the FF1 algorithm (NIST SP 800-38G). The key uses FF1 for encryption and decryption operations. If you specify `FPE_FF1` , you must also provide the `metadata` argument.
+
+- `metadata` : A named argument that takes a `STRING` expression. This argument is required when `key_type` is `FPE_FF1` and isn't supported for other key types. When `key_type` is `FPE_FF1` , if `metadata` is `NULL` , the function returns `NULL` . The string must be a JSON object containing only the integer fields `"radix"` (the size of the character alphabet) and `"input_length"` (the exact length of the plaintext or ciphertext array), such as `'{"radix": 10, "input_length": 9}'` . `radix` must be in `[2, 65536]` , `input_length` must be at least `2` , the total domain must satisfy the NIST SP 800-38G minimum `POW(radix, input_length) >= 1,000,000` , and each half of the input must encode at most 64 bits ( `CEIL(input_length / 2) * LOG(radix, 2) <= 64` , up to 128 bits total). For numeric digits ( `radix = 10` ), `input_length` must be in `[6, 38]` ; for hexadecimal ( `radix = 16` ), `[5, 32]` ; and for alphanumeric strings ( `radix = 62` ), `[4, 20]` .
 
 **Return Data Type**
 
@@ -655,10 +695,21 @@ FROM (
 ) AS CustomerIds;
 ```
 
+The following query creates a raw test keyset for each row in `CustomerIds` using the `FPE_FF1` key type (use raw keysets for non-production testing only):
+
+```
+SELECT customer_id, KEYS.NEW_KEYSET('FPE_FF1', metadata => '{"radix": 10, "input_length": 9}') AS keyset
+FROM (
+  SELECT 1 AS customer_id UNION ALL
+  SELECT 2 UNION ALL
+  SELECT 3
+) AS CustomerIds;
+```
+
 ## `KEYS.NEW_WRAPPED_KEYSET`
 
 ```
-KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, key_type)
+KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, key_type[, metadata => metadata_value])
 ```
 
 **Description**
@@ -667,17 +718,21 @@ Creates a new keyset and encrypts it with a [Cloud KMS key](https://cloud.google
 
 This function takes the following arguments:
 
-- `kms_resource_name` : A `STRING` literal representation of the Cloud KMS key. `kms_resource_name` can't be `NULL` . The Cloud KMS key must reside in the same Cloud region where this function is executed. A Cloud KMS key looks like this:
+- `kms_resource_name` : A non- `NULL` constant `STRING` expression, query parameter, or script variable that contains the resource path to the Cloud KMS key. The Cloud KMS key must reside in the same Cloud region or multi-region where this function is executed ( `global` isn't supported), and the caller must hold `roles/cloudkms.cryptoKeyEncrypterViaDelegation` ( `cloudkms.cryptoKeyVersions.useToEncryptViaDelegation` ). A Cloud KMS key looks like this:
 
   ```
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
-- `key_type` : A `STRING` literal representation of the keyset type. `key_type` can't be `NULL` but can be one of the following values:
+- `key_type` : A non- `NULL` `STRING` literal, query parameter, or script variable representing the keyset type. `key_type` can be one of the following values:
 
   - `AEAD_AES_GCM_256` : Creates a 256-bit key with the pseudo-random number generator provided by [boringSSL](https://boringssl.googlesource.com/boringssl/) . The key uses AES-GCM for encryption and decryption operations.
 
   - `DETERMINISTIC_AEAD_AES_SIV_CMAC_256` : Creates a 512-bit `AES-SIV-CMAC` key, which contains a 256-bit `AES-CTR` key and 256-bit `AES-CMAC` key. The `AES-SIV-CMAC` key is created with the pseudo-random number generator provided by [boringSSL](https://boringssl.googlesource.com/boringssl/) . The key uses AES-SIV for encryption and decryption operations.
+
+  - `FPE_FF1` : Creates a Format-Preserving Encryption (FPE) key using the FF1 algorithm (NIST SP 800-38G). The key uses FF1 for encryption and decryption operations. If you specify `FPE_FF1` , you must also provide the `metadata` argument.
+
+- `metadata` : A named argument that takes a non- `NULL` constant `STRING` expression, query parameter, or script variable. This argument is required when `key_type` is `FPE_FF1` and isn't supported for other key types. The string must be a JSON object containing only the integer fields `"radix"` (the size of the character alphabet) and `"input_length"` (the exact length of the plaintext or ciphertext array), such as `'{"radix": 10, "input_length": 9}'` . `radix` must be in `[2, 65536]` , `input_length` must be at least `2` , the total domain must satisfy the NIST SP 800-38G minimum `POW(radix, input_length) >= 1,000,000` , and each half of the input must encode at most 64 bits ( `CEIL(input_length / 2) * LOG(radix, 2) <= 64` , up to 128 bits total). For numeric digits ( `radix = 10` ), `input_length` must be in `[6, 38]` ; for hexadecimal ( `radix = 16` ), `[5, 32]` ; and for alphanumeric strings ( `radix = 62` ), `[4, 20]` .
 
 **Return Data Type**
 
@@ -688,8 +743,7 @@ This function takes the following arguments:
 Put the following variables above each example query that you run:
 
 ```
-DECLARE kms_resource_name STRING;
-SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
+DECLARE kms_resource_name STRING DEFAULT 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
 ```
 
 The following query creates a wrapped keyset, which contains the ciphertext produced by encrypting a [Tink](https://github.com/google/tink/blob/master/proto/tink.proto) keyset with the specified Cloud KMS key. If you run the query multiple times, it generates multiple wrapped keysets, and each wrapped keyset is unique to each query that's run.
@@ -698,13 +752,27 @@ The following query creates a wrapped keyset, which contains the ciphertext prod
 SELECT KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, 'AEAD_AES_GCM_256');
 ```
 
-Multiple calls to this function with the same arguments in one query returns the same value. For example, the following query only creates one wrapped keyset and returns it for each row in a table called `my_table` .
+The following query creates a wrapped `FPE_FF1` keyset configured for 9 decimal digits ( `radix = 10` , `input_length = 9` ). When assigning the output to a script variable, wrap `KEYS.NEW_WRAPPED_KEYSET` in a scalar `SELECT` subquery:
+
+```
+DECLARE wrapped_keyset BYTES;
+
+SET wrapped_keyset = (
+  SELECT KEYS.NEW_WRAPPED_KEYSET(
+    kms_resource_name,
+    'FPE_FF1',
+    metadata => '{"radix": 10, "input_length": 9}'
+  )
+);
+```
+
+Multiple calls to this function with the same arguments in one query return the same value. For example, the following query only creates one wrapped keyset and returns it for each row in a table called `my_table` (to create multiple distinct keysets with identical arguments, run separate SQL statements).
 
 ```
 SELECT
   *,
   KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, 'AEAD_AES_GCM_256')
-FROM my_table
+FROM my_table;
 ```
 
 ## `KEYS.REWRAP_KEYSET`

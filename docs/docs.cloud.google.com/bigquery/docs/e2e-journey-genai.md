@@ -49,9 +49,6 @@ The following table describes the statements and functions you can use to create
 <li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text"><code>AI.GENERATE_TEXT</code></a></li>
 <li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table"><code>AI.GENERATE_TABLE</code></a></li>
 <li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate"><code>AI.GENERATE</code></a> <sup>2</sup></li>
-<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-bool"><code>AI.GENERATE_BOOL</code></a> <sup>2</sup></li>
-<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-double"><code>AI.GENERATE_DOUBLE</code></a> <sup>2</sup></li>
-<li><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-int"><code>AI.GENERATE_INT</code></a> <sup>2</sup></li>
 </ul></td>
 <td><ul>
 <li><a href="https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial">Generate text using your data</a></li>

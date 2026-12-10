@@ -355,7 +355,7 @@ During Preview, usage of `TimesFM 3.0` in BigQuery is billed in the following wa
 - If you use Enterprise or Enterprise Plus edition, then your usage is billed in slots.
 - If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
 
-`TimesFM 3.0` will use a token based pricing from 01/10/2027 onwards. At that time, you will be charged for tokens consumed by the model in your query and BigQuery slots used or bytes processed for the rest of the query.
+`TimesFM 3.0` will use a token based pricing from 12/14/2026 onwards. At that time, you will be charged for tokens consumed by the model in your query and BigQuery slots used or bytes processed for the rest of the query.
 
 ### TabFM pricing
 

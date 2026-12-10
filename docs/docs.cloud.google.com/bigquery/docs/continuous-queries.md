@@ -428,7 +428,8 @@ Stateful operations let continuous queries perform complex analysis by retaining
 
 For detailed information about how to use these stateful operations, see the following topics:
 
-- [Continuous query `JOIN` s](https://docs.cloud.google.com/bigquery/docs/continuous-query-joins) perform real-time correlations between multiple time-oriented data streams.
+- [Stream-to-stream joins](https://docs.cloud.google.com/bigquery/docs/continuous-query-joins) perform real-time correlations between multiple time-oriented data streams.
+- [Stream-to-table joins](https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins) perform real-time correlations between a time-oriented data stream and slowly changing tables.
 - [Windowing aggregations](https://docs.cloud.google.com/bigquery/docs/window-aggregations) group streaming data into consistent time intervals for analysis using aggregation functions.
 
 ## Examples

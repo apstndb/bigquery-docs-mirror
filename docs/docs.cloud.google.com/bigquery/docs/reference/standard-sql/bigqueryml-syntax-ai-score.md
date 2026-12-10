@@ -256,15 +256,6 @@ LIMIT 10;
 
 If the query exceeds the 0.05 error ratio, it fails and returns an error message similar to the following: `Query failed because AI functions exceeded their allowed error ratio`
 
-## Related functions
-
-The `AI.SCORE` and [`AI.GENERATE_DOUBLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-double) functions both use models to generate a number in response to a prompt. The following differences can help you choose which function to use:
-
-- **Prompt optimization** : `AI.SCORE` automatically rewrites your prompt to generate a scoring rubric, which is especially helpful if you don't provide clear instructions for how to score input in your prompt.
-- **Input** : `AI.GENERATE_DOUBLE` lets you specify specific model parameters to use.
-- **Output** : `AI.SCORE` returns a `FLOAT64` value, which makes it easier to work with in queries. `AI.GENERATE_DOUBLE` returns a `STRUCT` that contains a `FLOAT64` , as well as additional information about the model call, which is useful if you need to view details such as the [safety rating](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) or API response status.
-- **Error handling** : If `AI.SCORE` produces an error for any input, then the function returns `NULL` . `AI.GENERATE_DOUBLE` records details about the errors in its output.
-
 ## Locations
 
 You can run `AI.SCORE` in all of the [regions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#google_model_endpoint_locations) that support Gemini models, and also in the `US` and `EU` multi-regions.

@@ -22,16 +22,11 @@ Common use cases for stream-to-stream joins include financial fraud detection, b
 
 The following JOIN types are supported by continuous queries:
 
-- Stream-to-stream JOIN-a join operation between two or more tables that receive time-oriented data ingestion.
-- [INNER JOIN](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#join_types) .
-
-### Unsupported JOIN types
-
-The following JOIN types are unsupported by continuous queries:
-
-- Stream-to-static-table JOINs-a join where at least one joined table is a static table that doesn't receive time-oriented data ingestion. An example of a static table is a dimension table.
-- Other forms of JOIN operations besides `INNER` .
-- JOINs that don't have time-oriented JOIN clauses.
+- `INNER JOIN`
+- `LEFT OUTER JOIN`
+- `RIGHT OUTER JOIN`
+- `FULL OUTER JOIN`
+- Other stream-to-stream join operations between two or more tables that receive time-oriented data ingestion (including `EXISTS` and `NOT EXISTS` subqueries)
 
 ## Join data from multiple streams
 
@@ -73,8 +68,7 @@ The following sections describe necessary considerations when performing a strea
 
 ### Limitations
 
-- Only `INNER JOIN` operations are supported; other forms, like `LEFT` or `FULL OUTER` , are not supported.
-- Each side of the `INNER JOIN` operation must specify a starting time for the continuous query.
+- Each side of the `JOIN` operation must specify a starting time for the continuous query.
 - In addition to a join key (for example, `table1.user_id = table2.user_id` ), the `JOIN` clause must include a condition to restrict the timestamp column to a constant interval. This condition limits how long the system waits for a matching event to arrive in the other stream. For example, you can specify that an event from one stream can only be joined with an event from another if their timestamps are within a 5-minute interval. You aren't limited to symmetrical intervals. For example, you could use a 5-minute interval on one side of the join condition and a 1-hour interval on the other.
 - When starting a continuous query with a stream-to-stream join, only the `APPENDS` function is supported. The `CHANGES` function is not supported.
 - The BigQuery system time column, defined by `_CHANGE_TIMESTAMP` , is the only supported timestamp column for join operations. User-defined columns are not supported.

@@ -41,6 +41,8 @@ Not found: Table myproject:mydataset.table was not found in location LOCATION
 
 To access historical data for a deleted table, you must instead restore the table from a [point in time](https://docs.cloud.google.com/bigquery/docs/access-historical-data#restore-a-table) .
 
+> **Note:** If you are attempting to query historical data after the time travel window has expired but within the fail-safe period, you cannot query historical data directly using `FOR SYSTEM_TIME AS OF` . You must first [restore the table](https://docs.cloud.google.com/bigquery/docs/access-historical-data#restore-a-table) before querying it. For more information, see [Recover data from fail-safe storage](https://docs.cloud.google.com/bigquery/docs/time-travel#recover-fail-safe) .
+
 ## Restore a table from a point in time
 
 You can restore a table from historical data by copying the historical data into a new table. Copying historical data works even if the table was deleted or has expired, as long as you restore the table within the duration of the time travel window.

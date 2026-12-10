@@ -88,7 +88,7 @@ The following operations are supported in continuous queries:
 
 - Calling persistent or temporary [SQL UDFs](https://docs.cloud.google.com/bigquery/docs/user-defined-functions#sql-udf-structure) , as long as the underlying SQL expression of the UDF is valid in a continuous query.
 
-- Using [stateful operations](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction#supported_stateful_operations) —for example [`JOIN` s, aggregations, and window aggregations](https://docs.cloud.google.com/bigquery/docs/continuous-queries#join-agg-window-example) . In stateful operations, the state of ingested data is retained across multiple rows or time intervals in order to compute an accurate result.
+- Using [stateful operations](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction#supported_stateful_operations) —for example, joins and window aggregation. In stateful operations, the state of ingested data is retained across multiple rows or time intervals in order to compute an accurate result.
 
 - Using the [`APPENDS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/time-series-functions#appends) change history function to process appended data from a specific point in time on standard BigQuery tables or [Apache Iceberg managed tables](https://docs.cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery) .
 
@@ -104,13 +104,15 @@ The following operations are supported in continuous queries:
 
 To request support or provide feedback for this feature, send an email to <bq-continuous-queries-feedback@google.com> .
 
-Stateful operations let continuous queries perform complex analysis that requires retaining information across multiple rows or time intervals. While stateless functions process each row independently, stateful operations maintain the state of ingested data to support functions like [`JOIN` s, aggregations, and window aggregations](https://docs.cloud.google.com/bigquery/docs/continuous-queries#join-agg-window-example) . This capability lets you correlate events from different streams or calculate metrics over time—such as a 30-minute average—by storing necessary data in memory while the query runs.
+Stateful operations let continuous queries perform complex analysis that requires retaining information across multiple rows or time intervals. While stateless functions process each row independently, stateful operations maintain the state of ingested data to support functions like joins and window aggregation. This capability lets you correlate events from different streams or calculate metrics over time—such as a 30-minute average—by storing necessary data in memory while the query runs.
 
 Continuous queries support the following stateful operations:
 
-- [JOINs](https://docs.cloud.google.com/bigquery/docs/continuous-query-joins)
+- Joins ( [stream-to-stream](https://docs.cloud.google.com/bigquery/docs/continuous-query-joins) and [stream-to-table](https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins) )
 - [Aggregations and windowing](https://docs.cloud.google.com/bigquery/docs/window-aggregations)
 - [UNION ALL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#union)
+
+You can monitor the progression of stateful operations with continuous queries by querying the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) .
 
 ## Authorization
 
@@ -137,8 +139,6 @@ Continuous queries are subject to the following limitations:
   - Query [set operators](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#set_operators) except for `UNION ALL` .
 
   - The [`SELECT DISTINCT` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#select_distinct)
-
-  - [`EXISTS` or `NOT EXISTS` subqueries](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#exists_subquery_concepts)
 
   - [Recursive CTEs](https://docs.cloud.google.com/bigquery/docs/recursive-ctes)
 

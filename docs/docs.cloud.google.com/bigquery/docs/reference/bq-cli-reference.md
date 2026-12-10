@@ -230,7 +230,7 @@ You can get help with the bq command-line tool by running the following commands
 To log requests sent and received:  
 Add the `--apilog= `` PATH_TO_FILE` flag to save a log of operations to a local file. Replace `PATH_TO_FILE` with the location where you want to save the log. The bq command-line tool works by making standard REST-based API calls, which can be useful to see when troubleshooting. It's also useful to attach this log when you're reporting issues to Cloud Customer Care.
 
-Using `-` or `stdout` instead of a path prints the log to the Google Cloud console. Setting `--apilog` to `stderr` outputs to the standard error file. To log more requests, use the `--httplib2_debuglevel= `` LOG_LEVEL` flag. A higher `LOG_LEVEL` logs more information about the HTTP requests.
+Using `-` or `stdout` instead of a path prints the log to the Google Cloud console. Setting `--apilog` to `stderr` outputs to the standard error file. To log more requests, use the `--httplib2_debuglevel= `` LOG_LEVEL` flag. A higher `LOG_LEVEL` logs more information about the HTTP requests. The `--httplib2_debuglevel` flag prints to standard output, regardless of the value of the `--apilog` flag.
 
 To troubleshoot errors:  
 Enter the `--format=prettyjson` flag when you get a [job's status](https://docs.cloud.google.com/bigquery/docs/managing-jobs#view-job) or when you view detailed information about resources such as tables and datasets. Using this flag outputs the response in JSON format, including the `reason` property. You can use the `reason` property to find [error messages](https://docs.cloud.google.com/bigquery/troubleshooting-errors) .
@@ -303,7 +303,9 @@ Specifies the format of the command's output. Use one of the following values:
 To run the `bq` session without user interaction, set to `true` . For example, `debug_mode` does not break into the debugger, and the frequency of informational printing is lowered. The default value is `false` .
 
 **`--httplib2_debuglevel= `` DEBUG_LEVEL`**  
-Specifies whether to show HTTP debugging information. If `DEBUG_LEVEL` is greater than `0` , then the command logs HTTP server requests and responses to stderr, in addition to error messages. If `DEBUG_LEVEL` is not \> 0, or if the `--httplib2_debuglevel` flag is not used, then only error messages are provided.
+Specifies whether to show HTTP debugging information. If `DEBUG_LEVEL` is greater than `0` , then the command logs HTTP server requests and responses to standard output, in addition to error messages. If `DEBUG_LEVEL` is not \> 0, or if the `--httplib2_debuglevel` flag is not used, then only error messages are provided.
+
+The logged requests and responses include HTTP headers and bodies, which can contain sensitive information such as credentials. Before you share the output, for example with Cloud Customer Care, review it and remove any sensitive information.
 
 For example:
 

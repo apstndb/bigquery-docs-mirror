@@ -178,19 +178,30 @@ In the Jobs explorer, you can chat with Gemini Cloud Assist to monitor performan
 
 Use Gemini Cloud Assist to analyze your SQL queries and receive recommendations to optimize them. Gemini Cloud Assist analyzes your query structure and suggests improvements to potentially reduce query slot time, where possible. You can optimize a query by using either of the following methods:
 
-- Click **Optimize** in the query editor. This button is only available when you use [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
-
-  1.  Go to the **BigQuery** page.
-
-  2.  In the query editor, enter your SQL query and run it.
-
-  3.  In the query editor toolbar, click **Optimize** . Gemini Cloud Assist analyzes the executed query and displays recommendations in the **Cloud Assist** panel.
+- If you use [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) , after running a query, on the **Query results** toolbar, click astrophotography_mode **Analyze \> SQL Optimization** . Gemini Cloud Assist analyzes the query and displays recommendations in the **Cloud Assist** panel.
 
 - Use the Cloud Assist panel. You can either open the query in an active tab or paste the SQL code directly into the **Cloud Assist** panel and ask for an optimization. This feature is available to all customers, regardless of whether you use capacity pricing (BigQuery editions) or on-demand pricing.
 
 > **Note:** Optimization suggestions are intended to improve query performance and efficiency. While these optimizations often yield cost benefits by reducing slot milliseconds, an optimized query might not always result in a direct cost reduction depending on your specific pricing model constraints (for example, minimum billing thresholds).
 
+## Get AI suggestions for your data
+
+To explore your data without writing SQL queries, get suggested follow-up analyses that use BigQuery AI functions. Gemini Cloud Assist analyzes the schema of your query results, table, or dataset tables and displays ready-to-run SQL queries in the **Cloud Assist** panel. Gemini Cloud Assist validates each query with a dry run before showing it in the panel.
+
+Based on the columns in your data, Gemini Cloud Assist suggests queries that use the [`AI.FORECAST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-forecast) , [`AI.DETECT_ANOMALIES`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-detect-anomalies) , [`AI.KEY_DRIVERS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-key-drivers) , [`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify) , and [`AI.GENERATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate) functions.
+
+To run suggested queries that use the `AI.CLASSIFY` or `AI.GENERATE` functions, you must have the [required permissions for generative AI functions](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions#run_generative_ai_queries_with_end-user_credentials) . If your data doesn't contain compatible columns, Gemini Cloud Assist explains which column types are required instead of generating suggestions.
+
+To get AI suggestions in BigQuery Studio, use one of the following entry points:
+
+- **Query results** : After running a query, on the **Query results** toolbar, click astrophotography_mode **Analyze \> Follow-up with AI** (if you use [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) ) or **Follow-up with AI** (if you use on-demand pricing).
+- **Tables** : Select a table in the **Explorer** pane, and then click **More \> Suggestions** on the table toolbar, or click **Suggestions** in the **Explore more about this table** section on the **Details** tab (not available for read-only tables).
+- **Datasets** : Select a dataset in the **Explorer** pane, and then click **Suggestions** on the dataset toolbar.
+
+Gemini Cloud Assist displays suggested queries in the **Cloud Assist** panel. To open a suggested SQL query in a separate tab, click a suggestion card, and then inspect and run the query.
+
 ## What's next
 
 - Learn more about [Gemini Cloud Assist](https://docs.cloud.google.com/cloud-assist/overview) .
 - Learn how [Gemini for Google Cloud uses your data](https://docs.cloud.google.com/gemini/docs/discover/data-governance) .
+- Learn more about AI capabilities in [Introduction to AI in BigQuery](https://docs.cloud.google.com/bigquery/docs/ai-introduction) .

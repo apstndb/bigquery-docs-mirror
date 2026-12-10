@@ -69,7 +69,6 @@ The following aggregation functions are unsupported:
 
 - [`AVG` (Differential Privacy)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-dp-functions#dp_avg)
 - [`COUNT` (Differential Privacy)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-dp-functions#dp_count)
-- Functions containing `DISTINCT` expressions.
 - [`GROUPING`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#grouping)
 - [`PERCENTILE_CONT` (Differential Privacy)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-dp-functions#dp_percentile_cont)
 - [`ST_CENTROID_AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_centroid_agg)
@@ -99,7 +98,7 @@ TUMBLE(TABLE table, "timestamp_column", window_size)
 
 - `timestamp_column` : A `STRING` literal that specifies the name of the column in the input table that contains the event time. The values in this column assign each row to a window. The `_CHANGE_TIMESTAMP` column, which defines the BigQuery system time, is the only supported `timestamp_column` . User-defined columns aren't supported.
 
-- `window_size` : An `INTERVAL` value that defines the duration of each tumbling window. Window sizes can be a maximum of 24 hours. For example: `INTERVAL 30 SECOND` .
+- `window_size` : An `INTERVAL` value that defines the duration of each tumbling window. Window sizes can be a maximum of 24 hours. For example: `INTERVAL 30 SECOND` . Window boundaries are anchored to the Unix epoch.
 
 ### Output
 
@@ -110,6 +109,8 @@ The `TUMBLE` function returns an output with the following columns:
 - `window_start` : A `TIMESTAMP` value that indicates the inclusive start time of the window to which the record belongs.
 
 - `window_end` : A `TIMESTAMP` value that indicates the exclusive end time of the window to which the record belongs.
+
+Additionally, you can use the `UNION ALL` statement in a single continuous query to combine multiple `TUMBLE` aggregation outputs, even when the grouping keys or aggregate functions are different.
 
 ### Output materialization
 
@@ -126,6 +127,7 @@ While a window remains open, BigQuery must preserve the intermediate aggregation
 - The BigQuery system time column defined by `_CHANGE_TIMESTAMP` is the only supported `timestamp_column` . User-defined columns aren't supported.
 - Window sizes can be a maximum of 24 hours.
 - When the `TUMBLE` windowing function runs, it produces two additional output columns: `window_start` and `window_end` . You must include at least one of these columns in the `GROUP BY` statement within the `SELECT` statement that performs the window aggregation.
+- The `TUMBLE` function preserves input table aliases across the function call, so reusing the same table alias after the function call results in a duplicate alias error.
 - When you use the `TUMBLE` function with continuous query joins, you must follow all continuous query join [limitations](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction#limitations) .
 
 ### Pricing considerations
@@ -166,6 +168,77 @@ GROUP BY
   window_end,
   ride_date,
   taxi_id
+```
+
+The following example computes multiple distinct and standard aggregations within the same one-minute tumbling window:
+
+```
+INSERT INTO `my_project.analytics.checkout_1m_summary` (
+  window_start,
+  window_end,
+  region,
+  order_count,
+  unique_customers,
+  unique_skus,
+  gross_revenue)
+WITH orders_stream AS (
+  SELECT
+    _CHANGE_TIMESTAMP AS event_ts,
+    region,
+    customer_id,
+    sku_id,
+    amount_usd
+  FROM APPENDS(TABLE `my_project.raw.orders`))
+SELECT
+  window_start,
+  window_end,
+  region,
+  COUNT(*) AS order_count,
+  COUNT(DISTINCT customer_id) AS unique_customers,
+  COUNT(DISTINCT sku_id) AS unique_skus,
+  SUM(amount_usd) AS gross_revenue
+FROM TUMBLE(TABLE orders_stream, 'event_ts', INTERVAL 1 MINUTE)
+GROUP BY window_start, window_end, region;
+```
+
+The following example aggregates two independent event streams in one continuous query and returns unified alert metrics in a single destination table:
+
+```
+INSERT INTO `my_project.analytics.service_alerts` (
+  window_start,
+  window_end,
+  metric_type,
+  entity_id,
+  event_count)
+WITH
+  error_logs AS (
+    SELECT _CHANGE_TIMESTAMP AS ts, service_name
+    FROM APPENDS(TABLE `my_project.raw.app_logs`)
+    WHERE severity = 'ERROR'),
+  slow_traces AS (
+    SELECT _CHANGE_TIMESTAMP AS ts, endpoint_id, request_id
+    FROM APPENDS(TABLE `my_project.raw.request_traces`)
+    WHERE latency_ms > 2000)
+SELECT
+  window_start,
+  window_end,
+  'ERROR_SPIKE' AS metric_type,
+  service_name AS entity_id,
+  COUNT(*) AS event_count
+FROM TUMBLE(TABLE error_logs, 'ts', INTERVAL 1 MINUTE)
+GROUP BY window_start, window_end, service_name
+HAVING COUNT(*) > 100
+
+UNION ALL
+
+SELECT
+  window_start,
+  window_end,
+  'HIGH_LATENCY' AS metric_type,
+  endpoint_id AS entity_id,
+  COUNT(DISTINCT request_id) AS event_count
+FROM TUMBLE(TABLE slow_traces, 'ts', INTERVAL 1 MINUTE)
+GROUP BY window_start, window_end, endpoint_id;
 ```
 
 ## What's next

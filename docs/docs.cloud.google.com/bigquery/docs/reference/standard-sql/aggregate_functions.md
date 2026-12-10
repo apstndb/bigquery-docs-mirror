@@ -624,10 +624,11 @@ To learn more about the optional aggregate clauses that you can pass into this f
 **Supported Argument Types**
 
 - INT64
+- BYTES (requires input BYTES to have the same length)
 
 **Returned Data Types**
 
-INT64
+Matches the input data type.
 
 **Examples**
 
@@ -659,10 +660,11 @@ To learn more about the optional aggregate clauses that you can pass into this f
 **Supported Argument Types**
 
 - INT64
+- BYTES (requires input BYTES to have the same length)
 
 **Returned Data Types**
 
-INT64
+Matches the input data type.
 
 **Examples**
 
@@ -695,10 +697,11 @@ To learn more about the optional aggregate clauses that you can pass into this f
 **Supported Argument Types**
 
 - INT64
+- BYTES (requires input BYTES to have the same length)
 
 **Returned Data Types**
 
-INT64
+Matches the input data type.
 
 **Examples**
 

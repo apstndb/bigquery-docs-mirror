@@ -14,6 +14,30 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 09, 2026
+
+Feature
+
+You can now use [stream-to-table joins in continuous queries](https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins) to analyze data from live event streams against slowly changing dimension tables without building lookup caches or restarting queries when data changes.
+
+Additionally, you can now use the `UNION ALL` statement in a single continuous query to combine multiple [`TUMBLE` aggregation outputs](https://docs.cloud.google.com/bigquery/docs/window-aggregations) , even when the grouping keys or aggregate functions are different.
+
+Both of these features are in [Preview](https://cloud.google.com/products#product-launch-stages) .
+
+Feature
+
+[Format-preserving encryption (FPE) functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/fpe_functions) are now available in BigQuery. These functions enable you to encrypt and decrypt data while preserving its original format, which is particularly useful for structured data such as credit card numbers, Social Security numbers (SSNs), and customer IDs. For more information, see [FPE concepts](https://docs.cloud.google.com/bigquery/docs/fpe-concepts) .
+
+The FPE functions are [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
+
+Feature
+
+[Conditional reservation assignments and assignment precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) are in [Preview](https://cloud.google.com/products#product-launch-stages) . You can route queries to dedicated or shared reservations by using Common Expression Language (CEL) conditions on job labels or job IDs, and use numeric precedence to control which assignment applies when multiple rules match.
+
+Feature
+
+You can pass `BYTES` values to the [`BIT_AND`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_and) , [`BIT_OR`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_or) , and [`BIT_XOR`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#bit_xor) bitwise aggregate functions. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
+
 ## December 07, 2026
 
 Security

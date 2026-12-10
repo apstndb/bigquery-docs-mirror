@@ -109,6 +109,7 @@ Diagnose failures when loading data, streaming records, or syncing external sour
 - **[Troubleshoot transfer configurations](https://docs.cloud.google.com/bigquery/docs/transfer-troubleshooting) .** Resolve BigQuery Data Transfer Service configuration errors across sources like Amazon Simple Storage Service (Amazon S3), Salesforce, Google Ads, and Cloud Storage.
 - **[Troubleshoot BigQuery Storage API](https://docs.cloud.google.com/bigquery/docs/troubleshoot-storage-api) .** Debug BigQuery Storage Read API, BigQuery Storage Write API (gRPC), and BigQuery Storage Write API (REST) streaming ingestion failures, row-level insertion errors, and throughput quotas.
 - **[Troubleshoot schema errors](https://docs.cloud.google.com/bigquery/docs/troubleshoot-schemas) .** Resolve schema mismatch errors from load, query, copy, and schema update operations (such as missing, duplicate, or incompatible column changes), and 15-level schema, file, and routine nesting depth limits.
+- **[Troubleshoot stream-to-table continuous query errors](https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins#troubleshoot_errors) .** Resolve errors related to continuous query configuration with stream-to-table joins.
 
 ### Pipelines and data lineage
 

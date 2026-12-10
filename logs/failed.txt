@@ -1,5 +1,2 @@
-200 https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins
-200 https://docs.cloud.google.com/bigquery/docs/fpe-concepts
-200 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/fpe_functions
 404 https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/Shared.Types/GetResourceInfoRequest
 404 https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/Shared.Types/ResourceInfo

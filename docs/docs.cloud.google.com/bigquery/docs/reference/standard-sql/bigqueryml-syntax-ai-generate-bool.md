@@ -8,6 +8,8 @@ data_source: docs.cloud.google.com
 
 # The AI.GENERATE_BOOL function
 
+> **Caution:** As of April, 2027, the `AI.GENERATE_BOOL` function is deprecated and will eventually be turned down. In the meantime, you shouldn't use the `AI.GENERATE_BOOL` function in new queries. Instead, use the [`AI.IF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-if) or the [`AI.GENERATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate) and specify the `output_schema` parameter with a `BOOL` field.
+
 > **Preview**
 >
 > This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
