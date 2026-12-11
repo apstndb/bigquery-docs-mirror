@@ -513,7 +513,7 @@ REFERENCES primary_key_table(column_name[, ...]) NOT ENFORCED
 
 - `primary_key` : An expression that defines a primary key [table constraint](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys) . BigQuery only supports unenforced primary keys.
 
-- `foreign_key` : An expression that defines a foreign key [table constraint](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys) . BigQuery only supports unenforced foreign keys.
+- `foreign_key` : An expression that defines a foreign key [table constraint](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys) . BigQuery only supports unenforced foreign keys. The referenced table, `primary_key_table` , must be in the same project and location as the table you create. The referenced table can be in a different dataset.
 
 ### Details
 
@@ -1589,7 +1589,9 @@ The `CREATE TABLE LIKE` statement copies only the metadata of the source table. 
 
 The new table has no relationship to the source table after creation; thus modifications to the source table will not propagate to the new table.
 
-By default, the new table inherits partitioning, clustering, and options metadata from the source table. You can customize metadata in the new table by using the optional clauses in the SQL statement. For example, if you want to specify a different set of options for the new table, then include the `OPTIONS` clause with a list of options and values. This behavior matches that of `ALTER TABLE SET OPTIONS` .
+By default, the new table inherits partitioning, clustering, [table constraints](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys) , and options metadata from the source table. You can customize metadata in the new table by using the optional clauses in the SQL statement, except for table constraints. For example, if you want to specify a different set of options for the new table, then include the `OPTIONS` clause with a list of options and values. This behavior matches that of `ALTER TABLE SET OPTIONS` .
+
+If the source table has foreign key constraints, the `CREATE TABLE LIKE` statement fails if the new table is in a different project.
 
 ### Required permissions
 
@@ -1644,7 +1646,9 @@ This statement is a variant of the `CREATE TABLE` statement and has the same [li
 
 The `CREATE TABLE COPY` statement copies both the metadata and data from the source table.
 
-The new table inherits partitioning and clustering from the source table. By default, the table options metadata from the source table are also inherited, but you can override table options by using the `OPTIONS` clause. The behavior is equivalent to running `ALTER TABLE SET OPTIONS` after the table is copied.
+The new table inherits partitioning, clustering, and [table constraints](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys) from the source table. By default, the table options metadata from the source table are also inherited, but you can override table options by using the `OPTIONS` clause. The behavior is equivalent to running `ALTER TABLE SET OPTIONS` after the table is copied.
+
+If the source table has foreign key constraints, same-region `CREATE TABLE COPY` statements fail when the new table is in a different project. Cross-region copies drop foreign key constraints on the new table.
 
 The new table has no relationship to the source table after creation; modifications to the source table are not propagated to the new table.
 
@@ -5353,13 +5357,13 @@ REFERENCES pk_table_name(pk_column_name[,...]) NOT ENFORCED
 
 ### Arguments
 
-- `project_name` : The name of the project containing the table with a [primary key](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys) . Defaults to the project that runs this DDL statement if undefined.
-- `dataset_name` : The name of the dataset that contains the table with a primary key. Defaults to the project that runs this DDL statement if undefined.
+- `project_name` : The name of the project that contains the table to alter. Defaults to the project that runs this DDL statement if undefined.
+- `dataset_name` : The name of the dataset that contains the table to alter. Defaults to the `defaultDataset` value in the request if undefined.
 - `fk_table_name` : The name of the existing table to add a foreign key to.
 - `IF NOT EXISTS` : If a constraint of the same name already exists in the defined table, the statement has no effect.
 - `constraint_name` : The name of the constraint to add.
 - `fk_column_name` : In the foreign key table, the name of the foreign key column. Only top-level columns can be used as foreign key columns.
-- `pk_table_name` : The name of the table that contains the primary key.
+- `pk_table_name` : The name of the table that contains the [primary key](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys) . The referenced table must be in the same project and location as the `fk_table_name` table. The referenced table can be in a different dataset.
 - `pk_column_name` : In the primary key table, the name of the primary key column. Only top-level columns can be used as primary key columns.
 
 ### Required permissions
@@ -5695,10 +5699,10 @@ DROP CONSTRAINT [IF EXISTS] constraint_name;
 
 ### Arguments
 
-- `project_name` : The name of the project containing the table with a primary key. Defaults to the project that runs this DDL statement if undefined.
-- `dataset_name` : The name of the dataset that contains the table with a primary key.
-- `table_name` : The name of the existing table with a primary key.
-- `IF EXISTS` : If no primary key exists in the defined table, the statement has no effect.
+- `project_name` : The name of the project that contains the table to alter. Defaults to the project that runs this DDL statement if undefined.
+- `dataset_name` : The name of the dataset that contains the table to alter. Defaults to the `defaultDataset` value in the request if undefined.
+- `table_name` : The name of the existing table to alter.
+- `IF EXISTS` : If no constraint with the specified name exists in the defined table, the statement has no effect.
 - `constraint_name` : The name of the constraint to drop.
 
 ### Required permissions

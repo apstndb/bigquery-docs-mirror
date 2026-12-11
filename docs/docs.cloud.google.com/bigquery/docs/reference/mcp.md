@@ -12,7 +12,7 @@ A [Model Context Protocol (MCP) server](https://modelcontextprotocol.io/docs/lea
 
 ### Server Setup
 
-You must [enable MCP servers](https://docs.cloud.google.com/mcp/enable-disable-mcp-servers) and [set up authentication](https://docs.cloud.google.com/mcp/authenticate-mcp) before use. For more information about using Google and Google Cloud remote MCP servers, see [Google Cloud MCP servers overview](https://docs.cloud.google.com/mcp/overview) .
+For general information about using Google and Google Cloud remote MCP servers, see [Google Cloud MCP servers overview](https://docs.cloud.google.com/mcp/overview) .
 
 ### Server Endpoints
 
@@ -44,7 +44,7 @@ The bigquery.googleapis.com MCP server has the following tools:
 <tbody>
 <tr class="odd">
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids"><code>list_dataset_ids</code></a></td>
-<td>List BigQuery dataset IDs and BigLake namespaces in a Google Cloud project. Supports pagination. Use <code>page_size</code> to limit results and <code>page_token</code> to retrieve next page.</td>
+<td>List BigQuery dataset IDs and BigLake namespaces in a Google Cloud project. Supports pagination. Use <code>pageSize</code> to limit results and <code>pageToken</code> to retrieve next page.</td>
 </tr>
 <tr class="even">
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info"><code>get_dataset_info</code></a></td>
@@ -52,7 +52,7 @@ The bigquery.googleapis.com MCP server has the following tools:
 </tr>
 <tr class="odd">
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_table_ids"><code>list_table_ids</code></a></td>
-<td>List table ids in a BigQuery dataset or BigLake namespace. Supports pagination. Use <code>page_size</code> to limit results and <code>page_token</code> to retrieve next page.</td>
+<td>List table ids in a BigQuery dataset or BigLake namespace. Supports pagination. Use <code>pageSize</code> to limit results and <code>pageToken</code> to retrieve next page.</td>
 </tr>
 <tr class="even">
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info"><code>get_table_info</code></a></td>
@@ -102,8 +102,8 @@ SELECT
   review_id,
   AI.GENERATE(CONCAT(&#39;Summarize this customer review: &#39;, review_text)).result AS summary
 FROM `project.dataset.reviews`</code></pre>
-<p>Queries executed using the <code>execute_sql_readonly</code> tool will always have the job label <code>goog-mcp-server: true</code> automatically set in addition to any custom <code>labels</code> provided in the request. Queries are charged to the project specified in the <code>project_id</code> field.</p>
-<p>Query Execution Behavior: * If the query completes within the synchronous timeout (default 20 seconds or custom <code>timeout_ms</code> ), the tool returns <code>job_complete: true</code> and the result rows directly. For fast queries, <code>job_id</code> may be omitted as no persistent background job is created; no further action or polling is needed. * If the query takes longer than <code>timeout_ms</code> , the tool returns <code>job_complete: false</code> and a <code>job_id</code> and <code>location</code> . In this case, use the <code>get_query_results</code> tool with <code>job_id</code> and <code>location</code> to poll until <code>job_complete: true</code> , or use <code>cancel_job</code> to abort the running query. * You can optionally specify <code>timeout_ms</code> to configure the maximum synchronous wait time in milliseconds (defaults to 20,000 ms), and <code>job_timeout_ms</code> to enforce a hard server-side timeout after which BigQuery automatically terminates the job.</p></td>
+<p>Queries executed using the <code>execute_sql_readonly</code> tool will always have the job label <code>goog-mcp-server: true</code> automatically set in addition to any custom <code>labels</code> provided in the request. Queries are charged to the project specified in the <code>projectId</code> field.</p>
+<p>Query Execution Behavior: * If the query completes within the synchronous timeout (default 20 seconds or custom <code>timeoutMs</code> ), the tool returns <code>jobComplete: true</code> and the initial result rows directly. For fast queries, <code>jobId</code> may be omitted as no persistent background job is created; no polling is needed. * If the query takes longer than <code>timeoutMs</code> , the tool returns <code>jobComplete: false</code> and a <code>jobId</code> and <code>location</code> . In this case, use the <code>get_query_results</code> tool with <code>jobId</code> and <code>location</code> to poll until <code>jobComplete: true</code> , or use <code>cancel_job</code> to abort the running query. * The tool returns at most 3,000 rows, and <code>totalRows</code> gives the full count. If the response has a <code>pageToken</code> , more rows are available: to read the next page, call the <code>get_query_results</code> tool with the returned <code>jobId</code> , <code>location</code> , and <code>pageToken</code> . * You can optionally specify <code>timeoutMs</code> to configure the maximum synchronous wait time in milliseconds (defaults to 20,000 ms), and <code>jobTimeoutMs</code> to enforce a hard server-side timeout after which BigQuery automatically terminates the job.</p></td>
 </tr>
 <tr class="even">
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/execute_sql"><code>execute_sql</code></a></td>
@@ -147,25 +147,25 @@ OPTIONS (
   DATA_SPLIT_EVAL_FRACTION=0.3,
   DATA_SPLIT_COL=&#39;timestamp&#39;) AS
 SELECT col1, col2, timestamp, label FROM `my_project.my_dataset.my_table`;</code></pre>
-<p>Queries executed using the <code>execute_sql</code> tool will always have the default job label <code>goog-mcp-server: true</code> automatically set in addition to any custom <code>labels</code> provided in the request. Queries are charged to the project specified in the <code>project_id</code> field.</p>
-<p>Query Execution Behavior: * If the query completes within the synchronous timeout (default 20 seconds or custom <code>timeout_ms</code> ), the tool returns <code>job_complete: true</code> and the initial result rows directly. For fast queries, <code>job_id</code> may be omitted as no persistent background job is created; no further action or polling is needed. * If the query takes longer than <code>timeout_ms</code> , the tool returns <code>job_complete: false</code> and a <code>job_id</code> and <code>location</code> . In this case, use the <code>get_query_results</code> tool with <code>job_id</code> and <code>location</code> to poll until <code>job_complete: true</code> , or use <code>cancel_job</code> to abort the running query. * You can optionally specify <code>timeout_ms</code> to configure the maximum synchronous wait time in milliseconds (defaults to 20,000 ms), and <code>job_timeout_ms</code> to enforce a hard server-side timeout after which BigQuery automatically terminates the job.</p></td>
+<p>Queries executed using the <code>execute_sql</code> tool will always have the default job label <code>goog-mcp-server: true</code> automatically set in addition to any custom <code>labels</code> provided in the request. Queries are charged to the project specified in the <code>projectId</code> field.</p>
+<p>Query Execution Behavior: * If the query completes within the synchronous timeout (default 20 seconds or custom <code>timeoutMs</code> ), the tool returns <code>jobComplete: true</code> and the initial result rows directly. For fast queries, <code>jobId</code> may be omitted as no persistent background job is created; no polling is needed. * If the query takes longer than <code>timeoutMs</code> , the tool returns <code>jobComplete: false</code> and a <code>jobId</code> and <code>location</code> . In this case, use the <code>get_query_results</code> tool with <code>jobId</code> and <code>location</code> to poll until <code>jobComplete: true</code> , or use <code>cancel_job</code> to abort the running query. * The tool returns at most 3,000 rows, and <code>totalRows</code> gives the full count. If the response has a <code>pageToken</code> , more rows are available: to read the next page, call the <code>get_query_results</code> tool with the returned <code>jobId</code> , <code>location</code> , and <code>pageToken</code> . * You can optionally specify <code>timeoutMs</code> to configure the maximum synchronous wait time in milliseconds (defaults to 20,000 ms), and <code>jobTimeoutMs</code> to enforce a hard server-side timeout after which BigQuery automatically terminates the job.</p></td>
 </tr>
 <tr class="odd">
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_query_results"><code>get_query_results</code></a></td>
 <td><p>Get the results of a BigQuery SQL query job.</p>
-<p>Use this tool ONLY when: 1. A previous <code>execute_sql</code> or <code>execute_sql_readonly</code> call returned <code>job_complete: false</code> with a <code>job_id</code> (poll with this tool until <code>job_complete: true</code> ), OR 2. You need to paginate through additional rows using <code>page_token</code> or <code>start_index</code> for a previously completed job.</p>
-<p>Do NOT call this tool if the query already returned <code>job_complete: true</code> with all rows.</p>
-<p>Supports pagination. Use <code>max_results</code> to limit results and <code>page_token</code> to retrieve the next page of results.</p></td>
+<p>Use this tool ONLY when: 1. A previous <code>execute_sql</code> or <code>execute_sql_readonly</code> call returned <code>jobComplete: false</code> with a <code>jobId</code> (poll with this tool until <code>jobComplete: true</code> ), OR 2. You need to paginate through additional rows using <code>pageToken</code> or <code>startIndex</code> for a previously completed job.</p>
+<p>Do NOT call this tool if the query already returned <code>jobComplete: true</code> with all rows (no <code>pageToken</code> ).</p>
+<p>Supports pagination. Use <code>maxResults</code> to limit results (3,000 by default) and <code>pageToken</code> to retrieve the next page of results. A response has a <code>pageToken</code> only when more rows are available.</p></td>
 </tr>
 <tr class="even">
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job"><code>cancel_job</code></a></td>
 <td><p>Cancel a running BigQuery job.</p>
-<p>Use this tool to cancel a query job that is currently executing (i.e. returned <code>job_complete: false</code> with a <code>job_id</code> from <code>execute_sql</code> or <code>execute_sql_readonly</code> ). Specify the <code>job_id</code> to abort.</p></td>
+<p>Use this tool to cancel a query job that is currently executing (i.e. returned <code>jobComplete: false</code> with a <code>jobId</code> from <code>execute_sql</code> or <code>execute_sql_readonly</code> ). Specify the <code>jobId</code> to abort.</p></td>
 </tr>
 <tr class="odd">
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_job"><code>get_job</code></a></td>
 <td><p>Get information and status about a BigQuery job.</p>
-<p>Use this tool to check the status, statistics, or configuration of a job using its <code>job_id</code> .</p></td>
+<p>Use this tool to check the status, statistics, or configuration of a job using its <code>jobId</code> .</p></td>
 </tr>
 </tbody>
 </table>

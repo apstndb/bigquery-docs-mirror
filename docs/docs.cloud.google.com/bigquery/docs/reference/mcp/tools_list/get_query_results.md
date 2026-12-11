@@ -10,11 +10,11 @@ data_source: docs.cloud.google.com
 
 Get the results of a BigQuery SQL query job.
 
-Use this tool ONLY when: 1. A previous `execute_sql` or `execute_sql_readonly` call returned `job_complete: false` with a `job_id` (poll with this tool until `job_complete: true` ), OR 2. You need to paginate through additional rows using `page_token` or `start_index` for a previously completed job.
+Use this tool ONLY when: 1. A previous `execute_sql` or `execute_sql_readonly` call returned `jobComplete: false` with a `jobId` (poll with this tool until `jobComplete: true` ), OR 2. You need to paginate through additional rows using `pageToken` or `startIndex` for a previously completed job.
 
-Do NOT call this tool if the query already returned `job_complete: true` with all rows.
+Do NOT call this tool if the query already returned `jobComplete: true` with all rows (no `pageToken` ).
 
-Supports pagination. Use `max_results` to limit results and `page_token` to retrieve the next page of results.
+Supports pagination. Use `maxResults` to limit results (3,000 by default) and `pageToken` to retrieve the next page of results. A response has a `pageToken` only when more rows are available.
 
 The following code sample shows how to use `curl` to call the `get_query_results` MCP tool.
 
@@ -63,7 +63,7 @@ Request for getting query results of a job.
 | `jobId`      | `string` Required. Job ID of the query job.                                                                                                  |
 | `startIndex` | `string ( `[`UInt64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Optional. Zero-based index of the starting row. |
 | `pageToken`  | `string` Optional. Page token, returned by a previous call, to request the next page of results.                                             |
-| `maxResults` | `integer` Optional. Maximum number of results to read.                                                                                       |
+| `maxResults` | `integer` Optional. Maximum number of results to read. Defaults to 3,000.                                                                    |
 | `timeoutMs`  | `integer` Optional. Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete.     |
 | `location`   | `string` Required. The geographic location of the job.                                                                                       |
 
@@ -108,6 +108,8 @@ Response for a BigQuery SQL query.
   "schema": {
     object (TableSchema)
   },
+  "totalRows": string,
+  "pageToken": string,
   "rows": [
     {
       object
@@ -132,7 +134,9 @@ Response for a BigQuery SQL query.
 | Fields                |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `schema`              | `object ( `[`TableSchema`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableSchema)` )` The schema of the results. Present only when the query completes successfully.                                                                                                                                                                                                                                                                                                   |
-| `rows[]`              | `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)` An object with as many results as can be contained within the maximum permitted reply size. To get any additional rows, you can call GetQueryResults and specify the jobReference returned above.                                                                                                                                                                                                                             |
+| `totalRows`           | `string ( `[`UInt64Value`](https://developers.google.com/discovery/v1/type-format)` format)` The total number of rows in the complete query result set, across all pages, so it can be more than the number of rows in `rows` . More rows are available only when `pageToken` is present.                                                                                                                                                                                                                                      |
+| `pageToken`           | `string` A token for the next page of results. Present only when more rows are available. Pass it to `get_query_results` with `jobId` and `location` to read the next page.                                                                                                                                                                                                                                                                                                                                                    |
+| `rows[]`              | `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)` The rows of this page of results. If `pageToken` is present, more rows are available; see `pageToken` .                                                                                                                                                                                                                                                                                                                       |
 | `jobComplete`         | `boolean` Whether the query has completed or not. If rows or totalRows are present, this will always be true. If this is false, totalRows will not be available.                                                                                                                                                                                                                                                                                                                                                               |
 | `errors[]`            | `object ( `[`ErrorProto`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ErrorProto)` )` Output only. The first errors or warnings encountered during the running of the job. The final message includes the number of errors that caused the process to stop. Errors here do not necessarily mean that the job has completed or was unsuccessful. For more information about error messages, see [Error messages](https://cloud.google.com/bigquery/docs/error-messages) . |
 | `queryId`             | `string` Output only. The ID of the query.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
@@ -153,17 +157,13 @@ Response for a BigQuery SQL query.
     {
       object (TableFieldSchema)
     }
-  ],
-  "foreignTypeInfo": {
-    object (ForeignTypeInfo)
-  }
+  ]
 }
 ```
 
-| Fields            |                                                                                                                                                                                                                                                                                        |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `fields[]`        | `object ( `[`TableFieldSchema`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableFieldSchema)` )` Describes the fields in a table.                                                                                               |
-| `foreignTypeInfo` | `object ( `[`ForeignTypeInfo`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ForeignTypeInfo)` )` Optional. Specifies metadata of the foreign data type definition in field schema ( `TableFieldSchema.foreign_type_definition` ). |
+| Fields     |                                                                                                                                                                                          |
+|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `fields[]` | `object ( `[`TableFieldSchema`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableFieldSchema)` )` Describes the fields in a table. |
 
 ### TableFieldSchema
 
@@ -197,14 +197,12 @@ Response for a BigQuery SQL query.
   "maxLength": string,
   "precision": string,
   "scale": string,
-  "timestampPrecision": string,
   "roundingMode": enum (RoundingMode),
   "collation": string,
   "defaultValueExpression": string,
   "rangeElementType": {
     object (FieldElementType)
   },
-  "foreignTypeDefinition": string,
   "generatedColumn": {
     object (GeneratedColumn)
   }
@@ -333,17 +331,11 @@ Response for a BigQuery SQL query.
 <p>Optional. See documentation for precision.</p></td>
 </tr>
 <tr class="odd">
-<td><code>timestampPrecision</code></td>
-<td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
-<p>Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type.</p>
-<p>Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision)</p></td>
-</tr>
-<tr class="even">
 <td><code>roundingMode</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.RoundingMode"><code>RoundingMode</code></a><code> )</code></p>
 <p>Optional. Specifies the rounding mode to be used when storing values of NUMERIC and BIGNUMERIC type.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>collation</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Field collation can be set only when the type of field is STRING. The following values are supported:</p>
@@ -352,12 +344,12 @@ Response for a BigQuery SQL query.
 <li>'': empty string. Default to case-sensitive behavior.</li>
 </ul></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>defaultValueExpression</code></td>
 <td><p><code>string</code></p>
 <p>Optional. A SQL expression to specify the <a href="https://cloud.google.com/bigquery/docs/default-values">default value</a> for this field.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>rangeElementType</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.FieldElementType"><code>FieldElementType</code></a><code> )</code></p>
 <p>Optional. The subtype of the RANGE, if the type of this field is RANGE. If the type is RANGE, this field is required. Values for the field element type can be the following:</p>
@@ -366,11 +358,6 @@ Response for a BigQuery SQL query.
 <li>DATETIME</li>
 <li>TIMESTAMP</li>
 </ul></td>
-</tr>
-<tr class="even">
-<td><code>foreignTypeDefinition</code></td>
-<td><p><code>string</code></p>
-<p>Optional. Definition of the foreign data type. Only valid for top-level schema fields (not nested fields). If the type is FOREIGN, this field is required.</p></td>
 </tr>
 <tr class="odd">
 <td><code>generatedColumn</code></td>
@@ -480,20 +467,6 @@ Response for a BigQuery SQL query.
 |------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `dataPolicies[]` | `object ( `[`DataPolicyOption`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.DataPolicyOption)` )` Contains a list of data policy options. At most 9 data policies are allowed per field. |
 
-### Int64Value
-
-**JSON representation**
-
-```
-{
-  "value": string
-}
-```
-
-| Fields  |                                                                                                         |
-|---------|---------------------------------------------------------------------------------------------------------|
-| `value` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The int64 value. |
-
 ### FieldElementType
 
 **JSON representation**
@@ -569,19 +542,19 @@ Response for a BigQuery SQL query.
 | `stored`                                                                                          | `boolean` Optional. Whether the generated column is stored in the table.                      |
 |                                                                                                   |                                                                                               |
 
-### ForeignTypeInfo
+### UInt64Value
 
 **JSON representation**
 
 ```
 {
-  "typeSystem": enum (TypeSystem)
+  "value": string
 }
 ```
 
-| Fields       |                                                                                                                                                                                                               |
-|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `typeSystem` | `enum ( `[`TypeSystem`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TypeSystem)` )` Required. Specifies the system which defines the foreign data type. |
+| Fields  |                            |
+|---------|----------------------------|
+| `value` | `string` The uint64 value. |
 
 ### Struct
 
@@ -697,6 +670,20 @@ Response for a BigQuery SQL query.
 | `debugInfo` | `string` Debugging information. This property is internal to Google and should not be used. |
 | `message`   | `string` A human-readable description of the error.                                         |
 
+### Int64Value
+
+**JSON representation**
+
+```
+{
+  "value": string
+}
+```
+
+| Fields  |                                                                                                         |
+|---------|---------------------------------------------------------------------------------------------------------|
+| `value` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The int64 value. |
+
 ### RoundingMode
 
 Rounding mode options that can be used when storing NUMERIC or BIGNUMERIC values.
@@ -716,15 +703,6 @@ Dictates when system generated values are used to populate the field.
 | `GENERATED_MODE_UNSPECIFIED` | Unspecified GeneratedMode will default to GENERATED_ALWAYS.                                      |
 | `GENERATED_ALWAYS`           | Field can only have system generated values. Users cannot manually insert values into the field. |
 | `GENERATED_BY_DEFAULT`       | Use system generated values only if the user does not explicitly provide a value.                |
-
-### TypeSystem
-
-External systems, such as query engines or table formats, that have their own data types.
-
-| Enums                     |                             |
-|---------------------------|-----------------------------|
-| `TYPE_SYSTEM_UNSPECIFIED` | TypeSystem not specified.   |
-| `HIVE`                    | Represents Hive data types. |
 
 ### NullValue
 

@@ -626,7 +626,16 @@ The following sections discuss how to troubleshoot errors that occur when you [s
 
 ### Failure HTTP response codes
 
-If you receive a failure HTTP response code, such as a network error, there's no way to tell whether the streaming insert succeeded. If you try to resend the request, you might get duplicated rows in your table. To help protect your table against duplication, set the `insertId` property when you send your request. BigQuery uses the `insertId` property for deduplication.
+If you receive a failure HTTP response code, such as a network error or a `5xx` server error (for example, `503 Service Unavailable` or `500 Internal Server Error` ), there's no way to determine whether the streaming insert succeeded. If you try to resend the request, you might get duplicated rows in your table. To help protect your table against duplication, set the `insertId` property when you send your request. BigQuery uses the `insertId` property for best-effort deduplication.
+
+Errors in the `5xx` range indicate transient service-side conditions, such as backend load shedding during demand surges or internal timeouts. When you encounter `5xx` errors, retry your requests by using [truncated exponential backoff](https://docs.cloud.google.com/monitoring/api/troubleshooting#retry) , and reuse the same `insertId` for each row if deduplication is enabled.
+
+If you use Dataflow to stream data into BigQuery by using the Apache Beam BigQueryIO connector in streaming inserts mode, note that Dataflow retries failed tasks indefinitely in streaming mode. Repeated `5xx` errors can cause streaming pipelines to stall while backing off and retrying. For more information about Dataflow retry behavior and recommendations for streaming architectures, see the following:
+
+- [Troubleshoot and debug Dataflow pipelines](https://docs.cloud.google.com/dataflow/docs/guides/troubleshooting-your-pipeline)
+- [Dataflow streaming best practices for writing to BigQuery](https://docs.cloud.google.com/dataflow/docs/guides/write-to-bigquery#best-practices-streaming)
+
+For new pipelines, consider using the [BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api) instead of the Storage Write API (REST) for lower pricing and exactly-once delivery semantics.
 
 If you receive a permission error, an invalid table name error, or an exceeded quota error, no rows are inserted and the entire request fails.
 

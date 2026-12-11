@@ -147,6 +147,16 @@ public class UpdateMaterializedView {
 }
 ```
 
+### Apply the `max_staleness` option
+
+You can apply the `max_staleness` option to existing materialized views by using the `ALTER MATERIALIZED VIEW` statement. For example:
+
+```
+ALTER MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW_NAME`
+SET OPTIONS (enable_refresh = true, refresh_interval_minutes = 120,
+  max_staleness = INTERVAL "8:0:0" HOUR TO SECOND);
+```
+
 ## List materialized views
 
 You can list materialized views through the Google Cloud console, the bq command-line tool, or the BigQuery API.
@@ -523,7 +533,7 @@ Automatic refresh runs asynchronously using available background capacity. BigQu
 
 > **Note:** Querying materialized views reflects the latest state of the base tables, but if the view wasn't refreshed recently, the query cost or latency can be higher than expected.
 
-Automatic refresh is treated similarly to a query with [batch](https://docs.cloud.google.com/bigquery/docs/running-queries#batch) priority. If the materialized view's project doesn't have available capacity at that moment, the refresh is delayed. If the project contains many views whose refreshes are expensive, each individual view might lag significantly relative to its base tables. To isolate background refresh workloads in Enterprise or Enterprise Plus, you can assign the project to a `BACKGROUND` reservation assignment. Standard reservations don't support automatic or manual materialized view refreshes. For more details, see [BigQuery editions support and background refresh capacity](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#editions_support) .
+Automatic refresh is treated similarly to a query with [batch](https://docs.cloud.google.com/bigquery/docs/running-queries#batch) priority. If the materialized view's project doesn't have available capacity at that moment, the refresh is delayed. If the project contains many views whose refreshes are expensive, each individual view might lag significantly relative to its base tables. To isolate background refresh workloads in Enterprise or Enterprise Plus, you can assign the project to an `AUTOMATIC_MATERIALIZED_VIEW_REFRESH` reservation assignment. Otherwise, refreshes fall back to your `QUERY` reservation assignment or on-demand capacity. Standard reservations don't support automatic or manual materialized view refreshes. For more details, see [BigQuery editions support and background refresh capacity](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#editions_support) .
 
 ### Manual refresh
 

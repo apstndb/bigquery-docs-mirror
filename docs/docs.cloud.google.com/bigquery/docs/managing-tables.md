@@ -714,6 +714,8 @@ Table copy jobs are subject to the following limitations:
 
 - When you copy multiple source tables to a destination table, all source tables must have identical tags.
 
+- You can't copy a single source table that has [foreign key constraints](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys#limitations) to a different project in the same region unless you append to an existing table. If you copy the table to a different region, BigQuery drops the foreign key constraints from the destination table.
+
 ### Required roles
 
 To perform the tasks in this document, you need the following permissions.

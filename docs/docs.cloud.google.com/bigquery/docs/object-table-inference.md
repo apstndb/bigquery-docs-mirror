@@ -769,7 +769,6 @@ If you want to reuse your project, delete the individual resources that you crea
 ## What's next
 
 - Try [running inference on an object table by using a ResNet 50 classification model](https://docs.cloud.google.com/bigquery/docs/inference-tutorial-resnet) .
-- Try [running inference on an object table by using a MobileNet V3 feature vector model](https://docs.cloud.google.com/bigquery/docs/inference-tutorial-mobilenet) .
 - Learn how to [analyze images with a Gemini model](https://docs.cloud.google.com/bigquery/docs/image-analysis) or [annotate images with the `ML.ANNOTATE_IMAGE` function](https://docs.cloud.google.com/bigquery/docs/annotate-image) .
 - Learn how to [analyze object tables by using remote functions](https://docs.cloud.google.com/bigquery/docs/object-table-remote-function) .
 - See more image preprocessing examples in the [`ML.DECODE_IMAGE` reference documentation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-decode-image#examples) .

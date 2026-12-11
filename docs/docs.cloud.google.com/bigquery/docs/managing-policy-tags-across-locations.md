@@ -115,7 +115,7 @@ Now, test that the job is configured correctly.
 Syntax:
 
 ```
-gcloud scheduler jobs create http "JOB_ID" --schedule="FREQUENCY" --uri="URI" --oath-service-account-email="CLIENT_SERVICE_ACCOUNT_EMAIL" --time-zone="TIME_ZONE" --message-body-from-file="MESSAGE_BODY"
+gcloud scheduler jobs create http "JOB_ID" --schedule="FREQUENCY" --uri="URI" --oauth-service-account-email="CLIENT_SERVICE_ACCOUNT_EMAIL" --time-zone="TIME_ZONE" --message-body-from-file="MESSAGE_BODY"
 ```
 
 Replace the following:

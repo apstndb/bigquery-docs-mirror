@@ -456,7 +456,7 @@ DROP TABLE DATASET.BACKUP_TABLE
 
 ### Apply clusters in a materialized view
 
-You can create a materialized view of the table to store data from the original table with the recommendation applied. Using materialized views to apply recommendations ensures that the clustered data is kept up to date using [automatic refreshes](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#automatic-refresh) . There are [pricing considerations](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#materialized_views_pricing) when you query, maintain, and store materialized views. To learn how to create a clustered materialized view, see [Clustered materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#cluster_materialized_views) .
+You can create a materialized view of the table to store data from the original table with the recommendation applied. Using materialized views to apply recommendations ensures that the clustered data is kept up to date using [automatic refreshes](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#automatic-refresh) . There are [pricing considerations](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#pricing) when you query, maintain, and store materialized views. To learn how to create a clustered materialized view, see [Clustered materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#cluster_materialized_views) .
 
 ## Apply partition recommendations
 

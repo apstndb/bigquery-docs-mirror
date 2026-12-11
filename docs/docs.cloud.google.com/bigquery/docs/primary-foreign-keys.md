@@ -34,7 +34,7 @@ You can also manage table constraints through the BigQuery API by updating the [
 The following views give you information about your table constraints:
 
 - The [`INFORMATION_SCHEMA.TABLE_CONSTRAINTS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-table-constraints) contains information about all of the primary and foreign key constraints on tables within a dataset.
-- The [`INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE` view](https://docs.cloud.google.com/bigquery/docs/information-schema-constraint-column-usage) contains information about each table's primary key columns and columns referenced by foreign keys from other tables within a dataset.
+- The [`INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE` view](https://docs.cloud.google.com/bigquery/docs/information-schema-constraint-column-usage) contains information about each table's primary key columns and the primary key columns referenced by foreign keys defined on the tables in the dataset.
 - The [`INFORMATION_SCHEMA.KEY_COLUMN_USAGE` view](https://docs.cloud.google.com/bigquery/docs/information-schema-key-column-usage) contains information about each table's columns that are constrained as primary or foreign keys.
 
 ## Optimize queries
@@ -110,8 +110,10 @@ Primary keys and foreign keys are subject to the following limitations:
 - Tables with primary key constraints can't be renamed.
 - A table can have up to 64 foreign keys.
 - A foreign key can't refer to a column in the same table.
+- A foreign key can't reference a table in a different project or location. However, a foreign key can reference a table in a different dataset if both tables are in the same project and location.
 - Fields that are part of primary key constraints or foreign key constraints can't be renamed, or have their type changed.
-- If you [copy](https://docs.cloud.google.com/bigquery/docs/managing-tables#copy-table) , [clone](https://docs.cloud.google.com/bigquery/docs/table-clones-create) , [restore](https://docs.cloud.google.com/bigquery/docs/table-snapshots-restore) , or [snapshot](https://docs.cloud.google.com/bigquery/docs/table-snapshots-create) a table without the `-a` or `--append_table` option, the source table constraints are copied and overwritten to the destination table. If you use the `-a` or `--append_table` option, only the source table records are added to the destination table without the table constraints.
+- If you [copy](https://docs.cloud.google.com/bigquery/docs/managing-tables#copy-table) , [clone](https://docs.cloud.google.com/bigquery/docs/table-clones-create) , [restore](https://docs.cloud.google.com/bigquery/docs/table-snapshots-restore) , or [snapshot](https://docs.cloud.google.com/bigquery/docs/table-snapshots-create) a table, the source table constraints are copied to the destination table and overwrite existing constraints. If you copy a table by using the `-a` or `--append_table` option, only the source records are appended without table constraints. Cross-region copies drop foreign key constraints on the destination table. In the same region, these operations fail across projects for tables with foreign keys unless you copy and append to an existing table.
+- If you create a table by using the [`CREATE TABLE LIKE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_like) , the new table inherits the source table's primary and foreign key constraints. If the source table has foreign key constraints, creating a table in a different project fails.
 
 ## What's next
 

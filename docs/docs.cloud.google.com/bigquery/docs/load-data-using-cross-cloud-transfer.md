@@ -61,7 +61,7 @@ You are billed for the bytes that are transferred across clouds by using the [`C
 
 Both `LOAD` and `CREATE TABLE AS SELECT` statements require slots in the BigQuery Omni regions to scan Amazon S3 and Blob Storage files to load them. For more information, see [BigQuery Omni pricing](https://cloud.google.com/bigquery/pricing#bqomni) .
 
-For materialized view replicas of external data sources, costs can also include [materialized views pricing](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#materialized_views_pricing) .
+For materialized view replicas of external data sources, costs can also include [materialized views pricing](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#pricing) .
 
 ## Best practices for load and filter options
 

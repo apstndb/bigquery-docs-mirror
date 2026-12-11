@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 ## Tool: `list_table_ids`
 
-List table ids in a BigQuery dataset or BigLake namespace. Supports pagination. Use `page_size` to limit results and `page_token` to retrieve next page.
+List table ids in a BigQuery dataset or BigLake namespace. Supports pagination. Use `pageSize` to limit results and `pageToken` to retrieve next page.
 
 The following code sample shows how to use `curl` to call the `list_table_ids` MCP tool.
 

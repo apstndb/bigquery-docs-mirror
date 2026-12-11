@@ -88,7 +88,6 @@ Request for a table.
   },
   "requirePartitionFilter": boolean,
   "numBytes": string,
-  "numPhysicalBytes": string,
   "numLongTermBytes": string,
   "numRows": string,
   "creationTime": string,
@@ -110,7 +109,6 @@ Request for a table.
   "biglakeConfiguration": {
     object (BigLakeConfiguration)
   },
-  "managedTableType": enum (ManagedTableType),
   "location": string,
   "streamingBuffer": {
     object (Streamingbuffer)
@@ -130,24 +128,17 @@ Request for a table.
   "numTotalLogicalBytes": string,
   "numActiveLogicalBytes": string,
   "numLongTermLogicalBytes": string,
-  "numCurrentPhysicalBytes": string,
   "numTotalPhysicalBytes": string,
   "numActivePhysicalBytes": string,
   "numLongTermPhysicalBytes": string,
   "numPartitions": string,
   "maxStaleness": string,
-  "restrictions": {
-    object (RestrictionConfig)
-  },
   "tableConstraints": {
     object (TableConstraints)
   },
   "resourceTags": {
     string: string,
     ...
-  },
-  "tableReplicationInfo": {
-    object (TableReplicationInfo)
   },
   "replicas": [
     {
@@ -250,36 +241,31 @@ Request for a table.
 <p>Output only. The size of this table in logical bytes, excluding any data in the streaming buffer.</p></td>
 </tr>
 <tr class="odd">
-<td><code>numPhysicalBytes</code></td>
-<td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
-<p>Output only. The physical size of this table in bytes. This includes storage used for time travel.</p></td>
-</tr>
-<tr class="even">
 <td><code>numLongTermBytes</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
 <p>Output only. The number of logical bytes in the table that are considered "long-term storage".</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>numRows</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>UInt64Value</code></a><code> format)</code></p>
 <p>Output only. The number of rows of data in this table, excluding any data in the streaming buffer.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>creationTime</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>int64</code></a><code> format)</code></p>
 <p>Output only. The time when this table was created, in milliseconds since the epoch.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>expirationTime</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
 <p>Optional. The time when this table expires, in milliseconds since the epoch. If not present, the table will persist indefinitely. Expired tables will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created tables.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>lastModifiedTime</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>uint64</code></a><code> format)</code></p>
 <p>Output only. The time when this table was last modified, in milliseconds since the epoch.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>type</code></td>
 <td><p><code>string</code></p>
 <p>Output only. Describes the table type. The following values are supported:</p>
@@ -292,35 +278,30 @@ Request for a table.
 </ul>
 <p>The default value is <code>TABLE</code> .</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>view</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ViewDefinition"><code>ViewDefinition</code></a><code> )</code></p>
 <p>Optional. The view definition.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>materializedView</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.MaterializedViewDefinition"><code>MaterializedViewDefinition</code></a><code> )</code></p>
 <p>Optional. The materialized view definition.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>materializedViewStatus</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.MaterializedViewStatus"><code>MaterializedViewStatus</code></a><code> )</code></p>
 <p>Output only. The materialized view status.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>externalDataConfiguration</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ExternalDataConfiguration"><code>ExternalDataConfiguration</code></a><code> )</code></p>
 <p>Optional. Describes the data format, location, and other properties of a table stored outside of BigQuery. By defining these properties, the data source can then be queried as if it were a standard BigQuery table.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>biglakeConfiguration</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.BigLakeConfiguration"><code>BigLakeConfiguration</code></a><code> )</code></p>
 <p>Optional. Specifies the configuration of a BigQuery table for Apache Iceberg.</p></td>
-</tr>
-<tr class="odd">
-<td><code>managedTableType</code></td>
-<td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ManagedTableType"><code>ManagedTableType</code></a><code> )</code></p>
-<p>Optional. If set, overrides the default managed table type configured in the dataset.</p></td>
 </tr>
 <tr class="even">
 <td><code>location</code></td>
@@ -382,39 +363,29 @@ Request for a table.
 <p>Output only. Number of logical bytes that are more than 90 days old.</p></td>
 </tr>
 <tr class="odd">
-<td><code>numCurrentPhysicalBytes</code></td>
-<td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
-<p>Output only. Number of physical bytes used by current live data storage. This data is not kept in real time, and might be delayed by a few seconds to a few minutes.</p></td>
-</tr>
-<tr class="even">
 <td><code>numTotalPhysicalBytes</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
 <p>Output only. The physical size of this table in bytes. This also includes storage used for time travel. This data is not kept in real time, and might be delayed by a few seconds to a few minutes.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>numActivePhysicalBytes</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
 <p>Output only. Number of physical bytes less than 90 days old. This data is not kept in real time, and might be delayed by a few seconds to a few minutes.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>numLongTermPhysicalBytes</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
 <p>Output only. Number of physical bytes more than 90 days old. This data is not kept in real time, and might be delayed by a few seconds to a few minutes.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>numPartitions</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
 <p>Output only. The number of partitions present in the table or materialized view. This data is not kept in real time, and might be delayed by a few seconds to a few minutes.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>maxStaleness</code></td>
 <td><p><code>string</code></p>
 <p>Optional. The maximum staleness of data that could be returned when the table (or stale MV) is queried. Staleness encoded as a string encoding of sql IntervalValue type.</p></td>
-</tr>
-<tr class="odd">
-<td><code>restrictions</code></td>
-<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.RestrictionConfig"><code>RestrictionConfig</code></a><code> )</code></p>
-<p>Optional. Output only. Restriction config for table. If set, restrict certain accesses on the table based on the config. See <a href="https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress">Data egress</a> for more details.</p></td>
 </tr>
 <tr class="even">
 <td><code>tableConstraints</code></td>
@@ -428,31 +399,26 @@ Request for a table.
 <p>An object containing a list of <code>"key": value</code> pairs. Example: <code>{ "name": "wrench", "mass": "1.3kg", "count": "3" }</code> .</p></td>
 </tr>
 <tr class="even">
-<td><code>tableReplicationInfo</code></td>
-<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableReplicationInfo"><code>TableReplicationInfo</code></a><code> )</code></p>
-<p>Optional. Table replication info for table created <code>AS REPLICA</code> DDL like: <code>CREATE MATERIALIZED VIEW mv1 AS REPLICA OF src_mv</code></p></td>
-</tr>
-<tr class="odd">
 <td><code>replicas[]</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.TableReference"><code>TableReference</code></a><code> )</code></p>
 <p>Optional. Output only. Table references of all replicas currently active on the table.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>externalCatalogTableOptions</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ExternalCatalogTableOptions"><code>ExternalCatalogTableOptions</code></a><code> )</code></p>
 <p>Optional. Options defining open source compatible table.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><p>Union field <code>_partition_definition</code> .</p>
 <p><code>_partition_definition</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>partitionDefinition</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.PartitioningDefinition"><code>PartitioningDefinition</code></a><code> )</code></p>
 <p>Optional. The partition information for all table formats, including managed partitioned tables, hive partitioned tables, iceberg partitioned, and metastore partitioned tables. This field is only populated for metastore partitioned tables. For other table formats, this is an output only field.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td></td>
 </tr>
@@ -517,17 +483,13 @@ Request for a table.
     {
       object (TableFieldSchema)
     }
-  ],
-  "foreignTypeInfo": {
-    object (ForeignTypeInfo)
-  }
+  ]
 }
 ```
 
-| Fields            |                                                                                                                                                                                                                                                                                        |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `fields[]`        | `object ( `[`TableFieldSchema`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableFieldSchema)` )` Describes the fields in a table.                                                                                               |
-| `foreignTypeInfo` | `object ( `[`ForeignTypeInfo`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ForeignTypeInfo)` )` Optional. Specifies metadata of the foreign data type definition in field schema ( `TableFieldSchema.foreign_type_definition` ). |
+| Fields     |                                                                                                                                                                                          |
+|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `fields[]` | `object ( `[`TableFieldSchema`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableFieldSchema)` )` Describes the fields in a table. |
 
 ### TableFieldSchema
 
@@ -561,14 +523,12 @@ Request for a table.
   "maxLength": string,
   "precision": string,
   "scale": string,
-  "timestampPrecision": string,
   "roundingMode": enum (RoundingMode),
   "collation": string,
   "defaultValueExpression": string,
   "rangeElementType": {
     object (FieldElementType)
   },
-  "foreignTypeDefinition": string,
   "generatedColumn": {
     object (GeneratedColumn)
   }
@@ -697,17 +657,11 @@ Request for a table.
 <p>Optional. See documentation for precision.</p></td>
 </tr>
 <tr class="odd">
-<td><code>timestampPrecision</code></td>
-<td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
-<p>Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type.</p>
-<p>Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision)</p></td>
-</tr>
-<tr class="even">
 <td><code>roundingMode</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.RoundingMode"><code>RoundingMode</code></a><code> )</code></p>
 <p>Optional. Specifies the rounding mode to be used when storing values of NUMERIC and BIGNUMERIC type.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>collation</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Field collation can be set only when the type of field is STRING. The following values are supported:</p>
@@ -716,12 +670,12 @@ Request for a table.
 <li>'': empty string. Default to case-sensitive behavior.</li>
 </ul></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>defaultValueExpression</code></td>
 <td><p><code>string</code></p>
 <p>Optional. A SQL expression to specify the <a href="https://cloud.google.com/bigquery/docs/default-values">default value</a> for this field.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>rangeElementType</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.FieldElementType"><code>FieldElementType</code></a><code> )</code></p>
 <p>Optional. The subtype of the RANGE, if the type of this field is RANGE. If the type is RANGE, this field is required. Values for the field element type can be the following:</p>
@@ -730,11 +684,6 @@ Request for a table.
 <li>DATETIME</li>
 <li>TIMESTAMP</li>
 </ul></td>
-</tr>
-<tr class="even">
-<td><code>foreignTypeDefinition</code></td>
-<td><p><code>string</code></p>
-<p>Optional. Definition of the foreign data type. Only valid for top-level schema fields (not nested fields). If the type is FOREIGN, this field is required.</p></td>
 </tr>
 <tr class="odd">
 <td><code>generatedColumn</code></td>
@@ -830,20 +779,6 @@ Request for a table.
 |------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `dataPolicies[]` | `object ( `[`DataPolicyOption`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.DataPolicyOption)` )` Contains a list of data policy options. At most 9 data policies are allowed per field. |
 
-### Int64Value
-
-**JSON representation**
-
-```
-{
-  "value": string
-}
-```
-
-| Fields  |                                                                                                         |
-|---------|---------------------------------------------------------------------------------------------------------|
-| `value` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The int64 value. |
-
 ### FieldElementType
 
 **JSON representation**
@@ -919,20 +854,6 @@ Request for a table.
 | `stored`                                                                                          | `boolean` Optional. Whether the generated column is stored in the table.                      |
 |                                                                                                   |                                                                                               |
 
-### ForeignTypeInfo
-
-**JSON representation**
-
-```
-{
-  "typeSystem": enum (TypeSystem)
-}
-```
-
-| Fields       |                                                                                                                                                                                                               |
-|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `typeSystem` | `enum ( `[`TypeSystem`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TypeSystem)` )` Required. Specifies the system which defines the foreign data type. |
-
 ### TimePartitioning
 
 **JSON representation**
@@ -983,6 +904,20 @@ Request for a table.
 </tr>
 </tbody>
 </table>
+
+### Int64Value
+
+**JSON representation**
+
+```
+{
+  "value": string
+}
+```
+
+| Fields  |                                                                                                         |
+|---------|---------------------------------------------------------------------------------------------------------|
+| `value` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The int64 value. |
 
 ### BoolValue
 
@@ -1114,15 +1049,9 @@ Request for a table.
     }
   ],
   "useLegacySql": boolean,
-  "useExplicitColumnNames": boolean,
   "privacyPolicy": {
     object (PrivacyPolicy)
-  },
-  "foreignDefinitions": [
-    {
-      object (ForeignViewDefinition)
-    }
-  ]
+  }
 }
 ```
 
@@ -1131,9 +1060,7 @@ Request for a table.
 | `query`                          | `string` Required. A query that BigQuery executes when the view is referenced.                                                                                                                                                                                                                                                                              |
 | `userDefinedFunctionResources[]` | `object ( `[`UserDefinedFunctionResource`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.UserDefinedFunctionResource)` )` Describes user-defined function resources used in the query.                                                                                                                  |
 | `useLegacySql`                   | `boolean` Specifies whether to use BigQuery's legacy SQL for this view. The default value is true. If set to false, the view uses BigQuery's [GoogleSQL](https://docs.cloud.google.com/bigquery/docs/introduction-sql) . Queries and views that reference this view must use the same flag value. A wrapper is used here because the default value is True. |
-| `useExplicitColumnNames`         | `boolean` True if the column names are explicitly specified. For example by using the 'CREATE VIEW v(c1, c2) AS ...' syntax. Can only be set for GoogleSQL views.                                                                                                                                                                                           |
 | `privacyPolicy`                  | `object ( `[`PrivacyPolicy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.PrivacyPolicy)` )` Optional. Specifies the privacy policy for the view.                                                                                                                                                      |
-| `foreignDefinitions[]`           | `object ( `[`ForeignViewDefinition`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ForeignViewDefinition)` )` Optional. Foreign view representations.                                                                                                                                                   |
 
 ### UserDefinedFunctionResource
 
@@ -1161,29 +1088,16 @@ Request for a table.
   // Union field privacy_policy can be only one of the following:
   "aggregationThresholdPolicy": {
     object (AggregationThresholdPolicy)
-  },
-  "differentialPrivacyPolicy": {
-    object (DifferentialPrivacyPolicy)
   }
   // End of list of possible types for union field privacy_policy.
-
-  // Union field _join_restriction_policy can be only one of the following:
-  "joinRestrictionPolicy": {
-    object (JoinRestrictionPolicy)
-  }
-  // End of list of possible types for union field _join_restriction_policy.
 }
 ```
 
-| Fields                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Union field `privacy_policy` . Privacy policy associated with this requirement specification. Only one of the privacy methods is allowed per data source object. `privacy_policy` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `aggregationThresholdPolicy`                                                                                                                                                                                        | `object ( `[`AggregationThresholdPolicy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.AggregationThresholdPolicy)` )` Optional. Policy used for aggregation thresholds.                                                                                                                                                                                                                  |
-| `differentialPrivacyPolicy`                                                                                                                                                                                         | `object ( `[`DifferentialPrivacyPolicy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.DifferentialPrivacyPolicy)` )` Optional. Policy used for differential privacy.                                                                                                                                                                                                                      |
-|                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Union field `_join_restriction_policy` . `_join_restriction_policy` can be only one of the following:                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `joinRestrictionPolicy`                                                                                                                                                                                             | `object ( `[`JoinRestrictionPolicy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.JoinRestrictionPolicy)` )` Optional. Join restriction policy is outside of the one of policies, since this policy can be set along with other policies. This policy gives data providers the ability to enforce joins on the 'join_allowed_columns' when data is queried from a privacy protected view. |
-|                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Fields                                                                                                                                                                                                              |                                                                                                                                                                                                                               |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Union field `privacy_policy` . Privacy policy associated with this requirement specification. Only one of the privacy methods is allowed per data source object. `privacy_policy` can be only one of the following: |                                                                                                                                                                                                                               |
+| `aggregationThresholdPolicy`                                                                                                                                                                                        | `object ( `[`AggregationThresholdPolicy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.AggregationThresholdPolicy)` )` Optional. Policy used for aggregation thresholds. |
+|                                                                                                                                                                                                                     |                                                                                                                                                                                                                               |
 
 ### AggregationThresholdPolicy
 
@@ -1207,113 +1121,6 @@ Request for a table.
 | Union field `_threshold` . `_threshold` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                        |
 | `threshold`                                                               | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Optional. The threshold for the "aggregation threshold" policy.                                                                                                                                                                                                                                 |
 |                                                                           |                                                                                                                                                                                                                                                                                                                                                                                        |
-
-### DifferentialPrivacyPolicy
-
-**JSON representation**
-
-```
-{
-
-  // Union field _max_epsilon_per_query can be only one of the following:
-  "maxEpsilonPerQuery": number
-  // End of list of possible types for union field _max_epsilon_per_query.
-
-  // Union field _delta_per_query can be only one of the following:
-  "deltaPerQuery": number
-  // End of list of possible types for union field _delta_per_query.
-
-  // Union field _max_groups_contributed can be only one of the following:
-  "maxGroupsContributed": string
-  // End of list of possible types for union field _max_groups_contributed.
-
-  // Union field _privacy_unit_column can be only one of the following:
-  "privacyUnitColumn": string
-  // End of list of possible types for union field _privacy_unit_column.
-
-  // Union field _epsilon_budget can be only one of the following:
-  "epsilonBudget": number
-  // End of list of possible types for union field _epsilon_budget.
-
-  // Union field _delta_budget can be only one of the following:
-  "deltaBudget": number
-  // End of list of possible types for union field _delta_budget.
-
-  // Union field _epsilon_budget_remaining can be only one of the following:
-  "epsilonBudgetRemaining": number
-  // End of list of possible types for union field _epsilon_budget_remaining.
-
-  // Union field _delta_budget_remaining can be only one of the following:
-  "deltaBudgetRemaining": number
-  // End of list of possible types for union field _delta_budget_remaining.
-}
-```
-
-| Fields                                                                                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|---------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Union field `_max_epsilon_per_query` . `_max_epsilon_per_query` can be only one of the following:       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `maxEpsilonPerQuery`                                                                                    | `number` Optional. The maximum epsilon value that a query can consume. If the subscriber specifies epsilon as a parameter in a SELECT query, it must be less than or equal to this value. The epsilon parameter controls the amount of noise that is added to the groups — a higher epsilon means less noise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Union field `_delta_per_query` . `_delta_per_query` can be only one of the following:                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `deltaPerQuery`                                                                                         | `number` Optional. The delta value that is used per query. Delta represents the probability that any row will fail to be epsilon differentially private. Indicates the risk associated with exposing aggregate rows in the result of a query.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Union field `_max_groups_contributed` . `_max_groups_contributed` can be only one of the following:     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `maxGroupsContributed`                                                                                  | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Optional. The maximum groups contributed value that is used per query. Represents the maximum number of groups to which each protected entity can contribute. Changing this value does not improve or worsen privacy. The best value for accuracy and utility depends on the query and data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Union field `_privacy_unit_column` . `_privacy_unit_column` can be only one of the following:           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `privacyUnitColumn`                                                                                     | `string` Optional. The privacy unit column associated with this policy. Differential privacy policies can only have one privacy unit column per data source object (table, view).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Union field `_epsilon_budget` . `_epsilon_budget` can be only one of the following:                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `epsilonBudget`                                                                                         | `number` Optional. The total epsilon budget for all queries against the privacy-protected view. Each subscriber query against this view charges the amount of epsilon they request in their query. If there is sufficient budget, then the subscriber query attempts to complete. It might still fail due to other reasons, in which case the charge is refunded. If there is insufficient budget the query is rejected. There might be multiple charge attempts if a single query references multiple views. In this case there must be sufficient budget for all charges or the query is rejected and charges are refunded in best effort. The budget does not have a refresh policy and can only be updated via ALTER VIEW or circumvented by creating a new view that can be queried with a fresh budget.                                                         |
-|                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Union field `_delta_budget` . `_delta_budget` can be only one of the following:                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `deltaBudget`                                                                                           | `number` Optional. The total delta budget for all queries against the privacy-protected view. Each subscriber query against this view charges the amount of delta that is pre-defined by the contributor through the privacy policy delta_per_query field. If there is sufficient budget, then the subscriber query attempts to complete. It might still fail due to other reasons, in which case the charge is refunded. If there is insufficient budget the query is rejected. There might be multiple charge attempts if a single query references multiple views. In this case there must be sufficient budget for all charges or the query is rejected and charges are refunded in best effort. The budget does not have a refresh policy and can only be updated via ALTER VIEW or circumvented by creating a new view that can be queried with a fresh budget. |
-|                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Union field `_epsilon_budget_remaining` . `_epsilon_budget_remaining` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `epsilonBudgetRemaining`                                                                                | `number` Output only. The epsilon budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Union field `_delta_budget_remaining` . `_delta_budget_remaining` can be only one of the following:     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `deltaBudgetRemaining`                                                                                  | `number` Output only. The delta budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-
-### JoinRestrictionPolicy
-
-**JSON representation**
-
-```
-{
-  "joinAllowedColumns": [
-    string
-  ],
-
-  // Union field _join_condition can be only one of the following:
-  "joinCondition": enum (JoinCondition)
-  // End of list of possible types for union field _join_condition.
-}
-```
-
-| Fields                                                                              |                                                                                                                                                                                                                                                                  |
-|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `joinAllowedColumns[]`                                                              | `string` Optional. The only columns that joins are allowed on. This field is must be specified for join_conditions JOIN_ANY and JOIN_ALL and it cannot be set for JOIN_BLOCKED.                                                                                  |
-| Union field `_join_condition` . `_join_condition` can be only one of the following: |                                                                                                                                                                                                                                                                  |
-| `joinCondition`                                                                     | `enum ( `[`JoinCondition`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.JoinCondition)` )` Optional. Specifies if a join is required or not on queries for the view. Default is JOIN_CONDITION_UNSPECIFIED. |
-|                                                                                     |                                                                                                                                                                                                                                                                  |
-
-### ForeignViewDefinition
-
-**JSON representation**
-
-```
-{
-  "query": string,
-  "dialect": string
-}
-```
-
-| Fields    |                                                         |
-|-----------|---------------------------------------------------------|
-| `query`   | `string` Required. The query that defines the view.     |
-| `dialect` | `string` Optional. Represents the dialect of the query. |
 
 ### MaterializedViewDefinition
 
@@ -1437,9 +1244,6 @@ Request for a table.
   },
   "referenceFileSchemaUri": string,
   "metadataCacheMode": enum (MetadataCacheMode),
-  "timestampTargetPrecision": [
-    integer
-  ],
 
   // Union field _object_metadata can be only one of the following:
   "objectMetadata": enum (ObjectMetadata)
@@ -1590,95 +1394,87 @@ Request for a table.
 <p>Optional. Metadata Cache Mode for the table. Set this to enable caching of metadata from external data source.</p></td>
 </tr>
 <tr class="odd">
-<td><code>timestampTargetPrecision[]</code></td>
-<td><p><code>integer</code></p>
-<p>Precisions (maximum number of total digits in base 10) for seconds of TIMESTAMP types that are allowed to the destination table for autodetection mode.</p>
-<p>Available for the formats: CSV, PARQUET, AVRO, and Iceberg External Table.</p>
-<p>Possible values include: Not Specified, [], or [6]: timestamp(6) for all auto detected TIMESTAMP columns [6, 12]: timestamp(6) for all auto detected TIMESTAMP columns that have less than 6 digits of subseconds. timestamp(12) for all auto detected TIMESTAMP columns that have more than 6 digits of subseconds. [12]: timestamp(12) for all auto detected TIMESTAMP columns.</p>
-<p>The order of the elements in this array is ignored. Inputs that have higher precision than the highest target precision in this array will be truncated.</p></td>
-</tr>
-<tr class="even">
 <td><p>Union field <code>_object_metadata</code> .</p>
 <p><code>_object_metadata</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>objectMetadata</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ObjectMetadata"><code>ObjectMetadata</code></a><code> )</code></p>
 <p>Optional. ObjectMetadata is used to create Object Tables. Object Tables contain a listing of objects (with their metadata) found at the source_uris. If ObjectMetadata is set, source_format should be omitted.</p>
 <p>Currently SIMPLE is the only supported Object Metadata type.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><p>Union field <code>_time_zone</code> .</p>
 <p><code>_time_zone</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>timeZone</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Time zone used when parsing timestamp values that do not have specific time zone information (e.g. 2024-04-20 12:34:56). The expected format is a IANA timezone string (e.g. America/Los_Angeles).</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><p>Union field <code>_date_format</code> .</p>
 <p><code>_date_format</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>dateFormat</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Format used to parse DATE values. Supports C-style and SQL-style values.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><p>Union field <code>_datetime_format</code> .</p>
 <p><code>_datetime_format</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>datetimeFormat</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Format used to parse DATETIME values. Supports C-style and SQL-style values.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><p>Union field <code>_time_format</code> .</p>
 <p><code>_time_format</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>timeFormat</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Format used to parse TIME values. Supports C-style and SQL-style values.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><p>Union field <code>_timestamp_format</code> .</p>
 <p><code>_timestamp_format</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>timestampFormat</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Format used to parse TIMESTAMP values. Supports C-style and SQL-style values.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td></td>
 </tr>
@@ -2136,18 +1932,16 @@ Request for a table.
   "connectionId": string,
   "storageUri": string,
   "fileFormat": enum (FileFormat),
-  "tableFormat": enum (TableFormat),
-  "metadataExportMode": enum (MetadataExportMode)
+  "tableFormat": enum (TableFormat)
 }
 ```
 
-| Fields               |                                                                                                                                                                                                                                                                                             |
-|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `connectionId`       | `string` Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection_id can have the form `{project}.{location}.{connection_id}` or \`projects/{project}/locations/{location}/connections/{connection_id}". |
-| `storageUri`         | `string` Optional. The fully qualified location prefix of the external folder where table data is stored. The '\*' wildcard character is not allowed. The URI should be in the format `gs://bucket/path_to_table/`                                                                          |
-| `fileFormat`         | `enum ( `[`FileFormat`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.FileFormat)` )` Optional. The file format the table data is stored in.                                                                                            |
-| `tableFormat`        | `enum ( `[`TableFormat`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableFormat)` )` Optional. The table format the metadata only snapshots are stored in.                                                                           |
-| `metadataExportMode` | `enum ( `[`MetadataExportMode`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.MetadataExportMode)` )` Optional. The type of Metadata Export for BigLake Managed Tables.                                                                 |
+| Fields         |                                                                                                                                                                                                                                                                                             |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `connectionId` | `string` Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection_id can have the form `{project}.{location}.{connection_id}` or \`projects/{project}/locations/{location}/connections/{connection_id}". |
+| `storageUri`   | `string` Optional. The fully qualified location prefix of the external folder where table data is stored. The '\*' wildcard character is not allowed. The URI should be in the format `gs://bucket/path_to_table/`                                                                          |
+| `fileFormat`   | `enum ( `[`FileFormat`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.FileFormat)` )` Optional. The file format the table data is stored in.                                                                                            |
+| `tableFormat`  | `enum ( `[`TableFormat`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableFormat)` )` Optional. The table format the metadata only snapshots are stored in.                                                                           |
 
 ### Streamingbuffer
 
@@ -2216,20 +2010,6 @@ Request for a table.
 |----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `baseTableReference` | `object ( `[`TableReference`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.TableReference)` )` Required. Reference describing the ID of the table that was cloned.                                                                                                                                                                                                                                                                      |
 | `cloneTime`          | `string ( `[`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)` format)` Required. The time at which the base table was cloned. This value is reported in the JSON response using RFC3339 format. Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` . |
-
-### RestrictionConfig
-
-**JSON representation**
-
-```
-{
-  "type": enum (RestrictionType)
-}
-```
-
-| Fields |                                                                                                                                                                                                                     |
-|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `type` | `enum ( `[`RestrictionType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.RestrictionType)` )` Output only. Specifies the type of dataset/table restriction. |
 
 ### TableConstraints
 
@@ -2324,32 +2104,6 @@ Request for a table.
 |---------|----------|
 | `key`   | `string` |
 | `value` | `string` |
-
-### TableReplicationInfo
-
-**JSON representation**
-
-```
-{
-  "sourceTable": {
-    object (TableReference)
-  },
-  "replicationIntervalMs": string,
-  "replicatedSourceLastRefreshTime": string,
-  "replicationStatus": enum (ReplicationStatus),
-  "replicationError": {
-    object (ErrorProto)
-  }
-}
-```
-
-| Fields                            |                                                                                                                                                                                                                                                          |
-|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `sourceTable`                     | `object ( `[`TableReference`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.TableReference)` )` Required. Source table reference that is replicated.                                               |
-| `replicationIntervalMs`           | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Optional. Specifies the interval at which the source table is polled for updates. It's Optional. If not specified, default replication interval would be applied. |
-| `replicatedSourceLastRefreshTime` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Optional. Output only. If source is a materialized view, this field signifies the last refresh time of the source.                                                |
-| `replicationStatus`               | `enum ( `[`ReplicationStatus`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ReplicationStatus)` )` Optional. Output only. Replication status of configured replication.                             |
-| `replicationError`                | `object ( `[`ErrorProto`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ErrorProto)` )` Optional. Output only. Replication error that will permanently stopped table replication.                    |
 
 ### ExternalCatalogTableOptions
 
@@ -2469,27 +2223,6 @@ Dictates when system generated values are used to populate the field.
 | `GENERATED_ALWAYS`           | Field can only have system generated values. Users cannot manually insert values into the field. |
 | `GENERATED_BY_DEFAULT`       | Use system generated values only if the user does not explicitly provide a value.                |
 
-### TypeSystem
-
-External systems, such as query engines or table formats, that have their own data types.
-
-| Enums                     |                             |
-|---------------------------|-----------------------------|
-| `TYPE_SYSTEM_UNSPECIFIED` | TypeSystem not specified.   |
-| `HIVE`                    | Represents Hive data types. |
-
-### JoinCondition
-
-Enum for Join Restrictions policy.
-
-| Enums                        |                                                                                       |
-|------------------------------|---------------------------------------------------------------------------------------|
-| `JOIN_CONDITION_UNSPECIFIED` | A join is neither required nor restricted on any column. Default value.               |
-| `JOIN_ANY`                   | A join is required on at least one of the specified columns.                          |
-| `JOIN_ALL`                   | A join is required on all specified columns.                                          |
-| `JOIN_NOT_REQUIRED`          | A join is not required, but if present it is only permitted on 'join_allowed_columns' |
-| `JOIN_BLOCKED`               | Joins are blocked for all queries.                                                    |
-
 ### FileSetSpecType
 
 This enum defines how to interpret source URIs for load jobs and external tables.
@@ -2535,7 +2268,6 @@ Supported Object Metadata Types.
 | Enums                         |                               |
 |-------------------------------|-------------------------------|
 | `OBJECT_METADATA_UNSPECIFIED` | Unspecified by default.       |
-| `DIRECTORY`                   | A synonym for `SIMPLE` .      |
 | `SIMPLE`                      | Directory listing of objects. |
 
 ### MetadataCacheMode
@@ -2565,47 +2297,6 @@ Supported table formats for BigQuery tables for Apache Iceberg.
 |----------------------------|------------------------|
 | `TABLE_FORMAT_UNSPECIFIED` | Default Value.         |
 | `ICEBERG`                  | Apache Iceberg format. |
-
-### MetadataExportMode
-
-Supported metadata export modes for BigQuery tables for Apache Iceberg.
-
-| Enums                              |                                                       |
-|------------------------------------|-------------------------------------------------------|
-| `METADATA_EXPORT_MODE_UNSPECIFIED` | No export type specified. This will default to ASYNC. |
-| `ASYNC`                            | Async export mode.                                    |
-| `MANUAL`                           | Manual metadata export.                               |
-
-### ManagedTableType
-
-The classification of managed table types that can be created.
-
-| Enums                            |                                                                      |
-|----------------------------------|----------------------------------------------------------------------|
-| `MANAGED_TABLE_TYPE_UNSPECIFIED` | No managed table type specified.                                     |
-| `NATIVE`                         | The managed table is a native BigQuery table.                        |
-| `BIGLAKE`                        | The managed table is a BigLake table for Apache Iceberg in BigQuery. |
-
-### RestrictionType
-
-RestrictionType specifies the type of dataset/table restriction.
-
-| Enums                          |                                                                                                                                          |
-|--------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| `RESTRICTION_TYPE_UNSPECIFIED` | Should never be used.                                                                                                                    |
-| `RESTRICTED_DATA_EGRESS`       | Restrict data egress. See [Data egress](https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. |
-
-### ReplicationStatus
-
-Replication status of the table created using `AS REPLICA` like: `CREATE MATERIALIZED VIEW mv1 AS REPLICA OF src_mv`
-
-| Enums                            |                                                 |
-|----------------------------------|-------------------------------------------------|
-| `REPLICATION_STATUS_UNSPECIFIED` | Default value.                                  |
-| `ACTIVE`                         | Replication is Active with no errors.           |
-| `SOURCE_DELETED`                 | Source object is deleted.                       |
-| `PERMISSION_DENIED`              | Source revoked replication permissions.         |
-| `UNSUPPORTED_CONFIGURATION`      | Source configuration doesn't allow replication. |
 
 ### Tool Annotations
 

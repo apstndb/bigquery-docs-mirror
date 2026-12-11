@@ -14,6 +14,18 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 10, 2026
+
+Feature
+
+Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the built-in `GEOGRAPHY` data type ( [Preview](https://cloud.google.com/products#product-launch-stages) ).
+
+You can create, insert, query, update, delete, and evolve schemas for Iceberg V3 tables with `GEOGRAPHY` columns with full read and write interoperability across BigQuery and open source engines like Apache Spark. For more information, see [Use the geography data type in Iceberg V3 tables](https://docs.cloud.google.com/lakehouse/docs/use-iceberg-v3-geography-datatype) .
+
+Feature
+
+BigQuery supports reading and writing `GEOGRAPHY` data in Apache Iceberg V3 tables managed by the Lakehouse runtime catalog ( [Preview](https://cloud.google.com/products#product-launch-stages) ). You can use GoogleSQL geography functions, such as `ST_GEOGFROMTEXT` , `ST_DISTANCE` , and `ST_DWITHIN` , directly on `GEOGRAPHY` columns in these tables. For more information, see [Use the geography data type in Iceberg V3 tables](https://docs.cloud.google.com/lakehouse/docs/use-iceberg-v3-geography-datatype) .
+
 ## December 09, 2026
 
 Feature

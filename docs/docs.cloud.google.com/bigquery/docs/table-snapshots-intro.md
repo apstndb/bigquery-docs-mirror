@@ -66,6 +66,8 @@ For more information, see [BigQuery storage pricing](https://cloud.google.com/bi
 
 - A table snapshot must be in the same [region](https://docs.cloud.google.com/bigquery/docs/locations) , and under the same [organization](https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization) , as its base table. If you select a dataset in a different region, BigQuery creates a copy of the table in the target dataset in that region.
 
+- If the base table has [foreign key constraints](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys#limitations) , you can't create a table snapshot in a different project.
+
 - Table snapshots are read-only; you can't update the data in a table snapshot unless you create a standard table from the snapshot and then update the data. You can only update a table snapshot's metadata; for example, its description, expiration date, and access policy.
 
 - You can only take a snapshot of a table's data as it was seven days ago or more recently, due to the seven-day limit for [time travel](https://docs.cloud.google.com/bigquery/docs/time-travel) .

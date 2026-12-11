@@ -308,4 +308,4 @@ Materialized view recommendations might not appear under the following circumsta
 
 There is no cost or adverse impact on workload performance when you view recommendations.
 
-When you apply recommendations by creating materialized views, you can incur storage, maintenance, and querying costs. For more information, see [Materialized Views Pricing](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#materialized_views_pricing) .
+When you apply recommendations by creating materialized views, you can incur storage, maintenance, and querying costs. For more information, see [Materialized Views Pricing](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#pricing) .

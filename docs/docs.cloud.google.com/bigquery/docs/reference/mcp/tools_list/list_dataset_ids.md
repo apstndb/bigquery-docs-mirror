@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 ## Tool: `list_dataset_ids`
 
-List BigQuery dataset IDs and BigLake namespaces in a Google Cloud project. Supports pagination. Use `page_size` to limit results and `page_token` to retrieve next page.
+List BigQuery dataset IDs and BigLake namespaces in a Google Cloud project. Supports pagination. Use `pageSize` to limit results and `pageToken` to retrieve next page.
 
 The following code sample shows how to use `curl` to call the `list_dataset_ids` MCP tool.
 

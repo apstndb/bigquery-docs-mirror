@@ -8,9 +8,17 @@ data_source: docs.cloud.google.com
 
 # Introduction to materialized views
 
-BigQuery materialized views are precomputed tables that optimize query performance and reduce execution costs for frequently run, predictable queries. By periodically storing the results of a query, materialized views solve query latency and high scanning costs when repeatedly querying large datasets with predictable aggregation patterns. By automatically merging precomputed data with recent changes in the base tables, materialized views guarantee fresh query results without requiring manual data pipelines.
+BigQuery materialized views (MVs) are precomputed views that periodically cache the results of a query to accelerate performance and reduce execution costs for frequent, predictable workloads. When you query large datasets with recurring aggregation or filtering patterns—such as queries that power Looker or other business intelligence (BI) dashboards—materialized views let BigQuery read compact, pre-aggregated data instead of scanning raw base tables on every run. For example, if a recurring dashboard query scans 1 TB of raw event data per execution, routing that query to a pre-aggregated materialized view that stores 10 GB of daily summaries reduces bytes scanned by 99%. By automatically merging precomputed data with recent changes in the base tables, materialized views return fresh query results without requiring manual data pipelines.
 
-This document is for data engineers, database administrators, and business intelligence (BI) developers who design high-performance analytics pipelines. To successfully implement materialized views, you should be familiar with BigQuery dataset structures, GoogleSQL aggregation functions, and query cost structures.
+This document is for data engineers, database administrators, and BI developers who design high-performance analytics pipelines. To implement materialized views, you should be familiar with BigQuery dataset structures, GoogleSQL aggregation functions, and query cost structures.
+
+## Materialized views learning path
+
+To design, deploy, and operate materialized views in production, follow this three-stage workflow:
+
+1.  **Understand concepts and choose an optimization pattern** . Review [materialized view types](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#types) , the [optimization decision framework](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#choose_pattern) , and [SQL and edition limitations](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#limitations) in this document.
+2.  **Implement and query** . Follow the [Accelerate analytics with materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-tutorial) tutorial, [create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create) , and [accelerate queries with smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning) .
+3.  **Monitor and troubleshoot** . [Audit smart tuning rewrites and refresh jobs](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor) using `INFORMATION_SCHEMA` views and Cloud Monitoring alerts, and resolve errors using [Troubleshoot materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot) .
 
 ## Benefits of materialized views
 
@@ -21,11 +29,49 @@ The following use cases highlight the value of materialized views:
 - **Real-time analytics on large streams** . Can provide faster responses on tables that receive high-velocity streaming data.
 - **Cost management** . Reduce the cost of repetitive, expensive queries over large datasets.
 
+## Types of materialized views
+
+There are two types of materialized views:
+
+- *Incremental materialized views* support a limited set of features. To learn more about supported SQL syntax for materialized views, see [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create) . Only incremental materialized views can take advantage of [smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning) .
+- *Non-incremental materialized views* support most of the syntaxes that incremental materialized views don't support.
+
+When you create materialized views, by default BigQuery only lets you create views based on *incremental* queries. To create a non-incremental view, you can specify `allow_non_incremental_definition = true` in the materialized view's definition.
+
+The best type of materialized view to use depends on your situation. The following table compares the features of incremental and non-incremental materialized views:
+
+| Category             | Incremental                                                                                                                                                                                                      | Non-incremental                                                                                      |
+|----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| Query supported      | [Limited](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#aggregate_requirements)                                                                                                          | [Most queries](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#create-non-inc) |
+| Maintenance cost     | Can reduce the cost of frequently used queries. To learn how materialized views are updated, see [incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) . | Every refresh runs the full query.                                                                   |
+| Smart tuning support | Supported for most view queries.                                                                                                                                                                                 | No                                                                                                   |
+| Always fresh results | Supported. Incremental views return fresh query results even when the base tables have changed since the last refresh.                                                                                           | No                                                                                                   |
+
+## Choose the right optimization pattern
+
+Before you create a materialized view, evaluate whether a logical view, an incremental materialized view, a non-incremental materialized view or scheduled query, or a partitioned and clustered base table best fits your workload.
+
+The following diagram shows how to choose an optimization pattern based on your query frequency, aggregation cost, and SQL requirements:
+
+![Optimization pattern decision framework.](https://docs.cloud.google.com/static/bigquery/images/decision-framework.svg)
+
+The following table compares the primary view and table optimization patterns in BigQuery:
+
+| Characteristic                         | Logical (standard) view                                                                   | Incremental materialized view                                                                                                                        | Non-incremental MV or scheduled query                                                                                                   | Partitioned and clustered table                                                                       |
+|----------------------------------------|-------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| Best for                               | Zero-storage logical abstraction, column-level or row-level security, and ad hoc queries. | High-frequency BI dashboards and repeated aggregations over large base tables.                                                                       | Complex analytical transformations (such as window functions or multi-stage joins) that refresh periodically or run on a schedule.      | Optimizing storage layout of base tables to prune scans by date, timestamp, or high-cardinality keys. |
+| Physical storage and maintenance cost  | No extra storage or background maintenance cost; queries scan base tables on every run.   | Stores precomputed results and updates incrementally when base tables change.                                                                        | Stores full query output; each refresh re-executes the complete query.                                                                  | Base table storage only; automatic background re-clustering incurs no additional charge.              |
+| Data freshness                         | Always current (reads base tables at query time).                                         | Always current by default (merges precomputed results with base table deltas), or bounded by `max_staleness` .                                       | For non-incremental materialized views, bounded by `max_staleness` ; for scheduled queries, reflects data as of the last scheduled run. | Always current (stores the base table data directly).                                                 |
+| Automatic query rewrite (smart tuning) | Not applicable.                                                                           | Supported for most view queries. Queries against base tables can automatically reroute to the materialized view, or you can query the view directly. | Not supported. Queries must reference the view or destination table directly.                                                           | Not applicable (queries already target the base table).                                               |
+| SQL syntax support                     | Full GoogleSQL syntax.                                                                    | [Restricted incremental SQL subset](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#query_limitations) .                       | [Most GoogleSQL queries](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#create-non-inc) .                        | Not applicable.                                                                                       |
+
+For a detailed comparison of view abstractions, see [Overview of logical and materialized views](https://docs.cloud.google.com/bigquery/docs/logical-materialized-view-overview) .
+
 ## Key characteristics
 
 Key characteristics of materialized views include the following:
 
-- **Zero maintenance** . BigQuery precomputes materialized views in the background when base tables change. BigQuery automatically adds incremental data changes from base tables to materialized views, with no user action required.
+- **Automated refresh** . BigQuery precomputes materialized views in the background when base tables change. BigQuery automatically adds incremental data changes from base tables to materialized views, with no user action required.
 
 - **Fresh data** . Materialized views return fresh data. If changes to base tables might invalidate the materialized view, then BigQuery reads the data directly from the base tables. If the changes to the base tables don't invalidate the materialized view, then BigQuery reads the rest of the data from the materialized view and reads only the changes from the base tables.
 
@@ -39,24 +85,6 @@ Key characteristics of materialized views include the following:
 
   ![Smart tuning query rerouting workflow.](https://docs.cloud.google.com/static/bigquery/images/smart-tuning-routing.svg)
 
-## Types of materialized views
-
-There are two basic kinds of materialized views:
-
-- *Incremental materialized views* support a limited set of features. To learn more about supported SQL syntax for materialized views, see [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create) . Only incremental materialized views can take advantage of [smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning) .
-- *Non-incremental materialized views* support most of the syntaxes that incremental materialized views don't support.
-
-When you create materialized views, by default BigQuery only lets you create views based on *incremental* queries. To create a non-incremental view, you can specify `allow_non_incremental_definition = true` in the materialized view's definition.
-
-The best type of materialized view to use depends on your situation. The following table compares the features of incremental and non-incremental materialized views:
-
-| **Category**         | **Incremental**                                                                                                                                                                                                  | **Non-incremental**                                                                                  |
-|----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| Query supported      | [Limited](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#aggregate_requirements)                                                                                                          | [Most queries](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#create-non-inc) |
-| Maintenance cost     | Can reduce the cost of frequently used queries. To learn how materialized views are updated, see [incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) . | Every refresh runs the full query.                                                                   |
-| Smart tuning support | Supported for most views queries.                                                                                                                                                                                | No                                                                                                   |
-| Always fresh results | Supported. Incremental views return fresh query results even when the base tables have changed since the last refresh.                                                                                           | No                                                                                                   |
-
 ## Authorized materialized views
 
 You can create an authorized materialized view to share a subset of data from a source dataset to a view in a secondary dataset. You can then share this view with specific users and groups (principals). Principals can query the data you provide in a view, but they can't access the source dataset directly.
@@ -69,7 +97,7 @@ The following BigQuery features work transparently with materialized views:
 
 - **[Query plan explanation](https://docs.cloud.google.com/bigquery/docs/query-plan-explanation) .** The query plan shows which materialized views are scanned (if any), and how many bytes are read from the materialized views and base tables combined.
 
-- **[Query caching](https://docs.cloud.google.com/bigquery/docs/cached-results) .** The results of a query that BigQuery rewrites using a materialized view can be cached subject to the usual limitations (using deterministic functions, no streaming into the base tables, etc.).
+- **[Query caching](https://docs.cloud.google.com/bigquery/docs/cached-results) .** The results of a query that BigQuery rewrites using a materialized view can be cached subject to the usual limitations, such as using deterministic functions and having no active streaming into the base tables.
 
 - **[Cost restriction](https://docs.cloud.google.com/bigquery/docs/best-practices-costs#restrict-bytes-billed) .** If you specify maximum bytes billed, and a query reads data beyond that limit, the query fails without incurring a charge whether the query uses materialized views, the base tables, or both.
 
@@ -85,7 +113,7 @@ You can create materialized views over tables with active [change data capture](
 
 ### BigLake metadata cache-enabled tables
 
-Materialized views over [BigLake metadata cache-enabled tables](https://docs.cloud.google.com/bigquery/docs/biglake-intro#metadata_caching_for_performance) can reference structured data stored in Cloud Storage and Amazon Simple Storage Service (Amazon S3). These materialized views function like materialized views over BigQuery-managed storage tables, including the benefits of automatic refresh and smart tuning. Other benefits include pre-aggregating, pre-filtering, and pre-joining data stored outside of BigQuery. Materialized views over BigLake tables are stored in and have all of the characteristics of [BigQuery managed storage](https://docs.cloud.google.com/bigquery/docs/storage_overview) .
+Materialized views over [BigLake metadata cache-enabled tables](https://docs.cloud.google.com/bigquery/docs/biglake-intro#metadata_caching_for_performance) can reference structured data stored in Cloud Storage and Amazon Simple Storage Service (Amazon S3). These materialized views function like materialized views over BigQuery-managed storage tables, including the benefits of automatic refresh and smart tuning. Other benefits include pre-aggregating, pre-filtering, and pre-joining data stored outside of BigQuery. Materialized views over BigLake tables are stored in and have all the characteristics of [BigQuery managed storage](https://docs.cloud.google.com/bigquery/docs/storage_overview) .
 
 > **Note:** When a materialized view over a BigLake table with cached metadata is refreshed, the materialized view's cached data contains all updates to the external table up to the most recent metadata cache creation.
 
@@ -98,18 +126,20 @@ BigQuery materialized views are subject to the functional and operational limita
 ### SQL and syntax limitations
 
 - **Dialect** . Only the GoogleSQL dialect is supported.
-- **SQL syntax** . Materialized views use a restricted SQL syntax and a limited set of aggregation functions. For more information, see [Materialized views query support](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#supported-mvs) .
+- **SQL syntax** . Materialized views use a restricted SQL syntax and a limited set of aggregation functions. For more information, see [Materialized views query support](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#query_limitations) .
 - **System variables** . Materialized views don't support [system variables](https://docs.cloud.google.com/bigquery/docs/reference/system-variables) —for example, the `@@session_id` system variable.
 - **Parameterized data types** . Materialized views can't inherit or explicitly define [parameterized data types](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#parameterized_data_types) , such as `STRING(n)` , because parameterized data types are only supported for base table columns and script variables.
 - **Column descriptions** . You can set descriptions for materialized views, but not for individual columns in the materialized view.
 - **Query modifications** . You can't update the query for a materialized view after you create it.
-- **Data modifications** . You can't directly update or manipulate materialized view data using operations such as `COPY` , `EXPORT` , `LOAD` , `WRITE` , or data manipulation language (DML) statements. **CPU-intensive operators** . CPU-intensive operators (like `UNPIVOT` or heavy `UNNEST` transformations) can cause refresh failures under on-demand billing. To resolve this, you can switch to capacity-based pricing, materialize the transformed data in the base table before creating the view, or use [scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries) .
+- **Data modifications** . You can't directly update or manipulate materialized view data using operations such as `COPY` , `EXPORT` , `LOAD` , `WRITE` , or data manipulation language (DML) statements.
+- **CPU-intensive operators** . CPU-intensive operators (like `UNPIVOT` or heavy `UNNEST` transformations) can cause refresh failures under on-demand billing. To resolve this, you can switch to capacity-based pricing, materialize the transformed data in the base table before creating the view, or use [scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries) .
 
 ### Base table and nesting limitations
 
 - **Nesting** . You can't nest materialized views over other materialized views.
+- **System views** . You can't create materialized views over [`INFORMATION_SCHEMA` views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) . To retain historical metadata snapshots, configure a [scheduled query](https://docs.cloud.google.com/bigquery/docs/scheduling-queries) that writes to a standard BigQuery table. For error details and workarounds, see [Reference to an `INFORMATION_SCHEMA` view](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot#information_schema_views) .
 - **Source types** . Materialized views can't query external tables (except BigLake tables), wildcard tables, logical views <sup>1</sup> , or snapshots.
-- **Deletion behavior** . If you delete a base table without first deleting the materialized view, queries and refreshes of the materialized view fail. If you recreate the base table, you must also recreate the materialized view.
+- **Deletion behavior** . If you delete a base table without first deleting the materialized view, queries and refreshes of the materialized view fail. If you re-create the base table, you must also re-create the materialized view.
 - **Spanner external datasets** . Only non-incremental materialized views can have [Spanner external dataset base tables](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets) . If a non-incremental materialized view's last refresh occurred outside the `max_staleness` interval, then the query reads the base Spanner external dataset tables. For more details, see [Create materialized views over Spanner external datasets](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#spanner) .
 - **Caching with Spanner** . BigQuery doesn't cache query results if the query runs against non-incremental materialized views that reference [Spanner external dataset tables](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets) .
 
@@ -133,19 +163,19 @@ Materialized views with active change data capture (CDC) base tables have the fo
 
 Materialized views over BigLake tables have the following limitations:
 
-- You can't partition the materialized view. The base tables can use Apache Hive partitioning but you can't partition materialized view storage in BigLake tables. This means that any deletion in a base table causes a full refresh of the materialized view. For more details, see [Incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) .
-- The [`--max_staleness` option](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#max_staleness) value of the materialized view must be greater than that of the BigLake base table.
+- You can't partition the materialized view. The base tables can use Apache Hive partitioning, but you can't partition materialized view storage in BigLake tables. This means that any deletion in a base table causes a full refresh of the materialized view. For more details, see [Incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) .
+- The [`max_staleness` option](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#max_staleness) value of the materialized view must be greater than that of the BigLake base table, while remaining within the 3-day maximum staleness limit for materialized views.
 - You can't perform a join between BigQuery managed tables and BigLake tables in a single materialized view definition.
 - BigQuery BI Engine (a fast, in-memory analysis service) doesn't support acceleration of materialized views over BigLake tables.
 
-## Materialized views pricing
+## Materialized views pricing and BigQuery editions
 
-> **Note:** Materialized views aren't available when you use reservations created with certain BigQuery editions. For more information about which features are enabled in each edition, see [Introduction to BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
+For information about BigQuery pricing, see [BigQuery pricing](https://docs.cloud.google.com/bigquery/pricing) .
 
 Materialized views incur costs in the following ways:
 
 - Querying materialized views.
-- Maintaining materialized views, such as when materialized views are refreshed. The cost for automatic refresh is billed to the project where the view resides. The cost for manual refresh is billed to the project in which the manual refresh job is run. For more information about controlling maintenance cost, see [Refresh job maintenance](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#refresh) .
+- Maintaining materialized views, such as when materialized views are refreshed. The cost for automatic refresh is billed to the project where the view resides. The cost for manual refresh is billed to the project where the manual refresh job runs. For more information about controlling maintenance cost, see [Refresh job maintenance](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#refresh) .
 - Storing materialized view tables.
 
 The following table outlines the pricing components for materialized views:
@@ -158,6 +188,19 @@ The following table outlines the pricing components for materialized views:
 
 <sup>1</sup> Where possible, BigQuery reads only the changes since the last time the view was refreshed. For more information, see [Incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) .
 
+### BigQuery editions support and background refresh capacity
+
+Support for creating, refreshing, and automatically rerouting queries to materialized views depends on your pricing model and [BigQuery editions reservation](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
+
+The following table summarizes materialized view capabilities and background refresh behavior across pricing models:
+
+| Pricing model or edition | Create materialized views | Automatic and manual refresh | Query and smart tuning                                                         | Background refresh slot behavior                                                                                                                                                              |
+|--------------------------|---------------------------|------------------------------|--------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| On-demand                | Supported                 | Supported                    | Direct query and smart tuning supported                                        | Runs with batch priority using on-demand capacity; billed by bytes processed.                                                                                                                 |
+| Standard                 | Not supported             | Not supported                | Direct query of existing materialized views only; smart tuning isn't supported | Not applicable; doesn't support automatic refreshes or `AUTOMATIC_MATERIALIZED_VIEW_REFRESH` reservation assignments.                                                                         |
+| Enterprise               | Supported                 | Supported                    | Direct query and smart tuning supported                                        | Runs with batch priority in an `AUTOMATIC_MATERIALIZED_VIEW_REFRESH` reservation assignment if configured; otherwise falls back to your `QUERY` reservation assignment or on-demand capacity. |
+| Enterprise Plus          | Supported                 | Supported                    | Direct query and smart tuning supported                                        | Runs with batch priority in an `AUTOMATIC_MATERIALIZED_VIEW_REFRESH` reservation assignment if configured; otherwise falls back to your `QUERY` reservation assignment or on-demand capacity. |
+
 ### Storage cost details
 
 The way that BigQuery stores certain aggregate values affects how storage size is calculated. For `AVG` , `ARRAY_AGG` , and `APPROX_COUNT_DISTINCT` aggregate values in a materialized view, the final value isn't stored directly. Instead, BigQuery internally stores a materialized view as an intermediate *sketch* , which is used to produce the final value.
@@ -165,28 +208,20 @@ The way that BigQuery stores certain aggregate values affects how storage size i
 As an example, consider a materialized view that's created with the following command:
 
 ```
-CREATE MATERIALIZED VIEW project-id.my_dataset.my_mv_table AS
+CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME` AS
 SELECT date, AVG(net_paid) AS avg_paid
-FROM project-id.my_dataset.my_base_table
-GROUP BY date
+FROM `PROJECT_ID.DATASET_ID.BASE_TABLE_ID`
+GROUP BY date;
 ```
 
-While the `avg_paid` column appears as `NUMERIC` or `FLOAT64` , internally it is stored as `BYTES` , with its content being an intermediate sketch in a proprietary format. For [data size calculation](https://cloud.google.com/bigquery/pricing#data) , the column is treated as `BYTES` .
-
-## Get started workflow
-
-Setting up materialized views involves the following workflow:
-
-1.  **Design and verify query** . Draft your aggregation query using the GoogleSQL guidelines.
-2.  **Create materialized view** . Execute the `CREATE MATERIALIZED VIEW` statement using the Google Cloud console, bq command-line tool, or BigQuery API.
-3.  **Let smart tuning run** . BigQuery automatically redirects queries against the base table to use the materialized view—no queries or applications need to rewrite targets.
-
-To begin creating, see [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create) .
+While the `avg_paid` column appears as `NUMERIC` or `FLOAT64` , internally it's stored as `BYTES` , with its content being an intermediate sketch in a proprietary format. For [data size calculation](https://docs.cloud.google.com/bigquery/pricing#data) , the column is treated as `BYTES` .
 
 ## What's next
 
-- [Overview of logical and materialized views](https://docs.cloud.google.com/bigquery/docs/logical-materialized-view-overview)
 - [Create materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-create)
+- [Accelerate analytics with materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-tutorial)
+- [Overview of logical and materialized views](https://docs.cloud.google.com/bigquery/docs/logical-materialized-view-overview)
 - [Use materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-use)
 - [Manage materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage)
+- [Monitor materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor)
 - [Troubleshoot materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot)

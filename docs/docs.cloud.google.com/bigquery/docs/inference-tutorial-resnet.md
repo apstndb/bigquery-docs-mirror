@@ -786,4 +786,3 @@ If you want to reuse the project, then delete the resources that you created for
 - Learn more about [object tables](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) .
 - Learn more about the [`ML.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict) .
 - Learn more about [importing TensorFlow models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow) .
-- Try the tutorial [Analyze images with an imported feature vector model](https://docs.cloud.google.com/bigquery/docs/inference-tutorial-mobilenet) .

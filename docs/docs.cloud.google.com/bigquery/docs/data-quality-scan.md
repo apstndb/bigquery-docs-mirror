@@ -254,7 +254,7 @@ If a table has BigQuery row-level access policies enabled, then you can only sca
 
 7.  Optional: Set up email notification reports to alert people about the status and results of a data quality scan job. In the **Notification report** section, click **Add email ID** and enter up to five email addresses. Then, select the scenarios that you want to send reports for:
 
-    - **Quality score (\<=)** : sends a report when a job succeeds with a data quality score that is lower than the specified target score. Enter a target quality score between 0 and 100.
+    - **Quality score (\<)** : sends a report when a job succeeds with a data quality score that is lower than the specified target score. Enter a target quality score between 0 and 100.
     - **Job failures** : sends a report when the job itself fails, regardless of the data quality results.
     - **Job completion (success or failure)** : sends a report when the job ends, regardless of the data quality results.
 
@@ -425,7 +425,7 @@ public class SyncCreateDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       CreateDataScanRequest request =
           CreateDataScanRequest.newBuilder()
@@ -851,7 +851,7 @@ public class SyncRunDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       RunDataScanRequest request =
           RunDataScanRequest.newBuilder()
@@ -1114,7 +1114,7 @@ public class SyncGetDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       GetDataScanRequest request =
           GetDataScanRequest.newBuilder()
@@ -1411,7 +1411,7 @@ public class SyncListDataScanJobs {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       ListDataScanJobsRequest request =
           ListDataScanJobsRequest.newBuilder()
@@ -1817,7 +1817,7 @@ public class SyncUpdateDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       UpdateDataScanRequest request =
           UpdateDataScanRequest.newBuilder()
@@ -2082,7 +2082,7 @@ public class SyncDeleteDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       DeleteDataScanRequest request =
           DeleteDataScanRequest.newBuilder()

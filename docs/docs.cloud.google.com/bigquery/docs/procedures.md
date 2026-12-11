@@ -146,6 +146,57 @@ Each Terraform configuration file must have its own directory (also called a *ro
 
 > **Note:** Terraform samples typically assume that the required APIs are enabled in your Google Cloud project.
 
+### Python
+
+Before trying this sample, follow the Python setup instructions in the [BigQuery quickstart using client libraries](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) . For more information, see the [BigQuery Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/bigquery/latest) .
+
+To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
+
+```python
+from google.cloud import bigquery
+
+
+def create_procedure(
+    project_id: str,
+    dataset_id: str,
+) -> None:
+    """Creates a GoogleSQL stored procedure in a BigQuery dataset.
+
+    Args:
+        project_id: Google Cloud project ID (for example, 'example-project').
+        dataset_id: BigQuery dataset ID where the procedure is created
+            (for example, 'example_dataset').
+    """
+    client = bigquery.Client(project=project_id)
+    # Use a fixed procedure identifier inside the caller-supplied dataset.
+    # The procedure body queries the public Shakespeare dataset in bigquery-public-data
+    # (https://cloud.google.com/bigquery/public-data).
+    procedure_id = "example_procedure"
+    routine_ref = f"{project_id}.{dataset_id}.{procedure_id}"
+    sql = f"""
+        CREATE OR REPLACE PROCEDURE `{routine_ref}`(
+          target_corpus STRING,
+          OUT total_words INT64
+        )
+        BEGIN
+          SET total_words = (
+            SELECT COALESCE(SUM(word_count), 0)
+            FROM `bigquery-public-data.samples.shakespeare`
+            WHERE corpus = target_corpus
+          );
+        END;
+    """
+
+    print(f"Creating stored procedure: {routine_ref}")
+    query_job = client.query(sql)
+    query_job.result()
+
+    print(f"Resource ID: {routine_ref}")
+    print(f"Job ID: {query_job.job_id}")
+    print(f"Procedure ID: {procedure_id}")
+    print(f"Statement Type: {query_job.statement_type}")
+```
+
 ### Pass a value in with an input parameter
 
 A procedure can have input parameters. An input parameter allows input for a procedure, but does not allow output.
@@ -203,10 +254,64 @@ For more information, see [Authorized routines](https://docs.cloud.google.com/bi
 
 ## Call a stored procedure
 
-To call a stored procedure after it's been created, use the `CALL` statement. For example, the following statement calls the stored procedure `create_customer` :
+Choose one of the following options to call a stored procedure:
+
+### SQL
+
+To call a stored procedure, use the [`CALL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. For example, the following statement calls the stored procedure `create_customer` :
 
 ```
 CALL mydataset.create_customer();
+```
+
+### Python
+
+Before trying this sample, follow the Python setup instructions in the [BigQuery quickstart using client libraries](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) . For more information, see the [BigQuery Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/bigquery/latest) .
+
+To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
+
+```python
+from google.cloud import bigquery
+
+
+def call_procedure(
+    project_id: str,
+    dataset_id: str,
+    procedure_id: str,
+) -> None:
+    """Calls a GoogleSQL stored procedure with input and output parameters.
+
+    Args:
+        project_id: Google Cloud project ID (for example, 'example-project').
+        dataset_id: BigQuery dataset ID containing the stored procedure
+            (for example, 'example_dataset').
+        procedure_id: Stored procedure ID to invoke
+            (for example, 'example_procedure').
+    """
+    client = bigquery.Client(project=project_id)
+    routine_ref = f"{project_id}.{dataset_id}.{procedure_id}"
+    # Bind the input filter value via a query parameter to prevent SQL injection.
+    target_corpus = "hamlet"
+    job_config = bigquery.QueryJobConfig(
+        query_parameters=[
+            bigquery.ScalarQueryParameter("target_corpus", "STRING", target_corpus),
+        ]
+    )
+    sql = f"""
+        DECLARE out_total INT64;
+        CALL `{routine_ref}`(@target_corpus, out_total);
+        SELECT out_total AS total_words;
+    """
+
+    print(f"Calling stored procedure: {routine_ref}")
+    query_job = client.query(sql, job_config=job_config)
+    rows = list(query_job.result())
+
+    total_words = rows[0].total_words if rows else 0
+    print(f"Resource ID: {routine_ref}")
+    print(f"Corpus: {target_corpus}")
+    print(f"Job ID: {query_job.job_id}")
+    print(f"Total Words: {total_words}")
 ```
 
 > **Note:** Calling a stored procedure rather than including the procedure's SQL statements directly in your query introduces a small performance overhead.
@@ -215,8 +320,106 @@ CALL mydataset.create_customer();
 
 ## Call a system procedure
 
-To call a built-in system procedure, use the `CALL` statement. For example, the following statement calls the system procedure `BQ.REFRESH_MATERIALIZED_VIEW` :
+Choose one of the following options to call a system procedure:
+
+### SQL
+
+To call a built-in system procedure, use the [`CALL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. For example, the following statement calls the system procedure `BQ.REFRESH_MATERIALIZED_VIEW` :
 
 ```
 CALL BQ.REFRESH_MATERIALIZED_VIEW;
+```
+
+### Python
+
+Before trying this sample, follow the Python setup instructions in the [BigQuery quickstart using client libraries](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) . For more information, see the [BigQuery Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/bigquery/latest) .
+
+To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
+
+```python
+from google.cloud import bigquery
+
+
+def call_system_procedure(
+    project_id: str,
+    dataset_id: str,
+    materialized_view_id: str,
+) -> None:
+    """Calls the BQ.REFRESH_MATERIALIZED_VIEW system procedure with a query parameter.
+
+    Args:
+        project_id: Google Cloud project ID (for example, 'example-project').
+        dataset_id: BigQuery dataset ID containing the materialized view
+            (for example, 'example_dataset').
+        materialized_view_id: Materialized view ID to refresh
+            (for example, 'example_mv').
+    """
+    client = bigquery.Client(project=project_id)
+    mv_ref = f"{project_id}.{dataset_id}.{materialized_view_id}"
+    # Pass the target materialized view identifier via a query parameter to BQ.REFRESH_MATERIALIZED_VIEW.
+    job_config = bigquery.QueryJobConfig(
+        query_parameters=[
+            bigquery.ScalarQueryParameter("view_name", "STRING", mv_ref),
+        ]
+    )
+    sql = "CALL BQ.REFRESH_MATERIALIZED_VIEW(@view_name);"
+
+    print(f"Refreshing materialized view via system procedure: {mv_ref}")
+    query_job = client.query(sql, job_config=job_config)
+    query_job.result()
+
+    print(f"Resource ID: {mv_ref}")
+    print(f"Job ID: {query_job.job_id}")
+    print(f"Statement Type: {query_job.statement_type}")
+    print("System Procedure: BQ.REFRESH_MATERIALIZED_VIEW")
+```
+
+## Drop a procedure
+
+Choose one of the following options to drop a stored procedure:
+
+### SQL
+
+To drop a stored procedure, use the [`DROP PROCEDURE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_procedure_statement) statement:
+
+```
+DROP PROCEDURE IF EXISTS mydataset.create_customer;
+```
+
+### Python
+
+Before trying this sample, follow the Python setup instructions in the [BigQuery quickstart using client libraries](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) . For more information, see the [BigQuery Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/bigquery/latest) .
+
+To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
+
+```python
+from google.cloud import bigquery
+
+
+def drop_procedure(
+    project_id: str,
+    dataset_id: str,
+    procedure_id: str,
+) -> None:
+    """Drops a GoogleSQL stored procedure from a BigQuery dataset.
+
+    Args:
+        project_id: Google Cloud project ID (for example, 'example-project').
+        dataset_id: BigQuery dataset ID containing the stored procedure
+            (for example, 'example_dataset').
+        procedure_id: Stored procedure ID to drop
+            (for example, 'example_procedure').
+    """
+    client = bigquery.Client(project=project_id)
+    routine_ref = f"{project_id}.{dataset_id}.{procedure_id}"
+    # Use IF EXISTS so dropping an already-removed routine succeeds idempotently.
+    sql = f"DROP PROCEDURE IF EXISTS `{routine_ref}`;"
+
+    print(f"Dropping stored procedure: {routine_ref}")
+    query_job = client.query(sql)
+    query_job.result()
+
+    print(f"Resource ID: {routine_ref}")
+    print(f"Job ID: {query_job.job_id}")
+    print(f"Statement Type: {query_job.statement_type}")
 ```

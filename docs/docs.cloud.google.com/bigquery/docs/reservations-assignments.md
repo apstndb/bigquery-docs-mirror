@@ -66,7 +66,7 @@ For more information about IAM roles in BigQuery, see [Predefined roles and perm
 
 3.  Open the **Create assignment rule** pane using either of the following methods:
 
-    - On the **Capacity Management** tab, click the **Slot Reservations** sub-tab, find the reservation, click **Actions** , and then click **Create assignment** .
+    - On the **Capacity management** tab, click the **Slot Reservations** sub-tab, find the reservation, click **Actions** , and then click **Create assignment** .
     - Click the **Assignment rules** tab, and then click **Create assignment rule** .
 
 4.  In the **Rule type** list, verify that **Job Routing (Assignment)** is selected.
@@ -293,7 +293,7 @@ To view active scheduling policy overrides, check the `scheduling_policy` and `a
 
 3.  Open the **Create assignment rule** pane using either of the following methods:
 
-    - On the **Capacity Management** tab, click the **Slot Reservations** sub-tab, find the reservation, click **Actions** , and then click **Create assignment** .
+    - On the **Capacity management** tab, click the **Slot Reservations** sub-tab, find the reservation, click **Actions** , and then click **Create assignment** .
     - Click the **Assignment rules** tab, and then click **Create assignment rule** .
 
 4.  In the **Rule type** list, verify that **Job Routing (Assignment)** is selected.
@@ -1009,7 +1009,7 @@ Select one of the following options to create, update, list, or delete condition
 
 ### SQL
 
-You can create, update, and delete conditional assignments using the [`CREATE ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) , `ALTER ASSIGNMENT` , and [`DROP ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_assignment_statement) DDL statements. Pass the condition as a JSON value (for example, using `JSON_OBJECT` ).
+You can create, update, and delete conditional assignments using the [`CREATE ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) , [`ALTER ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_assignment_statement) , and [`DROP ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_assignment_statement) DDL statements. Pass the condition as a JSON value (for example, using `JSON_OBJECT` ).
 
 - **Create a conditional assignment:**
 
@@ -1285,7 +1285,7 @@ You can find out if your project, folder, or organization is assigned to a reser
 
 3.  Find the assignment using either of the following methods:
 
-    - On the **Capacity Management** tab, click the **Slot Reservations** sub-tab, expand a reservation to see its assigned resources, or use the **Filter** field to filter by resource name.
+    - On the **Capacity management** tab, click the **Slot Reservations** sub-tab, expand a reservation to see its assigned resources, or use the **Filter** field to filter by resource name.
     - Click the **Assignment rules** tab to view all assignment rules in the selected location, and use the **Filters** pane to filter them (if the pane is hidden, click **Show filters** ).
 
 ### SQL
@@ -1433,8 +1433,8 @@ To remove a project from a reservation:
 
 3.  Delete the assignment using either of the following methods:
 
-    - On the **Capacity Management** tab, click the **Slot Reservations** sub-tab, expand the reservation to find the project, click **Actions** , and then click **Delete** .
-    - Click the **Assignment rules** tab, find the assignment rule, click **More options** , and then click **Delete** .
+    - On the **Capacity management** tab, click the **Slot Reservations** sub-tab, expand the reservation to find the project, click **Actions** , and then click **Delete** .
+    - Click the **Assignment rules** tab, find the assignment rule, click **More options** , and then click **Delete** . In the **Delete assignment rule?** dialog, click **Delete** to confirm.
 
 ### SQL
 

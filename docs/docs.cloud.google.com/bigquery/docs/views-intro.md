@@ -57,7 +57,7 @@ For information on quotas and limits that apply to views, see [View limits](http
 BigQuery uses logical views by default, not [materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) . Because views are not materialized by default, the query that defines the view is run each time the view is queried. Queries are billed according to the total amount of data in all table fields referenced directly or indirectly by the top-level query.
 
 - For general query pricing, see [On-demand compute pricing](https://cloud.google.com/bigquery/pricing#on_demand_pricing) .
-- For pricing associated with materialized views, see [Materialized views pricing](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#materialized_views_pricing) .
+- For pricing associated with materialized views, see [Materialized views pricing](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro#pricing) .
 
 ## Logical views security
 

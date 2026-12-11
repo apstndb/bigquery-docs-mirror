@@ -4869,8 +4869,8 @@ Some JSON functions that take a JSONPath let you specify a mode that indicates h
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>strict</code> (default)</td>
-<td>The JSONPath must structurally match the JSON data</td>
+<td>default</td>
+<td>Applies when you omit a mode keyword. The JSONPath must structurally match the JSON data without implicit array wrapping or unwrapping.</td>
 <td><code>"$.class.students"</code></td>
 </tr>
 <tr class="even">

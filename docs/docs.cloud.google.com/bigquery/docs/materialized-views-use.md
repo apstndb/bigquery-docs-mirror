@@ -39,7 +39,7 @@ For more information about Identity and Access Management (IAM) roles in BigQuer
 
 You can query your materialized views directly, the same way you query a regular table or standard view. Queries against materialized views are always consistent with queries against the view's base tables, even if those tables have changed since the last time the materialized view was refreshed. Querying doesn't automatically trigger a materialized view refresh.
 
-For a complete step-by-step walkthrough with copy-pasteable queries over a public dataset and a change data capture (CDC) base table, see [End-to-end scenario: Accelerate analytics and reduce query costs](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#e2e_scenario) .
+For a complete step-by-step walkthrough with copy-pasteable queries over a public dataset and a change data capture (CDC) base table, see [Accelerate analytics with materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-tutorial) .
 
 > **Note:** If you delete a base table without first deleting the materialized view, queries over the materialized view fail. You must re-create the materialized view after you re-create the base table to query it again.
 

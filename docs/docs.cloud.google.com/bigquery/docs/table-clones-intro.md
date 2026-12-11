@@ -73,7 +73,7 @@ For more information, see [BigQuery storage pricing](https://cloud.google.com/bi
 
 ## Limitations
 
-- You can clone a table between datasets in the same project, and between datasets in different projects. However, the destination dataset for the table clone must be in the same [region](https://docs.cloud.google.com/bigquery/docs/locations) , and under the same [organization](https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization) , as the table being cloned. For example, you cannot clone a table from an EU-based dataset into a US-based dataset.
+- You can clone a table between datasets in the same project, and between datasets in different projects. However, the destination dataset for the table clone must be in the same [region](https://docs.cloud.google.com/bigquery/docs/locations) , and under the same [organization](https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization) , as the table being cloned. For example, you can't clone a table from an EU-based dataset into a US-based dataset. You also can't clone a table with [foreign key constraints](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys#limitations) to a different project.
 - You can't create a clone of a table's data as it was further back than the duration of the [time travel](https://docs.cloud.google.com/bigquery/docs/time-travel) window for the table's dataset.
 - You can't create a clone of a [view](https://docs.cloud.google.com/bigquery/docs/views-intro) or a [materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) .
 - You can't create a clone of an [external table](https://docs.cloud.google.com/bigquery/docs/external-tables) .

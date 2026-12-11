@@ -117,9 +117,6 @@ Represents a BigQuery dataset.
     }
   ],
   "storageBillingModel": enum (StorageBillingModel),
-  "restrictions": {
-    object (RestrictionConfig)
-  },
   "resourceTags": {
     string: string,
     ...
@@ -311,36 +308,31 @@ Represents a BigQuery dataset.
 <p>Optional. Updates storage_billing_model for the dataset.</p></td>
 </tr>
 <tr class="even">
-<td><code>restrictions</code></td>
-<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.RestrictionConfig"><code>RestrictionConfig</code></a><code> )</code></p>
-<p>Optional. Output only. Restriction config for all tables and dataset. If set, restrict certain accesses on the dataset and all its tables based on the config. See <a href="https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress">Data egress</a> for more details.</p></td>
-</tr>
-<tr class="odd">
 <td><code>resourceTags</code></td>
 <td><p><code>map (key: string, value: string)</code></p>
 <p>Optional. The <a href="https://cloud.google.com/bigquery/docs/tags">tags</a> attached to this dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "123456789012/environment" where 123456789012 is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "Production". See <a href="https://cloud.google.com/iam/docs/tags-access-control#definitions">Tag definitions</a> for more details.</p>
 <p>An object containing a list of <code>"key": value</code> pairs. Example: <code>{ "name": "wrench", "mass": "1.3kg", "count": "3" }</code> .</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><p>Union field <code>_failover_reservation_id</code> .</p>
 <p><code>_failover_reservation_id</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>failoverReservationId</code></td>
 <td><p><code>string</code></p>
 <p>Optional. The failover reservation associated with the dataset, in regionless format. For example, <code>{admin_project}.{failover_reservation}</code> . To learn about failover reservations, see <a href="https://cloud.google.com/bigquery/docs/managed-disaster-recovery#overview">Managed disaster recovery overview</a> .</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><p>Union field <code>_catalog_source</code> .</p>
 <p><code>_catalog_source</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>catalogSource</code></td>
 <td><p><code>string</code></p>
 <p>Output only. The origin of the dataset, one of:</p>
@@ -349,7 +341,7 @@ Represents a BigQuery dataset.
 <li>BIGLAKE - Dataset is backed by a namespace stored natively in Biglake</li>
 </ul></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td></td>
 </tr>
@@ -836,20 +828,6 @@ Represents a BigQuery dataset.
 | `tagKey`   | `string` Required. The namespaced friendly name of the tag key, e.g. "12345/environment" where 12345 is org id. |
 | `tagValue` | `string` Required. The friendly short name of the tag value, e.g. "production".                                 |
 
-### RestrictionConfig
-
-**JSON representation**
-
-```
-{
-  "type": enum (RestrictionType)
-}
-```
-
-| Fields |                                                                                                                                                                                                                     |
-|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `type` | `enum ( `[`RestrictionType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.RestrictionType)` )` Output only. Specifies the type of dataset/table restriction. |
-
 ### ResourceTagsEntry
 
 **JSON representation**
@@ -874,7 +852,6 @@ Indicates the type of resources in a dataset that the entry applies to.
 |---------------------------|----------------------------------------------------|
 | `TARGET_TYPE_UNSPECIFIED` | Do not use. You must set a target type explicitly. |
 | `VIEWS`                   | This entry applies to views in the dataset.        |
-| `ROUTINES`                | This entry applies to routines in the dataset.     |
 
 ### ReplicaState
 
@@ -918,15 +895,6 @@ Indicates the billing model that will be applied to the dataset.
 | `STORAGE_BILLING_MODEL_UNSPECIFIED` | Value not set.              |
 | `LOGICAL`                           | Billing for logical bytes.  |
 | `PHYSICAL`                          | Billing for physical bytes. |
-
-### RestrictionType
-
-RestrictionType specifies the type of dataset/table restriction.
-
-| Enums                          |                                                                                                                                          |
-|--------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| `RESTRICTION_TYPE_UNSPECIFIED` | Should never be used.                                                                                                                    |
-| `RESTRICTED_DATA_EGRESS`       | Restrict data egress. See [Data egress](https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. |
 
 ### Tool Annotations
 

@@ -5913,7 +5913,7 @@ You can't combine tables and value tables in a `SET` operation.
 
 ## Table function calls
 
-To call a TVF, use the function call in place of the table name in a `FROM` clause.
+To call a [table-valued function (TVF)](https://cloud.google.com/bigquery/docs/table-functions) , use the function call in place of the table name in a `FROM` clause.
 
 ## Appendix A: examples with sample data
 

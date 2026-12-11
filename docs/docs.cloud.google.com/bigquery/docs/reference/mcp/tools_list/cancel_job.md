@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 Cancel a running BigQuery job.
 
-Use this tool to cancel a query job that is currently executing (i.e. returned `job_complete: false` with a `job_id` from `execute_sql` or `execute_sql_readonly` ). Specify the `job_id` to abort.
+Use this tool to cancel a query job that is currently executing (i.e. returned `jobComplete: false` with a `jobId` from `execute_sql` or `execute_sql_readonly` ). Specify the `jobId` to abort.
 
 The following code sample shows how to use `curl` to call the `cancel_job` MCP tool.
 
@@ -147,10 +147,6 @@ Describes format of a jobs cancellation response.
     ...
   },
 
-  // Union field _max_slots can be only one of the following:
-  "maxSlots": integer
-  // End of list of possible types for union field _max_slots.
-
   // Union field _reservation can be only one of the following:
   "reservation": string
   // End of list of possible types for union field _reservation.
@@ -167,9 +163,6 @@ Describes format of a jobs cancellation response.
 | `dryRun`                                                                      | `boolean` Optional. If set, don't actually run this job. A valid query will return a mostly empty response with some processing statistics, while an invalid query will return the same error it would if it wasn't a dry run. Behavior of non-query jobs is undefined.                                                                                                                                                                                                                                                                                |
 | `jobTimeoutMs`                                                                | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Optional. Job timeout in milliseconds relative to the job creation time. If this time limit is exceeded, BigQuery attempts to stop the job, but might not always succeed in canceling it before the job completes. For example, a job that takes more than 60 seconds to complete has a better chance of being stopped than a job that takes 10 seconds to complete.                                                                                       |
 | `labels`                                                                      | `map (key: string, value: string)` The labels associated with this job. You can use these to organize and group your jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. An object containing a list of `"key": value` pairs. Example: `{ "name": "wrench", "mass": "1.3kg", "count": "3" }` . |
-| Union field `_max_slots` . `_max_slots` can be only one of the following:     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `maxSlots`                                                                    | `integer` Optional. A target limit on the rate of slot consumption by this job. If set to a value \> 0, BigQuery will attempt to limit the rate of slot consumption by this job to keep it below the configured limit, even if the job is eligible for more slots based on fair scheduling. The unused slots will be available for other jobs and queries to use. Note: This feature is not yet generally available.                                                                                                                                   |
-|                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Union field `_reservation` . `_reservation` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `reservation`                                                                 | `string` Optional. The reservation that job would use. User can specify a reservation to execute the job. If reservation is not set, reservation is determined based on the rules defined by the reservation assignments. The expected format is `projects/{project}/locations/{location}/reservations/{reservation}` . Forces the query to use on-demand billing when set to `none` , which requires the project or organization to have `reservation_override_mode` set to `ALLOW_ANY_OVERRIDE` .                                                    |
 |                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -238,8 +231,6 @@ Describes format of a jobs cancellation response.
     }
   ],
   "createSession": boolean,
-  "continuous": boolean,
-  "writeIncrementalResults": boolean,
   "secureContext": {
     object (SecureContext)
   },
@@ -409,19 +400,12 @@ Describes format of a jobs cancellation response.
 <p>The new session's location will be set to <code>Job.JobReference.location</code> if it is present, otherwise it's set to the default location based on existing routing logic.</p></td>
 </tr>
 <tr class="even">
-<td><code>continuous</code></td>
-<td><p><code>boolean</code></p>
-<p>Optional. Whether to run the query as continuous or a regular query. Continuous query is currently in experimental stage and not ready for general usage.</p></td>
-</tr>
-<tr class="odd">
-<td><code>writeIncrementalResults</code></td>
-<td><p><code>boolean</code></p>
-<p>Optional. This is only supported for a SELECT query using a temporary table. If set, the query is allowed to write results incrementally to the temporary result table. This may incur a performance penalty. This option cannot be used with Legacy SQL. This feature is not yet available.</p></td>
-</tr>
-<tr class="even">
 <td><code>secureContext</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.SecureContext"><code>SecureContext</code></a><code> )</code></p>
-<p>Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query.</p></td>
+<p>Optional. Input only. Request-scoped, key-value parameters supplied by a trusted backend and evaluated by the <a href="https://cloud.google.com/bigquery/docs/reference/standard-sql/security_functions#secure_context"><code>SECURE_CONTEXT</code> SQL function</a> .</p>
+<p>Only trusted backends should populate this field after authenticating the caller on the server. Don't let untrusted clients or AI agents directly supply or modify these parameter values.</p>
+<p>This field is omitted from <code>Job</code> responses ( <code>jobs.get</code> , <code>jobs.list</code> , and <code>jobs.insert</code> ), <code>INFORMATION_SCHEMA.JOBS*</code> views, and query execution plans. Parameter keys and values are recorded in Cloud Audit Logs Data Access logs in the <code>secureContextValues</code> field. Values might be truncated if the log entry exceeds audit log size limits.</p>
+<p>When creating a session ( <code>create_session</code> is <code>true</code> ), this field is bound once at session creation and remains immutable for the lifetime of the session. Setting this field on subsequent requests in the same session returns an error.</p></td>
 </tr>
 <tr class="odd">
 <td><p>Union field <code>_system_variables</code> .</p>
@@ -522,9 +506,6 @@ Describes format of a jobs cancellation response.
   },
   "referenceFileSchemaUri": string,
   "metadataCacheMode": enum (MetadataCacheMode),
-  "timestampTargetPrecision": [
-    integer
-  ],
 
   // Union field _object_metadata can be only one of the following:
   "objectMetadata": enum (ObjectMetadata)
@@ -675,95 +656,87 @@ Describes format of a jobs cancellation response.
 <p>Optional. Metadata Cache Mode for the table. Set this to enable caching of metadata from external data source.</p></td>
 </tr>
 <tr class="odd">
-<td><code>timestampTargetPrecision[]</code></td>
-<td><p><code>integer</code></p>
-<p>Precisions (maximum number of total digits in base 10) for seconds of TIMESTAMP types that are allowed to the destination table for autodetection mode.</p>
-<p>Available for the formats: CSV, PARQUET, AVRO, and Iceberg External Table.</p>
-<p>Possible values include: Not Specified, [], or [6]: timestamp(6) for all auto detected TIMESTAMP columns [6, 12]: timestamp(6) for all auto detected TIMESTAMP columns that have less than 6 digits of subseconds. timestamp(12) for all auto detected TIMESTAMP columns that have more than 6 digits of subseconds. [12]: timestamp(12) for all auto detected TIMESTAMP columns.</p>
-<p>The order of the elements in this array is ignored. Inputs that have higher precision than the highest target precision in this array will be truncated.</p></td>
-</tr>
-<tr class="even">
 <td><p>Union field <code>_object_metadata</code> .</p>
 <p><code>_object_metadata</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>objectMetadata</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ObjectMetadata"><code>ObjectMetadata</code></a><code> )</code></p>
 <p>Optional. ObjectMetadata is used to create Object Tables. Object Tables contain a listing of objects (with their metadata) found at the source_uris. If ObjectMetadata is set, source_format should be omitted.</p>
 <p>Currently SIMPLE is the only supported Object Metadata type.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><p>Union field <code>_time_zone</code> .</p>
 <p><code>_time_zone</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>timeZone</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Time zone used when parsing timestamp values that do not have specific time zone information (e.g. 2024-04-20 12:34:56). The expected format is a IANA timezone string (e.g. America/Los_Angeles).</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><p>Union field <code>_date_format</code> .</p>
 <p><code>_date_format</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>dateFormat</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Format used to parse DATE values. Supports C-style and SQL-style values.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><p>Union field <code>_datetime_format</code> .</p>
 <p><code>_datetime_format</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>datetimeFormat</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Format used to parse DATETIME values. Supports C-style and SQL-style values.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><p>Union field <code>_time_format</code> .</p>
 <p><code>_time_format</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>timeFormat</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Format used to parse TIME values. Supports C-style and SQL-style values.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><p>Union field <code>_timestamp_format</code> .</p>
 <p><code>_timestamp_format</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>timestampFormat</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Format used to parse TIMESTAMP values. Supports C-style and SQL-style values.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td></td>
 </tr>
@@ -780,17 +753,13 @@ Describes format of a jobs cancellation response.
     {
       object (TableFieldSchema)
     }
-  ],
-  "foreignTypeInfo": {
-    object (ForeignTypeInfo)
-  }
+  ]
 }
 ```
 
-| Fields            |                                                                                                                                                                                                                                                                                        |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `fields[]`        | `object ( `[`TableFieldSchema`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableFieldSchema)` )` Describes the fields in a table.                                                                                               |
-| `foreignTypeInfo` | `object ( `[`ForeignTypeInfo`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ForeignTypeInfo)` )` Optional. Specifies metadata of the foreign data type definition in field schema ( `TableFieldSchema.foreign_type_definition` ). |
+| Fields     |                                                                                                                                                                                          |
+|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `fields[]` | `object ( `[`TableFieldSchema`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TableFieldSchema)` )` Describes the fields in a table. |
 
 ### TableFieldSchema
 
@@ -824,14 +793,12 @@ Describes format of a jobs cancellation response.
   "maxLength": string,
   "precision": string,
   "scale": string,
-  "timestampPrecision": string,
   "roundingMode": enum (RoundingMode),
   "collation": string,
   "defaultValueExpression": string,
   "rangeElementType": {
     object (FieldElementType)
   },
-  "foreignTypeDefinition": string,
   "generatedColumn": {
     object (GeneratedColumn)
   }
@@ -960,17 +927,11 @@ Describes format of a jobs cancellation response.
 <p>Optional. See documentation for precision.</p></td>
 </tr>
 <tr class="odd">
-<td><code>timestampPrecision</code></td>
-<td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>Int64Value</code></a><code> format)</code></p>
-<p>Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type.</p>
-<p>Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision)</p></td>
-</tr>
-<tr class="even">
 <td><code>roundingMode</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.RoundingMode"><code>RoundingMode</code></a><code> )</code></p>
 <p>Optional. Specifies the rounding mode to be used when storing values of NUMERIC and BIGNUMERIC type.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>collation</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Field collation can be set only when the type of field is STRING. The following values are supported:</p>
@@ -979,12 +940,12 @@ Describes format of a jobs cancellation response.
 <li>'': empty string. Default to case-sensitive behavior.</li>
 </ul></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>defaultValueExpression</code></td>
 <td><p><code>string</code></p>
 <p>Optional. A SQL expression to specify the <a href="https://cloud.google.com/bigquery/docs/default-values">default value</a> for this field.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>rangeElementType</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.FieldElementType"><code>FieldElementType</code></a><code> )</code></p>
 <p>Optional. The subtype of the RANGE, if the type of this field is RANGE. If the type is RANGE, this field is required. Values for the field element type can be the following:</p>
@@ -993,11 +954,6 @@ Describes format of a jobs cancellation response.
 <li>DATETIME</li>
 <li>TIMESTAMP</li>
 </ul></td>
-</tr>
-<tr class="even">
-<td><code>foreignTypeDefinition</code></td>
-<td><p><code>string</code></p>
-<p>Optional. Definition of the foreign data type. Only valid for top-level schema fields (not nested fields). If the type is FOREIGN, this field is required.</p></td>
 </tr>
 <tr class="odd">
 <td><code>generatedColumn</code></td>
@@ -1107,20 +1063,6 @@ Describes format of a jobs cancellation response.
 |------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `dataPolicies[]` | `object ( `[`DataPolicyOption`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.DataPolicyOption)` )` Contains a list of data policy options. At most 9 data policies are allowed per field. |
 
-### Int64Value
-
-**JSON representation**
-
-```
-{
-  "value": string
-}
-```
-
-| Fields  |                                                                                                         |
-|---------|---------------------------------------------------------------------------------------------------------|
-| `value` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The int64 value. |
-
 ### FieldElementType
 
 **JSON representation**
@@ -1195,20 +1137,6 @@ Describes format of a jobs cancellation response.
 | Union field `_stored` . `_stored` can be only one of the following:                               |                                                                                               |
 | `stored`                                                                                          | `boolean` Optional. Whether the generated column is stored in the table.                      |
 |                                                                                                   |                                                                                               |
-
-### ForeignTypeInfo
-
-**JSON representation**
-
-```
-{
-  "typeSystem": enum (TypeSystem)
-}
-```
-
-| Fields       |                                                                                                                                                                                                               |
-|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `typeSystem` | `enum ( `[`TypeSystem`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.TypeSystem)` )` Required. Specifies the system which defines the foreign data type. |
 
 ### Int32Value
 
@@ -1329,6 +1257,20 @@ Describes format of a jobs cancellation response.
 </tr>
 </tbody>
 </table>
+
+### Int64Value
+
+**JSON representation**
+
+```
+{
+  "value": string
+}
+```
+
+| Fields  |                                                                                                         |
+|---------|---------------------------------------------------------------------------------------------------------|
+| `value` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The int64 value. |
 
 ### JsonOptions
 
@@ -1737,23 +1679,16 @@ Describes format of a jobs cancellation response.
   ],
   "rangeElementType": {
     object (QueryParameterType)
-  },
-
-  // Union field _timestamp_precision can be only one of the following:
-  "timestampPrecision": string
-  // End of list of possible types for union field _timestamp_precision.
+  }
 }
 ```
 
-| Fields                                                                                        |                                                                                                                                                                                                                                                                                                                                   |
-|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `type`                                                                                        | `string` Required. The top level type of this field.                                                                                                                                                                                                                                                                              |
-| `arrayType`                                                                                   | `object ( `[`QueryParameterType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.QueryParameterType)` )` Optional. The type of the array's elements, if this is an array.                                                                                                          |
-| `structTypes[]`                                                                               | `object ( `[`QueryParameterStructType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.QueryParameterStructType)` )` Optional. The types of the fields of this struct, in order, if this is a struct.                                                                              |
-| `rangeElementType`                                                                            | `object ( `[`QueryParameterType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.QueryParameterType)` )` Optional. The element type of the range, if this is a range.                                                                                                              |
-| Union field `_timestamp_precision` . `_timestamp_precision` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                   |
-| `timestampPrecision`                                                                          | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type. Possible values include: \* 6 (Default, for TIMESTAMP type with microsecond precision) \* 12 (For TIMESTAMP type with picosecond precision) |
-|                                                                                               |                                                                                                                                                                                                                                                                                                                                   |
+| Fields             |                                                                                                                                                                                                                                                      |
+|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `type`             | `string` Required. The top level type of this field.                                                                                                                                                                                                 |
+| `arrayType`        | `object ( `[`QueryParameterType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.QueryParameterType)` )` Optional. The type of the array's elements, if this is an array.                             |
+| `structTypes[]`    | `object ( `[`QueryParameterStructType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.QueryParameterStructType)` )` Optional. The types of the fields of this struct, in order, if this is a struct. |
+| `rangeElementType` | `object ( `[`QueryParameterType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.QueryParameterType)` )` Optional. The element type of the range, if this is a range.                                 |
 
 ### QueryParameterStructType
 
@@ -2195,9 +2130,9 @@ Describes format of a jobs cancellation response.
 }
 ```
 
-| Fields                   |                                                                                                                                                                                                                                                                                            |
-|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `secureParameterEntries` | `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)` Optional. A set of key-value pairs representing the secure parameter values. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. |
+| Fields                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `secureParameterEntries` | `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)` Optional. Key-value map of secure context parameters. Keys must be 1 to 127 characters long and match `^[a-zA-Z_][a-zA-Z0-9_]*$` . Values must be JSON strings ( `STRING` ), up to 1 MiB (1,048,576 UTF-8 bytes) per value. A single instance of `SecureContext` supports up to 10,000 entries and 10 MiB (10,485,760 bytes) of total value size, subject to the API request size limit. |
 
 ### JobConfigurationLoad
 
@@ -2259,20 +2194,11 @@ Describes format of a jobs cancellation response.
   "decimalTargetTypes": [
     enum (DecimalTargetType)
   ],
-  "thriftOptions": {
-    object (ThriftOptions)
-  },
   "jsonExtension": enum (JsonExtension),
   "parquetOptions": {
     object (ParquetOptions)
   },
   "preserveAsciiControlCharacters": boolean,
-  "connectionProperties": [
-    {
-      object (ConnectionProperty)
-    }
-  ],
-  "createSession": boolean,
   "columnNameCharacterMap": enum (ColumnNameCharacterMap),
   "copyFilesOnly": boolean,
   "timeZone": string,
@@ -2280,9 +2206,6 @@ Describes format of a jobs cancellation response.
     string
   ],
   "sourceColumnMatch": enum (SourceColumnMatch),
-  "timestampTargetPrecision": [
-    integer
-  ],
 
   // Union field _date_format can be only one of the following:
   "dateFormat": string
@@ -2497,42 +2420,26 @@ Describes format of a jobs cancellation response.
 <p>Defaults to ["NUMERIC", "STRING"] for ORC and ["NUMERIC"] for the other file formats.</p></td>
 </tr>
 <tr class="odd">
-<td><code>thriftOptions</code></td>
-<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ThriftOptions"><code>ThriftOptions</code></a><code> )</code></p>
-<p>Optional. [Experimental] The load options for Apache Thrift serialized data. It defines the source of IDL bundle that should be used to be parsed as the schema and deserialization options to parse Thrift data.</p></td>
-</tr>
-<tr class="even">
 <td><code>jsonExtension</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.JsonExtension"><code>JsonExtension</code></a><code> )</code></p>
 <p>Optional. Load option to be used together with source_format newline-delimited JSON to indicate that a variant of JSON is being loaded. To load newline-delimited GeoJSON, specify GEOJSON (and source_format must be set to NEWLINE_DELIMITED_JSON).</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>parquetOptions</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_table_info#Output.Schema.ParquetOptions"><code>ParquetOptions</code></a><code> )</code></p>
 <p>Optional. Additional properties to set if sourceFormat is set to PARQUET.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>preserveAsciiControlCharacters</code></td>
 <td><p><code>boolean</code></p>
 <p>Optional. When sourceFormat is set to "CSV", this indicates whether the embedded ASCII control characters (the first 32 characters in the ASCII-table, from '\x00' to '\x1F') are preserved.</p></td>
 </tr>
-<tr class="odd">
-<td><code>connectionProperties[]</code></td>
-<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ConnectionProperty"><code>ConnectionProperty</code></a><code> )</code></p>
-<p>Optional. Connection properties which can modify the load job behavior. Currently, only the 'session_id' connection property is supported, and is used to resolve _SESSION appearing as the dataset id.</p></td>
-</tr>
 <tr class="even">
-<td><code>createSession</code></td>
-<td><p><code>boolean</code></p>
-<p>Optional. If this property is true, the job creates a new session using a randomly generated session_id. To continue using a created session with subsequent queries, pass the existing session identifier as a <code>ConnectionProperty</code> value. The session identifier is returned as part of the <code>SessionInfo</code> message within the query statistics.</p>
-<p>The new session's location will be set to <code>Job.JobReference.location</code> if it is present, otherwise it's set to the default location based on existing routing logic.</p></td>
-</tr>
-<tr class="odd">
 <td><code>columnNameCharacterMap</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ColumnNameCharacterMap"><code>ColumnNameCharacterMap</code></a><code> )</code></p>
 <p>Optional. Character map supported for column names in CSV/Parquet loads. Defaults to STRICT and can be overridden by Project Config Service. Using this option with unsupporting load formats will result in an error.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>copyFilesOnly</code></td>
 <td><p><code>boolean</code></p>
 <p>Optional. [Experimental] Configures the load job to copy files directly to the destination BigLake managed table, bypassing file content reading and rewriting.</p>
@@ -2544,29 +2451,21 @@ Describes format of a jobs cancellation response.
 <li>No options other than the above are specified.</li>
 </ul></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>timeZone</code></td>
 <td><p><code>string</code></p>
 <p>Optional. Default time zone that will apply when parsing timestamp values that have no specific time zone.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>nullMarkers[]</code></td>
 <td><p><code>string</code></p>
 <p>Optional. A list of strings represented as SQL NULL value in a CSV file.</p>
 <p>null_marker and null_markers can't be set at the same time. If null_marker is set, null_markers has to be not set. If null_markers is set, null_marker has to be not set. If both null_marker and null_markers are set at the same time, a user error would be thrown. Any strings listed in null_markers, including empty string would be interpreted as SQL NULL. This applies to all column types.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>sourceColumnMatch</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.SourceColumnMatch"><code>SourceColumnMatch</code></a><code> )</code></p>
 <p>Optional. Controls the strategy used to match loaded columns to the schema. If not set, a sensible default is chosen based on how the schema is provided. If autodetect is used, then columns are matched by name. Otherwise, columns are matched by position. This is done to keep the behavior backward-compatible.</p></td>
-</tr>
-<tr class="even">
-<td><code>timestampTargetPrecision[]</code></td>
-<td><p><code>integer</code></p>
-<p>Precisions (maximum number of total digits in base 10) for seconds of TIMESTAMP types that are allowed to the destination table for autodetection mode.</p>
-<p>Available for the formats: CSV, PARQUET, AVRO, and Iceberg External Table.</p>
-<p>Possible values include: Not Specified, [], or [6]: timestamp(6) for all auto detected TIMESTAMP columns [6, 12]: timestamp(6) for all auto detected TIMESTAMP columns that have less than 6 digits of subseconds. timestamp(12) for all auto detected TIMESTAMP columns that have more than 6 digits of subseconds. [12]: timestamp(12) for all auto detected TIMESTAMP columns.</p>
-<p>The order of the elements in this array is ignored. Inputs that have higher precision than the highest target precision in this array will be truncated.</p></td>
 </tr>
 <tr class="odd">
 <td><p>Union field <code>_date_format</code> .</p>
@@ -2663,76 +2562,6 @@ Describes format of a jobs cancellation response.
 |---------|----------|
 | `key`   | `string` |
 | `value` | `string` |
-
-### ThriftOptions
-
-**JSON representation**
-
-```
-{
-  "schemaIdlRootDir": string,
-  "schemaIdlUri": string,
-  "schemaStruct": string,
-  "deserializationOption": enum (DeserializationOption),
-  "framingOption": enum (FramingOption),
-  "boundaryBytes": string
-}
-```
-
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Fields</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>schemaIdlRootDir</code></td>
-<td><p><code>string</code></p>
-<p>Required. The root directory of the IDL file bundle defining the schema. All IDL files that are used to parse the schema should be in this directory. This directory should be different from the source_uris.</p></td>
-</tr>
-<tr class="even">
-<td><code>schemaIdlUri</code></td>
-<td><p><code>string</code></p>
-<p>Required. The Thrift IDL file in the <code>schema_idl_root_dir</code> that should be used as the root file to parse the schema. All included idl files in the <code>schema_idl_uri</code> should also be in the <code>schema_idl_root_dir</code> or its sub-directory.</p></td>
-</tr>
-<tr class="odd">
-<td><code>schemaStruct</code></td>
-<td><p><code>string</code></p>
-<p>Required. The root struct specified in <code>schema_idl_uri</code> that should be used to parse the schema.</p></td>
-</tr>
-<tr class="even">
-<td><code>deserializationOption</code></td>
-<td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DeserializationOption"><code>DeserializationOption</code></a><code> )</code></p>
-<p>Optional. <code>deserialization_option</code> sets how the serialized Thrift should be deserialized. The following options are supported:</p>
-<ul>
-<li>THRIFT_BINARY_PROTOCOL_OPTION: using TBinaryProtocol to deserialize the data.</li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td><code>framingOption</code></td>
-<td><p><code>enum ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.FramingOption"><code>FramingOption</code></a><code> )</code></p>
-<p>Optional. Framing in Thrift means 4 bytes slipped in front of the serialized record or data block to inidicate the size of the followed record or data block. The following options are support:</p>
-<ul>
-<li><p>NOT_FRAMED: Serialized Thrift records or data blocks are not framed, there are no 4-byte record size in front of the record.</p></li>
-<li><p>FRAMED_WITH_BIG_ENDIAN: Serialized Thrift records or data blocks are framed with the 4-byte record size in big endian.</p></li>
-<li><p>FRAMED_WITH_LITTLE_ENDIAN: Serialized Thrift records or data blocks are framed with the 4-byte record size in little endian.</p></li>
-</ul>
-<p>One option to frame Thrift record at serialization time is using <code>TFramedTransport</code> , which writes the 4-byte record or data block size in big endian. By default <code>framing_option</code> is set to "NOT_FRAMED".</p></td>
-</tr>
-<tr class="even">
-<td><code>boundaryBytes</code></td>
-<td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>bytes</code></a><code> format)</code></p>
-<p>Optional. Sequence of bytes used to separate two serialized Thrift data blocks. When it's used with <code>framing_option</code> , the <code>boundary_bytes</code> are expected to be in front of the framed block.</p>
-<p>A base64-encoded string.</p></td>
-</tr>
-</tbody>
-</table>
 
 ### JobConfigurationTableCopy
 
@@ -2862,10 +2691,6 @@ Describes format of a jobs cancellation response.
   "modelExtractOptions": {
     object (ModelExtractOptions)
   },
-  "nativeGeographyExportEnabled": boolean,
-  "secureContext": {
-    object (SecureContext)
-  },
 
   // Union field source can be only one of the following:
   "sourceTable": {
@@ -2878,22 +2703,20 @@ Describes format of a jobs cancellation response.
 }
 ```
 
-| Fields                                                                                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|--------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `destinationUri`                                                                                             | `string` \[Pick one\] DEPRECATED: Use destinationUris instead, passing only one URI as necessary. The fully-qualified Google Cloud Storage URI where the extracted table should be written.                                                                                                                                                                                                                                                  |
-| `destinationUris[]`                                                                                          | `string` \[Pick one\] A list of fully-qualified Google Cloud Storage URIs where the extracted table should be written.                                                                                                                                                                                                                                                                                                                       |
-| `printHeader`                                                                                                | `boolean` Optional. Whether to print out a header row in the results. Default is true. Not applicable when extracting models.                                                                                                                                                                                                                                                                                                                |
-| `fieldDelimiter`                                                                                             | `string` Optional. When extracting data in CSV format, this defines the delimiter to use between fields in the exported data. Default is ','. Not applicable when extracting models.                                                                                                                                                                                                                                                         |
-| `destinationFormat`                                                                                          | `string` Optional. The exported file format. Possible values include CSV, NEWLINE_DELIMITED_JSON, PARQUET, or AVRO for tables and ML_TF_SAVED_MODEL or ML_XGBOOST_BOOSTER for models. The default value for tables is CSV. Tables with nested or repeated fields cannot be exported as CSV. The default value for models is ML_TF_SAVED_MODEL.                                                                                               |
-| `compression`                                                                                                | `string` Optional. The compression type to use for exported files. Possible values include DEFLATE, GZIP, NONE, SNAPPY, and ZSTD. The default value is NONE. Not all compression formats are support for all file formats. DEFLATE is only supported for Avro. ZSTD is only supported for Parquet. Not applicable when extracting models.                                                                                                    |
-| `useAvroLogicalTypes`                                                                                        | `boolean` Whether to use logical types when extracting to AVRO format. Not applicable when extracting models.                                                                                                                                                                                                                                                                                                                                |
-| `modelExtractOptions`                                                                                        | `object ( `[`ModelExtractOptions`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ModelExtractOptions)` )` Optional. Model extract options only applicable when extracting models.                                                                                                                                                                                                            |
-| `nativeGeographyExportEnabled`                                                                               | `boolean` Optional. Applicable to formats: PARQUET. If enabled, BigQuery to Parquet export will write the native Parquet Geography type instead of the default GeoParquet type.                                                                                                                                                                                                                                                              |
-| `secureContext`                                                                                              | `object ( `[`SecureContext`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.SecureContext)` )` Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of an extract job on tables with row access policies. |
-| Union field `source` . Required. Source reference for the export. `source` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `sourceTable`                                                                                                | `object ( `[`TableReference`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.TableReference)` )` A reference to the table being exported.                                                                                                                                                                                                                                               |
-| `sourceModel`                                                                                                | `object ( `[`ModelReference`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ModelReference)` )` A reference to the model being exported.                                                                                                                                                                                                                                                     |
-|                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Fields                                                                                                       |                                                                                                                                                                                                                                                                                                                                                |
+|--------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `destinationUri`                                                                                             | `string` \[Pick one\] DEPRECATED: Use destinationUris instead, passing only one URI as necessary. The fully-qualified Google Cloud Storage URI where the extracted table should be written.                                                                                                                                                    |
+| `destinationUris[]`                                                                                          | `string` \[Pick one\] A list of fully-qualified Google Cloud Storage URIs where the extracted table should be written.                                                                                                                                                                                                                         |
+| `printHeader`                                                                                                | `boolean` Optional. Whether to print out a header row in the results. Default is true. Not applicable when extracting models.                                                                                                                                                                                                                  |
+| `fieldDelimiter`                                                                                             | `string` Optional. When extracting data in CSV format, this defines the delimiter to use between fields in the exported data. Default is ','. Not applicable when extracting models.                                                                                                                                                           |
+| `destinationFormat`                                                                                          | `string` Optional. The exported file format. Possible values include CSV, NEWLINE_DELIMITED_JSON, PARQUET, or AVRO for tables and ML_TF_SAVED_MODEL or ML_XGBOOST_BOOSTER for models. The default value for tables is CSV. Tables with nested or repeated fields cannot be exported as CSV. The default value for models is ML_TF_SAVED_MODEL. |
+| `compression`                                                                                                | `string` Optional. The compression type to use for exported files. Possible values include DEFLATE, GZIP, NONE, SNAPPY, and ZSTD. The default value is NONE. Not all compression formats are support for all file formats. DEFLATE is only supported for Avro. ZSTD is only supported for Parquet. Not applicable when extracting models.      |
+| `useAvroLogicalTypes`                                                                                        | `boolean` Whether to use logical types when extracting to AVRO format. Not applicable when extracting models.                                                                                                                                                                                                                                  |
+| `modelExtractOptions`                                                                                        | `object ( `[`ModelExtractOptions`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ModelExtractOptions)` )` Optional. Model extract options only applicable when extracting models.                                                                                                              |
+| Union field `source` . Required. Source reference for the export. `source` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                |
+| `sourceTable`                                                                                                | `object ( `[`TableReference`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.TableReference)` )` A reference to the table being exported.                                                                                                                                                 |
+| `sourceModel`                                                                                                | `object ( `[`ModelReference`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ModelReference)` )` A reference to the model being exported.                                                                                                                                                       |
+|                                                                                                              |                                                                                                                                                                                                                                                                                                                                                |
 
 ### ModelReference
 
@@ -3013,9 +2836,6 @@ Describes format of a jobs cancellation response.
   },
   "finalExecutionDurationMs": string,
   "edition": enum (ReservationEdition),
-  "reservationGroupPath": [
-    string
-  ],
   "globalQueryRemoteRegions": [
     string
   ],
@@ -3152,17 +2972,12 @@ Describes format of a jobs cancellation response.
 <p>Output only. Name of edition corresponding to the reservation for this job at the time of this update.</p></td>
 </tr>
 <tr class="odd">
-<td><code>reservationGroupPath[]</code></td>
-<td><p><code>string</code></p>
-<p>Output only. The reservation group path of the reservation assigned to this job. This field has a limit of 10 nested reservation groups. This is to maintain consistency between reservations info schema and jobs info schema. The first reservation group is the root reservation group and the last is the leaf or lowest level reservation group.</p></td>
-</tr>
-<tr class="even">
 <td><code>globalQueryRemoteRegions[]</code></td>
 <td><p><code>string</code></p>
 <p>Output only. The list of remote regions from which a global query accesses data.</p>
 <p>This field is populated only for parent global query jobs in the primary execution region. It is empty for child global query jobs and single-region queries. For more information, see <a href="https://cloud.google.com/bigquery/docs/global-queries">Global queries</a> .</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>parentGlobalQueryJob</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.JobReference"><code>JobReference</code></a><code> )</code></p>
 <p>Output only. Reference to the parent global query job, if this is a child global query job.</p>
@@ -3318,17 +3133,9 @@ Describes format of a jobs cancellation response.
   "metadataCacheStatistics": {
     object (MetadataCacheStatistics)
   },
-  "incrementalResultStats": {
-    object (IncrementalResultStats)
-  },
   "genAiStats": {
     object (GenAiStats)
   },
-  "objectStorageStats": [
-    {
-      object (ObjectStorageStats)
-    }
-  ],
 
   // Union field _total_services_sku_slot_ms can be only one of the following:
   "totalServicesSkuSlotMs": string
@@ -3658,19 +3465,9 @@ Describes format of a jobs cancellation response.
 <p>Output only. Statistics of metadata cache usage in a query for BigLake tables.</p></td>
 </tr>
 <tr class="even">
-<td><code>incrementalResultStats</code></td>
-<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.IncrementalResultStats"><code>IncrementalResultStats</code></a><code> )</code></p>
-<p>Output only. Statistics related to incremental query results, if enabled for the query. This feature is not yet available.</p></td>
-</tr>
-<tr class="odd">
 <td><code>genAiStats</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.GenAiStats"><code>GenAiStats</code></a><code> )</code></p>
 <p>Output only. Statistics related to GenAI usage in the query.</p></td>
-</tr>
-<tr class="even">
-<td><code>objectStorageStats[]</code></td>
-<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ObjectStorageStats"><code>ObjectStorageStats</code></a><code> )</code></p>
-<p>Output only. Storage and caching statistics per cloud provider for queries over object storage.</p></td>
 </tr>
 <tr class="odd">
 <td><p>Union field <code>_total_services_sku_slot_ms</code> .</p>
@@ -3798,7 +3595,6 @@ Describes format of a jobs cancellation response.
   "pendingUnits": string,
   "completedUnits": string,
   "activeUnits": string,
-  "shuffleRamUsageRatio": number,
   "estimatedRunnableUnits": string
 }
 ```
@@ -3810,7 +3606,6 @@ Describes format of a jobs cancellation response.
 | `pendingUnits`           | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Total units of work remaining for the query. This number can be revised (increased or decreased) while the query is running.                                                                |
 | `completedUnits`         | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Total parallel units of work completed by this query.                                                                                                                                       |
 | `activeUnits`            | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Total number of active workers. This does not correspond directly to slot usage. This is the largest value observed since the last sample.                                                  |
-| `shuffleRamUsageRatio`   | `number` Total shuffle usage ratio in shuffle RAM per reservation of this query. This will be provided for reservation customers only.                                                                                                                                                  |
 | `estimatedRunnableUnits` | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Units of work that can be scheduled immediately. Providing additional slots for these units of work will accelerate the query, if no other query in the reservation needs additional slots. |
 
 ### ReservationResourceUsage
@@ -4261,7 +4056,6 @@ Describes format of a jobs cancellation response.
   "integratedGradientsNumSteps": string,
   "categoryEncodingMethod": enum (EncodingMethod),
   "tfVersion": string,
-  "colorSpace": enum (ColorSpace),
   "instanceWeightColumn": string,
   "trendSmoothingWindowSize": string,
   "timeSeriesLengthFraction": number,
@@ -4287,9 +4081,6 @@ Describes format of a jobs cancellation response.
   "dimensionIdColumns": [
     string
   ],
-  "reservationAffinityValues": [
-    string
-  ],
 
   // Union field _contribution_metric can be only one of the following:
   "contributionMetric": string
@@ -4302,161 +4093,108 @@ Describes format of a jobs cancellation response.
   // Union field _min_apriori_support can be only one of the following:
   "minAprioriSupport": number
   // End of list of possible types for union field _min_apriori_support.
-
-  // Union field external_model_id can be only one of the following:
-  "huggingFaceModelId": string,
-  "modelGardenModelName": string
-  // End of list of possible types for union field external_model_id.
-
-  // Union field _endpoint_idle_ttl can be only one of the following:
-  "endpointIdleTtl": string
-  // End of list of possible types for union field _endpoint_idle_ttl.
-
-  // Union field _machine_type can be only one of the following:
-  "machineType": string
-  // End of list of possible types for union field _machine_type.
-
-  // Union field _min_replica_count can be only one of the following:
-  "minReplicaCount": string
-  // End of list of possible types for union field _min_replica_count.
-
-  // Union field _max_replica_count can be only one of the following:
-  "maxReplicaCount": string
-  // End of list of possible types for union field _max_replica_count.
-
-  // Union field _reservation_affinity_type can be only one of the following:
-  "reservationAffinityType": enum (ReservationAffinityType)
-  // End of list of possible types for union field _reservation_affinity_type.
-
-  // Union field _reservation_affinity_key can be only one of the following:
-  "reservationAffinityKey": string
-  // End of list of possible types for union field _reservation_affinity_key.
 }
 ```
 
-| Fields                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `maxIterations`                                                                                                                            | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The maximum number of iterations in training. Used only for iterative training algorithms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `lossType`                                                                                                                                 | `enum ( `[`LossType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.LossType)` )` Type of loss function used during training run.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `learnRate`                                                                                                                                | `number` Learning rate in training. Used only for iterative training algorithms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `l1Regularization`                                                                                                                         | `number` L1 regularization coefficient.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `l2Regularization`                                                                                                                         | `number` L2 regularization coefficient.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `minRelativeProgress`                                                                                                                      | `number` When early_stop is true, stops training when accuracy improvement is less than 'min_relative_progress'. Used only for iterative training algorithms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `warmStart`                                                                                                                                | `boolean` Whether to train a model from the last checkpoint.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `earlyStop`                                                                                                                                | `boolean` Whether to stop early when the loss doesn't improve significantly any more (compared to min_relative_progress). Used only for iterative training algorithms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `inputLabelColumns[]`                                                                                                                      | `string` Name of input label columns in training data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `dataSplitMethod`                                                                                                                          | `enum ( `[`DataSplitMethod`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DataSplitMethod)` )` The data split type for training and evaluation, e.g. RANDOM.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `dataSplitEvalFraction`                                                                                                                    | `number` The fraction of evaluation data over the whole input data. The rest of data will be used as training data. The format should be double. Accurate to two decimal places. Default value is 0.2.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `dataSplitColumn`                                                                                                                          | `string` The column to split data with. This column won't be used as a feature. 1. When data_split_method is CUSTOM, the corresponding column should be boolean. The rows with true value tag are eval data, and the false are training data. 2. When data_split_method is SEQ, the first DATA_SPLIT_EVAL_FRACTION rows (from smallest to largest) in the corresponding column are used as training data, and the rest are eval data. It respects the order in Orderable data types: <https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#data_type_properties>                                                                                          |
-| `learnRateStrategy`                                                                                                                        | `enum ( `[`LearnRateStrategy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.LearnRateStrategy)` )` The strategy to determine learn rate for the current iteration.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `initialLearnRate`                                                                                                                         | `number` Specifies the initial learning rate for the line search learn rate strategy.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `labelClassWeights`                                                                                                                        | `map (key: string, value: number)` Weights associated with each label class, for rebalancing the training data. Only applicable for classification models. An object containing a list of `"key": value` pairs. Example: `{ "name": "wrench", "mass": "1.3kg", "count": "3" }` .                                                                                                                                                                                                                                                                                                                                                                                              |
-| `userColumn`                                                                                                                               | `string` User column specified for matrix factorization models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `itemColumn`                                                                                                                               | `string` Item column specified for matrix factorization models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `distanceType`                                                                                                                             | `enum ( `[`DistanceType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DistanceType)` )` Distance type for clustering models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `numClusters`                                                                                                                              | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of clusters for clustering models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `modelUri`                                                                                                                                 | `string` Google Cloud Storage URI from which the model was imported. Only applicable for imported models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `optimizationStrategy`                                                                                                                     | `enum ( `[`OptimizationStrategy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.OptimizationStrategy)` )` Optimization strategy for training linear regression models.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `hiddenUnits[]`                                                                                                                            | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Hidden units for dnn models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `batchSize`                                                                                                                                | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Batch size for dnn models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `dropout`                                                                                                                                  | `number` Dropout probability for dnn models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `maxTreeDepth`                                                                                                                             | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Maximum depth of a tree for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `subsample`                                                                                                                                | `number` Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `minSplitLoss`                                                                                                                             | `number` Minimum split loss for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `boosterType`                                                                                                                              | `enum ( `[`BoosterType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.BoosterType)` )` Booster type for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `numParallelTree`                                                                                                                          | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Number of parallel trees constructed during each iteration for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `dartNormalizeType`                                                                                                                        | `enum ( `[`DartNormalizeType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DartNormalizeType)` )` Type of normalization algorithm for boosted tree models using dart booster.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `treeMethod`                                                                                                                               | `enum ( `[`TreeMethod`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.TreeMethod)` )` Tree construction algorithm for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `minTreeChildWeight`                                                                                                                       | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Minimum sum of instance weight needed in a child for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `colsampleBytree`                                                                                                                          | `number` Subsample ratio of columns when constructing each tree for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `colsampleBylevel`                                                                                                                         | `number` Subsample ratio of columns for each level for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `colsampleBynode`                                                                                                                          | `number` Subsample ratio of columns for each node(split) for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `numFactors`                                                                                                                               | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Num factors specified for matrix factorization models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `feedbackType`                                                                                                                             | `enum ( `[`FeedbackType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.FeedbackType)` )` Feedback type that specifies which algorithm to run for matrix factorization.                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `walsAlpha`                                                                                                                                | `number` Hyperparameter for matrix factoration when implicit feedback type is specified.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `kmeansInitializationMethod`                                                                                                               | `enum ( `[`KmeansInitializationMethod`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.KmeansInitializationMethod)` )` The method used to initialize the centroids for kmeans algorithm.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `kmeansInitializationColumn`                                                                                                               | `string` The column used to provide the initial centroids for kmeans algorithm when kmeans_initialization_method is CUSTOM.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `timeSeriesTimestampColumn`                                                                                                                | `string` Column to be designated as time series timestamp for ARIMA model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `timeSeriesDataColumn`                                                                                                                     | `string` Column to be designated as time series data for ARIMA model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `autoArima`                                                                                                                                | `boolean` Whether to enable auto ARIMA or not.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `nonSeasonalOrder`                                                                                                                         | `object ( `[`ArimaOrder`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ArimaOrder)` )` A specification of the non-seasonal part of the ARIMA model: the three components (p, d, q) are the AR order, the degree of differencing, and the MA order.                                                                                                                                                                                                                                                                                                                                                                           |
-| `dataFrequency`                                                                                                                            | `enum ( `[`DataFrequency`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DataFrequency)` )` The data frequency of a time series.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `calculatePValues`                                                                                                                         | `boolean` Whether or not p-value test should be computed for this model. Only available for linear and logistic regression models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `includeDrift`                                                                                                                             | `boolean` Include drift when fitting an ARIMA model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `holidayRegion`                                                                                                                            | `enum ( `[`HolidayRegion`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.HolidayRegion)` )` The geographical region based on which the holidays are considered in time series modeling. If a valid value is specified, then holiday effects modeling is enabled.                                                                                                                                                                                                                                                                                                                                                              |
-| `holidayRegions[]`                                                                                                                         | `enum ( `[`HolidayRegion`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.HolidayRegion)` )` A list of geographical regions that are used for time series modeling.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `timeSeriesIdColumn`                                                                                                                       | `string` The time series id column that was used during ARIMA model training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `timeSeriesIdColumns[]`                                                                                                                    | `string` The time series id columns that were used during ARIMA model training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `forecastLimitLowerBound`                                                                                                                  | `number` The forecast limit lower bound that was used during ARIMA model training with limits. To see more details of the algorithm: <https://otexts.com/fpp2/limits.html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `forecastLimitUpperBound`                                                                                                                  | `number` The forecast limit upper bound that was used during ARIMA model training with limits.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `horizon`                                                                                                                                  | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The number of periods ahead that need to be forecasted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `autoArimaMaxOrder`                                                                                                                        | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The max value of the sum of non-seasonal p and q.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `autoArimaMinOrder`                                                                                                                        | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The min value of the sum of non-seasonal p and q.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `numTrials`                                                                                                                                | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of trials to run this hyperparameter tuning job.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `maxParallelTrials`                                                                                                                        | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Maximum number of trials to run in parallel.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `hparamTuningObjectives[]`                                                                                                                 | `enum ( `[`HparamTuningObjective`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.HparamTuningObjective)` )` The target evaluation metrics to optimize the hyperparameters for.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `decomposeTimeSeries`                                                                                                                      | `boolean` If true, perform decompose time series and save the results.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `cleanSpikesAndDips`                                                                                                                       | `boolean` If true, clean spikes and dips in the input time series.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `adjustStepChanges`                                                                                                                        | `boolean` If true, detect step changes and make data adjustment in the input time series.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `enableGlobalExplain`                                                                                                                      | `boolean` If true, enable global explanation during training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `sampledShapleyNumPaths`                                                                                                                   | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of paths for the sampled Shapley explain method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `integratedGradientsNumSteps`                                                                                                              | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of integral steps for the integrated gradients explain method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `categoryEncodingMethod`                                                                                                                   | `enum ( `[`EncodingMethod`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.EncodingMethod)` )` Categorical feature encoding method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `tfVersion`                                                                                                                                | `string` Based on the selected TF version, the corresponding docker image is used to train external models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `colorSpace`                                                                                                                               | `enum ( `[`ColorSpace`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ColorSpace)` )` Enums for color space, used for processing images in Object Table. See more details at <https://www.tensorflow.org/io/tutorials/colorspace> .                                                                                                                                                                                                                                                                                                                                                                                           |
-| `instanceWeightColumn`                                                                                                                     | `string` Name of the instance weight column for training data. This column isn't be used as a feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `trendSmoothingWindowSize`                                                                                                                 | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Smoothing window size for the trend component. When a positive value is specified, a center moving average smoothing is applied on the history trend. When the smoothing window is out of the boundary at the beginning or the end of the trend, the first element or the last element is padded to fill the smoothing window before the average is applied.                                                                                                                                                                                                                           |
-| `timeSeriesLengthFraction`                                                                                                                 | `number` The fraction of the interpolated length of the time series that's used to model the time series trend component. All of the time points of the time series are used to model the non-trend component. This training option accelerates modeling training without sacrificing much forecasting accuracy. You can use this option with `minTimeSeriesLength` but not with `maxTimeSeriesLength` .                                                                                                                                                                                                                                                                      |
-| `minTimeSeriesLength`                                                                                                                      | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The minimum number of time points in a time series that are used in modeling the trend component of the time series. If you use this option you must also set the `timeSeriesLengthFraction` option. This training option ensures that enough time points are available when you use `timeSeriesLengthFraction` in trend modeling. This is particularly important when forecasting multiple time series in a single query using `timeSeriesIdColumn` . If the total number of time points is less than the `minTimeSeriesLength` value, then the query uses all available time points. |
-| `maxTimeSeriesLength`                                                                                                                      | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The maximum number of time points in a time series that can be used in modeling the trend component of the time series. Don't use this option with the `timeSeriesLengthFraction` or `minTimeSeriesLength` options.                                                                                                                                                                                                                                                                                                                                                                    |
-| `xgboostVersion`                                                                                                                           | `string` User-selected XGBoost versions for training of XGBoost models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `approxGlobalFeatureContrib`                                                                                                               | `boolean` Whether to use approximate feature contribution method in XGBoost model explanation for global explain.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `fitIntercept`                                                                                                                             | `boolean` Whether the model should include intercept during model training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `numPrincipalComponents`                                                                                                                   | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of principal components to keep in the PCA model. Must be \<= the number of features.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `pcaExplainedVarianceRatio`                                                                                                                | `number` The minimum ratio of cumulative explained variance that needs to be given by the PCA model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `scaleFeatures`                                                                                                                            | `boolean` If true, scale the feature values by dividing the feature standard deviation. Currently only apply to PCA.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `pcaSolver`                                                                                                                                | `enum ( `[`PcaSolver`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.PcaSolver)` )` The solver for PCA.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `autoClassWeights`                                                                                                                         | `boolean` Whether to calculate class weights automatically based on the popularity of each label.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `activationFn`                                                                                                                             | `string` Activation function of the neural nets.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `optimizer`                                                                                                                                | `string` Optimizer used for training the neural nets.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `budgetHours`                                                                                                                              | `number` Budget in hours for AutoML training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `standardizeFeatures`                                                                                                                      | `boolean` Whether to standardize numerical features. Default to true.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `l1RegActivation`                                                                                                                          | `number` L1 regularization coefficient to activations.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `modelRegistry`                                                                                                                            | `enum ( `[`ModelRegistry`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ModelRegistry)` )` The model registry.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `vertexAiModelVersionAliases[]`                                                                                                            | `string` The version aliases to apply in Vertex AI model registry. Always overwrite if the version aliases exists in a existing model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `dimensionIdColumns[]`                                                                                                                     | `string` Optional. Names of the columns to slice on. Applies to contribution analysis models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `reservationAffinityValues[]`                                                                                                              | `string` Corresponds to the label values of a reservation resource used by Vertex AI. This must be the full resource name of the reservation or reservation block.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Union field `_contribution_metric` . `_contribution_metric` can be only one of the following:                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `contributionMetric`                                                                                                                       | `string` The contribution metric. Applies to contribution analysis models. Allowed formats supported are for summable and summable ratio contribution metrics. These include expressions such as `SUM(x)` or `SUM(x)/SUM(y)` , where x and y are column names from the base table.                                                                                                                                                                                                                                                                                                                                                                                            |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `_is_test_column` . `_is_test_column` can be only one of the following:                                                        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `isTestColumn`                                                                                                                             | `string` Name of the column used to determine the rows corresponding to control and test. Applies to contribution analysis models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `_min_apriori_support` . `_min_apriori_support` can be only one of the following:                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `minAprioriSupport`                                                                                                                        | `number` The apriori support minimum. Applies to contribution analysis models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `external_model_id` . The id that uniquely identifies an external model. `external_model_id` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `huggingFaceModelId`                                                                                                                       | `string` The id of a Hugging Face model. For example, `google/gemma-2-2b-it` .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `modelGardenModelName`                                                                                                                     | `string` The name of a Vertex model garden publisher model. Format is `publishers/{publisher}/models/{model}@{optional_version_id}` .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `_endpoint_idle_ttl` . `_endpoint_idle_ttl` can be only one of the following:                                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `endpointIdleTtl`                                                                                                                          | `string ( `[`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)` format)` The idle TTL of the endpoint before the resources get destroyed. The default value is 6.5 hours. A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` .                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `_machine_type` . `_machine_type` can be only one of the following:                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `machineType`                                                                                                                              | `string` The type of the machine used to deploy and serve the model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `_min_replica_count` . `_min_replica_count` can be only one of the following:                                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `minReplicaCount`                                                                                                                          | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The minimum number of machine replicas that will be always deployed on an endpoint. This value must be greater than or equal to 1. The default value is 1.                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `_max_replica_count` . `_max_replica_count` can be only one of the following:                                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `maxReplicaCount`                                                                                                                          | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The maximum number of machine replicas that will be deployed on an endpoint. The default value is equal to min_replica_count.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `_reservation_affinity_type` . `_reservation_affinity_type` can be only one of the following:                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `reservationAffinityType`                                                                                                                  | `enum ( `[`ReservationAffinityType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ReservationAffinityType)` )` Specifies the reservation affinity type used to configure a Vertex AI resource. The default value is `NO_RESERVATION` .                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Union field `_reservation_affinity_key` . `_reservation_affinity_key` can be only one of the following:                                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `reservationAffinityKey`                                                                                                                   | `string` Corresponds to the label key of a reservation resource used by Vertex AI. To target a SPECIFIC_RESERVATION by name, use `compute.googleapis.com/reservation-name` as the key and specify the name of your reservation as its value.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Fields                                                                                        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `maxIterations`                                                                               | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The maximum number of iterations in training. Used only for iterative training algorithms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `lossType`                                                                                    | `enum ( `[`LossType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.LossType)` )` Type of loss function used during training run.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `learnRate`                                                                                   | `number` Learning rate in training. Used only for iterative training algorithms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `l1Regularization`                                                                            | `number` L1 regularization coefficient.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `l2Regularization`                                                                            | `number` L2 regularization coefficient.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `minRelativeProgress`                                                                         | `number` When early_stop is true, stops training when accuracy improvement is less than 'min_relative_progress'. Used only for iterative training algorithms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `warmStart`                                                                                   | `boolean` Whether to train a model from the last checkpoint.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `earlyStop`                                                                                   | `boolean` Whether to stop early when the loss doesn't improve significantly any more (compared to min_relative_progress). Used only for iterative training algorithms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `inputLabelColumns[]`                                                                         | `string` Name of input label columns in training data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `dataSplitMethod`                                                                             | `enum ( `[`DataSplitMethod`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DataSplitMethod)` )` The data split type for training and evaluation, e.g. RANDOM.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `dataSplitEvalFraction`                                                                       | `number` The fraction of evaluation data over the whole input data. The rest of data will be used as training data. The format should be double. Accurate to two decimal places. Default value is 0.2.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `dataSplitColumn`                                                                             | `string` The column to split data with. This column won't be used as a feature. 1. When data_split_method is CUSTOM, the corresponding column should be boolean. The rows with true value tag are eval data, and the false are training data. 2. When data_split_method is SEQ, the first DATA_SPLIT_EVAL_FRACTION rows (from smallest to largest) in the corresponding column are used as training data, and the rest are eval data. It respects the order in Orderable data types: <https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#data_type_properties>                                                                                          |
+| `learnRateStrategy`                                                                           | `enum ( `[`LearnRateStrategy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.LearnRateStrategy)` )` The strategy to determine learn rate for the current iteration.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `initialLearnRate`                                                                            | `number` Specifies the initial learning rate for the line search learn rate strategy.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `labelClassWeights`                                                                           | `map (key: string, value: number)` Weights associated with each label class, for rebalancing the training data. Only applicable for classification models. An object containing a list of `"key": value` pairs. Example: `{ "name": "wrench", "mass": "1.3kg", "count": "3" }` .                                                                                                                                                                                                                                                                                                                                                                                              |
+| `userColumn`                                                                                  | `string` User column specified for matrix factorization models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `itemColumn`                                                                                  | `string` Item column specified for matrix factorization models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `distanceType`                                                                                | `enum ( `[`DistanceType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DistanceType)` )` Distance type for clustering models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `numClusters`                                                                                 | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of clusters for clustering models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `modelUri`                                                                                    | `string` Google Cloud Storage URI from which the model was imported. Only applicable for imported models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `optimizationStrategy`                                                                        | `enum ( `[`OptimizationStrategy`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.OptimizationStrategy)` )` Optimization strategy for training linear regression models.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `hiddenUnits[]`                                                                               | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Hidden units for dnn models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `batchSize`                                                                                   | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Batch size for dnn models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `dropout`                                                                                     | `number` Dropout probability for dnn models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `maxTreeDepth`                                                                                | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Maximum depth of a tree for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `subsample`                                                                                   | `number` Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `minSplitLoss`                                                                                | `number` Minimum split loss for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `boosterType`                                                                                 | `enum ( `[`BoosterType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.BoosterType)` )` Booster type for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `numParallelTree`                                                                             | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Number of parallel trees constructed during each iteration for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `dartNormalizeType`                                                                           | `enum ( `[`DartNormalizeType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DartNormalizeType)` )` Type of normalization algorithm for boosted tree models using dart booster.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `treeMethod`                                                                                  | `enum ( `[`TreeMethod`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.TreeMethod)` )` Tree construction algorithm for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `minTreeChildWeight`                                                                          | `string ( `[`Int64Value`](https://developers.google.com/discovery/v1/type-format)` format)` Minimum sum of instance weight needed in a child for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `colsampleBytree`                                                                             | `number` Subsample ratio of columns when constructing each tree for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `colsampleBylevel`                                                                            | `number` Subsample ratio of columns for each level for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `colsampleBynode`                                                                             | `number` Subsample ratio of columns for each node(split) for boosted tree models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `numFactors`                                                                                  | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Num factors specified for matrix factorization models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `feedbackType`                                                                                | `enum ( `[`FeedbackType`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.FeedbackType)` )` Feedback type that specifies which algorithm to run for matrix factorization.                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `walsAlpha`                                                                                   | `number` Hyperparameter for matrix factoration when implicit feedback type is specified.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `kmeansInitializationMethod`                                                                  | `enum ( `[`KmeansInitializationMethod`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.KmeansInitializationMethod)` )` The method used to initialize the centroids for kmeans algorithm.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `kmeansInitializationColumn`                                                                  | `string` The column used to provide the initial centroids for kmeans algorithm when kmeans_initialization_method is CUSTOM.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `timeSeriesTimestampColumn`                                                                   | `string` Column to be designated as time series timestamp for ARIMA model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `timeSeriesDataColumn`                                                                        | `string` Column to be designated as time series data for ARIMA model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `autoArima`                                                                                   | `boolean` Whether to enable auto ARIMA or not.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `nonSeasonalOrder`                                                                            | `object ( `[`ArimaOrder`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ArimaOrder)` )` A specification of the non-seasonal part of the ARIMA model: the three components (p, d, q) are the AR order, the degree of differencing, and the MA order.                                                                                                                                                                                                                                                                                                                                                                           |
+| `dataFrequency`                                                                               | `enum ( `[`DataFrequency`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DataFrequency)` )` The data frequency of a time series.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `calculatePValues`                                                                            | `boolean` Whether or not p-value test should be computed for this model. Only available for linear and logistic regression models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `includeDrift`                                                                                | `boolean` Include drift when fitting an ARIMA model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `holidayRegion`                                                                               | `enum ( `[`HolidayRegion`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.HolidayRegion)` )` The geographical region based on which the holidays are considered in time series modeling. If a valid value is specified, then holiday effects modeling is enabled.                                                                                                                                                                                                                                                                                                                                                              |
+| `holidayRegions[]`                                                                            | `enum ( `[`HolidayRegion`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.HolidayRegion)` )` A list of geographical regions that are used for time series modeling.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `timeSeriesIdColumn`                                                                          | `string` The time series id column that was used during ARIMA model training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `timeSeriesIdColumns[]`                                                                       | `string` The time series id columns that were used during ARIMA model training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `forecastLimitLowerBound`                                                                     | `number` The forecast limit lower bound that was used during ARIMA model training with limits. To see more details of the algorithm: <https://otexts.com/fpp2/limits.html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `forecastLimitUpperBound`                                                                     | `number` The forecast limit upper bound that was used during ARIMA model training with limits.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `horizon`                                                                                     | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The number of periods ahead that need to be forecasted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `autoArimaMaxOrder`                                                                           | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The max value of the sum of non-seasonal p and q.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `autoArimaMinOrder`                                                                           | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The min value of the sum of non-seasonal p and q.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `numTrials`                                                                                   | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of trials to run this hyperparameter tuning job.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `maxParallelTrials`                                                                           | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Maximum number of trials to run in parallel.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `hparamTuningObjectives[]`                                                                    | `enum ( `[`HparamTuningObjective`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.HparamTuningObjective)` )` The target evaluation metrics to optimize the hyperparameters for.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `decomposeTimeSeries`                                                                         | `boolean` If true, perform decompose time series and save the results.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `cleanSpikesAndDips`                                                                          | `boolean` If true, clean spikes and dips in the input time series.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `adjustStepChanges`                                                                           | `boolean` If true, detect step changes and make data adjustment in the input time series.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `enableGlobalExplain`                                                                         | `boolean` If true, enable global explanation during training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `sampledShapleyNumPaths`                                                                      | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of paths for the sampled Shapley explain method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `integratedGradientsNumSteps`                                                                 | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of integral steps for the integrated gradients explain method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `categoryEncodingMethod`                                                                      | `enum ( `[`EncodingMethod`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.EncodingMethod)` )` Categorical feature encoding method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `tfVersion`                                                                                   | `string` Based on the selected TF version, the corresponding docker image is used to train external models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `instanceWeightColumn`                                                                        | `string` Name of the instance weight column for training data. This column isn't be used as a feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `trendSmoothingWindowSize`                                                                    | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Smoothing window size for the trend component. When a positive value is specified, a center moving average smoothing is applied on the history trend. When the smoothing window is out of the boundary at the beginning or the end of the trend, the first element or the last element is padded to fill the smoothing window before the average is applied.                                                                                                                                                                                                                           |
+| `timeSeriesLengthFraction`                                                                    | `number` The fraction of the interpolated length of the time series that's used to model the time series trend component. All of the time points of the time series are used to model the non-trend component. This training option accelerates modeling training without sacrificing much forecasting accuracy. You can use this option with `minTimeSeriesLength` but not with `maxTimeSeriesLength` .                                                                                                                                                                                                                                                                      |
+| `minTimeSeriesLength`                                                                         | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The minimum number of time points in a time series that are used in modeling the trend component of the time series. If you use this option you must also set the `timeSeriesLengthFraction` option. This training option ensures that enough time points are available when you use `timeSeriesLengthFraction` in trend modeling. This is particularly important when forecasting multiple time series in a single query using `timeSeriesIdColumn` . If the total number of time points is less than the `minTimeSeriesLength` value, then the query uses all available time points. |
+| `maxTimeSeriesLength`                                                                         | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The maximum number of time points in a time series that can be used in modeling the trend component of the time series. Don't use this option with the `timeSeriesLengthFraction` or `minTimeSeriesLength` options.                                                                                                                                                                                                                                                                                                                                                                    |
+| `xgboostVersion`                                                                              | `string` User-selected XGBoost versions for training of XGBoost models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `approxGlobalFeatureContrib`                                                                  | `boolean` Whether to use approximate feature contribution method in XGBoost model explanation for global explain.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `fitIntercept`                                                                                | `boolean` Whether the model should include intercept during model training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `numPrincipalComponents`                                                                      | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of principal components to keep in the PCA model. Must be \<= the number of features.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `pcaExplainedVarianceRatio`                                                                   | `number` The minimum ratio of cumulative explained variance that needs to be given by the PCA model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `scaleFeatures`                                                                               | `boolean` If true, scale the feature values by dividing the feature standard deviation. Currently only apply to PCA.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `pcaSolver`                                                                                   | `enum ( `[`PcaSolver`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.PcaSolver)` )` The solver for PCA.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `autoClassWeights`                                                                            | `boolean` Whether to calculate class weights automatically based on the popularity of each label.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `activationFn`                                                                                | `string` Activation function of the neural nets.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `optimizer`                                                                                   | `string` Optimizer used for training the neural nets.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `budgetHours`                                                                                 | `number` Budget in hours for AutoML training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `standardizeFeatures`                                                                         | `boolean` Whether to standardize numerical features. Default to true.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `l1RegActivation`                                                                             | `number` L1 regularization coefficient to activations.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `modelRegistry`                                                                               | `enum ( `[`ModelRegistry`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.ModelRegistry)` )` The model registry.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `vertexAiModelVersionAliases[]`                                                               | `string` The version aliases to apply in Vertex AI model registry. Always overwrite if the version aliases exists in a existing model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `dimensionIdColumns[]`                                                                        | `string` Optional. Names of the columns to slice on. Applies to contribution analysis models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Union field `_contribution_metric` . `_contribution_metric` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `contributionMetric`                                                                          | `string` The contribution metric. Applies to contribution analysis models. Allowed formats supported are for summable and summable ratio contribution metrics. These include expressions such as `SUM(x)` or `SUM(x)/SUM(y)` , where x and y are column names from the base table.                                                                                                                                                                                                                                                                                                                                                                                            |
+|                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Union field `_is_test_column` . `_is_test_column` can be only one of the following:           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `isTestColumn`                                                                                | `string` Name of the column used to determine the rows corresponding to control and test. Applies to contribution analysis models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Union field `_min_apriori_support` . `_min_apriori_support` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `minAprioriSupport`                                                                           | `number` The apriori support minimum. Applies to contribution analysis models.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 ### LabelClassWeightsEntry
 
@@ -4473,22 +4211,6 @@ Describes format of a jobs cancellation response.
 |---------|----------|
 | `key`   | `string` |
 | `value` | `number` |
-
-### Duration
-
-**JSON representation**
-
-```
-{
-  "seconds": string,
-  "nanos": integer
-}
-```
-
-| Fields    |                                                                                                                                                                                                                                                                                                                                                                                          |
-|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `seconds` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Signed seconds of the span of time. Must be from -315,576,000,000 to +315,576,000,000 inclusive. Note: these bounds are computed from: 60 sec/min \* 60 min/hr \* 24 hr/day \* 365.25 days/year \* 10000 years                                                                                    |
-| `nanos`   | `integer` Signed fractions of a second at nanosecond resolution of the span of time. Durations less than one second are represented with a 0 `seconds` field and a positive or negative `nanos` field. For durations of one second or more, a non-zero value for the `nanos` field must be of the same sign as the `seconds` field. Must be from -999,999,999 to +999,999,999 inclusive. |
 
 ### EvaluationMetrics
 
@@ -5137,20 +4859,14 @@ Describes format of a jobs cancellation response.
     {
       object (IndexUnusedReason)
     }
-  ],
-  "indexPruningStats": [
-    {
-      object (IndexPruningStats)
-    }
   ]
 }
 ```
 
-| Fields                 |                                                                                                                                                                                                                                                                                                                                                                                                     |
-|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `indexUsageMode`       | `enum ( `[`IndexUsageMode`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.IndexUsageMode)` )` Specifies the index usage mode for the query.                                                                                                                                                                                                         |
-| `indexUnusedReasons[]` | `object ( `[`IndexUnusedReason`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.IndexUnusedReason)` )` When `indexUsageMode` is `UNUSED` or `PARTIALLY_USED` , this field explains why indexes were not used in all or part of the search query. If `indexUsageMode` is `FULLY_USED` , this field is not populated.                                  |
-| `indexPruningStats[]`  | `object ( `[`IndexPruningStats`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.IndexPruningStats)` )` Search index pruning statistics, one for each base table that has a search index. If a base table does not have a search index or the index does not help with pruning on the base table, then there is no pruning statistics for that table. |
+| Fields                 |                                                                                                                                                                                                                                                                                                                                                                    |
+|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `indexUsageMode`       | `enum ( `[`IndexUsageMode`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.IndexUsageMode)` )` Specifies the index usage mode for the query.                                                                                                                                                                        |
+| `indexUnusedReasons[]` | `object ( `[`IndexUnusedReason`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.IndexUnusedReason)` )` When `indexUsageMode` is `UNUSED` or `PARTIALLY_USED` , this field explains why indexes were not used in all or part of the search query. If `indexUsageMode` is `FULLY_USED` , this field is not populated. |
 
 ### IndexUnusedReason
 
@@ -5193,52 +4909,6 @@ Describes format of a jobs cancellation response.
 | Union field `_index_name` . `_index_name` can be only one of the following: |                                                                                                                                                                                                                                      |
 | `indexName`                                                                 | `string` Specifies the name of the unused search index, if available.                                                                                                                                                                |
 |                                                                             |                                                                                                                                                                                                                                      |
-
-### IndexPruningStats
-
-**JSON representation**
-
-```
-{
-
-  // Union field _base_table can be only one of the following:
-  "baseTable": {
-    object (TableReference)
-  }
-  // End of list of possible types for union field _base_table.
-
-  // Union field _index_id can be only one of the following:
-  "indexId": string
-  // End of list of possible types for union field _index_id.
-
-  // Union field _pre_index_pruning_parallel_input_count can be only one of the
-  // following:
-  "preIndexPruningParallelInputCount": string
-  // End of list of possible types for union field
-  // _pre_index_pruning_parallel_input_count.
-
-  // Union field _post_index_pruning_parallel_input_count can be only one of the
-  // following:
-  "postIndexPruningParallelInputCount": string
-  // End of list of possible types for union field
-  // _post_index_pruning_parallel_input_count.
-}
-```
-
-| Fields                                                                                                                                |                                                                                                                                                                                 |
-|---------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Union field `_base_table` . `_base_table` can be only one of the following:                                                           |                                                                                                                                                                                 |
-| `baseTable`                                                                                                                           | `object ( `[`TableReference`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.TableReference)` )` The base table reference. |
-|                                                                                                                                       |                                                                                                                                                                                 |
-| Union field `_index_id` . `_index_id` can be only one of the following:                                                               |                                                                                                                                                                                 |
-| `indexId`                                                                                                                             | `string` The index id.                                                                                                                                                          |
-|                                                                                                                                       |                                                                                                                                                                                 |
-| Union field `_pre_index_pruning_parallel_input_count` . `_pre_index_pruning_parallel_input_count` can be only one of the following:   |                                                                                                                                                                                 |
-| `preIndexPruningParallelInputCount`                                                                                                   | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The number of parallel inputs before index pruning.                                      |
-|                                                                                                                                       |                                                                                                                                                                                 |
-| Union field `_post_index_pruning_parallel_input_count` . `_post_index_pruning_parallel_input_count` can be only one of the following: |                                                                                                                                                                                 |
-| `postIndexPruningParallelInputCount`                                                                                                  | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The number of parallel inputs after index pruning.                                       |
-|                                                                                                                                       |                                                                                                                                                                                 |
 
 ### VectorSearchStatistics
 
@@ -5382,11 +5052,6 @@ Describes format of a jobs cancellation response.
     {
       object (StagePerformanceChangeInsight)
     }
-  ],
-  "tableChangeInsights": [
-    {
-      object (TableChangeInsight)
-    }
   ]
 }
 ```
@@ -5396,7 +5061,6 @@ Describes format of a jobs cancellation response.
 | `avgPreviousExecutionMs`               | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Output only. Average execution ms of previous runs. Indicates the job ran slow compared to previous executions. To find previous executions, use INFORMATION_SCHEMA tables and filter jobs with same query hash. |
 | `stagePerformanceStandaloneInsights[]` | `object ( `[`StagePerformanceStandaloneInsight`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.StagePerformanceStandaloneInsight)` )` Output only. Standalone query stage performance insights, for exploring potential improvements.                   |
 | `stagePerformanceChangeInsights[]`     | `object ( `[`StagePerformanceChangeInsight`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.StagePerformanceChangeInsight)` )` Output only. Query stage performance insights compared to previous runs, for diagnosing performance regression.           |
-| `tableChangeInsights[]`                | `object ( `[`TableChangeInsight`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.TableChangeInsight)` )` Output only. Performance insights for table-level attributes that changed compared to previous runs.                                            |
 
 ### StagePerformanceStandaloneInsight
 
@@ -5491,19 +5155,13 @@ Describes format of a jobs cancellation response.
 
 ```
 {
-  "stageId": string,
-  "outputBytesMedian": string,
-  "outputBytesP95": string,
-  "outputBytesMax": string
+  "stageId": string
 }
 ```
 
-| Fields              |                                                                                                                                                                          |
-|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `stageId`           | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Output only. Stage id of the skew source stage.                                   |
-| `outputBytesMedian` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Output only. Median partition output size (in bytes) for this stage.              |
-| `outputBytesP95`    | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Output only. 95-th percentile of partition output size (in bytes) for this stage. |
-| `outputBytesMax`    | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Output only. Max partition output size (in bytes) for this stage.                 |
+| Fields    |                                                                                                                                        |
+|-----------|----------------------------------------------------------------------------------------------------------------------------------------|
+| `stageId` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Output only. Stage id of the skew source stage. |
 
 ### StagePerformanceChangeInsight
 
@@ -5541,58 +5199,6 @@ Describes format of a jobs cancellation response.
 | Fields                      |                                                                                      |
 |-----------------------------|--------------------------------------------------------------------------------------|
 | `recordsReadDiffPercentage` | `number` Output only. Records read difference percentage compared to a previous run. |
-
-### TableChangeInsight
-
-**JSON representation**
-
-```
-{
-  "tableReference": {
-    object (TableReference)
-  },
-
-  // Union field _metadata_cache_staleness_insight can be only one of the
-  // following:
-  "metadataCacheStalenessInsight": {
-    object (MetadataCacheStalenessInsight)
-  }
-  // End of list of possible types for union field
-  // _metadata_cache_staleness_insight.
-
-  // Union field _metadata_cache_not_used_but_used_previously can be only one of
-  // the following:
-  "metadataCacheNotUsedButUsedPreviously": boolean
-  // End of list of possible types for union field
-  // _metadata_cache_not_used_but_used_previously.
-}
-```
-
-| Fields                                                                                                                                        |                                                                                                                                                                                                                                                                                                                                                   |
-|-----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `tableReference`                                                                                                                              | `object ( `[`TableReference`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/get_dataset_info#Output.Schema.TableReference)` )` Output only. The table that was queried.                                                                                                                                                    |
-| Union field `_metadata_cache_staleness_insight` . `_metadata_cache_staleness_insight` can be only one of the following:                       |                                                                                                                                                                                                                                                                                                                                                   |
-| `metadataCacheStalenessInsight`                                                                                                               | `object ( `[`MetadataCacheStalenessInsight`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.MetadataCacheStalenessInsight)` )` Output only. If present, indicates that the table's metadata column index staleness has increased significantly compared to previous jobs with the same query hash. |
-|                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                   |
-| Union field `_metadata_cache_not_used_but_used_previously` . `_metadata_cache_not_used_but_used_previously` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                   |
-| `metadataCacheNotUsedButUsedPreviously`                                                                                                       | `boolean` Output only. True if the table's column metadata index was not used in the current job, but was used in a previous job with the same query hash.                                                                                                                                                                                        |
-|                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                   |
-
-### MetadataCacheStalenessInsight
-
-**JSON representation**
-
-```
-{
-  "avgPreviousStalenessMs": string,
-  "stalenessPercentageIncrease": number
-}
-```
-
-| Fields                        |                                                                                                                                                                                                                                                                                                        |
-|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `avgPreviousStalenessMs`      | `string ( `[`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)` format)` Output only. Average column metadata index staleness of previous runs with the same query hash. A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` . |
-| `stalenessPercentageIncrease` | `number` Output only. The percent increase in staleness between the current job and the average staleness of previous jobs with the same query hash.                                                                                                                                                   |
 
 ### QueryInfo
 
@@ -5876,12 +5482,6 @@ Describes format of a jobs cancellation response.
   // Union field _explanation can be only one of the following:
   "explanation": string
   // End of list of possible types for union field _explanation.
-
-  // Union field _pruning_stats can be only one of the following:
-  "pruningStats": {
-    object (PruningStats)
-  }
-  // End of list of possible types for union field _pruning_stats.
 }
 ```
 
@@ -5898,79 +5498,22 @@ Describes format of a jobs cancellation response.
 | Union field `_explanation` . `_explanation` can be only one of the following:         |                                                                                                                                                                                                                                                                                                                                |
 | `explanation`                                                                         | `string` Free form human-readable reason metadata caching was unused for the job.                                                                                                                                                                                                                                              |
 |                                                                                       |                                                                                                                                                                                                                                                                                                                                |
-| Union field `_pruning_stats` . `_pruning_stats` can be only one of the following:     |                                                                                                                                                                                                                                                                                                                                |
-| `pruningStats`                                                                        | `object ( `[`PruningStats`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.PruningStats)` )` The column metadata index pruning statistics.                                                                                                                                      |
-|                                                                                       |                                                                                                                                                                                                                                                                                                                                |
 
-### PruningStats
+### Duration
 
 **JSON representation**
 
 ```
 {
-
-  // Union field _post_cmeta_pruning_partition_count can be only one of the
-  // following:
-  "postCmetaPruningPartitionCount": string
-  // End of list of possible types for union field
-  // _post_cmeta_pruning_partition_count.
-
-  // Union field _pre_cmeta_pruning_parallel_input_count can be only one of the
-  // following:
-  "preCmetaPruningParallelInputCount": string
-  // End of list of possible types for union field
-  // _pre_cmeta_pruning_parallel_input_count.
-
-  // Union field _post_cmeta_pruning_parallel_input_count can be only one of the
-  // following:
-  "postCmetaPruningParallelInputCount": string
-  // End of list of possible types for union field
-  // _post_cmeta_pruning_parallel_input_count.
+  "seconds": string,
+  "nanos": integer
 }
 ```
 
-| Fields                                                                                                                                |                                                                                                                               |
-|---------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| Union field `_post_cmeta_pruning_partition_count` . `_post_cmeta_pruning_partition_count` can be only one of the following:           |                                                                                                                               |
-| `postCmetaPruningPartitionCount`                                                                                                      | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The number of partitions matched.      |
-|                                                                                                                                       |                                                                                                                               |
-| Union field `_pre_cmeta_pruning_parallel_input_count` . `_pre_cmeta_pruning_parallel_input_count` can be only one of the following:   |                                                                                                                               |
-| `preCmetaPruningParallelInputCount`                                                                                                   | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The number of parallel inputs scanned. |
-|                                                                                                                                       |                                                                                                                               |
-| Union field `_post_cmeta_pruning_parallel_input_count` . `_post_cmeta_pruning_parallel_input_count` can be only one of the following: |                                                                                                                               |
-| `postCmetaPruningParallelInputCount`                                                                                                  | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` The number of parallel inputs matched. |
-|                                                                                                                                       |                                                                                                                               |
-
-### IncrementalResultStats
-
-**JSON representation**
-
-```
-{
-  "disabledReason": enum (DisabledReason),
-  "disabledReasonDetails": string,
-  "resultSetLastReplaceTime": string,
-  "resultSetLastModifyTime": string,
-  "firstIncrementalRowTime": string,
-  "lastIncrementalRowTime": string,
-
-  // Union field _incremental_row_count can be only one of the following:
-  "incrementalRowCount": string
-  // End of list of possible types for union field _incremental_row_count.
-}
-```
-
-| Fields                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|---------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `disabledReason`                                                                                  | `enum ( `[`DisabledReason`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.DisabledReason)` )` Output only. Reason why incremental query results are/were not written by the query.                                                                                                                                                                                                                                                                                                   |
-| `disabledReasonDetails`                                                                           | `string` Output only. Additional human-readable clarification, if available, for DisabledReason.                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `resultSetLastReplaceTime`                                                                        | `string ( `[`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)` format)` Output only. The time at which the result table's contents were completely replaced. May be absent if no results have been written or the query has completed. Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` . |
-| `resultSetLastModifyTime`                                                                         | `string ( `[`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)` format)` Output only. The time at which the result table's contents were modified. May be absent if no results have been written or the query has completed. Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .            |
-| `firstIncrementalRowTime`                                                                         | `string ( `[`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)` format)` Output only. The time at which the first incremental result was written. If the query needed to restart internally, this only describes the final attempt. Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .     |
-| `lastIncrementalRowTime`                                                                          | `string ( `[`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)` format)` Output only. The time at which the last incremental result was written. Does not include the final result written after query completion. Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .                      |
-| Union field `_incremental_row_count` . `_incremental_row_count` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `incrementalRowCount`                                                                             | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Output only. Number of rows that were in the latest result set before query completion.                                                                                                                                                                                                                                                                                                                                                       |
-|                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Fields    |                                                                                                                                                                                                                                                                                                                                                                                          |
+|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `seconds` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Signed seconds of the span of time. Must be from -315,576,000,000 to +315,576,000,000 inclusive. Note: these bounds are computed from: 60 sec/min \* 60 min/hr \* 24 hr/day \* 365.25 days/year \* 10000 years                                                                                    |
+| `nanos`   | `integer` Signed fractions of a second at nanosecond resolution of the span of time. Durations less than one second are represented with a 0 `seconds` field and a positive or negative `nanos` field. For durations of one second or more, a non-zero value for the `nanos` field must be of the same sign as the `seconds` field. Must be from -999,999,999 to +999,999,999 inclusive. |
 
 ### GenAiStats
 
@@ -6137,39 +5680,6 @@ Describes format of a jobs cancellation response.
 | Union field `_num_cache_hit_rows` . `_num_cache_hit_rows` can be only one of the following: |                                                                                                                          |
 | `numCacheHitRows`                                                                           | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Number of rows served from cache. |
 |                                                                                             |                                                                                                                          |
-
-### ObjectStorageStats
-
-**JSON representation**
-
-```
-{
-
-  // Union field _cloud_provider can be only one of the following:
-  "cloudProvider": enum (CloudProvider)
-  // End of list of possible types for union field _cloud_provider.
-
-  // Union field _object_storage_bytes_read can be only one of the following:
-  "objectStorageBytesRead": string
-  // End of list of possible types for union field _object_storage_bytes_read.
-
-  // Union field _cache_bytes_read can be only one of the following:
-  "cacheBytesRead": string
-  // End of list of possible types for union field _cache_bytes_read.
-}
-```
-
-| Fields                                                                                                    |                                                                                                                                                                                              |
-|-----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Union field `_cloud_provider` . `_cloud_provider` can be only one of the following:                       |                                                                                                                                                                                              |
-| `cloudProvider`                                                                                           | `enum ( `[`CloudProvider`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/cancel_job#Output.Schema.CloudProvider)` )` The cloud provider for this block of statistics. |
-|                                                                                                           |                                                                                                                                                                                              |
-| Union field `_object_storage_bytes_read` . `_object_storage_bytes_read` can be only one of the following: |                                                                                                                                                                                              |
-| `objectStorageBytesRead`                                                                                  | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Total bytes read directly from the cloud provider's storage.                                          |
-|                                                                                                           |                                                                                                                                                                                              |
-| Union field `_cache_bytes_read` . `_cache_bytes_read` can be only one of the following:                   |                                                                                                                                                                                              |
-| `cacheBytesRead`                                                                                          | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Total bytes read from the GCP Lakehouse-internal cache, avoiding an object storage read.              |
-|                                                                                                           |                                                                                                                                                                                              |
 
 ### JobStatistics3
 
@@ -6428,15 +5938,6 @@ Dictates when system generated values are used to populate the field.
 | `GENERATED_ALWAYS`           | Field can only have system generated values. Users cannot manually insert values into the field. |
 | `GENERATED_BY_DEFAULT`       | Use system generated values only if the user does not explicitly provide a value.                |
 
-### TypeSystem
-
-External systems, such as query engines or table formats, that have their own data types.
-
-| Enums                     |                             |
-|---------------------------|-----------------------------|
-| `TYPE_SYSTEM_UNSPECIFIED` | TypeSystem not specified.   |
-| `HIVE`                    | Represents Hive data types. |
-
 ### DecimalTargetType
 
 The data types that could be used as a target type when converting decimal values.
@@ -6473,7 +5974,6 @@ Supported Object Metadata Types.
 | Enums                         |                               |
 |-------------------------------|-------------------------------|
 | `OBJECT_METADATA_UNSPECIFIED` | Unspecified by default.       |
-| `DIRECTORY`                   | A synonym for `SIMPLE` .      |
 | `SIMPLE`                      | Directory listing of objects. |
 
 ### MetadataCacheMode
@@ -6502,7 +6002,6 @@ The kind of the datatype.
 | `DATE`                  | Encoded as RFC 3339 full-date format string: 1985-04-12                                                                            |
 | `TIME`                  | Encoded as RFC 3339 partial-time format string: 23:20:50.52                                                                        |
 | `DATETIME`              | Encoded as RFC 3339 full-date "T" partial-time: 1985-04-12T23:20:50.52                                                             |
-| `INTERVAL`              | Encoded as fully qualified 3 part: 0-5 15 2:30:45.6                                                                                |
 | `GEOGRAPHY`             | Encoded as WKT                                                                                                                     |
 | `NUMERIC`               | Encoded as a decimal string.                                                                                                       |
 | `BIGNUMERIC`            | Encoded as a decimal string.                                                                                                       |
@@ -6510,7 +6009,6 @@ The kind of the datatype.
 | `ARRAY`                 | Encoded as a list with types matching Type.array_type.                                                                             |
 | `STRUCT`                | Encoded as a list with fields of type Type.struct_type\[i\]. List is used because a JSON object cannot have duplicate field names. |
 | `RANGE`                 | Encoded as a pair with types matching range_element_type. Pairs must begin with "\[", end with ")", and be separated by ", ".      |
-| `UUID`                  | Encoded as a string.                                                                                                               |
 
 ### NullValue
 
@@ -6533,30 +6031,6 @@ KeyResultStatementKind controls how the key result is determined.
 | `KEY_RESULT_STATEMENT_KIND_UNSPECIFIED` | Default value.                                        |
 | `LAST`                                  | The last result determines the key result.            |
 | `FIRST_SELECT`                          | The first SELECT statement determines the key result. |
-
-### DeserializationOption
-
-`DeserializationOption` defines the `TProtocol` implementation that will be used to deserialize Thrift data.
-
-| Enums                                |                                                 |
-|--------------------------------------|-------------------------------------------------|
-| `DESERIALIZATION_OPTION_UNSPECIFIED` | Default value. This value is unused.            |
-| `THRIFT_BINARY_PROTOCOL_OPTION`      | Use `TBinaryProtocol` to deserialize the data.. |
-
-### FramingOption
-
-Framing in Apache Thrift means 4 bytes added in front of the serialized record or data blocks to inidicate the size of the followed record or data block. Please see `TFramedTransport` for more details. One thing to note is that the 4-byte record size added by `TFramedTransport` is in big endian. A `TFramedTransport` framed block looks like:
-
-\| 4-byte size (big endian) \| serialized record ... \|
-
-We also support framing with little endian record or data block size.
-
-| Enums                        |                                                                               |
-|------------------------------|-------------------------------------------------------------------------------|
-| `FRAMING_OPTION_UNSPECIFIED` | Default value. This value is unused.                                          |
-| `NOT_FRAMED`                 | Records or data blocks are not framed.                                        |
-| `FRAMED_WITH_BIG_ENDIAN`     | Records or data blocks are framed with a 4-byte record size in big endian.    |
-| `FRAMED_WITH_LITTLE_ENDIAN`  | Records or data blocks are framed with a 4-byte record size in little endian. |
 
 ### ColumnNameCharacterMap
 
@@ -6635,7 +6109,6 @@ Seasonal period type.
 | `MONTHLY`                          | Monthly period, 30 days or irregular.   |
 | `QUARTERLY`                        | Quarterly period, 90 days or irregular. |
 | `YEARLY`                           | Yearly period, 365 days or irregular.   |
-| `HOURLY`                           | Hourly period, 1 hour.                  |
 
 ### ModelType
 
@@ -6913,19 +6386,6 @@ Supported encoding methods for categorical features.
 | `LABEL_ENCODING`              | Applies label encoding.      |
 | `DUMMY_ENCODING`              | Applies dummy encoding.      |
 
-### ColorSpace
-
-Enums for color space, used for processing images in Object Table. See more details at <https://www.tensorflow.org/io/tutorials/colorspace> .
-
-| Enums                     |                         |
-|---------------------------|-------------------------|
-| `COLOR_SPACE_UNSPECIFIED` | Unspecified color space |
-| `RGB`                     | RGB                     |
-| `HSV`                     | HSV                     |
-| `YIQ`                     | YIQ                     |
-| `YUV`                     | YUV                     |
-| `GRAYSCALE`               | GRAYSCALE               |
-
 ### PcaSolver
 
 Enums for supported PCA solvers.
@@ -6945,17 +6405,6 @@ Enums for supported model registries.
 |------------------------------|----------------|
 | `MODEL_REGISTRY_UNSPECIFIED` | Default value. |
 | `VERTEX_AI`                  | Vertex AI.     |
-
-### ReservationAffinityType
-
-Supported reservation affinity types to configure a Vertex AI resource.
-
-| Enums                                   |                       |
-|-----------------------------------------|-----------------------|
-| `RESERVATION_AFFINITY_TYPE_UNSPECIFIED` | Default value.        |
-| `NO_RESERVATION`                        | No reservation.       |
-| `ANY_RESERVATION`                       | Any reservation.      |
-| `SPECIFIC_RESERVATION`                  | Specific reservation. |
 
 ### TrialStatus
 
@@ -7041,7 +6490,6 @@ Indicates the high-level reason for the scenario when no search index was used.
 | `BASE_TABLE_TOO_LARGE`                | Indicates that the total size of indexed base tables in your organization exceeds your region's limit and the index is not used in the query. To index larger base tables, you can [use your own reservation](https://cloud.google.com/bigquery/docs/search-index#use_your_own_reservation) for index-management jobs. |
 | `ESTIMATED_PERFORMANCE_GAIN_TOO_LOW`  | Indicates that the estimated performance gain from using the search index is too low for the given search query.                                                                                                                                                                                                       |
 | `COLUMN_METADATA_INDEX_NOT_USED`      | Indicates that the column metadata index (which the search index depends on) is not used. User can refer to the [column metadata index usage](https://cloud.google.com/bigquery/docs/metadata-indexing-managed-tables#view_column_metadata_index_usage) for more details on why it was not used.                       |
-| `NOT_SUPPORTED_IN_STANDARD_EDITION`   | Indicates that search indexes can not be used for search query with STANDARD edition.                                                                                                                                                                                                                                  |
 | `INDEX_SUPPRESSED_BY_FUNCTION_OPTION` | Indicates that an option in the search function that cannot make use of the index has been selected.                                                                                                                                                                                                                   |
 | `QUERY_CACHE_HIT`                     | Indicates that the query was cached, and thus the search index was not used.                                                                                                                                                                                                                                           |
 | `STALE_INDEX`                         | The index cannot be used in the search query because it is stale.                                                                                                                                                                                                                                                      |
@@ -7102,27 +6550,6 @@ Reasons for not using metadata caching.
 | `EXCEEDED_MAX_STALENESS`       | Metadata cache was outside the table's maxStaleness.                                                                                                                                                   |
 | `METADATA_CACHING_NOT_ENABLED` | Metadata caching feature is not enabled. [Update BigLake tables](https://docs.cloud.google.com/bigquery/docs/create-cloud-storage-table-biglake#update-biglake-tables) to enable the metadata caching. |
 | `OTHER_REASON`                 | Other unknown reason.                                                                                                                                                                                  |
-
-### DisabledReason
-
-Reason why incremental query results are/were not written by the query.
-
-| Enums                         |                                                                                                              |
-|-------------------------------|--------------------------------------------------------------------------------------------------------------|
-| `DISABLED_REASON_UNSPECIFIED` | Disabled reason not specified.                                                                               |
-| `OTHER`                       | Incremental results are/were disabled for reasons not covered by the other enum values, e.g. runtime issues. |
-| `UNSUPPORTED_OPERATOR`        | Query includes an operation that is not supported.                                                           |
-
-### CloudProvider
-
-The cloud provider hosting the object storage.
-
-| Enums                        |                             |
-|------------------------------|-----------------------------|
-| `CLOUD_PROVIDER_UNSPECIFIED` | Unspecified cloud provider. |
-| `GCP`                        | Google Cloud Platform.      |
-| `AWS`                        | Amazon Web Services.        |
-| `AZURE`                      | Microsoft Azure.            |
 
 ### EvaluationKind
 

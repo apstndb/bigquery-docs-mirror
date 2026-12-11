@@ -106,6 +106,7 @@ You can perform the following tasks using the BigQuery agent analytics SDK. For 
 - **Trajectory matching** : compare actual agent execution paths against expected golden trajectories to verify step efficiency and whether tools were used in the correct order.
 - **Behavioral monitoring and drift detection** : perform statistical analyses over non-deterministic agent outputs, monitor user request distributions, and detect production regression or semantic drift.
 - **Long-horizon agent memory** : provide agents with cross-session context, user profile semantic retrieval, and token-budget-aware episodic memory stored natively in BigQuery.
+- **Context graph materialization** : transform flat `agent_events` logs into a queryable BigQuery Graph property graph to trace agent decisions, options weighed, and outcomes.
 
 ### Log and analyze agent activity
 
@@ -168,6 +169,26 @@ The SDK reads and evaluates events that a logging integration writes. A typical 
     - `evaluator` : the semantic ( `LLMAsJudge` ) evaluator used to score sessions (you can also run rule-based `SystemEvaluator` checks or combine evaluators into a weighted `GraderPipeline` ).
     - `filters` : the `TraceFilter` instance specifying the `session_ids` list (or time window and agent filters) to run batch evaluations against in BigQuery.
     - `report` : the resulting `EvaluationReport` object containing raw session grades, metric summaries, and auto-rater feedback.
+
+### Trace agent decisions with a context graph
+
+Beyond row-level `agent_events` logs, the BigQuery agent analytics SDK can materialize a **context graph** : a queryable [BigQuery Graph](https://docs.cloud.google.com/bigquery/docs/graph-overview) property graph of your agent's decisions. The graph maps the requests that your agent handled, the options it weighed, and the outcomes it chose, so that you can trace *why* a decision happened using [Graph Query Language (GQL)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-intro) without moving data to an external graph database.
+
+The graph is defined by your BigQuery table DDL and a `CREATE PROPERTY GRAPH` schema. When you run the SDK's `bqaa context-graph` command, it reads the property graph definition from `INFORMATION_SCHEMA.PROPERTY_GRAPHS` and derives the entity and relationship extractions from your live table schemas:
+
+```
+bqaa context-graph \
+    --project-id "YOUR_PROJECT_ID" \
+    --dataset-id "YOUR_DATASET_ID" \
+    --graph agent_decisions_graph \
+    --lookback-hours 24
+```
+
+Replace the following:
+
+- `YOUR_PROJECT_ID` : your Google Cloud project ID.
+- `YOUR_DATASET_ID` : your BigQuery dataset ID.
+- `24` : the number of hours to look back for events. You can change this value to adjust the time window.
 
 ## Integrate BigQuery agent analytics into your workflow
 

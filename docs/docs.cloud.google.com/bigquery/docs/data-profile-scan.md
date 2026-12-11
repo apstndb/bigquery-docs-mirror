@@ -409,7 +409,7 @@ public class SyncCreateDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       CreateDataScanRequest request =
           CreateDataScanRequest.newBuilder()
@@ -751,7 +751,7 @@ public class SyncRunDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       RunDataScanRequest request =
           RunDataScanRequest.newBuilder()
@@ -1016,7 +1016,7 @@ public class SyncGetDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       GetDataScanRequest request =
           GetDataScanRequest.newBuilder()
@@ -1345,7 +1345,7 @@ public class SyncListDataScanJobs {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       ListDataScanJobsRequest request =
           ListDataScanJobsRequest.newBuilder()
@@ -1697,7 +1697,7 @@ public class SyncUpdateDataScan {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
       UpdateDataScanRequest request =
           UpdateDataScanRequest.newBuilder()
