@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/biglake-audit-logging
 uri: https://docs.cloud.google.com/bigquery/docs/biglake-audit-logging
 title: BigLake audit logging
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Review Cloud Audit Logs for the BigLake API (biglake.googleapis.com) to audit metastore catalogs, tables, and access policies.
 data_source: docs.cloud.google.com
 ---
 
@@ -1447,3 +1447,10 @@ The following methods don't produce audit logs:
 - `google.cloud.biglake.v1beta.IcebergCatalogService.LoadIcebergTableCredentials`
 - `google.cloud.biglake.v1beta.IcebergCatalogService.RegisterIcebergTable`
 - `google.cloud.biglake.v1beta.IcebergCatalogService.ReportIcebergTableMetrics`
+
+## What's next
+
+Cloud Audit Logs for the BigLake API ( `biglake.googleapis.com` ) record metastore catalog, database, table, and access policy operations for security and governance auditing.
+
+- For general BigQuery auditing concepts and telemetry mapping, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+- For operational query statistics and performance monitoring, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .

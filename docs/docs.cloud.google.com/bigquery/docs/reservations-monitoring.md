@@ -22,7 +22,7 @@ You can view the project and reservation slot usage in the following ways:
 
 - **Jobs explorer.** You can use the [jobs explorer](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer#group-jobs) to group jobs by reservation across your organization and view summary statistics, including slot time, active jobs, and queued jobs.
 
-- **Audit logs.** Use [audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) to view metrics about slot usage.
+- **Audit logs.** Use [BigQuery Reservation API audit logging](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation) to track reservation, capacity commitment, and assignment changes for security and governance auditing (audit logs don't report slot usage metrics).
 
 - **The `Jobs` method.** Use the [`Jobs` API method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs) to view metrics about slot usage for a job.
 
@@ -150,7 +150,10 @@ When compute cost attribution is active, cost distribution follows these rules:
 
 ## Audit logs
 
-Creating, deleting, and updating resources related to [BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-concepts) are recorded in the project owner's audit logs. For more information, see [Audit log](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#auditlog_format) .
+Creating, deleting, and updating resources related to [BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-concepts) are recorded in the project owner's audit logs.
+
+- For reservation-specific audit log methods and examples, see [BigQuery Reservation API audit logging](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation) .
+- For general audit log structure, see the [`AuditLog` message format](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#auditlog_format) .
 
 ## Monitor autoscaling with information schema
 
@@ -923,6 +926,7 @@ For a more accurate analysis of slot usage, query columns related to idle slots,
 
 ## What's next
 
+- Audit reservation and commitment changes in [BigQuery Reservation API audit logging](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation) .
 - Learn about [capacity commitment plans](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#slot_commitments) .
 - Learn how to [use administrative resource charts](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts) .
 - Learn about [BigQuery pricing](https://cloud.google.com/bigquery/pricing) .

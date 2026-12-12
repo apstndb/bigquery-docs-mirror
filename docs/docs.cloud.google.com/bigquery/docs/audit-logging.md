@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/audit-logging
 uri: https://docs.cloud.google.com/bigquery/docs/audit-logging
 title: BigQuery Data Transfer Service audit logging
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Review Cloud Audit Logs for the BigQuery Data Transfer Service API (bigquerydatatransfer.googleapis.com) to audit transfer configuration and run activity in BigQuery.
 data_source: docs.cloud.google.com
 ---
 
@@ -231,4 +231,11 @@ The following audit logs are associated with methods belonging to `google.cloud.
 - **Permissions** :
   - `bigquery.transfers.get - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
-- **Filter for this method** : `protoPayload.methodName="google.cloud.location.Locations.ListLocations"`
+- **Filter for this method** : `protoPayload.methodName="google.cloud.location.Locations.ListLocations"`  
+
+## What's next
+
+Cloud Audit Logs for the BigQuery Data Transfer Service API ( `bigquerydatatransfer.googleapis.com` ) record transfer configuration, run, and data source activity for security and governance auditing.
+
+- For general BigQuery auditing concepts and telemetry mapping, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+- For operational performance metrics and transfer run logs, see [Monitor and view logs for BigQuery Data Transfer Service](https://docs.cloud.google.com/bigquery/docs/dts-monitor) .

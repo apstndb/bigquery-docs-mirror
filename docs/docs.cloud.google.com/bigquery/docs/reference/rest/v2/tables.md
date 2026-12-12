@@ -77,6 +77,7 @@ data_source: docs.cloud.google.com
   - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#BigLakeConfiguration.SCHEMA_REPRESENTATION)
 - [FileFormat](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#FileFormat)
 - [TableFormat](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#TableFormat)
+- [MetadataExportMode](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#MetadataExportMode)
 - [Streamingbuffer](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Streamingbuffer)
   - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Streamingbuffer.SCHEMA_REPRESENTATION)
 - [SnapshotDefinition](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#SnapshotDefinition)
@@ -1779,16 +1780,18 @@ Configuration for BigQuery tables for Apache Iceberg (formerly BigLake managed t
   "connectionId": string,
   "storageUri": string,
   "fileFormat": enum (FileFormat),
-  "tableFormat": enum (TableFormat)
+  "tableFormat": enum (TableFormat),
+  "metadataExportMode": enum (MetadataExportMode)
 }
 ```
 
-| Fields         |                                                                                                                                                                                                                                                                                          |
-|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `connectionId` | `string` Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connectionId can have the form `{project}.{location}.{connectionId}` or \`projects/{project}/locations/{location}/connections/{connectionId}". |
-| `storageUri`   | `string` Optional. The fully qualified location prefix of the external folder where table data is stored. The '\*' wildcard character is not allowed. The URI should be in the format `gs://bucket/path_to_table/`                                                                       |
-| `fileFormat`   | `enum ( `[`FileFormat`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#FileFormat)` )` Optional. The file format the table data is stored in.                                                                                                                      |
-| `tableFormat`  | `enum ( `[`TableFormat`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#TableFormat)` )` Optional. The table format the metadata only snapshots are stored in.                                                                                                     |
+| Fields               |                                                                                                                                                                                                                                                                                          |
+|----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `connectionId`       | `string` Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connectionId can have the form `{project}.{location}.{connectionId}` or \`projects/{project}/locations/{location}/connections/{connectionId}". |
+| `storageUri`         | `string` Optional. The fully qualified location prefix of the external folder where table data is stored. The '\*' wildcard character is not allowed. The URI should be in the format `gs://bucket/path_to_table/`                                                                       |
+| `fileFormat`         | `enum ( `[`FileFormat`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#FileFormat)` )` Optional. The file format the table data is stored in.                                                                                                                      |
+| `tableFormat`        | `enum ( `[`TableFormat`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#TableFormat)` )` Optional. The table format the metadata only snapshots are stored in.                                                                                                     |
+| `metadataExportMode` | `enum ( `[`MetadataExportMode`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#MetadataExportMode)` )` Optional. The type of metadata export for Iceberg managed tables.                                                                                           |
 
 ## FileFormat
 
@@ -1807,6 +1810,16 @@ Supported table formats for BigQuery tables for Apache Iceberg.
 |----------------------------|------------------------|
 | `TABLE_FORMAT_UNSPECIFIED` | Default Value.         |
 | `ICEBERG`                  | Apache Iceberg format. |
+
+## MetadataExportMode
+
+Supported metadata export modes for Iceberg managed tables.
+
+| Enums                              |                                                  |
+|------------------------------------|--------------------------------------------------|
+| `METADATA_EXPORT_MODE_UNSPECIFIED` | No export type specified. The default is MANUAL. |
+| `ASYNC`                            | Async export mode.                               |
+| `MANUAL`                           | Manual metadata export.                          |
 
 ## Streamingbuffer
 

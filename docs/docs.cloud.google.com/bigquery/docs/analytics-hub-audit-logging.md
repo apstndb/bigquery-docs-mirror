@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/analytics-hub-audit-logging
 uri: https://docs.cloud.google.com/bigquery/docs/analytics-hub-audit-logging
 title: Sharing audit logging
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Review Cloud Audit Logs for the BigQuery sharing API (analyticshub.googleapis.com) to audit data exchanges, listings, and subscriptions in BigQuery.
 data_source: docs.cloud.google.com
 ---
 
@@ -384,3 +384,10 @@ The following methods don't produce audit logs:
 
 - `google.cloud.bigquery.analyticshub.v1.AnalyticsHubService.TestIamPermissions`
 - `google.cloud.bigquery.dataexchange.v1beta1.AnalyticsHubService.TestIamPermissions`
+
+## What's next
+
+Cloud Audit Logs for the BigQuery sharing API ( `analyticshub.googleapis.com` ) record data exchange, listing, subscription, and access control activity for security and governance auditing.
+
+- For general BigQuery auditing concepts and telemetry mapping, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+- For operational listing usage metrics and subscriber tracking, see [Monitor listings](https://docs.cloud.google.com/bigquery/docs/analytics-hub-monitor-listings) .

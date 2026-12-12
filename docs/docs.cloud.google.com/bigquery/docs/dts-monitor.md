@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Monitor and view logs for BigQuery Data Transfer Service
 
-BigQuery Data Transfer Service [monitoring](https://docs.cloud.google.com/bigquery/docs/dts-monitor#monitor) and [logging](https://docs.cloud.google.com/bigquery/docs/dts-monitor#logs) provide information about the service's workload performance and status. BigQuery Data Transfer Service exports monitoring data to [Cloud Monitoring](https://docs.cloud.google.com/monitoring/docs) .
+BigQuery Data Transfer Service [monitoring](https://docs.cloud.google.com/bigquery/docs/dts-monitor#monitor) and [logging](https://docs.cloud.google.com/bigquery/docs/dts-monitor#logs) provide information about the service's workload performance and status. BigQuery Data Transfer Service exports monitoring data to [Cloud Monitoring](https://docs.cloud.google.com/monitoring/docs) . To audit administrative and data-access operations for security and governance, see [BigQuery Data Transfer Service audit logging](https://docs.cloud.google.com/bigquery/docs/audit-logging) .
 
 ## Monitor BigQuery Data Transfer Service
 
@@ -249,5 +249,6 @@ BigQuery Data Transfer Service log entries contain information that is useful fo
 
 ## What's next
 
+- Audit administrative and data-access operations in [BigQuery Data Transfer Service audit logging](https://docs.cloud.google.com/bigquery/docs/audit-logging) .
 - Learn more about [Monitoring](https://docs.cloud.google.com/monitoring) .
 - Read an overview of [Cloud Audit Logs](https://docs.cloud.google.com/logging/docs/audit) and [Cloud Logging](https://docs.cloud.google.com/logging) .

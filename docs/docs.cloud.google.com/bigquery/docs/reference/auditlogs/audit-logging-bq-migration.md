@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/reference/auditlogs/audit-logging-bq-migration
 uri: https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/audit-logging-bq-migration
 title: BigQuery Migration Service audit logging
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Review Cloud Audit Logs for the BigQuery Migration API (bigquerymigration.googleapis.com) to audit migration workflows, subtasks, and SQL translation requests.
 data_source: docs.cloud.google.com
 ---
 
@@ -194,4 +194,11 @@ The following audit logs are associated with methods belonging to `google.cloud.
 - **Permissions** :
   - `bigquerymigration.translation.translate - DATA_READ`
 - **Method is a long-running or streaming operation** : No.  
-- **Filter for this method** : `protoPayload.methodName="google.cloud.bigquery.migration.v2alpha.SqlTranslationService.TranslateQuery"`
+- **Filter for this method** : `protoPayload.methodName="google.cloud.bigquery.migration.v2alpha.SqlTranslationService.TranslateQuery"`  
+
+## What's next
+
+Cloud Audit Logs for the BigQuery Migration API ( `bigquerymigration.googleapis.com` ) record migration workflow, subtask, and SQL translation activity for security and governance auditing.
+
+- For general BigQuery auditing concepts and telemetry mapping, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+- For operational translation job status and performance monitoring, see [batch SQL translation](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) and [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .

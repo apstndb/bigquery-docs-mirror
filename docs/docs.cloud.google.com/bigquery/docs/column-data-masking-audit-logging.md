@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/column-data-masking-audit-logging
 uri: https://docs.cloud.google.com/bigquery/docs/column-data-masking-audit-logging
 title: BigQuery Data Policy audit logging
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Review Cloud Audit Logs for the BigQuery Data Policy API (bigquerydatapolicy.googleapis.com) to audit data policy management and grantee changes in BigQuery.
 data_source: docs.cloud.google.com
 ---
 
@@ -374,3 +374,10 @@ The following methods don't produce audit logs:
 - `google.cloud.bigquery.datapolicies.v1beta1.DataPolicyService.TestIamPermissions`
 - `google.cloud.bigquery.datapolicies.v2.DataPolicyService.TestIamPermissions`
 - `google.cloud.bigquery.datapolicies.v2beta1.DataPolicyService.TestIamPermissions`
+
+## What's next
+
+Cloud Audit Logs for the BigQuery Data Policy API ( `bigquerydatapolicy.googleapis.com` ) record data policy management and grantee changes for security and governance auditing.
+
+- For general BigQuery auditing concepts and telemetry mapping, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+- For operational visibility into policy tag and data policy assignments, see the [`INFORMATION_SCHEMA.COLUMN_FIELD_PATHS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-column-field-paths) and [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .

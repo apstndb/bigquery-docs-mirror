@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation
 uri: https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation
 title: BigQuery Reservation API audit logging
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Review Cloud Audit Logs for the BigQuery Reservation API (bigqueryreservation.googleapis.com) to audit reservations, capacity commitments, and assignments.
 data_source: docs.cloud.google.com
 ---
 
@@ -289,3 +289,10 @@ This query shows the history of a project's reservation assignments.
     AND JSON_QUERY(protopayload_auditlog.requestJson , "$.assignment.assignee") like "%OTHERPROJECTID%"
   ORDER by request_time
 ```
+
+## What's next
+
+Cloud Audit Logs for the BigQuery Reservation API ( `bigqueryreservation.googleapis.com` ) record reservation, capacity commitment, and project assignment changes for security and governance auditing.
+
+- For general BigQuery auditing concepts and telemetry mapping, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+- For operational slot usage and capacity monitoring, see [Monitor BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring) .

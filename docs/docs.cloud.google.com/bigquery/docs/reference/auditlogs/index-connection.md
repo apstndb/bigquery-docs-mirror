@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-connection
 uri: https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-connection
 title: BigQuery Connection API audit logging
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Review Cloud Audit Logs for the BigQuery Connection API (bigqueryconnection.googleapis.com) to audit external connection lifecycle and IAM policy changes.
 data_source: docs.cloud.google.com
 ---
 
@@ -132,3 +132,10 @@ The following methods don't produce audit logs:
 - `google.cloud.bigquery.connection.v1beta1.ConnectionService.TestIamPermissions`
 - `google.cloud.bigquery.connection.v1beta1.ConnectionService.UpdateConnection`
 - `google.cloud.bigquery.connection.v1beta1.ConnectionService.UpdateConnectionCredential`
+
+## What's next
+
+Cloud Audit Logs for the BigQuery Connection API ( `bigqueryconnection.googleapis.com` ) record external connection creation, credential updates, and Identity and Access Management (IAM) policy changes for security and governance auditing.
+
+- For general BigQuery auditing concepts and telemetry mapping, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+- For operational federated query monitoring, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .

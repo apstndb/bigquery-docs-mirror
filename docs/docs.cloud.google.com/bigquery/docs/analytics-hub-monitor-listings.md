@@ -14,6 +14,8 @@ This document describes how to monitor listings in BigQuery sharing (formerly An
 
 - [Use the `INFORMATION_SCHEMA` view](https://docs.cloud.google.com/bigquery/docs/analytics-hub-monitor-listings#use-information-schema) . You can track how subscribers use your datasets by querying the `INFORMATION_SCHEMA.SHARED_DATASET_USAGE` view.
 
+To audit data exchange, listing, and subscription activity for security and governance instead of operational usage metrics, see [Sharing audit logging](https://docs.cloud.google.com/bigquery/docs/analytics-hub-audit-logging) .
+
 ## Use Sharing
 
 To get usage metrics for your shared data using Sharing, follow these steps:
@@ -229,5 +231,6 @@ The output is similar to the following:
 
 ## What's next
 
+- Audit administrative and subscriber activity in [Sharing audit logging](https://docs.cloud.google.com/bigquery/docs/analytics-hub-audit-logging) .
 - Learn how to [manage BigQuery sharing listings](https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-listings) .
 - Learn about [BigQuery pricing](https://cloud.google.com/bigquery/pricing) .

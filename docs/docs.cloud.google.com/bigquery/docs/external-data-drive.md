@@ -2,116 +2,33 @@
 name: documents/docs.cloud.google.com/bigquery/docs/external-data-drive
 uri: https://docs.cloud.google.com/bigquery/docs/external-data-drive
 title: Create Google Drive external tables
-description: Describes how to use BigQuery to query data stored in Google Drive
+description: Describes how to use BigQuery to create and query external tables over data stored in Google Drive.
 data_source: docs.cloud.google.com
 ---
 
 # Create Google Drive external tables
 
-Google Drive external tables let you query data in Drive files—such as CSV, newline-delimited JSON, Avro, and Google Sheets files— directly from BigQuery without loading the data into BigQuery storage. You can create external tables over both personal and shared Drive files.
+BigQuery lets you create permanent [external tables](https://docs.cloud.google.com/bigquery/docs/external-tables) over data stored in Google Drive. You can then query spreadsheets and files directly in Drive without loading the data into BigQuery storage, or join BigQuery tables with frequently updated data maintained in Drive.
 
-This document describes how to create and query Drive external tables.
+An external table over Drive stores its table metadata and schema in BigQuery storage while the underlying data remains in Drive. BigQuery supports external tables over both personal and shared Drive files, including CSV, newline-delimited JSON, Avro, and Google Sheets formats. For more information about Drive, see [Drive training and help](https://support.google.com/a/users/answer/9282958) .
+
+## Limitations
+
+The following key limitations apply to Drive external tables:
+
+- **Read-only access** : External tables are read-only for BigQuery. You cannot modify external tables by using DML statements or other methods.
+- **Query performance and caching** : Query performance for Drive external tables might be slower than querying data in a standard BigQuery table, and query results are not [cached](https://docs.cloud.google.com/bigquery/docs/cached-results) .
+- **Single file per table** : Drive external tables do not support URI wildcards or multiple source URIs.
+
+For a complete list of limitations, see [External table limitations](https://docs.cloud.google.com/bigquery/docs/external-tables#limitations) .
 
 ## Before you begin
 
-Before you create an external table, ensure that you have the required permissions to create the table. For more information on Drive, see [Drive training and help](https://support.google.com/a/users/answer/9282958) .
+Before you create a Drive external table, ensure that you grant access to the Drive file, have the required BigQuery permissions, retrieve the Drive URI, and enable Drive authentication scopes.
 
-### Retrieve Drive URIs
+### Grant Drive file access
 
-To create an external table for a Google Drive data source, you must provide the [Drive URI](https://docs.cloud.google.com/bigquery/docs/external-data-drive#drive-uri) . You can retrieve the Drive URI directly from the URL of your Drive data:
-
-**URI format**
-
-- `https://docs.google.com/spreadsheets/d/ `` FILE_ID`
-
-  or
-
-- `https://drive.google.com/open?id= `` FILE_ID`
-
-where `FILE_ID` is the alphanumeric ID for your Drive file.
-
-### Authenticate and enable Drive access
-
-Accessing data hosted within Drive requires an additional OAuth scope. To authenticate to BigQuery and enable drive access, do the following:
-
-### Console
-
-Follow the web-based authentication steps when you create an [external table](https://docs.cloud.google.com/bigquery/docs/external-data-drive#create_external_tables) in the Google Cloud console. When you are prompted, click **Allow** to give BigQuery Client Tools access to Drive.
-
-### gcloud
-
-1.  In the Google Cloud console, activate Cloud Shell.
-
-    At the bottom of the Google Cloud console, a [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
-
-2.  Enter the following command to ensure that you have the latest version of the Google Cloud CLI.
-
-    ```
-    gcloud components update
-    ```
-
-3.  Enter the following command to authenticate with Drive.
-
-    ```
-    gcloud auth login --enable-gdrive-access
-    ```
-
-> **Note:** If you use Cloud Shell to access your Drive data, you do not need to update the Google Cloud CLI or authenticate with Drive.
-
-### API
-
-Request the appropriate [OAuth scope for Drive](https://developers.google.com/identity/protocols/googlescopes#drive) in addition to the scope for BigQuery:
-
-1.  Sign in by running the [`gcloud auth login --enable-gdrive-access` command](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) .
-2.  Obtain the OAuth access token with the Drive scope that is used for your API by running the [`gcloud auth print-access-token` command](https://docs.cloud.google.com/sdk/gcloud/reference/auth/print-access-token) .
-
-### Python
-
-1.  [Create an OAuth Client ID](https://support.google.com/cloud/answer/6158849) .
-
-2.  Set up [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/application-default-credentials) in your local environment with the required scopes by doing the following:
-
-    1.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI, then [initialize](https://docs.cloud.google.com/sdk/docs/initialize) it by running the following command:
-
-        ```
-        gcloud init
-        ```
-
-    2.  Create local authentication credentials for your Google Account:
-
-        ```
-        gcloud auth application-default login \
-            --client-id-file=CLIENT_ID_FILE \
-            --scopes=https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/cloud-platform
-        ```
-
-        Replace `CLIENT_ID_FILE` with the file containing your OAuth Client ID.
-
-        For more information, see [User credentials provided by using the gcloud CLI](https://docs.cloud.google.com/docs/authentication/application-default-credentials#personal) .
-
-### Java
-
-1.  [Create an OAuth Client ID](https://support.google.com/cloud/answer/6158849) .
-
-2.  Set up [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/application-default-credentials) in your local environment with the required scopes by doing the following:
-
-    1.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI, then [initialize](https://docs.cloud.google.com/sdk/docs/initialize) it by running the following command:
-
-        ```
-        gcloud init
-        ```
-
-    2.  Create local authentication credentials for your Google Account:
-
-        ```
-        gcloud auth application-default login \
-            --client-id-file=CLIENT_ID_FILE \
-            --scopes=https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/cloud-platform
-        ```
-
-        Replace `CLIENT_ID_FILE` with the file containing your OAuth Client ID.
-
-        For more information, see [User credentials provided by using the gcloud CLI](https://docs.cloud.google.com/docs/authentication/application-default-credentials#personal) .
+The user account or service account that accesses BigQuery must have at least [`View` access](https://support.google.com/drive/answer/2494822) to the Drive file linked to the external table. If you use a service account, share the Drive file directly with the service account email address.
 
 ### Required roles
 
@@ -125,18 +42,102 @@ Each of the following predefined Identity and Access Management roles includes t
 
 If you are not a principal in any of these roles, ask your administrator to grant you access or to create the external table for you.
 
-For more information on Identity and Access Management roles and permissions in BigQuery, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
+For more information about Identity and Access Management roles and permissions in BigQuery, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
+
+### Retrieve Drive URIs
+
+To create an external table for a Drive data source, you must provide the [Drive URI](https://docs.cloud.google.com/bigquery/docs/external-data-drive#drive-uri) . You can retrieve the Drive URI from the URL of your Drive file in either of the following formats:
+
+- `https://docs.google.com/spreadsheets/d/ `` FILE_ID`
+- `https://drive.google.com/open?id= `` FILE_ID`
+
+Replace `FILE_ID` with the alphanumeric ID from your Drive file URL.
+
+> **Note:** Wildcards and multiple source URIs are not supported for Drive URIs.
+
+### Authenticate and enable Drive access
+
+Accessing data hosted in Drive requires an additional OAuth scope so that BigQuery can read the Drive file on your behalf. Select your environment to authenticate to BigQuery and enable Drive access:
+
+### Console
+
+When you create an [external table](https://docs.cloud.google.com/bigquery/docs/external-data-drive#create_external_tables) in the Google Cloud console, follow the web-based authentication prompt. Click **Allow** to grant BigQuery Client Tools access to Drive.
+
+### gcloud
+
+1.  In the Google Cloud console, activate Cloud Shell.
+
+    At the bottom of the Google Cloud console, a [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
+
+2.  Ensure that you have the latest version of the Google Cloud CLI:
+
+    ```
+    gcloud components update
+    ```
+
+3.  Authenticate your user account with the Drive access scope for use with the gcloud CLI and the bq command-line tool:
+
+    ```
+    gcloud auth login --enable-gdrive-access
+    ```
+
+> **Note:** If you use Cloud Shell to access your Drive data, you do not need to update the gcloud CLI or run `gcloud auth login` .
+
+### API
+
+Request the [OAuth scope for Drive](https://developers.google.com/identity/protocols/googlescopes#drive) in addition to the scope for BigQuery:
+
+1.  Sign in by running the [`gcloud auth login --enable-gdrive-access` command](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) .
+2.  Obtain the OAuth access token with the Drive scope for your API request by running the [`gcloud auth print-access-token` command](https://docs.cloud.google.com/sdk/gcloud/reference/auth/print-access-token) .
+
+### Python
+
+To authenticate with [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/application-default-credentials) in a local development environment, request both the Drive and Google Cloud OAuth scopes:
+
+1.  Run the following command to create local ADC credentials with Drive access:
+
+    ```
+    gcloud auth application-default login \
+        --client-id-file=CLIENT_ID_FILE \
+        --scopes=https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/cloud-platform
+    ```
+
+    Replace `CLIENT_ID_FILE` with the path to your custom [OAuth client ID](https://support.google.com/cloud/answer/6158849) file, which is required because the default gcloud CLI ADC client ID blocks non-Google Cloud scopes such as Drive (or use `--impersonate-service-account` ). For more information, see [Access blocked scopes](https://docs.cloud.google.com/docs/authentication/troubleshoot-adc#access-blocked-scopes) and [User credentials provided by using the gcloud CLI](https://docs.cloud.google.com/docs/authentication/application-default-credentials#personal) .
+
+2.  If your application uses a service account, ensure that the service account credentials include the `https://www.googleapis.com/auth/drive` or `https://www.googleapis.com/auth/drive.readonly` scope and that the Drive file is shared with the service account email address.
+
+### Java
+
+To authenticate with [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/application-default-credentials) in a local development environment, request both the Drive and Google Cloud OAuth scopes:
+
+1.  Run the following command to create local ADC credentials with Drive access:
+
+    ```
+    gcloud auth application-default login \
+        --client-id-file=CLIENT_ID_FILE \
+        --scopes=https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/cloud-platform
+    ```
+
+    Replace `CLIENT_ID_FILE` with the path to your custom [OAuth client ID](https://support.google.com/cloud/answer/6158849) file, which is required because the default gcloud CLI ADC client ID blocks non-Google Cloud scopes such as Drive (or use `--impersonate-service-account` ). For more information, see [Access blocked scopes](https://docs.cloud.google.com/docs/authentication/troubleshoot-adc#access-blocked-scopes) and [User credentials provided by using the gcloud CLI](https://docs.cloud.google.com/docs/authentication/application-default-credentials#personal) .
+
+2.  If your application uses a service account, ensure that the service account credentials include the `https://www.googleapis.com/auth/drive` or `https://www.googleapis.com/auth/drive.readonly` scope and that the Drive file is shared with the service account email address.
 
 ## Create external tables
 
-You can create a permanent table linked to your external data source by:
+When you create a Drive external table, you can define the [table schema](https://docs.cloud.google.com/bigquery/docs/schemas) in the following ways:
+
+- **Schema auto-detection** : Available for CSV, newline-delimited JSON, and Sheets files. For more information, see [Schema auto-detection for external data sources](https://docs.cloud.google.com/bigquery/docs/schema-detect#schema_auto-detection_for_external_data_sources) .
+- **Manual schema definition** : Provide the schema inline, in a JSON schema file, or in a [table definition file](https://docs.cloud.google.com/bigquery/docs/external-table-definition) .
+- **Self-describing formats** : Avro files store their schema in the file metadata. BigQuery retrieves the schema automatically without requiring schema auto-detection.
+
+You can create a permanent table linked to your Drive data source by using any of the following methods:
 
 - Using the Google Cloud console
-- Using the bq command-line tool's `mk` command
-- Creating an [`ExternalDataConfiguration`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#externaldataconfiguration) when you use the [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert) API method
+- Using the bq command-line tool `mk` command
+- Creating an [`ExternalDataConfiguration`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#externaldataconfiguration) when you call the [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert) API method
 - Using the client libraries
 
-To create an external table:
+To create an external table, select one of the following options:
 
 ### Console
 
@@ -155,151 +156,153 @@ To create an external table:
 5.  On the **Create table** page, in the **Source** section:
 
     - For **Create table from** , select **Drive** .
+    - In the **Select Drive URI** field, enter the [Drive URI](https://docs.cloud.google.com/bigquery/docs/external-data-drive#drive-uri) . Wildcards are not supported for Drive URIs.
+    - For **File format** , select the format of your data:
+      - **CSV**
+      - **JSONL (Newline delimited JSON)**
+      - **Avro**
+      - **Google Sheet**
 
-    - In the **Select Drive URI** field, enter the [Drive URI](https://docs.cloud.google.com/bigquery/docs/external-data-drive#drive-uri) . Note that wildcards are not supported for Drive URIs.
-
-    - For **File format** , select the format of your data. Valid formats for Drive data include:
-
-      - Comma-separated values (CSV)
-      - Newline delimited JSON
-      - Avro
-      - Sheets
-
-      > **Note:** In the Google Cloud console, choosing Avro or Datastore backup hides the **Automatically detect** option because these file types are self-describing.
-
-6.  (Optional) If you choose Sheets, in the **Sheet range (Optional)** box, specify the sheet and cell range to query. You can specify a sheet name, or you can specify `sheet_name!top_left_cell_id:bottom_right_cell_id` for a cell range; for example, "Sheet1!A1:B20". If **Sheet range** is not specified, the first sheet in the file is used.
+6.  Optional: If you select **Google Sheet** , in the **Sheet range** field, specify the sheet and cell range to query. You can specify a sheet name, or you can specify `SHEET_NAME `` ! `` TOP_LEFT_CELL_ID `` : `` BOTTOM_RIGHT_CELL_ID` for a cell range, such as `Sheet1!A1:B20` . If **Sheet range** is not specified, the first sheet in the file is used.
 
 7.  On the **Create table** page, in the **Destination** section:
 
-    - For **Dataset name** , choose the appropriate dataset, and in the **Table name** field, enter the name of the table you're creating in BigQuery.
+    - For **Dataset** , choose the dataset, and in the **Table** field, enter the name of the table that you're creating in BigQuery.
 
       ![Select dataset](https://docs.cloud.google.com/static/bigquery/images/create-table-select-dataset.png)
 
     - Verify that **Table type** is set to **External table** .
 
-8.  In the **Schema** section, enter the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition.
+8.  In the **Schema** section, specify the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition:
 
-    - For JSON or CSV files, you can check the **Auto-detect** option to enable schema [auto-detect](https://docs.cloud.google.com/bigquery/docs/schema-detect) . **Auto-detect** is not available for Datastore exports, Firestore exports, and Avro files. Schema information for these file types is automatically retrieved from the self-describing source data.
-    - Enter schema information manually by:
-      - Enabling **Edit as text** and entering the table schema as a JSON array. Note: You can view the schema of an existing table in JSON format by entering the following command in the bq command-line tool: `bq show --format=prettyjson `` DATASET `` . `` TABLE` .
-      - Using **Add field** to manually input the schema.
+    - For CSV, JSON, or Sheets files, you can select the **Auto detect** checkbox to enable [schema auto-detection](https://docs.cloud.google.com/bigquery/docs/schema-detect) . **Auto detect** is not needed for Avro files because their schema is retrieved automatically from the self-describing source data.
+    - To enter schema information manually:
+      - Enable **Edit as text** and enter the table schema as a JSON array. Note: You can view the schema of an existing table in JSON format by running the following command in the bq command-line tool: `bq show --format=prettyjson `` DATASET `` . `` TABLE` .
+      - Or click **Add field** to enter each field manually.
 
 9.  Click **Create table** .
 
-10. If necessary, select your account and then click **Allow** to give the BigQuery client tools access to Drive.
-
-You can then run a query against the table as if it were a standard BigQuery table, subject to the [limitations](https://docs.cloud.google.com/bigquery/external-data-sources#external_data_source_limitations) on external data sources.
-
-After your query completes, you can download the results as CSV or JSON, save the results as a table, or save the results to Sheets. See [Download, save, and export data](https://docs.cloud.google.com/bigquery/bigquery-web-ui#exportdata) for more information.
+10. If prompted, select your account and click **Allow** to give the BigQuery Client Tools access to Drive.
 
 ### bq
 
-You create a table in the bq command-line tool using the `bq mk` command. When you use the bq command-line tool to create a table linked to an external data source, you can identify the table's schema using:
+Use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) command with the `--external_table_definition` flag to create a permanent table linked to your Drive data source. You can specify the table configuration using an inline schema definition, a JSON schema file, or a [table definition file](https://docs.cloud.google.com/bigquery/docs/external-table-definition) .
 
-- A [table definition file](https://docs.cloud.google.com/bigquery/external-table-definition) (stored on your local machine)
-- An inline schema definition
-- A JSON schema file (stored on your local machine)
+**Method 1: Inline schema definition**
 
-To create a permanent table linked to your Drive data source using a table definition file, enter the following command.
+To create a permanent external table using an inline schema definition, run the following command:
 
 ```
 bq mk \
---external_table_definition=DEFINITION_FILE \
-DATASET.TABLE
+  --external_table_definition=SCHEMA@SOURCE_FORMAT=DRIVE_URI \
+  DATASET.TABLE
 ```
 
-Where:
+Replace the following:
 
-- `DEFINITION_FILE` is the path to the [table definition file](https://docs.cloud.google.com/bigquery/external-table-definition) on your local machine.
-- `DATASET` is the name of the dataset that contains the table.
-- `TABLE` is the name of the table you're creating.
+- `SCHEMA` : the schema definition in the format `FIELD `` : `` DATA_TYPE `` , `` FIELD `` : `` DATA_TYPE`
+- `SOURCE_FORMAT` : `CSV` , `NEWLINE_DELIMITED_JSON` , `AVRO` , or `GOOGLE_SHEETS`
+- `DRIVE_URI` : your [Drive URI](https://docs.cloud.google.com/bigquery/docs/external-data-drive#drive-uri)
+- `DATASET` : the name of the dataset that contains the table
+- `TABLE` : the name of the table that you're creating
 
-For example, the following command creates a permanent table named `mytable` using a table definition file named `mytable_def` .
+For example, the following command creates a permanent table named `sales` linked to a Sheets file stored in Drive:
 
 ```
+bq mk \
+  --external_table_definition=Region:STRING,Quarter:STRING,Total_sales:INTEGER@GOOGLE_SHEETS=https://docs.google.com/spreadsheets/d/1234_AbCD12abCd \
+  mydataset.sales
+```
+
+**Method 2: JSON schema file**
+
+To create a permanent external table using a JSON schema file stored on your local machine, run the following command:
+
+```
+bq mk \
+  --external_table_definition=SCHEMA_FILE@SOURCE_FORMAT=DRIVE_URI \
+  DATASET.TABLE
+```
+
+Replace the following:
+
+- `SCHEMA_FILE` : the path to the JSON schema file on your local machine
+- `SOURCE_FORMAT` : `CSV` , `NEWLINE_DELIMITED_JSON` , `AVRO` , or `GOOGLE_SHEETS`
+- `DRIVE_URI` : your [Drive URI](https://docs.cloud.google.com/bigquery/docs/external-data-drive#drive-uri)
+- `DATASET` : the name of the dataset that contains the table
+- `TABLE` : the name of the table that you're creating
+
+For example, the following command creates a table named `sales_csv` linked to a CSV file stored in Drive using the `/tmp/sales_schema.json` schema file:
+
+```
+bq mk \
+  --external_table_definition=/tmp/sales_schema.json@CSV=https://drive.google.com/open?id=1234_AbCD12abCd \
+  mydataset.sales_csv
+```
+
+**Method 3: Table definition file**
+
+Use a [table definition file](https://docs.cloud.google.com/bigquery/docs/external-table-definition) when you want to enable schema auto-detection or configure [Sheets-specific options](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#GoogleSheetsOptions) such as skipping leading rows ( `skipLeadingRows` ) or querying a specific cell range ( `range` ).
+
+To create a permanent external table using a table definition file, run the following command:
+
+```
+bq mk \
+  --external_table_definition=DEFINITION_FILE \
+  DATASET.TABLE
+```
+
+Replace the following:
+
+- `DEFINITION_FILE` : the path to the [table definition file](https://docs.cloud.google.com/bigquery/docs/external-table-definition) on your local machine
+- `DATASET` : the name of the dataset that contains the table
+- `TABLE` : the name of the table that you're creating
+
+For example, the following commands generate a table definition file with schema auto-detection enabled ( `--autodetect` ) and create a permanent table named `mytable` :
+
+```
+bq mkdef --autodetect --source_format=CSV \
+  "https://drive.google.com/open?id=1234_AbCD12abCd" > /tmp/mytable_def
+
 bq mk --external_table_definition=/tmp/mytable_def mydataset.mytable
 ```
 
-To create a permanent table linked to your external data source using an inline schema definition, enter the following command.
-
-```
-bq mk \
---external_table_definition=SCHEMA@SOURCE_FORMAT=DRIVE_URI \
-DATASET.TABLE
-```
-
-Where:
-
-- `SCHEMA` is the schema definition in the format `FIELD `` : `` DATA_TYPE `` , `` FIELD `` : `` DATA_TYPE` .
-- `SOURCE_FORMAT` is `CSV` , `NEWLINE_DELIMITED_JSON` , `AVRO` , or `GOOGLE_SHEETS` .
-- `DRIVE_URI` is your [Drive URI](https://docs.cloud.google.com/bigquery/docs/external-data-drive#drive-uri) .
-- `DATASET` is the name of the dataset that contains the table.
-- `TABLE` is the name of the table you're creating.
-
-For example, the following command creates a permanent table named `sales` linked to a Sheets file stored in Drive with the following schema definition: `Region:STRING,Quarter:STRING,Total_sales:INTEGER` .
-
-```
-bq mk \
---external_table_definition=Region:STRING,Quarter:STRING,Total_sales:INTEGER@GOOGLE_SHEETS=https://drive.google.com/open?id=1234_AbCD12abCd \
-mydataset.sales
-```
-
-To create a permanent table linked to your external data source using a JSON schema file, enter the following command.
-
-```
-bq mk \
---external_table_definition=SCHEMA_FILE@SOURCE_FORMAT=DRIVE_URI \
-DATASET.TABLE
-```
-
-Where:
-
-- `SCHEMA_FILE` is the path to the JSON schema file on your local machine.
-- `SOURCE_FORMAT` is `CSV` , `NEWLINE_DELIMITED_JSON` , `AVRO` , or `GOOGLE_SHEETS` .
-- `DRIVE_URI` is your [Drive URI](https://docs.cloud.google.com/bigquery/docs/external-data-drive#drive-uri) .
-- `DATASET` is the name of the dataset that contains the table.
-- `TABLE` is the name of the table you're creating.
-
-If your [table definition file](https://docs.cloud.google.com/bigquery/external-table-definition) contains [Sheets-specific configuration](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#GoogleSheetsOptions) , then you can skip leading rows and specify a defined sheet range.
-
-The following example creates a table named `sales` linked to a CSV file stored in Drive using the `/tmp/sales_schema.json` schema file.
-
-```
-bq mk \
---external_table_definition=/tmp/sales_schema.json@CSV=https://drive.google.com/open?id=1234_AbCD12abCd \
-mydataset.sales
-```
-
-After the permanent table is created, you can then run a query against the table as if it were a standard BigQuery table, subject to the [limitations](https://docs.cloud.google.com/bigquery/external-data-sources#external_data_source_limitations) on external data sources.
-
-After your query completes, you can download the results as CSV or JSON, save the results as a table, or save the results to Sheets. See [Download, save, and export data](https://docs.cloud.google.com/bigquery/bigquery-web-ui#exportdata) for more information.
-
 ### API
 
-Create an [`ExternalDataConfiguration`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#externaldataconfiguration) when you use the [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert) API method. Specify the `schema` property or set the `autodetect` property to `true` to enable schema auto detection for supported data sources.
+Create an [`ExternalDataConfiguration`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#externaldataconfiguration) when you call the [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert) API method. Specify the `schema` property, or set the `autodetect` property to `true` to enable schema auto-detection for CSV, JSON, or Sheets data sources.
 
 ### Python
+
+Before running the following examples, make sure that your credentials include the `https://www.googleapis.com/auth/drive` scope as described in [Authenticate and enable Drive access](https://docs.cloud.google.com/bigquery/docs/external-data-drive#enable-google-drive) .
+
+**Create an external table from Sheets**
+
+The following example creates a permanent external table linked to a Sheets file, configuring `skip_leading_rows` and `range` :
 
 ```
 from google.cloud import bigquery
 import google.auth
 
-credentials, project = google.auth.default()
+credentials, project = google.auth.default(
+    scopes=[
+        "https://www.googleapis.com/auth/drive",
+        "https://www.googleapis.com/auth/cloud-platform",
+    ]
+)
 
 # Construct a BigQuery client object.
 client = bigquery.Client(credentials=credentials, project=project)
 
-# TODO(developer): Set dataset_id to the ID of the dataset to fetch.
-# dataset_id = "your-project.your_dataset"
+# TODO(developer): Set table_id to the ID of the table to create.
+# table_id = "your-project.your_dataset.us_states"
 
-# Configure the external data source.
-dataset = client.get_dataset(dataset_id)
-table_id = "us_states"
 schema = [
     bigquery.SchemaField("name", "STRING"),
     bigquery.SchemaField("post_abbr", "STRING"),
 ]
-table = bigquery.Table(dataset.table(table_id), schema=schema)
+table = bigquery.Table(table_id, schema=schema)
+
+# Configure the external data source.
 external_config = bigquery.ExternalConfig("GOOGLE_SHEETS")
 # Use a shareable link or grant viewing access to the email address you
 # used to authenticate with BigQuery (this example Sheet is public).
@@ -318,43 +321,62 @@ table.external_data_configuration = external_config
 
 # Create a permanent table linked to the Sheets file.
 table = client.create_table(table)  # Make an API request.
+print(f"Created external table {table.project}.{table.dataset_id}.{table.table_id}")
+```
 
-# Example query to find states starting with "W".
-sql = 'SELECT * FROM `{}.{}` WHERE name LIKE "W%"'.format(dataset_id, table_id)
+**Create an external table from CSV or JSON with schema auto-detection**
 
-results = client.query_and_wait(sql)  # Make an API request.
+The following example creates a permanent external table linked to a newline-delimited JSON file in Drive with schema auto-detection enabled:
 
-# Wait for the query to complete.
-w_states = list(results)
-print(
-    "There are {} states with names starting with W in the selected range.".format(
-        len(w_states)
-    )
+```
+from google.cloud import bigquery
+import google.auth
+
+credentials, project = google.auth.default(
+    scopes=[
+        "https://www.googleapis.com/auth/drive",
+        "https://www.googleapis.com/auth/cloud-platform",
+    ]
 )
+
+client = bigquery.Client(credentials=credentials, project=project)
+
+# TODO(developer): Set table_id and drive_uri before running the sample.
+# table_id = "your-project.your_dataset.my_json_table"
+# drive_uri = "https://drive.google.com/open?id=FILE_ID"
+
+table = bigquery.Table(table_id)
+
+# For CSV files, use "CSV" instead of "NEWLINE_DELIMITED_JSON".
+external_config = bigquery.ExternalConfig("NEWLINE_DELIMITED_JSON")
+external_config.source_uris = [drive_uri]
+external_config.autodetect = True
+table.external_data_configuration = external_config
+
+table = client.create_table(table)  # Make an API request.
+print(f"Created external table {table.project}.{table.dataset_id}.{table.table_id}")
 ```
 
 ### Java
 
+Before running the following example, make sure that your credentials include the `https://www.googleapis.com/auth/drive` scope as described in [Authenticate and enable Drive access](https://docs.cloud.google.com/bigquery/docs/external-data-drive#enable-google-drive) .
+
 ```
 import com.google.auth.oauth2.GoogleCredentials;
-import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.ExternalTableDefinition;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.GoogleSheetsOptions;
-import com.google.cloud.bigquery.QueryJobConfiguration;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.TableInfo;
-import com.google.cloud.bigquery.TableResult;
-import com.google.common.collect.ImmutableSet;
 import java.io.IOException;
 
-// Sample to queries an external data source using a permanent table
-public class QueryExternalSheetsPerm {
+// Sample to create a permanent external table over a Google Sheets file
+public class CreateExternalSheetsTable {
 
   public static void main(String[] args) {
     // TODO(developer): Replace these variables before running the sample.
@@ -366,24 +388,21 @@ public class QueryExternalSheetsPerm {
         Schema.of(
             Field.of("name", StandardSQLTypeName.STRING),
             Field.of("post_abbr", StandardSQLTypeName.STRING));
-    String query =
-        String.format("SELECT * FROM %s.%s WHERE name LIKE 'W%%'", datasetName, tableName);
-    queryExternalSheetsPerm(datasetName, tableName, sourceUri, schema, query);
+    createExternalSheetsTable(datasetName, tableName, sourceUri, schema);
   }
 
-  public static void queryExternalSheetsPerm(
-      String datasetName, String tableName, String sourceUri, Schema schema, String query) {
+  public static void createExternalSheetsTable(
+      String datasetName, String tableName, String sourceUri, Schema schema) {
     try {
-
       GoogleCredentials credentials =
-          ServiceAccountCredentials.getApplicationDefault();
+          GoogleCredentials.getApplicationDefault()
+              .createScoped(
+                  "https://www.googleapis.com/auth/drive",
+                  "https://www.googleapis.com/auth/cloud-platform");
 
-      // Initialize client that will be used to send requests. This client only needs to be created
-      // once, and can be reused for multiple requests.
       BigQuery bigquery =
           BigQueryOptions.newBuilder().setCredentials(credentials).build().getService();
 
-      // Skip header row in the file.
       GoogleSheetsOptions sheetsOptions =
           GoogleSheetsOptions.newBuilder()
               .setSkipLeadingRows(1) // Optionally skip header row.
@@ -391,21 +410,15 @@ public class QueryExternalSheetsPerm {
               .build();
 
       TableId tableId = TableId.of(datasetName, tableName);
-      // Create a permanent table linked to the Sheets file.
       ExternalTableDefinition externalTable =
-          ExternalTableDefinition.newBuilder(sourceUri, sheetsOptions).setSchema(schema).build();
+          ExternalTableDefinition.newBuilder(sourceUri, sheetsOptions)
+              .setSchema(schema)
+              .build();
+
       bigquery.create(TableInfo.of(tableId, externalTable));
-
-      // Example query to find states starting with 'W'
-      TableResult results = bigquery.query(QueryJobConfiguration.of(query));
-
-      results
-          .iterateAll()
-          .forEach(row -> row.forEach(val -> System.out.printf("%s,", val.toString())));
-
-      System.out.println("Query on external permanent table performed successfully.");
-    } catch (BigQueryException | InterruptedException | IOException e) {
-      System.out.println("Query not performed \n" + e.toString());
+      System.out.println("External permanent table created successfully.");
+    } catch (BigQueryException | IOException e) {
+      System.out.println("External table was not created. \n" + e.toString());
     }
   }
 }
@@ -413,7 +426,15 @@ public class QueryExternalSheetsPerm {
 
 ## Query external tables
 
-For more information, see [Query Drive data](https://docs.cloud.google.com/bigquery/docs/query-drive-data) .
+After you create a permanent Drive external table, you can [run a GoogleSQL query](https://docs.cloud.google.com/bigquery/docs/running-queries) against the table just as you would against a standard BigQuery table:
+
+```
+SELECT * FROM DATASET.TABLE LIMIT 10;
+```
+
+After your query completes, you can download the results as CSV or JSON, save the results as a table, or save the results to Sheets. For more information, see [Writing query results](https://docs.cloud.google.com/bigquery/docs/writing-results) .
+
+For more information about querying permanent and temporary Drive external tables, see [Query Drive data](https://docs.cloud.google.com/bigquery/docs/query-drive-data) .
 
 ## The `_FILE_NAME` pseudocolumn
 

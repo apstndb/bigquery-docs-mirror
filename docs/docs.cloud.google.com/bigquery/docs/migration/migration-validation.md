@@ -20,9 +20,9 @@ The validation service client connects to your source database and extracts sour
 
 A validation workflow compares your source tables and target BigQuery tables across three validation pillars:
 
-- **Schema validation ( `--schema` )** : compares column names, data types, and type compatibility between your source table and target BigQuery table.
-- **Aggregate validation ( `--aggregate` )** : computes and compares table-level and column-level aggregate metrics—such as row counts, `SUM` , `AVG` , `MIN` , `MAX` , boolean distributions, and string lengths—across the entire table.
-- **Data validation ( `--data` )** : performs row-by-row comparison using either an exhaustive full-table scan ( `BRUTE_FORCE` ) or randomized key-based sampling ( `SAMPLE` ) to detect missing rows and cell-level value drift.
+- **Schema validation ( `schema` )** : compares column names, data types, and type compatibility between your source table and target BigQuery table.
+- **Aggregate validation ( `aggregate` )** : computes and compares table-level and column-level aggregate metrics—such as row counts, `SUM` , `AVG` , `MIN` , `MAX` , boolean distributions, and string lengths—across the entire table.
+- **Data validation ( `data` )** : performs row-by-row comparison using either an exhaustive full-table scan ( `BRUTE_FORCE` ) or randomized key-based sampling ( `SAMPLE` ) to detect missing rows and cell-level value drift.
 
 ![The results of a migration validation](https://docs.cloud.google.com/static/bigquery/images/migration-validation-overview.png)
 
@@ -34,9 +34,9 @@ The validation service is available in select locations. For more information, s
 
 The validation service extracts and stages different data depending on the validation pillar that you run:
 
-- **Schema validation ( `--schema` )** : uploads only column names, data types, and table statistics to the `source_query_result.json` file, without extracting cell values.
-- **Aggregate validation ( `--aggregate` )** : uploads computed aggregate metrics to the `source_aggregates.parquet` file, including actual `MIN` and `MAX` cell values from included columns.
-- **Data validation ( `--data` )** : extracts raw, unmasked cell values from sampled rows, or from all rows when using the `BRUTE_FORCE` strategy. It uploads these values in Apache Parquet or CSV format to your Cloud Storage staging bucket and loads them into the `validation_results` dataset in BigQuery.
+- **Schema validation ( `schema` )** : uploads only column names, data types, and table statistics to the `source_query_result.json` file, without extracting cell values.
+- **Aggregate validation ( `aggregate` )** : uploads computed aggregate metrics to the `source_aggregates.parquet` file, including actual `MIN` and `MAX` cell values from included columns.
+- **Data validation ( `data` )** : extracts raw, unmasked cell values from sampled rows, or from all rows when using the `BRUTE_FORCE` strategy. It uploads these values in Apache Parquet or CSV format to your Cloud Storage staging bucket and loads them into the `validation_results` dataset in BigQuery.
 
 To protect your data and secure your validation environment, configure the following settings:
 
@@ -56,6 +56,23 @@ To protect your data and secure your validation environment, configure the follo
 
 4.  Create or select a Cloud Storage bucket in the same location as your target BigQuery dataset to stage extracted metadata and data samples. For more information, see [Create a bucket](https://docs.cloud.google.com/storage/docs/creating-buckets) .
 
+5.  [Install and initialize the gcloud CLI](https://docs.cloud.google.com/sdk/docs/install) on the machine where you run the validation commands. Then update the gcloud CLI and install the alpha commands:
+
+    ```
+    gcloud components update
+    gcloud components install alpha
+    ```
+
+    The `gcloud alpha bq migration validation` commands run the validation client, which is part of the `bqms` component of the gcloud CLI. The gcloud CLI prompts you to install the `bqms` component on first use if it isn't already installed. To pre-install the component—which is required if you run validation commands in an automated environment—run `gcloud components install bqms` . If you installed the gcloud CLI using an OS package manager such as `apt` , `dnf` , or `yum` , install the `google-cloud-cli-bqms` package instead.
+
+6.  Install Java 11 or later, and verify that the `java` command is on your `PATH` . The validation client runs on your machine and requires Java.
+
+7.  Configure Application Default Credentials. The validation client uses these credentials to write to your Cloud Storage staging bucket and to create validation workflows:
+
+    ```
+    gcloud auth application-default login
+    ```
+
 ## Required roles and permissions
 
 A validation run has three parts, and each can be performed by a different principal:
@@ -64,7 +81,7 @@ A validation run has three parts, and each can be performed by a different princ
 - **Validation** : a BigQuery Migration Service validation workflow compares the staged data with your target tables. The workflow runs with the credentials of the principal that created it, whether that principal is the validation client, `gcloud` , or the Google Cloud console.
 - **Viewing results** : reading the results dataset and the Cloud Storage reports.
 
-`generate-config` doesn't require any Google Cloud permissions.
+The `gcloud alpha bq migration validation configure` command doesn't require any Google Cloud permissions.
 
 ### Data collection
 
@@ -172,10 +189,10 @@ Don't grant this user write, DDL, or administrative privileges. The validation c
 The validation service is subject to the following limitations:
 
 - BigQuery is the only supported target database. Validating between two non-BigQuery databases or using BigQuery as a validation source is unsupported.
-- Your target BigQuery dataset, the results dataset ( `validation_results` by default, or the custom dataset configured under `results` in `settings.yaml` ), your Cloud Storage staging bucket, and the validation workflow location ( `BQMS_VALIDATION_LOCATION` ) must be in the same location. When the validation service creates the results dataset, it defaults the dataset location to the region used by your Cloud Storage staging bucket and target BigQuery dataset, or `results.location` if explicitly set.
+- Your target BigQuery dataset, the results dataset ( `validation_results` by default, or the custom dataset configured under `results` in `settings.yaml` ), your Cloud Storage staging bucket, and the validation workflow location (the `--location` flag) must be in the same location. When the validation service creates the results dataset, it defaults the dataset location to the region used by your Cloud Storage staging bucket and target BigQuery dataset, or `results.location` if explicitly set.
 - Data type support varies by source. Columns with unsupported types are excluded from validation. For details, see [Supported data warehouses](https://docs.cloud.google.com/bigquery/docs/migration/migration-validation#supported-data-warehouses) .
 - Per-run comparison tables created in BigQuery expire automatically based on `resultTtlHours` in `settings.yaml` , which defaults to `168.0` hours, or seven days. Don't configure a dataset-level default table expiration on the `validation_results` dataset, because doing so also expires long-lived audit tables such as `run_history` , `run_metrics` , and `column_history` .
-- BigQuery table names are case-sensitive. When `generate-config` creates configurations from a migration extractor tool metadata archive without a translation `tables.yaml` mapping, target table names preserve the source identifier casing. For example, uppercase table names from Oracle or Snowflake. Verify that `targetTable.name` matches the exact case of your table in BigQuery.
+- BigQuery table names are case-sensitive. When the `configure` command creates configurations from a migration extractor tool metadata archive without a translation `tables.yaml` mapping, target table names preserve the source identifier casing. For example, uppercase table names from Oracle or Snowflake. Verify that `targetTable.name` matches the exact case of your table in BigQuery.
 
 ## Supported data warehouses
 
@@ -223,7 +240,7 @@ Validations for Teradata migrations are supported as follows:
 When validating migrations from Teradata, consider the following:
 
 - When a table has no explicit primary key, comparison keys are discovered from unique primary indexes ( `UPI` ) or unique secondary indexes ( `USI` ). Non-unique primary indexes ( `NUPI` ) are not used as comparison keys.
-- Fixed-precision `NUMBER(P,S)` is supported; unconstrained `NUMBER` (without precision) isn't supported. Unconstrained `NUMBER` , `CLOB` , `BLOB` , `BYTE` , `VARBYTE` , `INTERVAL` , `PERIOD` , `JSON` , and `XML` columns are excluded automatically by `generate-config` (or must be listed in `columnSettings.exclude` for manual configurations).
+- Fixed-precision `NUMBER(P,S)` is supported; unconstrained `NUMBER` (without precision) isn't supported. Unconstrained `NUMBER` , `CLOB` , `BLOB` , `BYTE` , `VARBYTE` , `INTERVAL` , `PERIOD` , `JSON` , and `XML` columns are excluded automatically by the `configure` command (or must be listed in `columnSettings.exclude` for manual configurations).
 - Fixed-width `CHAR` columns are trimmed automatically. Both `LATIN` and `UNICODE` character sets and `CASESPECIFIC` / `NOT CASESPECIFIC` attributes are supported.
 - `TIME WITH TIME ZONE` and `TIMESTAMP WITH TIME ZONE` values are normalized to UTC ( `AT 0` ) before comparison.
 
@@ -785,7 +802,7 @@ You can also specify global table defaults by specifying `tolerances` , `aggrega
 
 ### Generate table validation configurations
 
-After configuring you connections and settings files, define the table validation configurations. The `generate-config` command writes one YAML file per table at `validation_config/databases/ `` DATABASE `` / `` SCHEMA `` / `` TABLE `` .yaml` with a top-level `table:` key, or you can create a manual `validation_config/tables.yaml` file.
+After configuring you connections and settings files, define the table validation configurations. The `gcloud alpha bq migration validation configure` command writes one YAML file per table at `validation_config/databases/ `` DATABASE `` / `` SCHEMA `` / `` TABLE `` .yaml` with a top-level `table:` key, or you can create a manual `validation_config/tables.yaml` file.
 
 Select one of the following options for information about generating table validation configurations for your source database:
 
@@ -796,36 +813,41 @@ For Teradata migration validations, do the following to generate a migration ext
 1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
-With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
+With the metadata archive, run the `configure` command to generate per-table configuration files. The `--output` flag is required and sets the configuration directory. To preserve the existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` , pass the `--update` option to the validation client after the `--` separator. For example:
 
 ```
-gcloud bq migration validate generate-config \
-  --metadata PATH_TO_METADATA_ZIP \
-  --target-dataset TARGET_DATASET \
-  --update
+gcloud alpha bq migration validation configure \
+  --output=validation_config \
+  --metadata=PATH_TO_METADATA_ZIP \
+  --target-dataset=TARGET_DATASET \
+  -- --update
 ```
 
 If you also have a `tables.yaml` schema mapping file from the [batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) , include the flag `--tables-yaml` , either alone or together with `--metadata` to supplement translated table mappings with source partition metadata and data-type exclusions from the metadata archive. For example:
 
 ```
-gcloud bq migration validate generate-config \
---metadata PATH_TO_METADATA_ZIP \
---tables-yaml PATH_TO_TABLES_YAML \
---target-dataset TARGET_DATASET \
---update
+gcloud alpha bq migration validation configure \
+--output=validation_config \
+--metadata=PATH_TO_METADATA_ZIP \
+--tables-yaml=PATH_TO_TABLES_YAML \
+--target-dataset=TARGET_DATASET \
+-- --update
 ```
 
-The `generate-config` command supports the following flags:
+The `configure` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
-- `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
-- `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
-- `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
-- `--schemas `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
-- `--tables `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--metadata= `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--tables-yaml= `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
+- `--target-dataset= `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
+- `--output= `` DIRECTORY` : required. The output directory for modular configuration files, for example, `validation_config` .
+- `--schemas= `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
+- `--tables= `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
+
+To pass the following options to the validation client, add them after the `--` separator, for example, `-- --update` :
+
 - `--filter-file `` PATH` : path to a newline-delimited file of table names to include (lines starting with `#` are ignored).
 - `--update` : merges discovered tables into an existing `validation_config/` directory while preserving your existing `connections.yaml` , `settings.yaml` , and custom per-table overrides.
-- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
 - `--clean` : deletes all existing files in the output directory before writing newly discovered files.
 
 ### Snowflake
@@ -835,36 +857,41 @@ For Snowflake migration validations, do the following to generate a migration ex
 1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
-With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
+With the metadata archive, run the `configure` command to generate per-table configuration files. The `--output` flag is required and sets the configuration directory. To preserve the existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` , pass the `--update` option to the validation client after the `--` separator. For example:
 
 ```
-gcloud bq migration validate generate-config \
-  --metadata PATH_TO_METADATA_ZIP \
-  --target-dataset TARGET_DATASET \
-  --update
+gcloud alpha bq migration validation configure \
+  --output=validation_config \
+  --metadata=PATH_TO_METADATA_ZIP \
+  --target-dataset=TARGET_DATASET \
+  -- --update
 ```
 
 If you also have a `tables.yaml` schema mapping file from the [batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) , include the flag `--tables-yaml` , either alone or together with `--metadata` to supplement translated table mappings with source clustering keys (for partitioning tables without a primary key), physical partition metadata, and data-type exclusions from the metadata archive. For example:
 
 ```
-gcloud bq migration validate generate-config \
---metadata PATH_TO_METADATA_ZIP \
---tables-yaml PATH_TO_TABLES_YAML \
---target-dataset TARGET_DATASET \
---update
+gcloud alpha bq migration validation configure \
+--output=validation_config \
+--metadata=PATH_TO_METADATA_ZIP \
+--tables-yaml=PATH_TO_TABLES_YAML \
+--target-dataset=TARGET_DATASET \
+-- --update
 ```
 
-The `generate-config` command supports the following flags:
+The `configure` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
-- `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
-- `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
-- `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
-- `--schemas `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
-- `--tables `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--metadata= `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--tables-yaml= `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
+- `--target-dataset= `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
+- `--output= `` DIRECTORY` : required. The output directory for modular configuration files, for example, `validation_config` .
+- `--schemas= `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
+- `--tables= `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
+
+To pass the following options to the validation client, add them after the `--` separator, for example, `-- --update` :
+
 - `--filter-file `` PATH` : path to a newline-delimited file of table names to include (lines starting with `#` are ignored).
 - `--update` : merges discovered tables into an existing `validation_config/` directory while preserving your existing `connections.yaml` , `settings.yaml` , and custom per-table overrides.
-- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
 - `--clean` : deletes all existing files in the output directory before writing newly discovered files.
 
 ### Amazon Redshift
@@ -874,36 +901,41 @@ For Amazon Redshift migration validations, do the following to generate a metada
 1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
-With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
+With the metadata archive, run the `configure` command to generate per-table configuration files. The `--output` flag is required and sets the configuration directory. To preserve the existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` , pass the `--update` option to the validation client after the `--` separator. For example:
 
 ```
-gcloud bq migration validate generate-config \
-  --metadata PATH_TO_METADATA_ZIP \
-  --target-dataset TARGET_DATASET \
-  --update
+gcloud alpha bq migration validation configure \
+  --output=validation_config \
+  --metadata=PATH_TO_METADATA_ZIP \
+  --target-dataset=TARGET_DATASET \
+  -- --update
 ```
 
 If you also have a `tables.yaml` schema mapping file from the [batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) , include the flag `--tables-yaml` , either alone or together with `--metadata` to supplement translated table mappings with source partition metadata and data-type exclusions from the metadata archive. For example:
 
 ```
-gcloud bq migration validate generate-config \
---metadata PATH_TO_METADATA_ZIP \
---tables-yaml PATH_TO_TABLES_YAML \
---target-dataset TARGET_DATASET \
---update
+gcloud alpha bq migration validation configure \
+--output=validation_config \
+--metadata=PATH_TO_METADATA_ZIP \
+--tables-yaml=PATH_TO_TABLES_YAML \
+--target-dataset=TARGET_DATASET \
+-- --update
 ```
 
-The `generate-config` command supports the following flags:
+The `configure` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
-- `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
-- `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
-- `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
-- `--schemas `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
-- `--tables `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--metadata= `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--tables-yaml= `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
+- `--target-dataset= `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
+- `--output= `` DIRECTORY` : required. The output directory for modular configuration files, for example, `validation_config` .
+- `--schemas= `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
+- `--tables= `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
+
+To pass the following options to the validation client, add them after the `--` separator, for example, `-- --update` :
+
 - `--filter-file `` PATH` : path to a newline-delimited file of table names to include (lines starting with `#` are ignored).
 - `--update` : merges discovered tables into an existing `validation_config/` directory while preserving your existing `connections.yaml` , `settings.yaml` , and custom per-table overrides.
-- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
 - `--clean` : deletes all existing files in the output directory before writing newly discovered files.
 
 ### Databricks
@@ -929,36 +961,41 @@ For Apache Hive migration validations, do the following to generate a metadata Z
 1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
-With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
+With the metadata archive, run the `configure` command to generate per-table configuration files. The `--output` flag is required and sets the configuration directory. To preserve the existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` , pass the `--update` option to the validation client after the `--` separator. For example:
 
 ```
-gcloud bq migration validate generate-config \
-  --metadata PATH_TO_METADATA_ZIP \
-  --target-dataset TARGET_DATASET \
-  --update
+gcloud alpha bq migration validation configure \
+  --output=validation_config \
+  --metadata=PATH_TO_METADATA_ZIP \
+  --target-dataset=TARGET_DATASET \
+  -- --update
 ```
 
 If you also have a `tables.yaml` schema mapping file from the [batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) , include the flag `--tables-yaml` , either alone or together with `--metadata` to supplement translated table mappings with source partition metadata and data-type exclusions from the metadata archive. For example:
 
 ```
-gcloud bq migration validate generate-config \
---metadata PATH_TO_METADATA_ZIP \
---tables-yaml PATH_TO_TABLES_YAML \
---target-dataset TARGET_DATASET \
---update
+gcloud alpha bq migration validation configure \
+--output=validation_config \
+--metadata=PATH_TO_METADATA_ZIP \
+--tables-yaml=PATH_TO_TABLES_YAML \
+--target-dataset=TARGET_DATASET \
+-- --update
 ```
 
-The `generate-config` command supports the following flags:
+The `configure` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
-- `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
-- `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
-- `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
-- `--schemas `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
-- `--tables `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--metadata= `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--tables-yaml= `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
+- `--target-dataset= `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
+- `--output= `` DIRECTORY` : required. The output directory for modular configuration files, for example, `validation_config` .
+- `--schemas= `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
+- `--tables= `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
+
+To pass the following options to the validation client, add them after the `--` separator, for example, `-- --update` :
+
 - `--filter-file `` PATH` : path to a newline-delimited file of table names to include (lines starting with `#` are ignored).
 - `--update` : merges discovered tables into an existing `validation_config/` directory while preserving your existing `connections.yaml` , `settings.yaml` , and custom per-table overrides.
-- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
 - `--clean` : deletes all existing files in the output directory before writing newly discovered files.
 
 ### SQL Server
@@ -968,36 +1005,41 @@ For SQL Server migration validations, do the following to generate a migration e
 1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
-With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
+With the metadata archive, run the `configure` command to generate per-table configuration files. The `--output` flag is required and sets the configuration directory. To preserve the existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` , pass the `--update` option to the validation client after the `--` separator. For example:
 
 ```
-gcloud bq migration validate generate-config \
-  --metadata PATH_TO_METADATA_ZIP \
-  --target-dataset TARGET_DATASET \
-  --update
+gcloud alpha bq migration validation configure \
+  --output=validation_config \
+  --metadata=PATH_TO_METADATA_ZIP \
+  --target-dataset=TARGET_DATASET \
+  -- --update
 ```
 
 If you also have a `tables.yaml` schema mapping file from the [batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) , include the flag `--tables-yaml` , either alone or together with `--metadata` to supplement translated table mappings with source partition metadata and data-type exclusions from the metadata archive. For example:
 
 ```
-gcloud bq migration validate generate-config \
---metadata PATH_TO_METADATA_ZIP \
---tables-yaml PATH_TO_TABLES_YAML \
---target-dataset TARGET_DATASET \
---update
+gcloud alpha bq migration validation configure \
+--output=validation_config \
+--metadata=PATH_TO_METADATA_ZIP \
+--tables-yaml=PATH_TO_TABLES_YAML \
+--target-dataset=TARGET_DATASET \
+-- --update
 ```
 
-The `generate-config` command supports the following flags:
+The `configure` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
-- `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
-- `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
-- `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
-- `--schemas `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
-- `--tables `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--metadata= `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--tables-yaml= `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
+- `--target-dataset= `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
+- `--output= `` DIRECTORY` : required. The output directory for modular configuration files, for example, `validation_config` .
+- `--schemas= `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
+- `--tables= `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
+
+To pass the following options to the validation client, add them after the `--` separator, for example, `-- --update` :
+
 - `--filter-file `` PATH` : path to a newline-delimited file of table names to include (lines starting with `#` are ignored).
 - `--update` : merges discovered tables into an existing `validation_config/` directory while preserving your existing `connections.yaml` , `settings.yaml` , and custom per-table overrides.
-- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
 - `--clean` : deletes all existing files in the output directory before writing newly discovered files.
 
 ### MariaDB
@@ -1039,36 +1081,41 @@ For Oracle migration validations, do the following to generate a migration extra
 1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
-With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
+With the metadata archive, run the `configure` command to generate per-table configuration files. The `--output` flag is required and sets the configuration directory. To preserve the existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` , pass the `--update` option to the validation client after the `--` separator. For example:
 
 ```
-gcloud bq migration validate generate-config \
-  --metadata PATH_TO_METADATA_ZIP \
-  --target-dataset TARGET_DATASET \
-  --update
+gcloud alpha bq migration validation configure \
+  --output=validation_config \
+  --metadata=PATH_TO_METADATA_ZIP \
+  --target-dataset=TARGET_DATASET \
+  -- --update
 ```
 
 If you also have a `tables.yaml` schema mapping file from the [batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) , include the flag `--tables-yaml` , either alone or together with `--metadata` to supplement translated table mappings with source partition metadata and data-type exclusions from the metadata archive. For example:
 
 ```
-gcloud bq migration validate generate-config \
---metadata PATH_TO_METADATA_ZIP \
---tables-yaml PATH_TO_TABLES_YAML \
---target-dataset TARGET_DATASET \
---update
+gcloud alpha bq migration validation configure \
+--output=validation_config \
+--metadata=PATH_TO_METADATA_ZIP \
+--tables-yaml=PATH_TO_TABLES_YAML \
+--target-dataset=TARGET_DATASET \
+-- --update
 ```
 
-The `generate-config` command supports the following flags:
+The `configure` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
-- `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
-- `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
-- `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
-- `--schemas `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
-- `--tables `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--metadata= `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--tables-yaml= `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
+- `--target-dataset= `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
+- `--output= `` DIRECTORY` : required. The output directory for modular configuration files, for example, `validation_config` .
+- `--schemas= `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
+- `--tables= `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
+
+To pass the following options to the validation client, add them after the `--` separator, for example, `-- --update` :
+
 - `--filter-file `` PATH` : path to a newline-delimited file of table names to include (lines starting with `#` are ignored).
 - `--update` : merges discovered tables into an existing `validation_config/` directory while preserving your existing `connections.yaml` , `settings.yaml` , and custom per-table overrides.
-- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
 - `--clean` : deletes all existing files in the output directory before writing newly discovered files.
 
 ### PostgreSQL
@@ -1078,41 +1125,46 @@ For PostgreSQL migration validations, do the following to generate a migration e
 1.  [Set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 2.  [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) for your source database to produce a migration extractor tool metadata archive.
 
-With the metadata archive, run `generate-config` to generate per-table configuration files. You can use the `--update` flag to preserve your existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` . For example:
+With the metadata archive, run the `configure` command to generate per-table configuration files. The `--output` flag is required and sets the configuration directory. To preserve the existing `connections.yaml` and `settings.yaml` files that you created in `validation_config/` , pass the `--update` option to the validation client after the `--` separator. For example:
 
 ```
-gcloud bq migration validate generate-config \
-  --metadata PATH_TO_METADATA_ZIP \
-  --target-dataset TARGET_DATASET \
-  --update
+gcloud alpha bq migration validation configure \
+  --output=validation_config \
+  --metadata=PATH_TO_METADATA_ZIP \
+  --target-dataset=TARGET_DATASET \
+  -- --update
 ```
 
 If you also have a `tables.yaml` schema mapping file from the [batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) , include the flag `--tables-yaml` , either alone or together with `--metadata` to supplement translated table mappings with source partition metadata and data-type exclusions from the metadata archive. For example:
 
 ```
-gcloud bq migration validate generate-config \
---metadata PATH_TO_METADATA_ZIP \
---tables-yaml PATH_TO_TABLES_YAML \
---target-dataset TARGET_DATASET \
---update
+gcloud alpha bq migration validation configure \
+--output=validation_config \
+--metadata=PATH_TO_METADATA_ZIP \
+--tables-yaml=PATH_TO_TABLES_YAML \
+--target-dataset=TARGET_DATASET \
+-- --update
 ```
 
-The `generate-config` command supports the following flags:
+The `configure` command supports the following flags:
 
-- `--metadata `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
-- `--tables-yaml `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
-- `--target-dataset `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
-- `-o, --output-dir `` DIRECTORY` : the output directory for modular configuration files. The default value is `validation_config` .
-- `--schemas `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
-- `--tables `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--metadata= `` PATH_TO_METADATA_ZIP` : the path to a migration extractor tool metadata archive (ZIP file) or a directory containing metadata archives.
+- `--tables-yaml= `` PATH_TO_TABLES_YAML` : the path to one or more translation `tables.yaml` files or directories (comma-separated).
+- `--target-dataset= `` TARGET_DATASET` : the target BigQuery dataset name to prefix onto generated `targetTable.name` entries.
+- `--output= `` DIRECTORY` : required. The output directory for modular configuration files, for example, `validation_config` .
+- `--schemas= `` SCHEMA_LIST` : comma-separated list of source schemas or databases to include (case-sensitive; supports `*` wildcards).
+- `--tables= `` TABLE_LIST` : comma-separated list of table names ( `TABLE` , `SCHEMA.TABLE` , or `DB.SCHEMA.TABLE` ) to include (case-sensitive; supports `*` wildcards).
+- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
+
+To pass the following options to the validation client, add them after the `--` separator, for example, `-- --update` :
+
 - `--filter-file `` PATH` : path to a newline-delimited file of table names to include (lines starting with `#` are ignored).
 - `--update` : merges discovered tables into an existing `validation_config/` directory while preserving your existing `connections.yaml` , `settings.yaml` , and custom per-table overrides.
-- `--force` : allows writing newly discovered table files into a non-empty output directory while keeping existing table configuration files.
 - `--clean` : deletes all existing files in the output directory before writing newly discovered files.
 
 ## Customize table settings
 
-Each table file generated by `generate-config` contains a `table:` section that you can customize before running the validation. The following table lists all optional keys supported under each table entry.
+Each table file generated by the `configure` command contains a `table:` section that you can customize before running the validation. The following table lists all optional keys supported under each table entry.
 
 | Optional YAML key                        | Default value   | Description                                                                                                                                                                                                                                                               |
 |------------------------------------------|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -1131,7 +1183,7 @@ The following sections describe the ways you can use these YAML keys to customiz
 
 ### Select a validation strategy
 
-Use the `strategy` key on a table entry to select a validation strategy that controls how the `--data` pillar extracts and compares rows. The following values are supported:
+Use the `strategy` key on a table entry to select a validation strategy that controls how the `data` pillar extracts and compares rows. The following values are supported:
 
 - `SMART` (default): counts rows in the source table first. If the table has fewer than 100,000 rows, it runs `BRUTE_FORCE` ; if the table has 100,000 rows or more, it runs `SAMPLE` .
 - `SAMPLE` : extracts a randomized sample of rows based on the value of `sampleSize` (default is `70,000` ) and joins them against the target table using `comparisonKeys` . A sample of 70,000 rows gives a greater than 99.9% confidence of catching at least one defective row when at least 0.01% of rows (1 in 10,000) contain a mismatch.
@@ -1164,7 +1216,7 @@ When running row-level data comparison, you can configure comparison keys in the
 
 ### Configure partitioned extraction for large tables
 
-When a table's strategy resolves to `SAMPLE` and either a `partitioning` block is present in the table configuration (which `generate-config` writes by default) or the table's row count exceeds `1,000,000` , the validation tool splits the table into slices so that sampling queries scan bounded ranges instead of sorting the entire table at once. When partitioned, up to `sampleSize` rows are extracted per slice. To restrict validation to a subset of rows, use `whereClause` instead.
+When a table's strategy resolves to `SAMPLE` and either a `partitioning` block is present in the table configuration (which the `configure` command writes by default) or the table's row count exceeds `1,000,000` , the validation tool splits the table into slices so that sampling queries scan bounded ranges instead of sorting the entire table at once. When partitioned, up to `sampleSize` rows are extracted per slice. To restrict validation to a subset of rows, use `whereClause` instead.
 
 To configure partitioned extraction, use the `partitioning` block in your `table:` section. For example:
 
@@ -1296,7 +1348,7 @@ table:
 
 ### Value normalization
 
-During row-level comparison ( `--data` ), the validation service normalizes values so that representation differences between source engines and BigQuery don't cause mismatches. The validation service normalizes values in the following ways:
+During row-level comparison ( `data` ), the validation service normalizes values so that representation differences between source engines and BigQuery don't cause mismatches. The validation service normalizes values in the following ways:
 
 - **Exact numeric types ( `INTEGER` , `NUMERIC` , `DECIMAL` , `BIGNUMERIC` )** : in key-based comparison, values are compared at full scale (up to 9 decimal places for `NUMERIC` , or up to 38 decimal places for `BIGNUMERIC` ), and when `tolerances.numeric` is set, values match when `ABS(target - source) <= tolerance` . In full-row hash comparison ( `useAllColumnsAsKey: true` ), values are rounded to 9 decimal places by default, or to `ceil(-log10(tolerance))` decimal places when a numeric tolerance is set.
 - **Floating-point types ( `FLOAT` , `DOUBLE` , `REAL` )** : normalized to 6 decimal places ( `1e-6` ) by default.
@@ -1305,62 +1357,69 @@ During row-level comparison ( `--data` ), the validation service normalizes valu
 
 ## Run the validation service
 
-Once you have set up your validation configuration, run the `validate` command to start the migration validation tool. You can pass a local path or a Cloud Storage `gs://` URI pointing to the `validation_config/` directory.
+Once you have set up your validation configuration, run the `gcloud alpha bq migration validation run` command to start the migration validation tool. You can pass a local path or a Cloud Storage `gs://` URI pointing to the `validation_config/` directory. The `--location` flag is required and sets the location of the validation workflows, which must be the location of your target BigQuery dataset.
 
 The following example runs the validation service on validation configuration files that are stored locally:
 
 ```
-gcloud bq migration validate PATH_TO_VALIDATION_CONFIG
+gcloud alpha bq migration validation run PATH_TO_VALIDATION_CONFIG 
+
+    --location=LOCATION
 ```
 
-Replace `PATH_TO_VALIDATION_CONFIG` with the path to your modular `validation_config/` directory.
+Replace the following:
+
+- `PATH_TO_VALIDATION_CONFIG` : the path to your modular `validation_config/` directory
+- `LOCATION` : the location of your target BigQuery dataset, for example, `us` or `eu`
 
 If your validation configuration is stored in Cloud Storage, pass the `gs://` URI of the configuration directory:
 
 ```
-gcloud bq migration validate gs://BUCKET_NAME/validation_config
+gcloud alpha bq migration validation run gs://BUCKET_NAME/validation_config 
+
+    --location=LOCATION
 ```
 
 Replace `BUCKET_NAME` with the name of your Cloud Storage bucket.
 
-By default, the validation service runs the validation service across all three validation pillars:
+By default, the validation service runs all three validation pillars. To run specific validation pillars, use the `--validation-types` flag with one or more of the following values:
 
-- `--schema` : validates schema only
-- `--aggregate` : validates aggregate only
-- `--data` : validates row-level data only
+- `schema` : validates schema only
+- `aggregate` : validates aggregate only
+- `data` : validates row-level data only
 
-You can run the validation service on a specific validation pillar by using the pillar flags. The following example runs schema and aggregate validation on two specific tables with a custom `WHERE` filter:
+The following example runs schema and aggregate validation on two specific tables with a custom `WHERE` filter. The `--where` option is passed to the validation client after the `--` separator:
 
 ```
-gcloud bq migration validate PATH_TO_VALIDATION_CONFIG \
-  --schema \
-  --aggregate \
-  --tables orders,customers \
-  --where "order_date >= '2026-01-01'"
+gcloud alpha bq migration validation run PATH_TO_VALIDATION_CONFIG \
+  --location=LOCATION \
+  --validation-types=schema,aggregate \
+  --tables=orders,customers \
+  -- --where "order_date >= '2026-01-01'"
 ```
 
-The `validate` command supports the following optional flags:
+The `run` command supports the following optional flags:
 
-- `--table` or `--tables` : comma-separated list of table names to validate. The `--tables` matching is case sensitive and must match the case used in `sourceTable.name` or `targetTable.name` .
+- `--tables` : comma-separated list of table names to validate. The `--tables` matching is case sensitive and must match the case used in `sourceTable.name` or `targetTable.name` .
+- `--validation-types` : comma-separated list of the validation pillars to run ( `schema` , `aggregate` , or `data` ). The default is all three.
+- `--gcs-path` : overrides `googleCloudStorage.gcsPath` . For example, `--gcs-path=gs://my-bucket/validation` .
+- `--labels= `` KEY `` = `` VALUE `` [, `` KEY `` = `` VALUE `` ...]` : attaches custom key-value labels to the run results.
+- `--verbosity=info` or `--verbosity=debug` : enables verbose or debug logging.
+
+To pass the following options to the validation client, add them after the `--` separator:
+
 - `--where `` SQL_PREDICATE` : overrides `whereClause` for both source and target tables during this run.
 - `--source-where `` SQL_PREDICATE` : overrides `whereClause` for the source table only.
 - `--target-where `` SQL_PREDICATE` : overrides `whereClause` for the target table only.
-- `--gcs-path` : overrides `googleCloudStorage.gcsPath` . For example, `--gcs-path gs://my-bucket/validation` .
 - `--max-concurrency` , `--concurrency` , or `--threads` : overrides `maxConcurrency` for parallel slice extraction.
 - `--no-partition` or `--disable-partitioning` : disables partitioned slice extraction for all tables in the run.
-- `--labels `` KEY `` = `` VALUE `` [, `` KEY `` = `` VALUE `` ...]` : attaches custom key-value labels to the run results.
 - `--output-dir` : local directory for temporary run metadata and state files. The default value is `/tmp/validation_outputs` .
-- `-v` , `--verbose` , `-d` , or `--debug` : enables verbose or debug logging.
 
 ### Asynchronous workflow handoff
 
-`validate` performs source extraction synchronously and then triggers an asynchronous BigQuery Migration Service workflow for each table.
+The `run` command performs source extraction synchronously and then triggers an asynchronous BigQuery Migration Service workflow for each table.
 
-- If your target dataset is in a location other than `us` , for example, `eu` , set the `BQMS_VALIDATION_LOCATION` environment variable before running `validate` :
-
-  ```
-  export BQMS_VALIDATION_LOCATION=LOCATION
-  ```
+- The workflows are created in the location that you specify with the `--location` flag. Set the flag to the location of your target dataset, for example, `eu` .
 
 - For each table, verify that the output includes a `Workflow:` line containing the created workflow resource name. For example:
 
@@ -1457,11 +1516,11 @@ The following table lists common command line and workflow errors and how to res
 | `Failed to load or parse YAML`                                                                                                   | A table, `partitioning` , `columnSettings` , or `googleCloudStorage` block contains an unrecognized key or invalid enum value, such as `SAMPLING` instead of `SAMPLE` .                                    | Verify YAML indentation and field names against the [table setting options](https://docs.cloud.google.com/bigquery/docs/migration/migration-validation#customize_table_settings) . |
 | `Connection name '...' is invalid. Must be alphanumeric.`                                                                        | A profile name under `connections:` contains underscores or hyphens. For example, `my_source` .                                                                                                            | Rename the connection profiles to alphanumeric names such as `source` and `target` .                                                                                               |
 | `googleCloudStorage cannot be null`                                                                                              | `googleCloudStorage.gcsPath` is missing from `validation_config/settings.yaml` and `--gcs-path` was not passed.                                                                                            | Set `googleCloudStorage.gcsPath: gs://BUCKET/PREFIX` with no trailing slash in `validation_config/settings.yaml` .                                                                 |
-| `Target discovery directory 'validation_config/' is non-empty`                                                                   | `generate-config` was executed without `--update` , `--force` , or `--clean` when `validation_config/` already contained YAML files.                                                                       | Pass `--update` to merge discovered tables while keeping your existing `connections.yaml` and `settings.yaml` .                                                                    |
+| `Target discovery directory 'validation_config/' is non-empty`                                                                   | The `configure` command was run without `--force` , and without `--update` or `--clean` after the `--` separator, when `validation_config/` already contained YAML files.                                  | Pass `--update` after the `--` separator ( `-- --update` ) to merge discovered tables while keeping your existing `connections.yaml` and `settings.yaml` .                         |
 | `tables is required` when running `validate`                                                                                     | A legacy `validation-config.yaml` file without a `tables:` list exists in the working directory and takes precedence over `validation_config/` , or no table YAML files exist under `validation_config/` . | Delete any stray `validation-config.yaml` file in your working directory so that `validate` loads `validation_config/` .                                                           |
 | Preflight error on a single low-cardinality comparison key                                                                       | A table with more than 1,000 filtered rows is configured with a single low-cardinality comparison key, which would cause a many-to-many join explosion.                                                    | Specify all columns that form a unique composite key in `comparisonKeys` , or set `useAllColumnsAsKey: true` under `sourceTable` .                                                 |
-| `Failed to initialize MemoryUtil` or `InaccessibleObjectException: Unable to make field long java.nio.Buffer.address accessible` | The JVM is Java 17 or later and was started without `--add-opens=java.base/java.nio=ALL-UNNAMED` , usually because the command line was launched through a custom wrapper or directly with `java -jar` .   | Set `JDK_JAVA_OPTIONS="--add-opens=java.base/java.nio=ALL-UNNAMED"` in the environment, or use the command `gcloud bq migration validate` .                                        |
-| `WARNING: Failed to trigger validation workflow`                                                                                 | Source extraction succeeded, but calling `CreateMigrationWorkflow` failed because of missing IAM permissions, an unenabled API, or an unsupported location.                                                | Verify that `bigquerymigration.googleapis.com` is enabled, your account has `roles/bigquerymigration.editor` , and `BQMS_VALIDATION_LOCATION` matches your dataset location.       |
+| `Failed to initialize MemoryUtil` or `InaccessibleObjectException: Unable to make field long java.nio.Buffer.address accessible` | The JVM is Java 17 or later and was started without `--add-opens=java.base/java.nio=ALL-UNNAMED` , usually because the command line was launched through a custom wrapper or directly with `java -jar` .   | Set `JDK_JAVA_OPTIONS="--add-opens=java.base/java.nio=ALL-UNNAMED"` in the environment, or use the command `gcloud alpha bq migration validation run` .                            |
+| `WARNING: Failed to trigger validation workflow`                                                                                 | Source extraction succeeded, but calling `CreateMigrationWorkflow` failed because of missing IAM permissions, an unenabled API, or an unsupported location.                                                | Verify that `bigquerymigration.googleapis.com` is enabled, your account has `roles/bigquerymigration.editor` , and the `--location` flag matches your dataset location.            |
 
 ## Clean up validation artifacts
 

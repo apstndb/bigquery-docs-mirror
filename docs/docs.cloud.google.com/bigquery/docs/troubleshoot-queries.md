@@ -199,6 +199,8 @@ To use Gemini Cloud Assist to help you [troubleshoot a query failure or performa
 
 [`gcpdiag`](https://gcpdiag.dev) is an open source tool. It is not an officially supported Google Cloud product. You can use the `gcpdiag` tool to help you identify and fix Google Cloud project issues. For more information, see the [gcpdiag project on GitHub](https://github.com/GoogleCloudPlatform/gcpdiag/#gcpdiag---diagnostics-for-google-cloud-platform) .
 
+> **Note:** You can also troubleshoot Google Cloud issues directly in the Google Cloud console by using [Gemini Cloud Assist investigations](https://docs.cloud.google.com/cloud-assist/investigations) , which provide AI-assisted root-cause analysis. Creating investigations requires a [Premium Support](https://cloud.google.com/support/premium) contract. The `gcpdiag` instructions in this document continue to work.
+
 The [`gcpdiag`](https://gcpdiag.dev/) tool helps you analyze failed BigQuery queries to understand if there is a known root cause and mitigation for the specific failure.
 
 ### Run the `gcpdiag` command
