@@ -78,7 +78,7 @@ For more information about Dataform IAM, see [Control access with IAM](https://d
 
 ## Create a schedule
 
-> **Tip:** You can also use the **Pipelines & Connections** page to create a notebook schedule using a [streamlined, BigQuery-specific workflow](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) . This feature is in [preview](https://cloud.google.com/products/#product-launch-stages) .
+> **Tip:** You can also use the **Pipelines & Connections** page to create a notebook schedule by using a [streamlined, BigQuery-specific workflow](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) .
 
 To create a notebook schedule, follow these steps:
 

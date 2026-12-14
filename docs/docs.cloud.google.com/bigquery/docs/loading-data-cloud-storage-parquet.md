@@ -994,31 +994,47 @@ BigQuery converts Parquet data types to the BigQuery data types that are describ
 
 ### Type conversions
 
-| Parquet type           | Parquet logical type(s)                                                                                        | BigQuery data type             |
-|------------------------|----------------------------------------------------------------------------------------------------------------|--------------------------------|
-| `BOOLEAN`              | None                                                                                                           | BOOLEAN                        |
-| INT32                  | None, `INTEGER` ( `UINT_8` , `UINT_16` , `UINT_32` , `INT_8` , `INT_16` , `INT_32` )                           | INT64                          |
-| INT32                  | [DECIMAL](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet#decimal_logical_type) | NUMERIC, BIGNUMERIC, or STRING |
-| `INT32`                | `DATE`                                                                                                         | DATE                           |
-| `INT32`                | `TIME` , `precision=MILLIS` ( `TIME_MILLIS` )                                                                  | TIME                           |
-| `INT64`                | None, `INTEGER` ( `UINT_64` , `INT_64` )                                                                       | INT64                          |
-| INT64                  | [DECIMAL](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet#decimal_logical_type) | NUMERIC, BIGNUMERIC, or STRING |
-| `INT64`                | `TIME` , `precision=MICROS` ( `TIME_MICROS` )                                                                  | TIME                           |
-| `INT64`                | `TIMESTAMP` , `precision=MILLIS` ( `TIMESTAMP_MILLIS` )                                                        | TIMESTAMP                      |
-| `INT64`                | `TIMESTAMP` , `precision=MICROS` ( `TIMESTAMP_MICROS` )                                                        | TIMESTAMP                      |
-| `INT96`                | None                                                                                                           | TIMESTAMP                      |
-| `FLOAT`                | None                                                                                                           | FLOAT64                        |
-| `DOUBLE`               | None                                                                                                           | FLOAT64                        |
-| `BYTE_ARRAY`           | None                                                                                                           | BYTES                          |
-| `BYTE_ARRAY`           | `STRING` ( `UTF8` )                                                                                            | STRING                         |
-| FIXED_LEN_BYTE_ARRAY   | [DECIMAL](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet#decimal_logical_type) | NUMERIC, BIGNUMERIC, or STRING |
-| `FIXED_LEN_BYTE_ARRAY` | None                                                                                                           | BYTES                          |
+| Parquet type           | Parquet logical type(s)                                                                                                                            | BigQuery data type             |
+|------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
+| `BOOLEAN`              | None                                                                                                                                               | BOOLEAN                        |
+| INT32                  | None, `INTEGER` ( `UINT_8` , `UINT_16` , `UINT_32` , `INT_8` , `INT_16` , `INT_32` )                                                               | INT64                          |
+| INT32                  | [DECIMAL](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet#decimal_logical_type)                                     | NUMERIC, BIGNUMERIC, or STRING |
+| `INT32`                | `DATE`                                                                                                                                             | DATE                           |
+| `INT32`                | `TIME` , `precision=MILLIS` ( `TIME_MILLIS` )                                                                                                      | TIME                           |
+| `INT64`                | None, `INTEGER` ( `UINT_64` , `INT_64` )                                                                                                           | INT64                          |
+| INT64                  | [DECIMAL](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet#decimal_logical_type)                                     | NUMERIC, BIGNUMERIC, or STRING |
+| `INT64`                | `TIME` , `precision=MICROS` ( `TIME_MICROS` )                                                                                                      | TIME                           |
+| `INT64`                | [`TIME` , `precision=NANOS`](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet#time-and-timestamp-logical-types)      | INT64 or TIME                  |
+| `INT64`                | `TIMESTAMP` , `precision=MILLIS` ( `TIMESTAMP_MILLIS` )                                                                                            | TIMESTAMP                      |
+| `INT64`                | `TIMESTAMP` , `precision=MICROS` ( `TIMESTAMP_MICROS` )                                                                                            | TIMESTAMP                      |
+| `INT64`                | [`TIMESTAMP` , `precision=NANOS`](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet#time-and-timestamp-logical-types) | INT64                          |
+| `INT96`                | None                                                                                                                                               | TIMESTAMP                      |
+| `FLOAT`                | None                                                                                                                                               | FLOAT64                        |
+| `DOUBLE`               | None                                                                                                                                               | FLOAT64                        |
+| `BYTE_ARRAY`           | None                                                                                                                                               | BYTES                          |
+| `BYTE_ARRAY`           | `STRING` ( `UTF8` )                                                                                                                                | STRING                         |
+| FIXED_LEN_BYTE_ARRAY   | [DECIMAL](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet#decimal_logical_type)                                     | NUMERIC, BIGNUMERIC, or STRING |
+| `FIXED_LEN_BYTE_ARRAY` | None                                                                                                                                               | BYTES                          |
 
-Nested groups are converted into [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#struct_type) types. Other combinations of Parquet types and converted types are not supported.
+Nested groups are converted into [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#struct_type) types. Other combinations of Parquet types and logical types aren't supported.
 
 ### Unsigned logical types
 
 The Parquet `UINT_8` , `UINT_16` , `UINT_32` , and `UINT_64` types are unsigned. BigQuery will treat values with these types as unsigned when loading into a BigQuery signed `INTEGER` column. In the case of `UINT_64` , an error will be returned if the unsigned value exceeds the maximum `INTEGER` value of 9,223,372,036,854,775,807.
+
+### Time and timestamp logical types
+
+BigQuery `TIME` and `TIMESTAMP` columns store up to microsecond precision, or six fractional digits. BigQuery converts Parquet time and timestamp types based on the following:
+
+- `MILLIS` and `MICROS` precision: For values within six fractional digits, BigQuery automatically creates `TIME` or `TIMESTAMP` columns without losing precision. `INT96` Parquet timestamps also load as `TIMESTAMP` , truncated to microsecond precision.
+- `NANOS` precision: Nanosecond values have nine fractional digits, so BigQuery doesn't automatically truncate them to six digits during schema detection.
+
+BigQuery loads or queries `INT64` columns with `NANOS` precision depending on whether you use schema auto-detection or explicitly [specify a schema](https://docs.cloud.google.com/bigquery/docs/schemas#specify_schemas) . The following table describes how BigQuery handles these columns for each method:
+
+| Parquet column                              | Auto-detected schema                                                            | Explicit `TIME` or `TIMESTAMP` schema                                                                                   |
+|---------------------------------------------|---------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| `INT64` ( `TIME` , `precision=NANOS` )      | `INT64` . Stores raw nanoseconds since midnight without losing precision.       | `TIME` . Truncates the last three digits to microseconds. For example, `00:02:03.456789012` becomes `00:02:03.456789` . |
+| `INT64` ( `TIMESTAMP` , `precision=NANOS` ) | `INT64` . Stores raw nanoseconds since the Unix epoch without losing precision. | Not supported. Load the column as `INT64` instead.                                                                      |
 
 ### Decimal logical type
 

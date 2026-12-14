@@ -55,6 +55,7 @@
 200 https://cloud.google.com/bigquery/docs/working-with-transfers
 200 https://cloud.google.com/bigquery/docs/write-api
 200 https://cloud.google.com/bigquery/docs/write-api-streaming
+200 https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs
 404 https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer/bq-performance-troubleshooting+feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/analysis-rules/bq-dcr-feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-listings/bq-data-sharing-feedback@google.com
@@ -122,7 +123,6 @@
 404 https://docs.cloud.google.com/bigquery/docs/oracle-federated-queries/bq-3p-federation-support@google.com
 404 https://docs.cloud.google.com/bigquery/docs/oracle-transfer-intro/dts-preview-support@google.com
 404 https://docs.cloud.google.com/bigquery/docs/paypal-transfer/dts-preview-support@google.com
-404 https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page/bigquery-pc-feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/postgresql-federated-queries/bq-3p-federation-support@google.com
 404 https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/Shared.Types/AuditConfig/jose@example.com
 404 https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/Shared.Types/GetResourceInfoRequest

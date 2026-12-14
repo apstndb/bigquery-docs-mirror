@@ -8,12 +8,6 @@ data_source: docs.cloud.google.com
 
 # Create data integration workflows using the Pipelines & Connections page
 
-> **Preview**
->
-> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
-
-> **Note:** To provide feedback, to ask questions, or to request to opt out of this Preview feature, contact <bigquery-pc-feedback@google.com> .
-
 You can manage and streamline data integration tasks directly within the Google Cloud console by using the BigQuery **Pipelines & Connections** page. This page provides guided, BigQuery-specific configuration workflows for services such as BigQuery Data Transfer Service, Datastream, and Pub/Sub.
 
 You can use the **Pipelines & Connections** page to perform the following tasks:
@@ -23,59 +17,9 @@ You can use the **Pipelines & Connections** page to perform the following tasks:
 - **Transform data** . Create pipelines and data preparations that perform operations such as cleaning, structuring, and readying your data for analysis and reporting.
 - **Create connections to data sources** . Connect to external data sources, compute runtimes, and AI services for data access and remote execution.
 
-After you set up the **Pipelines & Connections** page, it offers a centralized location to manage and monitor your data integration assets by displaying their status and providing operational metrics.
+The **Pipelines & Connections** page replaces the separate **Data transfers** , **Scheduling** , and **Scheduled queries** pages in the navigation menu. This page offers a centralized location to manage and monitor your data integration assets by displaying their status and providing operational metrics.
 
-## Opt in or out
-
-During Preview, you can opt into or out of using the **Pipelines & Connections** page.
-
-### Opt in
-
-To opt into using the **Pipelines & Connections** page, follow these steps:
-
-1.  Go to the Google Cloud console.
-
-2.  In the Google Cloud console toolbar, click **Navigation menu** .
-
-3.  Click **Solutions \> All products** .
-
-4.  In the **Analytics** section, click **BigQuery** .
-
-    The BigQuery **Studio** page opens.
-
-5.  To control the BigQuery navigation menu, do one of the following:
-
-    - To expand the navigation menu, hold the pointer over the ![BigQuery navigation menu icon.](https://docs.cloud.google.com/static/bigquery/images/bigquery-nav-menu-icon.png) icon, and then click left_panel_open **Toggle BigQuery navigation menu** .
-
-    - To collapse the navigation menu, click left_panel_close **Toggle BigQuery navigation menu** .
-
-6.  In the navigation menu, click one of the following options:
-
-    - **Data transfers**
-    - **Scheduled queries**
-    - **Scheduling**
-
-7.  Go to the unified pipelines and connections banner.
-
-    ![The Unified pipelines and connections banner in the UI](https://docs.cloud.google.com/bigquery/images/pcbanner.png)
-
-8.  Click **Opt-in** .
-
-    After you opt in, the existing **Data transfers** , **Scheduling** , and **Scheduled queries** pages are replaced by the **Pipelines & Connections** page.
-
-    > **Note:** There is no change to the **Dataform** page.
-
-### Opt out
-
-To opt out of using the unified **Pipelines & Connections** page, follow these steps:
-
-1.  On the **Pipelines & Connections** page, click **Opt-out** in the unified pipelines and connections banner.
-
-2.  A feedback dialog opens. Provide feedback on why you're opting out such as missing features or bugs.
-
-3.  Click **Send** , and then click **Close** .
-
-    After you submit the form, your navigation menu reverts back to using separate **Data transfers** , **Scheduling** , and **Scheduled queries** pages.
+> **Note:** There's no change to the **Dataform** page.
 
 ## Create a data integration asset
 

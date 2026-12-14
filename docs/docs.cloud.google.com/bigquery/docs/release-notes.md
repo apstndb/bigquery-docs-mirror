@@ -14,6 +14,12 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 14, 2026
+
+Feature
+
+The BigQuery [**Pipelines & Connections** page](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) is generally available ( [GA](https://cloud.google.com/products#product-launch-stages) ). This unified page permanently replaces the separate **Data transfers** , **Scheduling** , and **Scheduled queries** pages in the navigation menu to provide a centralized location for managing and monitoring your data integration assets.
+
 ## December 10, 2026
 
 Feature

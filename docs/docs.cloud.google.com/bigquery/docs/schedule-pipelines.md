@@ -106,7 +106,7 @@ To use Colab notebook runtime templates when scheduling pipelines, you need the 
 
 ## Create a pipeline schedule
 
-You can also use the **Pipelines & Connections** page to schedule a Dataform pipeline using a [streamlined, BigQuery-specific workflow](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) . This feature is in [preview](https://cloud.google.com/products/#product-launch-stages) .
+You can also use the **Pipelines & Connections** page to schedule a Dataform pipeline by using a [streamlined, BigQuery-specific workflow](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) .
 
 > **Note:** For pipelines stored in BigQuery Studio Git folders, scheduling is managed through [Dataform deployments](https://docs.cloud.google.com/bigquery/docs/schedule-pipelines#deploy-git-pipelines) .
 

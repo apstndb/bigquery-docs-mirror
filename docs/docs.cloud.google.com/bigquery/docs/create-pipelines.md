@@ -95,7 +95,7 @@ You can create and store pipelines in the following ways:
 - **In folders** : organize pipelines inside personal or team folders in the **Files** pane of BigQuery Studio.
 - **In BigQuery Studio Git folders** ( [Preview](https://cloud.google.com/products#product-launch-stages) ): host, version control, and manage multiple independent pipelines or root-level pipelines within a folder with a Git repository connected using Developer Connect.
 - **From the editor tab bar** : create a pipeline from the **+** menu in the query editor.
-- **From the Pipelines & Connections page** ( [Preview](https://cloud.google.com/products#product-launch-stages) ): create a pipeline using a streamlined, BigQuery-specific workflow.
+- **From the Pipelines & Connections page** : create a pipeline by using a streamlined, BigQuery-specific workflow.
 
 ### Create a pipeline in a folder
 
@@ -168,7 +168,7 @@ To create a pipeline from the editor tab bar, follow these steps:
 
 ### Create a pipeline from the Pipelines & Connections page
 
-You can use the BigQuery **Pipelines & Connections** page in the Google Cloud console to create a Dataform pipeline that uses a [streamlined, BigQuery-specific workflow](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) . This feature is in [preview](https://cloud.google.com/products/#product-launch-stages) .
+You can use the BigQuery **Pipelines & Connections** page in the Google Cloud console to create a Dataform pipeline that uses a [streamlined, BigQuery-specific workflow](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) .
 
 For instructions on how to create a pipeline from the BigQuery **Pipelines & Connections** page, see [Create a data integration asset](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page#create_a_data_integration_asset) .
 

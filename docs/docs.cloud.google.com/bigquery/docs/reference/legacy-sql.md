@@ -2038,6 +2038,8 @@ Selects a value in *`json`* according to the JSONPath expression *`json_path`* .
 `JSON_EXTRACT_SCALAR( `*`json`*` , `*`json_path`*` )`  
 Selects a value in *`json`* according to the JSONPath expression *`json_path`* . *`json_path`* must be a string constant. Returns a scalar JSON value.
 
+The maximum supported nesting depth for JSON objects and arrays is 1,000 levels. Queries that parse JSON inputs exceeding 1,000 nested levels fail with an error.
+
 ## Logical operators
 
 Logical operators perform binary or ternary logic on expressions. Binary logic returns `true` or `false` . Ternary logic accommodates `NULL` values and returns `true` , `false` , or `NULL` .

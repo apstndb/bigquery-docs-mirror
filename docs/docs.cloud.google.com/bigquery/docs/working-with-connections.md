@@ -24,7 +24,7 @@ You can create the following types of connections:
 
 To create a default connection for a project, see the [Default connection overview](https://docs.cloud.google.com/bigquery/docs/default-connections) .
 
-> **Tip:** You can also use the **Pipelines & Connections** page to create and manage connections using a [streamlined, BigQuery-specific workflow](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) . This feature is in [preview](https://cloud.google.com/products/#product-launch-stages) .
+> **Tip:** You can also use the **Pipelines & Connections** page to create and manage connections by using a [streamlined, BigQuery-specific workflow](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) .
 
 ## Before you begin
 
