@@ -43,7 +43,7 @@ Delta Lake tables also support all BigLake features when you configure them as [
 
 6.  Ensure that your version of the Google Cloud SDK is 366.0.0 or later:
 
-    ```
+    ```bash
     gcloud version
     ```
 
@@ -78,7 +78,7 @@ To create Delta Lake tables, follow these steps.
 
 Use the [`CREATE EXTERNAL TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) to create the Delta Lake table:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `PROJECT_ID.DATASET.DELTALAKE_TABLE_NAME`
 WITH CONNECTION `PROJECT_ID.REGION.CONNECTION_ID`
 OPTIONS (
@@ -106,7 +106,7 @@ Replace the following values:
 
 In a command-line environment, use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) command to create the Delta Lake table:
 
-```
+```bash
 bq mk --table --external_table_definition=DEFINITION_FILE PROJECT_ID:DATASET.DELTALAKE_TABLE_NAME
 ```
 
@@ -121,7 +121,7 @@ Replace the following values:
 
 Use the [BigQuery API](https://docs.cloud.google.com/bigquery/docs/reference/rest) to create a Delta Lake table by calling the `tables.insert` API method:
 
-```
+```bash
 REQUEST='{
   "autodetect": true,
   "externalDataConfiguration": {
@@ -170,7 +170,7 @@ To update (refresh) the schema of Delta Lake tables, follow these steps.
 
 In a command-line environment, use the [`bq update`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) command to update (refresh) the schema of the Delta Lake table:
 
-```
+```bash
 bq update --autodetect_schema PROJECT_ID:DATASET.DELTALAKE_TABLE_NAME
 ```
 
@@ -184,7 +184,7 @@ Replace the following values:
 
 Use the [BigQuery API](https://docs.cloud.google.com/bigquery/docs/reference/rest) to update a Delta Lake table by calling the `tables.patch` API method:
 
-```
+```bash
 REQUEST='{
   "externalDataConfiguration": {
     "sourceFormat": "DELTA_LAKE",
@@ -218,7 +218,7 @@ Replace the following values:
 
 After creating a Delta Lake BigLake table, you can [query it using GoogleSQL syntax](https://docs.cloud.google.com/bigquery/docs/running-queries) , the same as you would a standard BigQuery table. For example:
 
-```
+```googlesql
 SELECT field1, field2 FROM mydataset.my_cloud_storage_table;
 ```
 
@@ -271,7 +271,7 @@ This section provides help with Delta Lake BigLake tables. For more general help
 
 Check the logs directory ( `gs://bucket/warehouse/basictable/_delta_log` ) of the Delta Lake table and look for JSON files with a version number greater than the previous [checkpoint](https://github.com/delta-io/delta/blob/master/PROTOCOL.md#checkpoints) . You can obtain the version number by listing the directory or inspecting the [\_delta_log/\_last_checkpoint file](https://github.com/delta-io/delta/blob/master/PROTOCOL.md#last-checkpoint-file) . JSON files larger than 10 MiB can slow down table expansion which can lead to timeout and resource issues. To resolve this issue, use the following command to create a new checkpoint so that queries skip reading the JSON files:
 
-```
+```bash
   spark.sql("ALTER TABLE delta.`gs://bucket/mydeltatabledir` SET TBLPROPERTIES ('delta.checkpointInterval' = '1')");
 ```
 
@@ -281,7 +281,7 @@ Users can then use the same command to reset the checkpoint interval to either t
 
 Ensure that column mapping is turned on for the Delta Lake table. Column mapping is supported with [Reader version 2 or greater](https://github.com/delta-io/delta/blob/master/PROTOCOL.md#reader-version-requirements) . For Reader version 1, set 'delta.columnMapping.mode' to 'name' by using the following command:
 
-```
+```bash
 spark.sql("ALTER TABLE delta.`gs://bucket/mydeltatabledir` SET TBLPROPERTIES ('delta.columnMapping.mode' = 'name', 'delta.minReaderVersion' = '3', 'delta.minWriterVersion' = '7')");
 ```
 

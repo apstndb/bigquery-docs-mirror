@@ -50,7 +50,7 @@ To define your schema manually (for example, to override certain schema attribut
 
     The configuration YAML might look similar to the following example:
 
-    ```
+    ```yaml
     type: experimental_object_rewriter
     global:
       typeConvert:
@@ -109,7 +109,7 @@ Columns have the following fields:
 
 The following example shows a custom schema file to transfer a Snowflake table called `orders` in the `my_db` database, to rename the `O_ORDERKEY` column to `order_id` , and to identify `O_ORDERKEY` as the primary key:
 
-```
+```json
 {
       "databases": [
         {

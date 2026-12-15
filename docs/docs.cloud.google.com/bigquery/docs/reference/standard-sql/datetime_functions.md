@@ -27,11 +27,11 @@ All outputs are automatically formatted as per [ISO 8601](https://en.wikipedia.o
 
 ## `CURRENT_DATETIME`
 
-```
+```googlesql
 CURRENT_DATETIME([time_zone])
 ```
 
-```
+```googlesql
 CURRENT_DATETIME
 ```
 
@@ -49,7 +49,7 @@ The current date and time value is set at the start of the query statement that 
 
 **Example**
 
-```
+```googlesql
 SELECT CURRENT_DATETIME() as now;
 
 /*----------------------------+
@@ -61,7 +61,7 @@ SELECT CURRENT_DATETIME() as now;
 
 ## `DATETIME`
 
-```
+```googlesql
 1. DATETIME(year, month, day, hour, minute, second)
 2. DATETIME(date_expression[, time_expression])
 3. DATETIME(timestamp_expression [, time_zone])
@@ -79,7 +79,7 @@ SELECT CURRENT_DATETIME() as now;
 
 **Example**
 
-```
+```googlesql
 SELECT
   DATETIME(2008, 12, 25, 05, 30, 00) as datetime_ymdhms,
   DATETIME(TIMESTAMP "2008-12-25 05:30:00+00", "America/Los_Angeles") as datetime_tstz;
@@ -93,7 +93,7 @@ SELECT
 
 ## `DATETIME_ADD`
 
-```
+```googlesql
 DATETIME_ADD(datetime_expression, INTERVAL step_size step_unit)
 ```
 
@@ -122,7 +122,7 @@ Special handling is required for MONTH, QUARTER, and YEAR parts when the date is
 
 **Example**
 
-```
+```googlesql
 SELECT
   DATETIME "2008-12-25 15:30:00" as original_date,
   DATETIME_ADD(DATETIME "2008-12-25 15:30:00", INTERVAL 10 MINUTE) as later;
@@ -136,7 +136,7 @@ SELECT
 
 ## `DATETIME_DIFF`
 
-```
+```googlesql
 DATETIME_DIFF(end_datetime, start_datetime, granularity)
 ```
 
@@ -180,7 +180,7 @@ Produces an error if the computation overflows, such as if the difference in mic
 
 **Examples**
 
-```
+```googlesql
 SELECT
   DATETIME "2010-07-07 10:20:00" as first_datetime,
   DATETIME "2008-12-25 15:30:00" as second_datetime,
@@ -196,7 +196,7 @@ SELECT
 
 In the following example, `DATETIME_DIFF` truncates the output rather than rounding it. Both 3 hours 54 minutes (3.9 hours) and 3 hours 6 minutes (3.1 hours) truncate to 3 hours, and their negative counterparts truncate to -3 hours:
 
-```
+```googlesql
 SELECT
   DATETIME_DIFF(DATETIME '2021-05-01 04:54:00',
     DATETIME '2021-05-01 01:00:00', HOUR) AS diff_3_9,
@@ -214,7 +214,7 @@ SELECT
  +----------+----------+-------------------+-------------------*/
 ```
 
-```
+```googlesql
 SELECT
   DATETIME_DIFF(DATETIME '2017-10-15 00:00:00',
     DATETIME '2017-10-14 00:00:00', DAY) as days_diff,
@@ -232,7 +232,7 @@ The example above shows the result of `DATETIME_DIFF` for two `DATETIME` s that 
 
 The following example shows the result of `DATETIME_DIFF` for two dates in different years. `DATETIME_DIFF` with the date part `YEAR` returns 3 because it counts the number of Gregorian calendar year boundaries between the two `DATETIME` s. `DATETIME_DIFF` with the date part `ISOYEAR` returns 2 because the second `DATETIME` belongs to the ISO year 2015. The first Thursday of the 2015 calendar year was 2015-01-01, so the ISO year 2015 begins on the preceding Monday, 2014-12-29.
 
-```
+```googlesql
 SELECT
   DATETIME_DIFF('2017-12-30 00:00:00',
     '2014-12-30 00:00:00', YEAR) AS year_diff,
@@ -248,7 +248,7 @@ SELECT
 
 The following example shows the result of `DATETIME_DIFF` for two days in succession. The first date falls on a Monday and the second date falls on a Sunday. `DATETIME_DIFF` with the date part `WEEK` returns 0 because this time part uses weeks that begin on Sunday. `DATETIME_DIFF` with the date part `WEEK(MONDAY)` returns 1. `DATETIME_DIFF` with the date part `ISOWEEK` also returns 1 because ISO weeks begin on Monday.
 
-```
+```googlesql
 SELECT
   DATETIME_DIFF('2017-12-18', '2017-12-17', WEEK) AS week_diff,
   DATETIME_DIFF('2017-12-18', '2017-12-17', WEEK(MONDAY)) AS week_weekday_diff,
@@ -263,7 +263,7 @@ SELECT
 
 ## `DATETIME_SUB`
 
-```
+```googlesql
 DATETIME_SUB(datetime_expression, INTERVAL step_size step_unit)
 ```
 
@@ -292,7 +292,7 @@ Special handling is required for `MONTH` , `QUARTER` , and `YEAR` parts when the
 
 **Example**
 
-```
+```googlesql
 SELECT
   DATETIME "2008-12-25 15:30:00" as original_date,
   DATETIME_SUB(DATETIME "2008-12-25 15:30:00", INTERVAL 10 MINUTE) as earlier;
@@ -306,11 +306,11 @@ SELECT
 
 ## `DATETIME_TRUNC`
 
-```
+```googlesql
 DATETIME_TRUNC(datetime_value, datetime_granularity)
 ```
 
-```
+```googlesql
 DATETIME_TRUNC(timestamp_value, timestamp_granularity[, time_zone])
 ```
 
@@ -385,7 +385,7 @@ The same data type as the first argument passed into this function.
 
 **Examples**
 
-```
+```googlesql
 SELECT
   DATETIME "2008-12-25 15:30:00" as original,
   DATETIME_TRUNC(DATETIME "2008-12-25 15:30:00", DAY) as truncated;
@@ -399,7 +399,7 @@ SELECT
 
 In the following example, the original `DATETIME` falls on a Sunday. Because the `part` is `WEEK(MONDAY)` , `DATE_TRUNC` returns the `DATETIME` for the preceding Monday.
 
-```
+```googlesql
 SELECT
  datetime AS original,
  DATETIME_TRUNC(datetime, WEEK(MONDAY)) AS truncated
@@ -414,7 +414,7 @@ FROM (SELECT DATETIME(TIMESTAMP "2017-11-05 00:00:00+00", "UTC") AS datetime);
 
 In the following example, the original `datetime_expression` is in the Gregorian calendar year 2015. However, `DATETIME_TRUNC` with the `ISOYEAR` date part truncates the `datetime_expression` to the beginning of the ISO year, not the Gregorian calendar year. The first Thursday of the 2015 calendar year was 2015-01-01, so the ISO year 2015 begins on the preceding Monday, 2014-12-29. Therefore the ISO year boundary preceding the `datetime_expression` 2015-06-15 00:00:00 is 2014-12-29.
 
-```
+```googlesql
 SELECT
   DATETIME_TRUNC('2015-06-15 00:00:00', ISOYEAR) AS isoyear_boundary,
   EXTRACT(ISOYEAR FROM DATETIME '2015-06-15 00:00:00') AS isoyear_number;
@@ -428,7 +428,7 @@ SELECT
 
 ## `EXTRACT`
 
-```
+```googlesql
 EXTRACT(part FROM datetime_expression)
 ```
 
@@ -469,7 +469,7 @@ Returned values truncate lower order time periods. For example, when extracting 
 
 In the following example, `EXTRACT` returns a value corresponding to the `HOUR` time part.
 
-```
+```googlesql
 SELECT EXTRACT(HOUR FROM DATETIME(2008, 12, 25, 15, 30, 00)) as hour;
 
 /*------------------+
@@ -481,7 +481,7 @@ SELECT EXTRACT(HOUR FROM DATETIME(2008, 12, 25, 15, 30, 00)) as hour;
 
 In the following example, `EXTRACT` returns values corresponding to different time parts from a column of datetimes.
 
-```
+```googlesql
 WITH Datetimes AS (
   SELECT DATETIME '2005-01-03 12:34:56' AS datetime UNION ALL
   SELECT DATETIME '2007-12-31' UNION ALL
@@ -513,7 +513,7 @@ ORDER BY datetime;
 
 In the following example, `datetime_expression` falls on a Sunday. `EXTRACT` calculates the first column using weeks that begin on Sunday, and it calculates the second column using weeks that begin on Monday.
 
-```
+```googlesql
 WITH table AS (SELECT DATETIME(TIMESTAMP "2017-11-05 00:00:00+00", "UTC") AS datetime)
 SELECT
   datetime,
@@ -530,7 +530,7 @@ FROM table;
 
 ## `FORMAT_DATETIME`
 
-```
+```googlesql
 FORMAT_DATETIME(format_string, datetime_expr)
 ```
 
@@ -549,7 +549,7 @@ Formats a `DATETIME` value according to a specified format string.
 
 **Examples**
 
-```
+```googlesql
 SELECT
   FORMAT_DATETIME("%c", DATETIME "2008-12-25 15:30:00")
   AS formatted;
@@ -561,7 +561,7 @@ SELECT
  +--------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   FORMAT_DATETIME("%b-%d-%Y", DATETIME "2008-12-25 15:30:00")
   AS formatted;
@@ -573,7 +573,7 @@ SELECT
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT
   FORMAT_DATETIME("%b %Y", DATETIME "2008-12-25 15:30:00")
   AS formatted;
@@ -587,7 +587,7 @@ SELECT
 
 ## `LAST_DAY`
 
-```
+```googlesql
 LAST_DAY(datetime_expression[, date_part])
 ```
 
@@ -615,7 +615,7 @@ If `datetime_expression` is `NULL` , this function returns `NULL` . If the resul
 
 These both return the last day of the month:
 
-```
+```googlesql
 SELECT LAST_DAY(DATETIME '2008-11-25 15:30:00', MONTH) AS last_day
 
 /*------------+
@@ -625,7 +625,7 @@ SELECT LAST_DAY(DATETIME '2008-11-25 15:30:00', MONTH) AS last_day
  +------------*/
 ```
 
-```
+```googlesql
 SELECT LAST_DAY(DATETIME '2008-11-25 15:30:00') AS last_day
 
 /*------------+
@@ -637,7 +637,7 @@ SELECT LAST_DAY(DATETIME '2008-11-25 15:30:00') AS last_day
 
 This returns the last day of the year:
 
-```
+```googlesql
 SELECT LAST_DAY(DATETIME '2008-11-25 15:30:00', YEAR) AS last_day
 
 /*------------+
@@ -649,7 +649,7 @@ SELECT LAST_DAY(DATETIME '2008-11-25 15:30:00', YEAR) AS last_day
 
 This returns the last day of the week for a week that starts on a Sunday:
 
-```
+```googlesql
 SELECT LAST_DAY(DATETIME '2008-11-10 15:30:00', WEEK(SUNDAY)) AS last_day
 
 /*------------+
@@ -661,7 +661,7 @@ SELECT LAST_DAY(DATETIME '2008-11-10 15:30:00', WEEK(SUNDAY)) AS last_day
 
 This returns the last day of the week for a week that starts on a Monday:
 
-```
+```googlesql
 SELECT LAST_DAY(DATETIME '2008-11-10 15:30:00', WEEK(MONDAY)) AS last_day
 
 /*------------+
@@ -673,7 +673,7 @@ SELECT LAST_DAY(DATETIME '2008-11-10 15:30:00', WEEK(MONDAY)) AS last_day
 
 ## `PARSE_DATETIME`
 
-```
+```googlesql
 PARSE_DATETIME(format_string, datetime_string)
 ```
 
@@ -690,7 +690,7 @@ Converts a `STRING` value to a `DATETIME` value.
 
 Each element in `datetime_string` must have a corresponding element in `format_string` . The location of each element in `format_string` must match the location of each element in `datetime_string` .
 
-```
+```googlesql
 -- This works because elements on both sides match.
 SELECT PARSE_DATETIME("%a %b %e %I:%M:%S %Y", "Thu Dec 25 07:30:00 2008");
 
@@ -724,7 +724,7 @@ The following additional considerations apply when using the `PARSE_DATETIME` fu
 
 The following examples parse a `STRING` literal as a `DATETIME` .
 
-```
+```googlesql
 SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%S', '1998-10-18 13:45:55') AS datetime;
 
 /*---------------------+
@@ -734,7 +734,7 @@ SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%S', '1998-10-18 13:45:55') AS datetime;
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_DATETIME('%m/%d/%Y %I:%M:%S %p', '8/30/2018 2:23:38 pm') AS datetime;
 
 /*---------------------+
@@ -746,7 +746,7 @@ SELECT PARSE_DATETIME('%m/%d/%Y %I:%M:%S %p', '8/30/2018 2:23:38 pm') AS datetim
 
 The following example parses a `STRING` literal containing a date in a natural language format as a `DATETIME` .
 
-```
+```googlesql
 SELECT PARSE_DATETIME('%A, %B %e, %Y','Wednesday, December 19, 2018')
   AS datetime;
 

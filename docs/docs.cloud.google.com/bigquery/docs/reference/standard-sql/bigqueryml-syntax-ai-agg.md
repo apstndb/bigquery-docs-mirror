@@ -27,7 +27,7 @@ We recommend the `AI.AGG` function for aggregation tasks instead of the [`AI.GEN
 
 ## Syntax
 
-```
+```googlesql
 AI.AGG(
   [ DISTINCT ]
   INPUT,
@@ -127,7 +127,7 @@ These examples use the `AI.AGG` function for various sentiment analysis, content
 
 The following example uses the `AI.AGG` function to analyze viewer sentiment for a set of movies:
 
-```
+```googlesql
 SELECT
   title,
   movie_id,
@@ -198,7 +198,7 @@ The result is similar to the following:
 
 The following example uses the `AI.AGG` function to determine the most-used languages in a set of comments:
 
-```
+```googlesql
 WITH sample_data AS (
   SELECT title, comment
   FROM `bigquery-public-data.samples.wikipedia`
@@ -229,7 +229,7 @@ The result is similar to the following:
 
 The following example uses the `AI.AGG` function to summarize the contents of a set of images:
 
-```
+```googlesql
 # Create a dataset
 CREATE SCHEMA IF NOT EXISTS cymbal_pets;
 
@@ -267,7 +267,7 @@ The result is similar to the following:
 
 The following example uses `OBJ.LIST` and `AI.AGG` to summarize the contents of files in a Google Drive folder:
 
-```
+```googlesql
 SELECT
   AI.AGG(
     ref,
@@ -285,7 +285,7 @@ WHERE
 
 The following example uses the `AI.AGG` function to find the most referenced companies in a set of news articles:
 
-```
+```googlesql
 SELECT
   AI.AGG(
     TO_JSON_STRING(t),
@@ -334,7 +334,7 @@ The result is similar to the following:
 
 The following example uses the `AI.AGG` function to summarize blog topics that are grouped by author:
 
-```
+```googlesql
 WITH sample_data AS (
   SELECT *
   FROM `bigquery-public-data.hacker_news.full` AS t
@@ -392,7 +392,7 @@ The result is similar to the following:
 
 The following query summarizes a particular author's blog posts, but sets `max_error_ratio` to `0.05` , meaning the query fails if more than 5% of rows encounter an error during inference or input validation:
 
-```
+```googlesql
 WITH sample_data AS (
   SELECT *
   FROM `bigquery-public-data.hacker_news.full` AS t
@@ -417,7 +417,7 @@ If the query exceeds the 0.05 error ratio, it fails and returns an error message
 
 The following example uses a similar query to the previous examples, but with a structured output schema:
 
-```
+```googlesql
 WITH sample_data AS (
   SELECT *
   FROM `bigquery-public-data.hacker_news.full` AS t

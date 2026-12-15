@@ -28,25 +28,25 @@ EXAMPLES
 
 To export the configuration for a table, run:
 
-```
+```bash
 gcloud alpha bq tables config export my-table
 ```
 
 To export the configuration for a table to a file, run:
 
-```
+```bash
 gcloud alpha bq tables config export my-table --path=/path/to/dir/
 ```
 
 To export the configuration for a table in Terraform HCL format, run:
 
-```
+```bash
 gcloud alpha bq tables config export my-table --resource-format=terraform
 ```
 
 To export the configurations for all tables within a project, run:
 
-```
+```bash
 gcloud alpha bq tables config export --all
 ```
 

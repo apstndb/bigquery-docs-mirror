@@ -154,7 +154,7 @@ The following flags are optional:
 - `--service_account_name` : Specifies a service account to use for the Google Ads transfer authentication instead of your user account.
 - `--include_pmax` : Specify `true` to include tables specific to PMax reports. The default value is `false` . For more information about PMax support, see [PMax support](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer#pmax-support)
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=PROJECT_ID \
@@ -451,7 +451,7 @@ The following sample query analyzes Google Ads campaign performance for the past
 
 ### Console
 
-```
+```googlesql
 SELECT
   c.customer_id,
   c.campaign_name,
@@ -477,7 +477,7 @@ ORDER BY
 
 ### bq
 
-```
+```bash
 bq query --use_legacy_sql=false '
   SELECT
     c.customer_id,
@@ -513,7 +513,7 @@ The following sample query analyzes keywords by campaign, ad group, and keyword 
 
 ### Console
 
-```
+```googlesql
 SELECT
     c.campaign_status AS CampaignStatus,
     a.ad_group_status AS AdGroupStatus,
@@ -538,7 +538,7 @@ SELECT
 
 ### bq
 
-```
+```bash
 bq query --use_legacy_sql=false '
   SELECT
     c.campaign_status AS CampaignStatus,

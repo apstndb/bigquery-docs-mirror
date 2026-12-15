@@ -93,19 +93,21 @@ You can connect BigQuery to SAP Datasphere in the Google Cloud console or the bq
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
+
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
-3.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
+4.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
 
     Alternatively, in the **Search for data sources** field, you can enter `SAP HANA` .
 
-4.  In the **Featured data sources** section, click **SAP HANA** .
+5.  In the **Featured data sources** section, click **SAP HANA** .
 
-5.  Click the **SAP HANA: BigQuery Federation** solution card.
+6.  Click the **SAP HANA: BigQuery Federation** solution card.
 
-6.  In the **External data source** dialog, do the following:
+7.  In the **External data source** dialog, do the following:
 
     - For **Connection type** , select `SAP HANA` .
     - For **Connection ID** , enter a connection ID to identify this connection.
@@ -118,13 +120,13 @@ You can connect BigQuery to SAP Datasphere in the Google Cloud console or the bq
     - For **Username** : enter the database username from **Database User Details** in the SAP Datasphere web console. For example, `MY_SPACE#BIGQUERY` .
     - For **Password** : enter the database user's password.
 
-7.  Click **Create connection** .
+8.  Click **Create connection** .
 
 ### bq
 
 Enter the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) command with the following flags:
 
-```
+```bash
   bq mk \
   --connection \
   --location=LOCATION \

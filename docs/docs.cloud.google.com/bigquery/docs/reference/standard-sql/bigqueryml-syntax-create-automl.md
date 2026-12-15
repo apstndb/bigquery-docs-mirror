@@ -64,7 +64,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = { 'AUTOML_REGRESSOR' | 'AUTOML_CLASSIFIER' }
 ```
 
@@ -128,7 +128,7 @@ This option accepts the following string values for optimization objective funct
 
 For example:
 
-```
+```sql
 OPTIMIZATION_OBJECTIVE = 'MAXIMIZE_AU_ROC'
 ```
 
@@ -140,7 +140,7 @@ For binary classification models, you can alternatively specify a struct value f
 
 For example:
 
-```
+```sql
 OPTIMIZATION_OBJECTIVE = STRUCT('MAXIMIZE_PRECISION_AT_RECALL', 0.3)
 ```
 
@@ -204,7 +204,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -246,7 +246,7 @@ The following example creates a model named `mymodel` in `mydataset` in your def
 
 Create the model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `project_id.mydataset.mymodel`
        OPTIONS(model_type='AUTOML_REGRESSOR',
                input_label_cols=['fare_amount'],
@@ -276,7 +276,7 @@ AND
 
 Run predictions:
 
-```
+```sql
 SELECT * FROM ML.PREDICT(MODEL `project_id.mydataset.mymodel`, (
     SELECT * FROM `nyc-tlc.yellow.trips` LIMIT 100))
 ```

@@ -55,7 +55,7 @@ For incremental transfers in **Upsert** mode, you must identify one or more colu
 
 The following example shows a custom schema file that defines `O_ORDERKEY` and `O_ORDERDATE` as primary keys for the `orders` table:
 
-```
+```json
 {
   "databases": [
     {

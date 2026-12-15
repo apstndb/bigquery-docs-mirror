@@ -22,13 +22,13 @@ EXAMPLES
 
 The following command updates the description on a table with ID `my-table` in `my-dataset` :
 
-```
+```bash
 gcloud alpha bq tables update /projects/myproject/datasets/my-dataset/tables/my-table --description 'My New Table'
 ```
 
 The following command changes the schema mode from `REQUIRED` to `NULLABLE` on the `value` and `tags` columns in a table with ID `my-other-table` in dataset `my-other-dataset` :
 
-```
+```bash
 gcloud alpha bq tables update my-other-table --dataset my-other-dataset --relax-columns name,tags
 ```
 

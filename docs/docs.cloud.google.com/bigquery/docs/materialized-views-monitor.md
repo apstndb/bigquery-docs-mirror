@@ -42,7 +42,7 @@ To retrieve the current status of materialized views, call the [`tables.get` met
 
 For example:
 
-```
+```googlesql
 SELECT
   table_name, last_refresh_time, refresh_watermark, last_refresh_status
 FROM
@@ -57,7 +57,7 @@ To list materialized view automatic refresh jobs, call the [`jobs.list` method](
 
 For example:
 
-```
+```googlesql
 SELECT
   job_id, total_slot_ms, total_bytes_processed,
   materialized_view_statistics.materialized_view[SAFE_OFFSET(0)].rejected_reason
@@ -174,7 +174,7 @@ When the number of failed materialized view refreshes exceeds your threshold, yo
 
 You can create a custom metric, alert policy, notification channel, and logging scope by using Terraform. The following Terraform sample uses a query to monitor and log each failed materialized view refresh job.
 
-```
+```terraform
 resource "google_logging_metric" "failed_mv_refresh_metric" {
   project = var.project_id
   name    = var.logging_metric_name
@@ -205,7 +205,7 @@ resource "google_logging_metric" "failed_mv_refresh_metric" {
 
 The following sample creates an alert that sends an email when the number of failed materialized view refresh jobs exceeds a threshold.
 
-```
+```terraform
 resource "google_monitoring_alert_policy" "failed_mv_refresh_alert" {
   project      = var.project_id
   display_name = var.alert_policy_display_name
@@ -264,7 +264,7 @@ The `materialized_view_statistics` column in `INFORMATION_SCHEMA.JOBS` contains 
 
 The following query inspects `total_bytes_billed` , `total_bytes_processed` , `query_info.performance_insights` , and the unnested `materialized_view_statistics` fields for a specific query job:
 
-```
+```googlesql
 SELECT
   job.job_id,
   job.total_bytes_processed,
@@ -293,7 +293,7 @@ To track how frequently queries use a materialized view and the bytes billed for
 
 The following query summarizes total rewrites, rejections, and bytes billed for a materialized view over the past 7 days:
 
-```
+```googlesql
 SELECT
   mv.table_reference.dataset_id AS mv_dataset,
   mv.table_reference.table_id AS mv_name,

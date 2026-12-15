@@ -94,13 +94,13 @@ BigQuery public datasets are available by default in BigQuery Studio in a projec
 
 1.  In the Google Cloud console, go to **BigQuery Studio** .
 
-2.  In the left pane, click database **Data Explorer** :
+2.  In the left pane, click **Explorer** :
 
-    ![Highlighted button for the Data pane.](https://docs.cloud.google.com/static/bigquery/images/data-explorer-tab.png)
+    ![Highlighted button for the Explorer pane.](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Data** pane, click **Add data** .
+3.  In the **Explorer** pane, click **Add data** .
 
 4.  On the **Add data** page, click ![Public Datasets icon in the Filter By panel.](https://docs.cloud.google.com/static/bigquery/images/icon-public-dataset.png) **Public Datasets** .
 
@@ -122,7 +122,7 @@ The query uses the [ST_GEOGPOINT function](https://docs.cloud.google.com/bigquer
 
 3.  In the query editor , enter the following query:
 
-    ```
+    ```googlesql
     SELECT
       start_station_name,
       start_station_latitude,

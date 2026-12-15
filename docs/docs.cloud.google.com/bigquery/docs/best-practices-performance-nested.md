@@ -60,7 +60,7 @@ Consider an `Orders` table with a row for each line item sold:
 
 If you wanted to analyze data from this table, you would need to use a `GROUP BY` clause, similar to the following:
 
-```
+```googlesql
 SELECT COUNT (Item_Name)
 FROM Orders
 GROUP BY Order_Id;
@@ -75,7 +75,7 @@ The `GROUP BY` clause involves additional computation overhead, but this can be 
 
 In BigQuery, you typically specify a nested schema as an `ARRAY` of `STRUCT` objects. You use the [`UNNEST` operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#unnest_operator) to [flatten the nested data](https://docs.cloud.google.com/bigquery/docs/arrays#flattening_arrays) , as shown in the following query:
 
-```
+```googlesql
 SELECT *
 FROM UNNEST(
   [
@@ -97,7 +97,7 @@ You can see the performance difference in queries that use nested fields as comp
 
 1.  Create a table based on the `bigquery-public-data.stackoverflow.comments` public dataset:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `PROJECT.DATASET.stackoverflow`
     AS (
     SELECT
@@ -111,7 +111,7 @@ You can see the performance difference in queries that use nested fields as comp
 
 2.  Using the `stackoverflow` table, run the following query to see the earliest comment for each user:
 
-    ```
+    ```googlesql
     SELECT
       user_id,
       ARRAY_AGG(STRUCT(post_id, creation_date AS earliest_comment) ORDER BY creation_date ASC LIMIT 1)[OFFSET(0)].*
@@ -125,7 +125,7 @@ You can see the performance difference in queries that use nested fields as comp
 
 3.  Create a second table with identical data that creates a `comments` field using a `STRUCT` type to store the `post_id` and `creation_date` data, instead of two individual fields:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `PROJECT.DATASET.stackoverflow_nested`
     AS (
     SELECT
@@ -139,7 +139,7 @@ You can see the performance difference in queries that use nested fields as comp
 
 4.  Using the `stackoverflow_nested` table, run the following query to see the earliest comment for each user:
 
-    ```
+    ```googlesql
     SELECT
       user_id,
       (SELECT AS STRUCT post_id, creation_date as earliest_comment FROM UNNEST(comments) ORDER BY creation_date ASC LIMIT 1).*

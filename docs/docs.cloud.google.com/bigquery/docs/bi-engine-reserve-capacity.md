@@ -68,7 +68,7 @@ Use the [`ALTER BI_CAPACITY SET OPTIONS` DDL statement](https://docs.cloud.googl
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER BI_CAPACITY `PROJECT_ID.LOCATION_ID.default`
     SET OPTIONS (
       size_gb = VALUE,
@@ -92,7 +92,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) and supply the data definition language (DDL) statement as the query parameter:
 
-```
+```bash
 bq --project_id=PROJECT_ID update \
     --bi_reservation_size=SIZE \
     --location=LOCATION \
@@ -111,7 +111,7 @@ To estimate capacity requirements for a BI Engine reservation, follow these step
 
 1.  View the [`TOTAL_LOGICAL_BYTES` view](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage) to determine the logical size of the table, and use that for your initial BI Engine reservation. For example:
 
-    ```
+    ```googlesql
     SELECT
       SUM(TOTAL_LOGICAL_BYTES) / 1024.0 / 1024.0 / 1024.0 AS logical_size_gb
     FROM
@@ -176,7 +176,7 @@ You can use the [`ALTER BI_CAPACITY SET OPTIONS` DDL statement](https://docs.clo
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER BI_CAPACITY `PROJECT_ID.LOCATION_ID.default`
     SET OPTIONS (
       size_gb = VALUE,
@@ -218,7 +218,7 @@ Sets the options on BI Engine capacity.
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER BI_CAPACITY `PROJECT_ID.LOCATION_ID.default`
     SET OPTIONS (
       size_gb = 0);
@@ -239,7 +239,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) and supply the DDL statement as the query parameter.
 
-```
+```bash
 bq --project_id="PROJECT_ID" \
 update --reservation
     --bi_reservation_size=0 \
@@ -259,7 +259,7 @@ You can get information about your BI Engine capacity by querying the [`INFORMAT
 
 To verify the status of your reservation, including a set of preferred tables, view the `INFORMATION_SCHEMA.BI_CAPACITIES` view using a SQL query. For example:
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -274,7 +274,7 @@ In the Google Cloud console, the result of this SQL query looks similar to the f
 
 To view the history of changes for a particular reservation, use the `INFORMATION_SCHEMA.BI_CAPACITY_CHANGES` view using a SQL query. For example:
 
-```
+```googlesql
 SELECT
   *
 FROM

@@ -14,7 +14,7 @@ Embeddings are useful for modern generative AI applications such as Retrieval Au
 
 For example, you can use queries similar to the following to create a table with autonomous embedding generation enabled, insert data, and then perform semantic search:
 
-```
+```googlesql
 CREATE TABLE mydataset.products (
   name STRING,
   description STRING,
@@ -74,7 +74,7 @@ Use a `CREATE TABLE` statement to create a table with an automatically generated
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE DATASET_ID.TABLE (
       [COLUMN, ...]
       SOURCE_COL { STRING | ObjectRef },
@@ -113,7 +113,7 @@ To create a table with an automatically generated embedding column using the bq 
 
 1.  Create a JSON schema file. The following example shows a schema that creates an embedding column based on a source column. This example uses a Agent Platform endpoint for embedding generation.
 
-    ```
+    ```json
     [
       {
         "name": "SOURCE_COL",
@@ -189,7 +189,7 @@ Use an `ALTER TABLE ADD COLUMN` statement to add an automatically generated embe
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE DATASET_ID.TABLE
       ADD COLUMN EMBEDDING_COL_NAME
         STRUCT<result ARRAY<FLOAT64>, status STRING>
@@ -232,7 +232,7 @@ To add an automatically generated embedding column to an existing table using th
 
 2.  Edit `schema.json` to add the definition for the new automatically generated embedding column. The following example shows the definition for an embedding column based on a source column. This example uses a Agent Platform endpoint for embedding generation.
 
-    ```
+    ```json
     [
       {
         "name": "SOURCE_COL",
@@ -283,7 +283,7 @@ The background embedding generation job starts shortly after your table is creat
 
 To track the progress of the embedding generation, you can use a query similar to the following:
 
-```
+```googlesql
 SELECT
   COUNT(*) AS total_num_rows,
   COUNTIF(description_embedding IS NOT NULL
@@ -300,13 +300,13 @@ Suppose you are a large retailer that sells many different products. You have a 
 
 First, create a dataset:
 
-```
+```googlesql
 CREATE SCHEMA mydataset;
 ```
 
 Next, create a table with autonomous embedding generation enabled to hold your product information. The automatically generated column is called `description_embedding` and it's based on the `description` column.
 
-```
+```googlesql
 # Create a table of products and descriptions with a generated embedding column.
 CREATE TABLE mydataset.products (
   name STRING,
@@ -323,7 +323,7 @@ CREATE TABLE mydataset.products (
 
 The following query inserts some product names and descriptions into the table. You don't specify a value for `description_embedding` because it's generated automatically.
 
-```
+```googlesql
 # Insert product descriptions into the table.
 # The description_embedding column is automatically updated.
 INSERT INTO mydataset.products (name, description) VALUES
@@ -334,7 +334,7 @@ INSERT INTO mydataset.products (name, description) VALUES
 
 You can optionally create a vector index on the table to speed up searching. A vector index requires more than three rows, so the following query assumes that you have inserted additional data. Every time you insert data, the `description_embedding` column is automatically updated.
 
-```
+```googlesql
 CREATE VECTOR INDEX my_index
 ON mydataset.products(description_embedding)
 OPTIONS(index_type = 'IVF');
@@ -342,7 +342,7 @@ OPTIONS(index_type = 'IVF');
 
 Finally, you can use the [`AI.SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-search) to perform semantic search on your products for a fun toy:
 
-```
+```googlesql
 # Search for products that are fun to play with.
 SELECT base.name, base.description, distance
 FROM AI.SEARCH(TABLE mydataset.products, 'description', "A really fun toy");
@@ -362,7 +362,7 @@ You can add generated embedding columns for an `ObjectRef` column in a table.
 
 The following example shows how to create a table with an `ObjectRef` column and then add a generated embedding column for that column:
 
-```
+```googlesql
 # Create a table with ObjectRef columns.
 CREATE TABLE mydataset.images AS
 SELECT
@@ -388,7 +388,7 @@ To verify that a column is an automatically generated embedding column, query th
 
 The following query shows you information about all of your automatically generated embedding columns:
 
-```
+```googlesql
 SELECT *
 FROM PROJECT_ID.DATASET_ID.INFORMATION_SCHEMA.COLUMNS
 WHERE is_generated = 'ALWAYS';
@@ -421,7 +421,7 @@ Once the next embedding generation job succeeds, the `async_generation_status` c
 
 The following query shows you how to check for blocking errors:
 
-```
+```googlesql
 SELECT
   column_name,
   async_generation_status
@@ -433,7 +433,7 @@ WHERE
 
 If the `image_embedding` column has a blocking error, the result is similar to the following:
 
-```
+```json
 [
   {
     "column_name": "image_embedding",
@@ -449,7 +449,7 @@ If the `image_embedding` column has a blocking error, the result is similar to t
 
 You can also query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) for the background job and look at the information in the `error_result` field. The job ID of a background embedding job is prefixed with `gc_` . For example, the following query extracts all background jobs whose error result isn't `NULL` :
 
-```
+```googlesql
 SELECT * FROM `region-REGION.INFORMATION_SCHEMA.JOBS` j
 WHERE EXISTS (
   SELECT 1
@@ -476,7 +476,7 @@ Alternatively, to ensure predictable and consistent performance, you can [create
 
 To track the `total_slot_ms` and `total_bytes_billed` values for background DML jobs on a table, query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) for jobs with a `job_id` prefix of `gc_` :
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,
@@ -572,7 +572,7 @@ It can take up to 24 hours for some charges to appear in Cloud Billing.
 
   Query the percentage of embeddings on your table that have been generated:
 
-  ```
+  ```googlesql
   SELECT
     COUNTIF(description_embedding IS NOT NULL
     AND description_embedding.status = '') * 100.0 / COUNT(*) AS percent

@@ -12,7 +12,7 @@ This topic includes functions that let you create and interact with [`ObjectRef`
 
 An `ObjectRef` value represents a Cloud Storage object, including the object URI, size, type, and similar metadata. It also contains an authorizer, which identifies the [Cloud resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) to use to access the Cloud Storage object from BigQuery. An `ObjectRef` value is a `STRUCT` that has the following format:
 
-```
+```googlesql
 STRUCT {
   uri string,  // Cloud Storage object URI
   version string,  // Cloud Storage object version
@@ -42,13 +42,13 @@ The fields in the `gcs_metadata` JSON refer to the [object metadata](https://doc
 
 ## `OBJ.FETCH_METADATA`
 
-```
+```googlesql
 OBJ.FETCH_METADATA(
   objectref
 )
 ```
 
-```
+```googlesql
 OBJ.FETCH_METADATA(
   ARRAY<objectref>
 )
@@ -92,7 +92,7 @@ If your input is an array of `ObjectRef` values, then the function returns an ar
 
 The following query populates the metadata fields for an `ObjectRef` value based on a PNG object in a publicly available Cloud Storage bucket:
 
-```
+```googlesql
 SELECT
   OBJ.FETCH_METADATA(
     OBJ.MAKE_REF("gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/aquaclear-aquarium-background-poster.png", "us.connection1")
@@ -113,7 +113,7 @@ SELECT
 
 The following query populates the metadata fields for each `ObjectRef` value in the input array. The result is a single row that contains an array of `ObjectRef` values.
 
-```
+```googlesql
 SELECT
   OBJ.FETCH_METADATA(
     [
@@ -144,7 +144,7 @@ SELECT
 
 The following query populates the metadata fields for an `ObjectRef` value based on a Google Drive file:
 
-```
+```googlesql
 SELECT
   OBJ.FETCH_METADATA(
     OBJ.MAKE_REF("https://drive.google.com/file/d/1A2b3C4d5E6f7G8h9I0j")
@@ -157,7 +157,7 @@ You can't have more than 20 Cloud resource connections in the project and region
 
 ## `OBJ.GET_ACCESS_URL`
 
-```
+```googlesql
 OBJ.GET_ACCESS_URL(
   objectref,
   mode
@@ -165,7 +165,7 @@ OBJ.GET_ACCESS_URL(
 )
 ```
 
-```
+```googlesql
 OBJ.GET_ACCESS_URL(
   ARRAY<objectref>,
   mode
@@ -235,7 +235,7 @@ obj_ref_runtime json {
 
 This example returns read URLs for all of the image objects associated with the films in the `mydataset.films` table, where the `poster` column is a struct in the `ObjectRef` schema. The URLs expire in 45 minutes.
 
-```
+```googlesql
 SELECT
   OBJ.GET_ACCESS_URL(poster, 'r', INTERVAL 45 MINUTE) AS read_url
 FROM mydataset.films;
@@ -248,7 +248,7 @@ FROM mydataset.films;
 
 ## `OBJ.GET_READ_URL`
 
-```
+```googlesql
 OBJ.GET_READ_URL(objectref)
 ```
 
@@ -273,7 +273,7 @@ A `STRUCT` value that contains the following fields:
 
 In the following example, the `mydataset.films` table has a `STRUCT` column `poster` that contains values with the `ObjectRef` schema. The following query returns a read URL for each of the image objects associated with the films:
 
-```
+```googlesql
 SELECT
   OBJ.GET_READ_URL(poster) AS read_url
 FROM mydataset.films;
@@ -294,7 +294,7 @@ When you run this query in Studio, the `read_url.url` column displays the images
 
 ## `OBJ.LIST`
 
-```
+```googlesql
 OBJ.LIST(
   uri
   [, authorizer ]
@@ -346,7 +346,7 @@ The examples demonstrate how to use `OBJ.LIST` to perform spontaneous analysis o
 
 The following query uses the wildcard character (\*) to discover specific file types in Cloud Storage, and it uses the `AI.IF` function to filter unstructured data. This query lists PNG files that contain an image of a dog.
 
-```
+```googlesql
 SELECT
   uri,
   content_type,
@@ -372,7 +372,7 @@ ORDER BY
 
 The following example shows how to list all files in a Google Drive folder and filter them by MIME type or file name:
 
-```
+```googlesql
 -- Option A: Filter by MIME type
 SELECT
   uri,
@@ -402,7 +402,7 @@ ORDER BY
 
 The following example combines the `OBJ.LIST` and `AI.GENERATE` functions with the `output_schema` parameter to build an unstructured-to-structured data pipeline using a single query. This example reads raw images and extracts strictly typed properties into standard BigQuery columns without creating a persistent object table.
 
-```
+```googlesql
 SELECT
   uri,
   result.animal_type,
@@ -433,7 +433,7 @@ FROM (
 
 The following example uses the `AI.IF` function to review a directory of unstructured files for policy violations based on their semantic, visual, or audio content. This query reviews a folder of product manuals and returns only the files that are missing crucial safety warnings.
 
-```
+```googlesql
 SELECT
   uri
 FROM
@@ -452,7 +452,7 @@ ORDER BY
 
 The following example uses the `OBJ.LIST` function to aggregate references into arrays to pass multiple files to simultaneously. This query retrieves three product images, and asks to synthesize the visual theme of the files.
 
-```
+```googlesql
 WITH product_images AS (
   SELECT ref
   FROM OBJ.LIST('gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png')
@@ -499,7 +499,7 @@ The following object table limitations apply to the `OBJ.LIST` function. Because
 
 This function supports the following syntaxes:
 
-```
+```googlesql
 OBJ.MAKE_REF(
   uri
   [, authorizer ]
@@ -508,7 +508,7 @@ OBJ.MAKE_REF(
 )
 ```
 
-```
+```googlesql
 OBJ.MAKE_REF(
   objectref
 )
@@ -516,7 +516,7 @@ OBJ.MAKE_REF(
 
 When you use this syntax, the top-level `authorizer` argument overwrites any `authorizer` that you specify in the `objectref` argument.
 
-```
+```googlesql
 OBJ.MAKE_REF(
   objectref,
   authorizer
@@ -589,7 +589,7 @@ An `ObjectRef` value.
 
 The following example creates an `ObjectRef` value using a URI and a Cloud resource connection as input:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE `mydataset.movies` AS (
   SELECT
     f.title,
@@ -605,13 +605,13 @@ CREATE OR REPLACE TABLE `mydataset.movies` AS (
 
 The following example creates an `ObjectRef` value using JSON input:
 
-```
+```googlesql
 OBJ.MAKE_REF(JSON '{"uri": "gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/aquaclear-aquarium-background-poster.png", "authorizer": "asia-south2.storage_connection"}');
 ```
 
 The following example creates a new `ObjectRef` value with an updated authorizer:
 
-```
+```googlesql
 SELECT
   OBJ.MAKE_REF(movie_poster,
                authorizer=>'asia-south2.new_connection') AS movie_poster_updated
@@ -620,7 +620,7 @@ FROM mydataset.movies
 
 The following example creates an `ObjectRef` value using a Google Drive URI:
 
-```
+```googlesql
 SELECT
   OBJ.MAKE_REF("https://drive.google.com/file/d/1A2b3C4d5E6f7G8h9I0j")
    AS object;

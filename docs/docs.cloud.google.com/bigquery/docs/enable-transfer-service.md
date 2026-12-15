@@ -69,7 +69,7 @@ The service agent is created automatically on your behalf after you enable the B
 
 If you authorize the data transfer using a service account from a project that is different from the project with the BigQuery Data Transfer Service enabled, you must grant the `roles/iam.serviceAccountTokenCreator` role to the service agent using the following Google Cloud CLI command:
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding service_account \
 --member serviceAccount:service-project_number@gcp-sa-bigquerydatatransfer.iam.gserviceaccount.com \
 --role roles/iam.serviceAccountTokenCreator
@@ -92,7 +92,7 @@ When you enable the BigQuery Data Transfer Service API through the Google Cloud 
 
 You can't use the Google Cloud console to attach a cross-project service account to a data transfer. Instead, you can attach the cross-project service account with the following Google Cloud CLI command:
 
-```
+```bash
 bq update
 --transfer_config
 --update_credentials
@@ -116,7 +116,7 @@ If you want to trigger service agent creation before you interact with the API, 
 
 When you manually trigger service agent creation, Google doesn't grant the predefined [service agent role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquerydatatransfer.serviceAgent) automatically. You must manually grant the service agent the predefined role using the following Google Cloud CLI command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding project_number \
 --member serviceAccount:service-project_number@gcp-sa-bigquerydatatransfer.iam.gserviceaccount.com \
 --role roles/bigquerydatatransfer.serviceAgent
@@ -178,7 +178,7 @@ You can use the Google Cloud CLI to grant a user or group the `bigquery.admin` r
 
 To add a single binding to your project's IAM policy, type the following command. To add a user, supply the `--member` flag in the format `user:user@example.com` . To add a group, supply the `--member` flag in the format `group:group@example.com` .
 
-```
+```bash
 gcloud projects add-iam-policy-binding project_id \
 --member principal:address \
 --role roles/bigquery.admin

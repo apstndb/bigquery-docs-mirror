@@ -14,7 +14,7 @@ A table function, also called a table-valued function (TVF), is a user-defined f
 
 To create a table function, use the [`CREATE TABLE FUNCTION`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_function_statement) statement. A table function contains a query that produces a table. The function returns the query result. The following table function takes an `INT64` parameter and uses this value inside a `WHERE` clause in a query over a [public dataset](https://docs.cloud.google.com/bigquery/public-data) called `bigquery-public-data.usa_names.usa_1910_current` :
 
-```
+```googlesql
 CREATE OR REPLACE TABLE FUNCTION mydataset.names_by_year(y INT64)
 AS (
   SELECT year, name, SUM(number) AS total
@@ -26,7 +26,7 @@ AS (
 
 To filter in other ways, you can pass multiple parameters to a table function. The following table function filters the data by year and name prefix:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE FUNCTION mydataset.names_by_year_and_prefix(
   y INT64, z STRING)
 AS (
@@ -45,7 +45,7 @@ You can set TVF parameters to be tables. Following the table parameter name, you
 
 The following table function returns a table that contains total sales for `item_name` from the `orders` table:
 
-```
+```googlesql
 CREATE TABLE FUNCTION mydataset.compute_sales (
   orders TABLE<sales INT64, item STRING>, item_name STRING)
 AS (
@@ -58,7 +58,7 @@ AS (
 
 Using the `ANY TABLE` type in a TVF lets you create generic functions that accept tables of any structure. Unlike fixed tables—where you must define every column and data type—the `ANY TABLE` type acts as a placeholder, making the function reusable with different datasets. However, the table you pass in must still contain the specific columns used inside the function. For example, if your function filters by `created_date` , your input table must have that column, or the query will fail.
 
-```
+```googlesql
 -- Pass-through (accepts any table)
 CREATE OR REPLACE TABLE FUNCTION mydataset.my_tvf(input_table ANY TABLE)
 AS (
@@ -83,7 +83,7 @@ If a table function parameter matches the name of a table column, it can create 
 
 You can call a table function in any context where a table is valid. The following example calls the `mydataset.names_by_year` function in the `FROM` clause of a `SELECT` statement:
 
-```
+```googlesql
 SELECT * FROM mydataset.names_by_year(1950)
   ORDER BY total DESC
   LIMIT 5
@@ -105,7 +105,7 @@ The results look like the following:
 
 You can join the output from a table function with another table:
 
-```
+```googlesql
 SELECT *
   FROM `bigquery-public-data.samples.shakespeare` AS s
   JOIN mydataset.names_by_year(1950) AS n
@@ -114,7 +114,7 @@ SELECT *
 
 You can also use a table function in a [subquery](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#array_subquery_concepts) :
 
-```
+```googlesql
 SELECT ARRAY(
   SELECT name FROM mydataset.names_by_year(1950)
   ORDER BY total DESC
@@ -123,7 +123,7 @@ SELECT ARRAY(
 
 When you call a table function that has a table parameter, you must use the `TABLE` keyword before the name of the table argument. The table argument can have columns not listed in the table parameter schema:
 
-```
+```googlesql
 CREATE TABLE FUNCTION mydataset.compute_sales (
   orders TABLE<sales INT64, item STRING>, item_name STRING)
 AS (
@@ -161,7 +161,7 @@ Table functions are a type of routine. To list all of the routines in a dataset,
 
 To delete a table function, use the [`DROP TABLE FUNCTION`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_function) statement:
 
-```
+```googlesql
 DROP TABLE FUNCTION mydataset.names_by_year
 ```
 

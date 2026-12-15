@@ -67,7 +67,7 @@ You can use FPE functions in UDFs or views in one of the following ways:
 
   For example, the following script creates a self-contained UDF for `XXXX-XXXX-XXXX-XXXX` payment cards using a wrapped `FPE_FF1` keyset ( `radix = 10` , `input_length = 6` ). The UDF preserves the six-digit Bank Identification Number (BIN), the last four digits, and the hyphens, and binds the visible digits into the tweak when encrypting the middle six digits:
 
-  ```
+  ```sql
   -- Create a self-contained KMS UDF (radix = 10, input_length = 6)
   CREATE OR REPLACE FUNCTION
     `PROJECT_ID.DATASET_ID.fpe_mask_card_preserve_bin_kms`(
@@ -141,7 +141,7 @@ You can use FPE functions in UDFs or views in one of the following ways:
 
   For example, the following statements create a view over a table, such as `encrypted_transactions` , that stores the output of the previous ingestion query, and then query the view. Business analysts who query this view don't need any Cloud KMS permissions:
 
-  ```
+  ```sql
   CREATE OR REPLACE VIEW
     `PROJECT_ID.DATASET_ID.v_transactions` AS
   SELECT customer_id, masked_card, transaction_amount
@@ -153,7 +153,7 @@ You can use FPE functions in UDFs or views in one of the following ways:
 
   The following statements create a privileged unmasking view that reverses `fpe_mask_card_preserve_bin_kms` by calling `FPE_DECRYPT` with `KEYS.KEYSET_CHAIN` directly in the view body, and then query the view. Replace the placeholders as described in the previous example. Only authorized fraud investigators who hold `roles/cloudkms.cryptoKeyDecrypterViaDelegation` can query this view:
 
-  ```
+  ```sql
   CREATE OR REPLACE VIEW
     `PROJECT_ID.DATASET_ID.v_investigator_transactions` AS
   SELECT

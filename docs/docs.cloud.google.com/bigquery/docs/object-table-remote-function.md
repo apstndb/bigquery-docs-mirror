@@ -76,7 +76,7 @@ Deployed, this function would have an endpoint similar to `https://us-central1-m
 
 The following example shows how to create a BigQuery remote function based on this Cloud Run functions function:
 
-```
+```googlesql
 CREATE FUNCTION mydataset.object_length(signed_url STRING) RETURNS INT64
 REMOTE WITH CONNECTION `us.myconnection`
 OPTIONS(
@@ -95,7 +95,7 @@ To call a remote function on object table data, reference the remote function in
 
 The following example shows typical statement syntax:
 
-```
+```googlesql
 SELECT uri, function_name(signed_url) AS function_output
 FROM EXTERNAL_OBJECT_TRANSFORM(TABLE my_dataset.object_table, ["SIGNED_URL"])
 LIMIT 10000;
@@ -103,7 +103,7 @@ LIMIT 10000;
 
 The following example shows how to process only a subset of the object table contents with a remote function:
 
-```
+```googlesql
 SELECT uri, function_name(signed_url) AS function_output
 FROM EXTERNAL_OBJECT_TRANSFORM(TABLE my_dataset.object_table, ["SIGNED_URL"])
 WHERE content_type = "application/pdf";

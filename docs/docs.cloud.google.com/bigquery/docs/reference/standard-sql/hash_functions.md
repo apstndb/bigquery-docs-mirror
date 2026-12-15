@@ -20,7 +20,7 @@ GoogleSQL for BigQuery supports the following hash functions.
 
 ## `FARM_FINGERPRINT`
 
-```
+```googlesql
 FARM_FINGERPRINT(value)
 ```
 
@@ -44,7 +44,7 @@ INT64
 
 **Examples**
 
-```
+```googlesql
 WITH example AS (
   SELECT 1 AS x, "foo" AS y, true AS z UNION ALL
   SELECT 2 AS x, "apple" AS y, false AS z UNION ALL
@@ -66,7 +66,7 @@ FROM example;
 
 ## `MD5`
 
-```
+```googlesql
 MD5(input)
 ```
 
@@ -86,7 +86,7 @@ BYTES
 
 **Examples**
 
-```
+```googlesql
 SELECT MD5("Hello World") as md5;
 
 -- Note that the result of MD5 is of type BYTES, displayed as a base64-encoded string.
@@ -99,7 +99,7 @@ SELECT MD5("Hello World") as md5;
 
 ## `SHA1`
 
-```
+```googlesql
 SHA1(input)
 ```
 
@@ -121,7 +121,7 @@ BYTES
 
 **Examples**
 
-```
+```googlesql
 SELECT SHA1("Hello World") as sha1;
 
 -- Note that the result of SHA1 is of type BYTES, displayed as a base64-encoded string.
@@ -134,7 +134,7 @@ SELECT SHA1("Hello World") as sha1;
 
 ## `SHA256`
 
-```
+```googlesql
 SHA256(input)
 ```
 
@@ -156,13 +156,13 @@ BYTES
 
 **Examples**
 
-```
+```googlesql
 SELECT SHA256("Hello World") as sha256;
 ```
 
 ## `SHA512`
 
-```
+```googlesql
 SHA512(input)
 ```
 
@@ -184,6 +184,6 @@ BYTES
 
 **Examples**
 
-```
+```googlesql
 SELECT SHA512("Hello World") as sha512;
 ```

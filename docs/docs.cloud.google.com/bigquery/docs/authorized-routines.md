@@ -40,7 +40,7 @@ To authorize a routine, use the Google Cloud console, the bq command-line tool, 
 
 1.  Use the `bq show` command to get the JSON representation of the dataset that you want the routine to access. The output from the command is a JSON representation of the [`Dataset`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#Dataset) resource. Save the result to a local file.
 
-    ```
+    ```bash
     bq show --format=prettyjson TARGET_DATASET > dataset.json
     ```
 
@@ -48,7 +48,7 @@ To authorize a routine, use the Google Cloud console, the bq command-line tool, 
 
 2.  Edit the file to add the following JSON object to the `access` array in the `Dataset` resource:
 
-    ```
+    ```json
     {
      "routine": {
        "datasetId": "DATASET_NAME",
@@ -66,7 +66,7 @@ To authorize a routine, use the Google Cloud console, the bq command-line tool, 
 
 3.  Optional: If you are authorizing a stored procedure, attach an IAM role. This role restricts access to the authorized procedure based on its permissions. To do this, add `"role"` to the JSON object:
 
-    ```
+    ```json
     {
      "role": "ROLE_NAME",
      "routine": {
@@ -88,7 +88,7 @@ To authorize a routine, use the Google Cloud console, the bq command-line tool, 
 
 4.  Use the `bq update` command to update the dataset:
 
-    ```
+    ```json
     bq update --source dataset.json TARGET_DATASET
     ```
 
@@ -98,7 +98,7 @@ To authorize a routine, use the Google Cloud console, the bq command-line tool, 
 
 2.  Add the following JSON object to the `access` array in the `Dataset` resource:
 
-    ```
+    ```json
     {
      "routine": {
        "datasetId": "DATASET_NAME",
@@ -116,7 +116,7 @@ To authorize a routine, use the Google Cloud console, the bq command-line tool, 
 
 3.  Optional: If you are authorizing a stored procedure, attach an IAM role. This role restricts access to the authorized procedure based on its permissions. To do this, add `"role"` to the JSON object:
 
-    ```
+    ```json
     {
      "role": "ROLE_NAME",
      "routine": {
@@ -158,14 +158,14 @@ The following is an end-to-end example of creating and using an authorized UDF.
 
 2.  Run the following statement to create a table named `private_table` in `private_dataset` :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE private_dataset.private_table
     AS SELECT key FROM UNNEST(['key1', 'key1','key2','key3']) key;
     ```
 
 3.  Run the following statement to create a UDF named `count_key` in `public_dataset` . The UDF includes a `SELECT` statement on `private_table` .
 
-    ```
+    ```googlesql
     CREATE OR REPLACE FUNCTION public_dataset.count_key(input_key STRING)
     RETURNS INT64
     AS
@@ -185,7 +185,7 @@ The following is an end-to-end example of creating and using an authorized UDF.
 
 6.  Using the bq command-line tool, run the `show` command as follows:
 
-    ```
+    ```bash
     bq show --format=prettyjson private_dataset > dataset.json
     ```
 
@@ -193,7 +193,7 @@ The following is an end-to-end example of creating and using an authorized UDF.
 
 7.  Edit `dataset.json` to add the following JSON object to the `access` array:
 
-    ```
+    ```json
     {
      "routine": {
        "datasetId": "public_dataset",
@@ -207,12 +207,12 @@ The following is an end-to-end example of creating and using an authorized UDF.
 
 8.  Using the bq command-line tool, run the `update` command as follows:
 
-    ```
+    ```json
     bq update --source dataset.json private_dataset
     ```
 
 9.  To verify that the UDF has access to `private_dataset` , the user can run the following query:
 
-    ```
+    ```googlesql
     SELECT public_dataset.count_key('key1');
     ```

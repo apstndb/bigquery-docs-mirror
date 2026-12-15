@@ -39,7 +39,7 @@ To check which pandas APIs are supported by BigQuery DataFrames, see [Supported 
 
 You can use the [`bigframes.pandas`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.html#module-bigframes.pandas) API to perform data inspection and calculation operations. The following example uses the [`bigframes.pandas`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.html#module-bigframes.pandas) library to inspect the `body_mass_g` column, calculate the mean `body_mass` , and calculate the mean `body_mass` by `species` :
 
-```
+```python
 import bigframes.pandas as bpd
 
 # Load data from BigQuery
@@ -72,7 +72,7 @@ The BigQuery library provides BigQuery SQL functions that might not have a panda
 
 You can use the [`bigframes.bigquery.array_agg()`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.array_agg.html) function in the [`bigframes.bigquery`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.html#module-bigframes.bigquery) library to aggregate values after a [`groupby`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.groupby.html) operation:
 
-```
+```python
 import bigframes.bigquery as bbq
 import bigframes.pandas as bpd
 
@@ -91,7 +91,7 @@ You can also use the [`array_length()`](https://dataframes.bigquery.dev/referenc
 
 You can use the [`bigframes.bigquery.struct()`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.struct.html) function in the [`bigframes.bigquery`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.html#module-bigframes.bigquery) library to create a new struct [`Series`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.Series.html) object with subfields for each column in a [`DataFrame`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) :
 
-```
+```python
 import bigframes.bigquery as bbq
 import bigframes.pandas as bpd
 
@@ -117,7 +117,7 @@ lengths.peek()
 
 You can use the [`bigframes.bigquery.unix_micros()`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.unix_micros.html) function in the [`bigframes.bigquery`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.html#module-bigframes.bigquery) library to convert timestamps into Unix microseconds:
 
-```
+```python
 import pandas as pd
 
 import bigframes.bigquery as bbq
@@ -139,7 +139,7 @@ You can also use the [`unix_seconds()`](https://dataframes.bigquery.dev/referenc
 
 You can use the [`bigframes.bigquery.sql_scalar()`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.sql_scalar.html) function in the [`bigframes.bigquery`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.html#module-bigframes.bigquery) library to access arbitrary SQL syntax representing a single-column expression:
 
-```
+```python
 import bigframes.bigquery as bbq
 import bigframes.pandas as bpd
 

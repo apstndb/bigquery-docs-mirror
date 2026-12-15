@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command fetches details about a dataset with ID `my-dataset`
 
-```
+```bash
 gcloud alpha bq datasets describe my-dataset
 ```
 

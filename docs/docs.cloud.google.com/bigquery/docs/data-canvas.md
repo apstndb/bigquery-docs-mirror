@@ -376,7 +376,7 @@ To generate a SQL query for the `bigquery-public-data.chicago_taxi_trips.taxi_tr
 
     BigQuery data canvas generates a SQL query similar to the following:
 
-    ```
+    ```googlesql
     SELECT
       taxi_id,
       trip_start_timestamp,
@@ -402,7 +402,7 @@ To edit the query that you generated, you can manually edit the query, or you ca
 
     BigQuery data canvas generates a SQL query similar to the following:
 
-    ```
+    ```googlesql
     SELECT
       taxi_id,
       trip_start_timestamp,
@@ -484,7 +484,7 @@ In this example, you use natural language prompts in BigQuery data canvas to fin
 
     BigQuery data canvas suggests the SQL query to join these two tables on their address:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -532,7 +532,7 @@ In this example, you use natural language prompts in BigQuery data canvas to fin
 
     BigQuery data canvas generates a query similar to the following:
 
-    ```
+    ```googlesql
     SELECT
       state,
       gender,
@@ -557,7 +557,7 @@ In this example, you use natural language prompts in BigQuery data canvas to fin
 
     BigQuery data canvas generates a query similar to the following:
 
-    ```
+    ```googlesql
     SELECT
       name,
       SUM(number) AS total_count

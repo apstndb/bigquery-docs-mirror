@@ -49,7 +49,7 @@ You need to specify the [location](https://dataframes.bigquery.dev/reference/api
 
 You can define the location and project in your notebook in the following way:
 
-```
+```python
 import bigframes.pandas as bpd
 
 PROJECT_ID = "bigframes-dev"  # @param {type:"string"}
@@ -83,7 +83,7 @@ To avoid breaking changes, pin to a specific version of BigQuery DataFrames in y
 
 BigQuery has a [maximum response size limit](https://docs.cloud.google.com/bigquery/quotas#query_jobs) for query jobs. Starting in BigQuery DataFrames version 2.0, BigQuery DataFrames enforces this limit by default in methods that return results to the client, such as `peek()` , `to_pandas()` , and `to_pandas_batches()` . If your job returns large results, you can set `allow_large_results` to `True` in your `BigQueryOptions` object to avoid breaking changes. This option is set to `False` by default in BigQuery DataFrames version 2.0.
 
-```
+```python
 import bigframes.pandas as bpd
 
 bpd.options.bigquery.allow_large_results = True
@@ -91,7 +91,7 @@ bpd.options.bigquery.allow_large_results = True
 
 You can override this option by using the `allow_large_results` parameter in `to_pandas()` and other methods:
 
-```
+```python
 bf_df = bpd.read_gbq(query)
 # ... other operations on bf_df ...
 pandas_df = bf_df.to_pandas(allow_large_results=True)
@@ -121,7 +121,7 @@ To prevent passing values to an unintended parameter, BigQuery DataFrames versio
 
 When you use these parameters, supply the parameter name:
 
-```
+```python
 @remote_function(
   name="my_remote_function",
   ...
@@ -139,7 +139,7 @@ Starting in version 2.0, BigQuery DataFrames doesn't use the Compute Engine serv
 
 For example:
 
-```
+```python
 @remote_function(
   cloud_function_service_account="my-service-account@my-project.iam.gserviceaccount.com",
   ...
@@ -150,7 +150,7 @@ def my_remote_function(parameter: int) -> str:
 
 To use the Compute Engine service account, you can set the `cloud_function_service_account` parameter of the `@remote_function` decorator to `"default"` . Only use this option if you have a specific reason to use the Compute Engine service account. For example:
 
-```
+```python
 @remote_function(cloud_function_service_account="default", ...)
 def my_remote_function(parameter: int) -> str:
   return str(parameter)
@@ -160,7 +160,7 @@ def my_remote_function(parameter: int) -> str:
 
 Starting in version 2.0, BigQuery DataFrames sets the [ingress settings of the Cloud Run functions](https://docs.cloud.google.com/functions/docs/networking/network-settings#ingress_settings) it deploys to `"internal-only"` . Previously, the ingress settings were set to `"all"` by default. You can change the ingress settings by setting the `cloud_function_ingress_settings` parameter of the `@remote_function` decorator:
 
-```
+```python
 @remote_function(cloud_function_ingress_settings="internal-and-gclb", ...)
 def my_remote_function(parameter: int) -> str:
   return str(parameter)
@@ -170,7 +170,7 @@ def my_remote_function(parameter: int) -> str:
 
 In BigQuery DataFrames versions earlier than 2.0, if a region didn't support [regional service endpoints](https://docs.cloud.google.com/vpc/docs/regional-service-endpoints#bigquery) and `bigframes.pandas.options.bigquery.use_regional_endpoints = True` , then BigQuery DataFrames would fall back to [locational endpoints](https://docs.cloud.google.com/storage/docs/locational-endpoints) . Version 2.0 of BigQuery DataFrames removes this fallback behavior. To connect to locational endpoints in version 2.0, set the `bigframes.pandas.options.bigquery.client_endpoints_override` option:
 
-```
+```python
 import bigframes.pandas as bpd
 
 bpd.options.bigquery.client_endpoints_override = {
@@ -186,7 +186,7 @@ Replace ` LOCATION ` with the name of the BigQuery location that you want to con
 
 To avoid breakages if the default model changes in the future, supply a supported `model_name` directly, such as `"gemini-3.5-flash"` :
 
-```
+```python
 import bigframes.ml.llm
 
 model = bigframes.ml.llm.GeminiTextGenerator(model_name="gemini-3.5-flash")

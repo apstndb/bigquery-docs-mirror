@@ -74,7 +74,7 @@ Formulate your Spanner query in either GoogleSQL or PostgreSQL, depending on the
 
 The following example makes a federated query to a Spanner database named `orders` and joins the results with a BigQuery table named `mydataset.customers` :
 
-```
+```googlesql
 SELECT c.customer_id, c.name, rq.first_order_date
 FROM mydataset.customers AS c
 LEFT OUTER JOIN EXTERNAL_QUERY(
@@ -122,7 +122,7 @@ To enable parallel reads when using the [`EXTERNAL_QUERY`](https://docs.cloud.go
 
 When you run federated queries with an `EXTERNAL_QUERY` function, you can assign priority ( `high` , `medium` , or `low` ) to individual queries by specifying the `query_execution_priority` option:
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'my-project.us.example-db',
@@ -148,7 +148,7 @@ However, you can also see the schemas without defining external datasets. You ca
 
 ### Google SQL database
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'my-project.us.example-db',
@@ -164,7 +164,7 @@ FROM EXTERNAL_QUERY(
 
 ### PostgreSQL database
 
-```
+```googlesql
 SELECT * from EXTERNAL_QUERY(
 'my-project.us.postgresql-example-db',
 '''SELECT t.column_name, t.data_type, t.is_nullable

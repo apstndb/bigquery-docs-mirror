@@ -33,7 +33,7 @@ Use the [`CREATE TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/s
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.table1(
       id INT64,
       cart JSON
@@ -48,7 +48,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) command and provide a table schema with a `JSON` data type.
 
-```
+```bash
 bq mk --table mydataset.table1 id:INT64,cart:JSON
 ```
 
@@ -68,7 +68,7 @@ You can create `JSON` values in the following ways:
 
 The following example inserts `JSON` values into a table:
 
-```
+```googlesql
 INSERT INTO mydataset.table1 VALUES
 (1, JSON '{"name": "Alice", "age": 30}'),
 (2, JSON_ARRAY(10, ['foo', 'bar'], [20, 30])),
@@ -79,7 +79,7 @@ INSERT INTO mydataset.table1 VALUES
 
 The following example converts a JSON-formatted `STRING` value by using the [`PARSE_JSON`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#parse_json) function. The example converts a column from an existing table to a `JSON` type and saves the results in a new table.
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.table_new
 AS (
   SELECT
@@ -95,7 +95,7 @@ The [`SAFE` prefix](https://docs.cloud.google.com/bigquery/docs/reference/standa
 
 The following example converts key-value pairs to JSON using the [`JSON_OBJECT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#json_object) function.
 
-```
+```googlesql
 WITH Fruits AS (
 SELECT 0 AS id, 'color' AS k, 'Red' AS v UNION ALL
 SELECT 0, 'fruit', 'apple' UNION ALL
@@ -123,7 +123,7 @@ The result is the following:
 
 The following example converts a SQL `STRUCT` value to a `JSON` value by using the [`TO_JSON`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#to_json) function:
 
-```
+```googlesql
 SELECT TO_JSON(STRUCT(1 AS id, [10,20] AS coordinates)) AS pt;
 ```
 
@@ -238,7 +238,7 @@ row.json_col = json.dumps(10)
 
 The following example loads JSON data from a local file and streams it to a BigQuery table with a JSON data type column named `json_data` using the [Storage Write API (REST)](https://docs.cloud.google.com/bigquery/docs/streaming-data-into-bigquery) .
 
-```
+```python
 from google.cloud import bigquery
 import json
 
@@ -281,7 +281,7 @@ This section describes how to use GoogleSQL to extract values from JSON. JSON is
 
 The examples in this section use the following table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.table1(id INT64, cart JSON);
 
 INSERT INTO mydataset.table1 VALUES
@@ -304,7 +304,7 @@ INSERT INTO mydataset.table1 VALUES
 
 Given a `JSON` type in BigQuery, you can access the fields in a JSON expression by using the [field access operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#field_access_operator) . The following example returns the `name` field of the `cart` column.
 
-```
+```googlesql
 SELECT cart.name
 FROM mydataset.table1;
 ```
@@ -320,7 +320,7 @@ FROM mydataset.table1;
 
 To access an array element, use the [JSON subscript operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#json_subscript_operator) . The following example returns the first element of the `items` array:
 
-```
+```googlesql
 SELECT
   cart.items[0] AS first_item
 FROM mydataset.table1
@@ -337,7 +337,7 @@ FROM mydataset.table1
 
 You can also use the JSON subscript operator to reference the members of a JSON object by name:
 
-```
+```googlesql
 SELECT cart['name']
 FROM mydataset.table1;
 ```
@@ -353,7 +353,7 @@ FROM mydataset.table1;
 
 For subscript operations, the expression inside the brackets can be any arbitrary string or integer expression, including non-constant expressions:
 
-```
+```googlesql
 DECLARE int_val INT64 DEFAULT 0;
 
 SELECT
@@ -376,7 +376,7 @@ These operators improve readability for the basic functionality of the [`JSON_QU
 
 If a member with the specified name is not found in the JSON object, or if the JSON array doesn't have an element with the specified position, then these operators return SQL `NULL` .
 
-```
+```googlesql
 SELECT
   cart.address AS address,
   cart.items[1].price AS item1_price
@@ -399,7 +399,7 @@ The equality and comparison operators are not defined on the `JSON` data type. T
 
 The [`JSON_VALUE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#json_value) function extracts a scalar value and returns it as a SQL string. It returns SQL `NULL` if `cart.name` doesn't point to a scalar value in the JSON.
 
-```
+```googlesql
 SELECT JSON_VALUE(cart.name) AS name
 FROM mydataset.table1;
 ```
@@ -414,7 +414,7 @@ FROM mydataset.table1;
 
 You can use the `JSON_VALUE` function in contexts that require equality or comparison, such as `WHERE` clauses and `GROUP BY` clauses. The following example shows a `WHERE` clause that filters against a `JSON` value:
 
-```
+```googlesql
 SELECT
   cart.items[0] AS first_item
 FROM
@@ -433,7 +433,7 @@ WHERE
 
 Alternatively, you can use the [`STRING`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#string_for_json) function which extracts a JSON string and returns that value as a SQL `STRING` . For example:
 
-```
+```googlesql
 SELECT STRING(JSON '"purple"') AS color;
 ```
 
@@ -460,7 +460,7 @@ You can convert a `JSON` value to a scalar SQL value flexibly with [`LAX convers
 
 The following example uses the [`LAX_INT64` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#lax_int64) to extract an `INT64` value from a `JSON` value.
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '"10"') AS id;
 ```
 
@@ -488,7 +488,7 @@ JSON can contain JSON arrays, which are not directly equivalent to an `ARRAY<JSO
 
 The following example uses `JSON_QUERY_ARRAY` to extract JSON arrays:
 
-```
+```googlesql
 SELECT JSON_QUERY_ARRAY(cart.items) AS items
 FROM mydataset.table1;
 ```
@@ -504,7 +504,7 @@ FROM mydataset.table1;
 
 To split an array into its individual elements, use the [`UNNEST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#unnest_operator) operator, which returns a table with one row for each element in the array. The following example selects the `product` member from each member of the `items` array:
 
-```
+```googlesql
 SELECT
   id,
   JSON_VALUE(item.product) AS product
@@ -525,7 +525,7 @@ ORDER BY id;
 
 The next example is similar but uses the [`ARRAY_AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#array_agg) function to aggregate the values back into a SQL array.
 
-```
+```googlesql
 SELECT
   id,
   ARRAY_AGG(JSON_VALUE(item.product)) AS products
@@ -550,7 +550,7 @@ For more information about arrays, see [Working with arrays in GoogleSQL](https:
 
 The `JSON` type has a special `null` value that is different from the SQL `NULL` . A JSON `null` is not treated as a SQL `NULL` value, as the following example shows.
 
-```
+```googlesql
 SELECT JSON 'null' IS NULL;
 ```
 
@@ -569,7 +569,7 @@ When you extract a JSON field with a `null` value, the behavior depends on the f
 
 The following example shows the different behaviors:
 
-```
+```googlesql
 SELECT
   json.a AS json_query, -- Equivalent to JSON_QUERY(json, '$.a')
   JSON_VALUE(json, '$.a') AS json_value

@@ -95,7 +95,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -103,7 +103,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -134,7 +134,7 @@ In the following query, the `FROM bigquery-public-data.new_york.citibike_trips` 
 
 In the `SELECT` statement, the query uses the [`EXTRACT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/timestamp_functions#extract) to extract the date information from the `starttime` column. The query uses the `COUNT(*)` clause to get the daily total number of Citi Bike trips.
 
-```
+```googlesql
 #standardSQL
 SELECT
   EXTRACT(DATE from starttime) AS date,
@@ -150,7 +150,7 @@ To run the query, use the following steps:
 
 2.  Enter the following GoogleSQL query in the query editor.
 
-    ```
+    ```googlesql
     #standardSQL
     SELECT
      EXTRACT(DATE from starttime) AS date,
@@ -200,7 +200,7 @@ Create a time series model, using the NYC Citi Bike trips data.
 
 The following GoogleSQL query creates a model that forecasts daily total bike trips. The [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series) statement creates and trains a model named `bqml_tutorial.nyc_citibike_arima_model` .
 
-```
+```googlesql
 #standardSQL
 CREATE OR REPLACE MODEL bqml_tutorial.nyc_citibike_arima_model
   OPTIONS (
@@ -227,7 +227,7 @@ Run the `CREATE MODEL` query to create and train your model:
 
 2.  Enter the following GoogleSQL query in the query editor.
 
-    ```
+    ```googlesql
     #standardSQL
     CREATE OR REPLACE MODEL bqml_tutorial.nyc_citibike_arima_model
     OPTIONS (
@@ -262,7 +262,7 @@ To do this, follow these steps:
 
 2.  Enter the following GoogleSQL query in the query editor.
 
-    ```
+    ```googlesql
     #standardSQL
     SELECT
     forecast_timestamp AS forecast_timestamp,
@@ -328,7 +328,7 @@ Create a time series model with limits, using the NYC Citi Bike trips data.
 
 The following GoogleSQL query creates a model that forecasts daily total bike trips. The [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series) statement creates and trains a model named `bqml_tutorial.nyc_citibike_arima_model_with_limits` . The key difference between this model and the [model you created previously](https://docs.cloud.google.com/bigquery/docs/arima-time-series-forecasting-with-limits-tutorial#forecast_the_time_series_and_visualize_the_results) is the addition of the `forecast_limit_lower_bound=0` option. This option causes the model to only forecast values that are greater than 0, based on the values in the column specified by the `time_series_data_col` argument, in this case `num_trips` .
 
-```
+```googlesql
 #standardSQL
 CREATE OR REPLACE MODEL bqml_tutorial.nyc_citibike_arima_model
    OPTIONS (
@@ -354,7 +354,7 @@ Run the `CREATE MODEL` query to create and train your model:
 
 2.  Enter the following GoogleSQL query in the query editor.
 
-    ```
+    ```googlesql
     #standardSQL
     CREATE OR REPLACE MODEL bqml_tutorial.nyc_citibike_arima_model
     OPTIONS (
@@ -386,7 +386,7 @@ Run the `CREATE MODEL` query to create and train your model:
 
 2.  Enter the following GoogleSQL query in the query editor.
 
-    ```
+    ```googlesql
     #standardSQL
     SELECT
     forecast_timestamp AS forecast_timestamp,

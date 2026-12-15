@@ -97,7 +97,7 @@ To select columns that correspond to properties defined by a measure, you must w
 
 The following example creates a graph called `StoreGraph` based on the `Stores` and `Locations` tables.
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.Locations (
   id INT64 PRIMARY KEY NOT ENFORCED,
   name STRING,
@@ -136,7 +136,7 @@ The schema relationship graph has a single edge from the `Stores` node table to 
 
 The following query calls the `GRAPH_EXPAND` function and omits the `L_total_population` column from the output because you can't directly select a column for a property defined by a measure without using the `AGG` function:
 
-```
+```googlesql
 SELECT * EXCEPT(L_total_population)
 FROM GRAPH_EXPAND('mydataset.StoreGraph');
 
@@ -154,7 +154,7 @@ The columns `SL_location_id` and `SL_name` don't appear because the properties o
 
 The following query shows the difference between aggregating a measure and a regular value. When you apply the `AGG` function to the `L_total_population` measure, population is counted exactly once per distinct `location_id` value. If you call the `SUM` function on `L_population` , then the `L_population` column contributes the population for every row in the table with a given location ID.
 
-```
+```googlesql
 SELECT
   S_location_id,
   AGG(L_total_population) AS true_total_population,
@@ -171,7 +171,7 @@ GROUP BY S_location_id;
 
 The following query calls the `GRAPH_EXPAND` function with `flatten_results => FALSE` . Properties of the root node table `S` appear as un-prefixed top-level columns, and properties of the joined `L` node table appear inside a nested `STRUCT` :
 
-```
+```googlesql
 SELECT
   name,
   location_id,
@@ -215,7 +215,7 @@ With the `GRAPH_TABLE` operator, you can use the [GQL syntax](https://docs.cloud
 
 You can use the `RETURN` statement to return specific node and edge properties. For example:
 
-```
+```googlesql
 SELECT name, id
 FROM GRAPH_TABLE(
   graph_db.FinGraph
@@ -234,7 +234,7 @@ FROM GRAPH_TABLE(
 
 The following query produces an error because `id` isn't included in the `RETURN` statement, even though this property exists for element `n` :
 
-```
+```googlesql
 SELECT name, id
 FROM GRAPH_TABLE(
   graph_db.FinGraph
@@ -245,7 +245,7 @@ FROM GRAPH_TABLE(
 
 The following query produces an error because directly outputting the graph element `n` is not supported. Convert `n` to its JSON representation using the `TO_JSON` function for successful output.
 
-```
+```googlesql
 -- Error
 SELECT n
 FROM GRAPH_TABLE(
@@ -255,7 +255,7 @@ FROM GRAPH_TABLE(
 );
 ```
 
-```
+```googlesql
 SELECT TO_JSON(n) as json_node
 FROM GRAPH_TABLE(
   graph_db.FinGraph

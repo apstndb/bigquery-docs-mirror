@@ -119,7 +119,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -155,7 +155,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -165,7 +165,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -195,7 +195,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -213,7 +213,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -221,7 +221,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -240,7 +240,7 @@ Before you begin, you should know the following:
 
 1.  Save the following file as `constraint-dts-enable-email.yaml` :
 
-    ```
+    ```yaml
     name: organizations/ORGANIZATION_ID/customConstraints/custom.dtsEnableEmailNotification
     resourceTypes:
     - bigquerydatatransfer.googleapis.com/TransferConfig
@@ -258,13 +258,13 @@ Before you begin, you should know the following:
 
 2.  Apply the constraint:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint ~/constraint-dts-enable-email.yaml
     ```
 
 3.  Verify that the constraint exists:
 
-    ```
+    ```bash
     gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
     ```
 
@@ -280,7 +280,7 @@ Before you begin, you should know the following:
 
 1.  Save the following file as `policy-dts-enable-email.yaml` :
 
-    ```
+    ```yaml
     name: projects/PROJECT_ID/policies/custom.dtsEnableEmailNotification
     spec:
       rules:
@@ -291,13 +291,13 @@ Before you begin, you should know the following:
 
 2.  Apply the policy:
 
-    ```
+    ```bash
     gcloud org-policies set-policy ~/policy-dts-enable-email.yaml
     ```
 
 3.  Verify that the policy exists:
 
-    ```
+    ```bash
     gcloud org-policies list --project=PROJECT_ID
     ```
 
@@ -338,7 +338,7 @@ This table provides syntax examples for some common custom constraints.
 <tbody>
 <tr class="odd">
 <td>Disallow data transfers from Azure Blob Storage</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.denyDtsAzureTransfers
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.denyDtsAzureTransfers
     resourceTypes:
     - bigquerydatatransfer.googleapis.com/TransferConfig
     methodTypes:
@@ -350,7 +350,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Always enable auto-scheduling</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.dtsNoManualSchedule
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.dtsNoManualSchedule
     resourceTypes:
     - bigquerydatatransfer.googleapis.com/TransferConfig
     methodTypes:
@@ -363,7 +363,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="odd">
 <td>Google Ads transfers must have a data refresh window of more than three days</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.dtsGoogleAdsConstraint
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.dtsGoogleAdsConstraint
     resourceTypes:
     - bigquerydatatransfer.googleapis.com/TransferConfig
     methodTypes:

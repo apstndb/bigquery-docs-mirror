@@ -17,7 +17,7 @@ GoogleSQL for BigQuery supports the following utility functions.
 
 ## `GENERATE_UUID`
 
-```
+```googlesql
 GENERATE_UUID()
 ```
 
@@ -33,7 +33,7 @@ STRING
 
 The following query generates a random UUID.
 
-```
+```googlesql
 SELECT GENERATE_UUID() AS uuid;
 
 /*--------------------------------------+
@@ -45,7 +45,7 @@ SELECT GENERATE_UUID() AS uuid;
 
 ## `TYPEOF`
 
-```
+```googlesql
 TYPEOF(expression)
 ```
 
@@ -61,7 +61,7 @@ Takes an expression and gets the name of the data type for that expression.
 
 The following example produces the name of the data type for the expression passed into the `TYPEOF` function. When `NULL` is passed in, the [supertype](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conversion_rules#supertypes) , `INT64` , is produced.
 
-```
+```googlesql
 SELECT
   TYPEOF(NULL) AS A,
   TYPEOF('hello') AS B,
@@ -77,7 +77,7 @@ SELECT
 
 The following example produces the name of the data type for field `y` in a struct.
 
-```
+```googlesql
 SELECT
   TYPEOF(STRUCT<x INT64, y STRING>(25, 'apples')) AS struct_type,
   TYPEOF(STRUCT<x INT64, y STRING>(25, 'apples').y) AS field_type;
@@ -91,7 +91,7 @@ SELECT
 
 The following example produces the name of the data type for elements in an array.
 
-```
+```googlesql
 SELECT
   TYPEOF(ARRAY<INT64>[25, 32]) AS array_type,
   TYPEOF(ARRAY<INT64>[25, 32][0]) AS element_type;

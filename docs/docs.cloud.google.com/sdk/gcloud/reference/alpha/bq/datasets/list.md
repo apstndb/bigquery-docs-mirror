@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command list all datasets in current project (including hidden)
 
-```
+```bash
 gcloud alpha bq datasets list --all
 ```
 

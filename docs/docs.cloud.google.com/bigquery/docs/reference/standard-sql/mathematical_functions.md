@@ -90,7 +90,7 @@ GoogleSQL for BigQuery supports mathematical functions. All mathematical functio
 
 ## `ABS`
 
-```
+```googlesql
 ABS(X)
 ```
 
@@ -113,7 +113,7 @@ Computes absolute value. Returns an error if the argument is an integer and the 
 
 ## `ACOS`
 
-```
+```googlesql
 ACOS(X)
 ```
 
@@ -131,7 +131,7 @@ Computes the principal value of the inverse cosine of X. The return value is in 
 
 ## `ACOSH`
 
-```
+```googlesql
 ACOSH(X)
 ```
 
@@ -148,7 +148,7 @@ Computes the inverse hyperbolic cosine of X. Generates an error if X is a value 
 
 ## `ASIN`
 
-```
+```googlesql
 ASIN(X)
 ```
 
@@ -166,7 +166,7 @@ Computes the principal value of the inverse sine of X. The return value is in th
 
 ## `ASINH`
 
-```
+```googlesql
 ASINH(X)
 ```
 
@@ -182,7 +182,7 @@ Computes the inverse hyperbolic sine of X. Doesn't fail.
 
 ## `ATAN`
 
-```
+```googlesql
 ATAN(X)
 ```
 
@@ -198,7 +198,7 @@ Computes the principal value of the inverse tangent of X. The return value is in
 
 ## `ATAN2`
 
-```
+```googlesql
 ATAN2(X, Y)
 ```
 
@@ -223,7 +223,7 @@ Calculates the principal value of the inverse tangent of X/Y using the signs of 
 
 ## `ATANH`
 
-```
+```googlesql
 ATANH(X)
 ```
 
@@ -241,7 +241,7 @@ Computes the inverse hyperbolic tangent of X. Generates an error if X is outside
 
 ## `CBRT`
 
-```
+```googlesql
 CBRT(X)
 ```
 
@@ -263,7 +263,7 @@ Computes the cube root of `X` . `X` can be any data type that [coerces to `FLOAT
 
 **Example**
 
-```
+```googlesql
 SELECT CBRT(27) AS cube_root;
 
 /*--------------------+
@@ -275,7 +275,7 @@ SELECT CBRT(27) AS cube_root;
 
 ## `CEIL`
 
-```
+```googlesql
 CEIL(X)
 ```
 
@@ -305,7 +305,7 @@ Returns the smallest integral value that isn't less than X.
 
 ## `CEILING`
 
-```
+```googlesql
 CEILING(X)
 ```
 
@@ -315,7 +315,7 @@ Synonym of CEIL(X)
 
 ## `COS`
 
-```
+```googlesql
 COS(X)
 ```
 
@@ -331,7 +331,7 @@ Computes the cosine of X where X is specified in radians. Never fails.
 
 ## `COSH`
 
-```
+```googlesql
 COSH(X)
 ```
 
@@ -347,7 +347,7 @@ Computes the hyperbolic cosine of X where X is specified in radians. Generates a
 
 ## `COSINE_DISTANCE`
 
-```
+```googlesql
 COSINE_DISTANCE(vector1, vector2)
 ```
 
@@ -370,7 +370,7 @@ Computes the [cosine distance](https://en.wikipedia.org/wiki/Cosine_similarity#C
 
   In the following example vector, there are four dimensions. The magnitude is `10.0` for dimension `0` , `55.0` for dimension `1` , `40.0` for dimension `2` , and `34.0` for dimension `3` :
 
-  ```
+  ```googlesql
   [10.0, 55.0, 40.0, 34.0]
   ```
 
@@ -386,23 +386,23 @@ Computes the [cosine distance](https://en.wikipedia.org/wiki/Cosine_similarity#C
 
   You don't need to include empty dimension-magnitude pairs in a sparse vector. For example, the following sparse vector and non-sparse vector are equivalent:
 
-  ```
+  ```googlesql
   -- sparse vector ARRAY<STRUCT<INT64, FLOAT64>>
   [(1, 10.0), (2, 30.0), (5, 40.0)]
   ```
 
-  ```
+  ```googlesql
   -- vector ARRAY<FLOAT64>
   [0.0, 10.0, 30.0, 0.0, 0.0, 40.0]
   ```
 
   In a sparse vector, dimension-magnitude pairs don't need to be in any particular order. The following sparse vectors are equivalent:
 
-  ```
+  ```googlesql
   [('a', 10.0), ('b', 30.0), ('d', 40.0)]
   ```
 
-  ```
+  ```googlesql
   [('d', 40.0), ('a', 10.0), ('b', 30.0)]
   ```
 
@@ -422,7 +422,7 @@ Computes the [cosine distance](https://en.wikipedia.org/wiki/Cosine_similarity#C
 
 In the following example, non-sparsevectors are used to compute the cosine distance:
 
-```
+```googlesql
 SELECT COSINE_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 
 /*----------+
@@ -434,7 +434,7 @@ SELECT COSINE_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 
 In the following example, sparse vectors are used to compute the cosine distance:
 
-```
+```googlesql
 SELECT COSINE_DISTANCE(
  [(1, 1.0), (2, 2.0)],
  [(2, 4.0), (1, 3.0)]) AS results;
@@ -448,19 +448,19 @@ SELECT COSINE_DISTANCE(
 
 The ordering of numeric values in a vector doesn't impact the results produced by this function. For example these queries produce the same results even though the numeric values in each vector is in a different order:
 
-```
+```googlesql
 SELECT COSINE_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 ```
 
-```
+```googlesql
 SELECT COSINE_DISTANCE([2.0, 1.0], [4.0, 3.0]) AS results;
 ```
 
-```
+```googlesql
 SELECT COSINE_DISTANCE([(1, 1.0), (2, 2.0)], [(1, 3.0), (2, 4.0)]) AS results;
 ```
 
-```
+```googlesql
  /*----------+
   | results  |
   +----------+
@@ -470,26 +470,26 @@ SELECT COSINE_DISTANCE([(1, 1.0), (2, 2.0)], [(1, 3.0), (2, 4.0)]) AS results;
 
 In the following example, the function can't compute cosine distance against the first vector, which is a zero vector:
 
-```
+```googlesql
 -- ERROR
 SELECT COSINE_DISTANCE([0.0, 0.0], [3.0, 4.0]) AS results;
 ```
 
-```
+```googlesql
 -- ERROR
 SELECT COSINE_DISTANCE([(1, 0.0), (2, 0.0)], [(1, 3.0), (2, 4.0)]) AS results;
 ```
 
 Both non-sparse vectors must have the same dimensions. If not, an error is produced. In the following example, the first vector has two dimensions and the second vector has three:
 
-```
+```googlesql
 -- ERROR
 SELECT COSINE_DISTANCE([9.0, 7.0], [8.0, 4.0, 5.0]) AS results;
 ```
 
 If you use sparse vectors and you repeat a dimension, an error is produced:
 
-```
+```googlesql
 -- ERROR
 SELECT COSINE_DISTANCE(
   [(1, 9.0), (2, 7.0), (2, 8.0)], [(1, 8.0), (2, 4.0), (3, 5.0)]) AS results;
@@ -497,7 +497,7 @@ SELECT COSINE_DISTANCE(
 
 ## `COT`
 
-```
+```googlesql
 COT(X)
 ```
 
@@ -519,7 +519,7 @@ Computes the cotangent for the angle of `X` , where `X` is specified in radians.
 
 **Example**
 
-```
+```googlesql
 SELECT COT(1) AS a, SAFE.COT(0) AS b;
 
 /*---------------------+------+
@@ -531,7 +531,7 @@ SELECT COT(1) AS a, SAFE.COT(0) AS b;
 
 ## `COTH`
 
-```
+```googlesql
 COTH(X)
 ```
 
@@ -553,7 +553,7 @@ Computes the hyperbolic cotangent for the angle of `X` , where `X` is specified 
 
 **Example**
 
-```
+```googlesql
 SELECT COTH(1) AS a, SAFE.COTH(0) AS b;
 
 /*----------------+------+
@@ -565,7 +565,7 @@ SELECT COTH(1) AS a, SAFE.COTH(0) AS b;
 
 ## `CSC`
 
-```
+```googlesql
 CSC(X)
 ```
 
@@ -587,7 +587,7 @@ Computes the cosecant of the input angle, which is in radians. `X` can be any da
 
 **Example**
 
-```
+```googlesql
 SELECT CSC(100) AS a, CSC(-1) AS b, SAFE.CSC(0) AS c;
 
 /*----------------+-----------------+------+
@@ -599,7 +599,7 @@ SELECT CSC(100) AS a, CSC(-1) AS b, SAFE.CSC(0) AS c;
 
 ## `CSCH`
 
-```
+```googlesql
 CSCH(X)
 ```
 
@@ -621,7 +621,7 @@ Computes the hyperbolic cosecant of the input angle, which is in radians. `X` ca
 
 **Example**
 
-```
+```googlesql
 SELECT CSCH(0.5) AS a, CSCH(-2) AS b, SAFE.CSCH(0) AS c;
 
 /*----------------+----------------+------+
@@ -633,7 +633,7 @@ SELECT CSCH(0.5) AS a, CSCH(-2) AS b, SAFE.CSCH(0) AS c;
 
 ## `DIV`
 
-```
+```googlesql
 DIV(X, Y)
 ```
 
@@ -661,7 +661,7 @@ The return data type is determined by the argument types with the following tabl
 
 ## `EXP`
 
-```
+```googlesql
 EXP(X)
 ```
 
@@ -683,7 +683,7 @@ Computes *e* to the power of X, also called the natural exponential function. If
 
 ## `EUCLIDEAN_DISTANCE`
 
-```
+```googlesql
 EUCLIDEAN_DISTANCE(vector1, vector2)
 ```
 
@@ -706,7 +706,7 @@ Computes the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distan
 
   In the following example vector, there are four dimensions. The magnitude is `10.0` for dimension `0` , `55.0` for dimension `1` , `40.0` for dimension `2` , and `34.0` for dimension `3` :
 
-  ```
+  ```googlesql
   [10.0, 55.0, 40.0, 34.0]
   ```
 
@@ -722,23 +722,23 @@ Computes the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distan
 
   You don't need to include empty dimension-magnitude pairs in a sparse vector. For example, the following sparse vector and non-sparse vector are equivalent:
 
-  ```
+  ```googlesql
   -- sparse vector ARRAY<STRUCT<INT64, FLOAT64>>
   [(1, 10.0), (2, 30.0), (5, 40.0)]
   ```
 
-  ```
+  ```googlesql
   -- vector ARRAY<FLOAT64>
   [0.0, 10.0, 30.0, 0.0, 0.0, 40.0]
   ```
 
   In a sparse vector, dimension-magnitude pairs don't need to be in any particular order. The following sparse vectors are equivalent:
 
-  ```
+  ```googlesql
   [('a', 10.0), ('b', 30.0), ('d', 40.0)]
   ```
 
-  ```
+  ```googlesql
   [('d', 40.0), ('a', 10.0), ('b', 30.0)]
   ```
 
@@ -758,7 +758,7 @@ Computes the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distan
 
 In the following example, non-sparse vectors are used to compute the Euclidean distance:
 
-```
+```googlesql
 SELECT EUCLIDEAN_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 
 /*----------+
@@ -770,7 +770,7 @@ SELECT EUCLIDEAN_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 
 In the following example, sparse vectors are used to compute the Euclidean distance:
 
-```
+```googlesql
 SELECT EUCLIDEAN_DISTANCE(
  [(1, 1.0), (2, 2.0)],
  [(2, 4.0), (1, 3.0)]) AS results;
@@ -784,19 +784,19 @@ SELECT EUCLIDEAN_DISTANCE(
 
 The ordering of magnitudes in a vector doesn't impact the results produced by this function. For example these queries produce the same results even though the magnitudes in each vector is in a different order:
 
-```
+```googlesql
 SELECT EUCLIDEAN_DISTANCE([1.0, 2.0], [3.0, 4.0]);
 ```
 
-```
+```googlesql
 SELECT EUCLIDEAN_DISTANCE([2.0, 1.0], [4.0, 3.0]);
 ```
 
-```
+```googlesql
 SELECT EUCLIDEAN_DISTANCE([(1, 1.0), (2, 2.0)], [(1, 3.0), (2, 4.0)]) AS results;
 ```
 
-```
+```googlesql
  /*----------+
   | results  |
   +----------+
@@ -806,14 +806,14 @@ SELECT EUCLIDEAN_DISTANCE([(1, 1.0), (2, 2.0)], [(1, 3.0), (2, 4.0)]) AS results
 
 Both non-sparse vectors must have the same dimensions. If not, an error is produced. In the following example, the first vector has two dimensions and the second vector has three:
 
-```
+```googlesql
 -- ERROR
 SELECT EUCLIDEAN_DISTANCE([9.0, 7.0], [8.0, 4.0, 5.0]) AS results;
 ```
 
 If you use sparse vectors and you repeat a dimension, an error is produced:
 
-```
+```googlesql
 -- ERROR
 SELECT EUCLIDEAN_DISTANCE(
   [(1, 9.0), (2, 7.0), (2, 8.0)], [(1, 8.0), (2, 4.0), (3, 5.0)]) AS results;
@@ -821,7 +821,7 @@ SELECT EUCLIDEAN_DISTANCE(
 
 ## `FLOOR`
 
-```
+```googlesql
 FLOOR(X)
 ```
 
@@ -851,7 +851,7 @@ Returns the largest integral value that isn't greater than X.
 
 ## `GREATEST`
 
-```
+```googlesql
 GREATEST(X1,...,XN)
 ```
 
@@ -871,7 +871,7 @@ Data type of the input values.
 
 ## `IEEE_DIVIDE`
 
-```
+```googlesql
 IEEE_DIVIDE(X, Y)
 ```
 
@@ -895,7 +895,7 @@ Divides X by Y; this function never fails. Returns `FLOAT64` . Unlike the divisi
 
 ## `IS_INF`
 
-```
+```googlesql
 IS_INF(X)
 ```
 
@@ -911,7 +911,7 @@ Returns `TRUE` if the value is positive or negative infinity.
 
 ## `IS_NAN`
 
-```
+```googlesql
 IS_NAN(X)
 ```
 
@@ -926,7 +926,7 @@ Returns `TRUE` if the value is a `NaN` value.
 
 ## `LEAST`
 
-```
+```googlesql
 LEAST(X1,...,XN)
 ```
 
@@ -946,7 +946,7 @@ Data type of the input values.
 
 ## `LN`
 
-```
+```googlesql
 LN(X)
 ```
 
@@ -968,7 +968,7 @@ Computes the natural logarithm of X. Generates an error if X is less than or equ
 
 ## `LOG`
 
-```
+```googlesql
 LOG(X [, Y])
 ```
 
@@ -998,7 +998,7 @@ If only X is present, `LOG` is a synonym of `LN` . If Y is also present, `LOG` c
 
 ## `LOG10`
 
-```
+```googlesql
 LOG10(X)
 ```
 
@@ -1021,7 +1021,7 @@ Similar to `LOG` , but computes logarithm to base 10.
 
 ## `MOD`
 
-```
+```googlesql
 MOD(X, Y)
 ```
 
@@ -1046,7 +1046,7 @@ The return data type is determined by the argument types with the following tabl
 
 ## `POW`
 
-```
+```googlesql
 POW(X, Y)
 ```
 
@@ -1085,7 +1085,7 @@ The return data type is determined by the argument types with the following tabl
 
 ## `POWER`
 
-```
+```googlesql
 POWER(X, Y)
 ```
 
@@ -1095,7 +1095,7 @@ Synonym of [`POW(X, Y)`](https://docs.cloud.google.com/bigquery/docs/reference/s
 
 ## `RAND`
 
-```
+```googlesql
 RAND()
 ```
 
@@ -1105,7 +1105,7 @@ Generates a pseudo-random value of type `FLOAT64` in the range of \[0, 1), inclu
 
 ## `RANGE_BUCKET`
 
-```
+```googlesql
 RANGE_BUCKET(point, boundaries_array)
 ```
 
@@ -1117,44 +1117,44 @@ RANGE_BUCKET(point, boundaries_array)
 
 - If the point exists in the array, returns the index of the next larger value.
 
-  ```
+  ```googlesql
   RANGE_BUCKET(20, [0, 10, 20, 30, 40]) -- 3 is return value
   RANGE_BUCKET(20, [0, 10, 20, 20, 40, 40]) -- 4 is return value
   ```
 
 - If the point doesn't exist in the array, but it falls between two values, returns the index of the larger value.
 
-  ```
+  ```googlesql
   RANGE_BUCKET(25, [0, 10, 20, 30, 40]) -- 3 is return value
   ```
 
 - If the point is smaller than the first value in the array, returns 0.
 
-  ```
+  ```googlesql
   RANGE_BUCKET(-10, [5, 10, 20, 30, 40]) -- 0 is return value
   ```
 
 - If the point is greater than or equal to the last value in the array, returns the length of the array.
 
-  ```
+  ```googlesql
   RANGE_BUCKET(80, [0, 10, 20, 30, 40]) -- 5 is return value
   ```
 
 - If the array is empty, returns 0.
 
-  ```
+  ```googlesql
   RANGE_BUCKET(80, []) -- 0 is return value
   ```
 
 - If the point is `NULL` or `NaN` , returns `NULL` .
 
-  ```
+  ```googlesql
   RANGE_BUCKET(NULL, [0, 10, 20, 30, 40]) -- NULL is return value
   ```
 
 - The data type for the point and array must be compatible.
 
-  ```
+  ```googlesql
   RANGE_BUCKET('a', ['a', 'b', 'c', 'd']) -- 1 is return value
   RANGE_BUCKET(1.2, [1, 1.2, 1.4, 1.6]) -- 2 is return value
   RANGE_BUCKET(1.2, [1, 2, 4, 6]) -- execution failure
@@ -1164,13 +1164,13 @@ Execution failure occurs when:
 
 - The array has a `NaN` or `NULL` value in it.
 
-  ```
+  ```googlesql
   RANGE_BUCKET(80, [NULL, 10, 20, 30, 40]) -- execution failure
   ```
 
 - The array isn't sorted in ascending order.
 
-  ```
+  ```googlesql
   RANGE_BUCKET(30, [10, 30, 20, 40, 50]) -- execution failure
   ```
 
@@ -1194,7 +1194,7 @@ In a table called `students` , check to see how many records would exist in each
 - age_group 2 (age \>= 20, age \< 30)
 - age_group 3 (age \>= 30)
 
-```
+```googlesql
 WITH students AS
 (
   SELECT 9 AS age UNION ALL
@@ -1219,7 +1219,7 @@ GROUP BY 1
 
 ## `ROUND`
 
-```
+```googlesql
 ROUND(X [, N [, rounding_mode]])
 ```
 
@@ -1264,7 +1264,7 @@ If you set the `rounding_mode` and X isn't a `NUMERIC` or `BIGNUMERIC` type, the
 
 ## `SAFE_ADD`
 
-```
+```googlesql
 SAFE_ADD(X, Y)
 ```
 
@@ -1287,7 +1287,7 @@ Equivalent to the addition operator ( `+` ), but returns `NULL` if overflow occu
 
 ## `SAFE_DIVIDE`
 
-```
+```googlesql
 SAFE_DIVIDE(X, Y)
 ```
 
@@ -1312,7 +1312,7 @@ Equivalent to the division operator ( `X / Y` ), but returns `NULL` if an error 
 
 ## `SAFE_MULTIPLY`
 
-```
+```googlesql
 SAFE_MULTIPLY(X, Y)
 ```
 
@@ -1335,7 +1335,7 @@ Equivalent to the multiplication operator ( `*` ), but returns `NULL` if overflo
 
 ## `SAFE_NEGATE`
 
-```
+```googlesql
 SAFE_NEGATE(X)
 ```
 
@@ -1357,7 +1357,7 @@ Equivalent to the unary minus operator ( `-` ), but returns `NULL` if overflow o
 
 ## `SAFE_SUBTRACT`
 
-```
+```googlesql
 SAFE_SUBTRACT(X, Y)
 ```
 
@@ -1380,7 +1380,7 @@ Returns the result of Y subtracted from X. Equivalent to the subtraction operato
 
 ## `SEC`
 
-```
+```googlesql
 SEC(X)
 ```
 
@@ -1401,7 +1401,7 @@ Computes the secant for the angle of `X` , where `X` is specified in radians. `X
 
 **Example**
 
-```
+```googlesql
 SELECT SEC(100) AS a, SEC(-1) AS b;
 
 /*----------------+---------------+
@@ -1413,7 +1413,7 @@ SELECT SEC(100) AS a, SEC(-1) AS b;
 
 ## `SECH`
 
-```
+```googlesql
 SECH(X)
 ```
 
@@ -1434,7 +1434,7 @@ Computes the hyperbolic secant for the angle of `X` , where `X` is specified in 
 
 **Example**
 
-```
+```googlesql
 SELECT SECH(0.5) AS a, SECH(-2) AS b, SECH(100) AS c;
 
 /*----------------+----------------+---------------------+
@@ -1446,7 +1446,7 @@ SELECT SECH(0.5) AS a, SECH(-2) AS b, SECH(100) AS c;
 
 ## `SIGN`
 
-```
+```googlesql
 SIGN(X)
 ```
 
@@ -1469,7 +1469,7 @@ Returns `-1` , `0` , or `+1` for negative, zero and positive arguments respectiv
 
 ## `SIN`
 
-```
+```googlesql
 SIN(X)
 ```
 
@@ -1485,7 +1485,7 @@ Computes the sine of X where X is specified in radians. Never fails.
 
 ## `SINH`
 
-```
+```googlesql
 SINH(X)
 ```
 
@@ -1501,7 +1501,7 @@ Computes the hyperbolic sine of X where X is specified in radians. Generates an 
 
 ## `SQRT`
 
-```
+```googlesql
 SQRT(X)
 ```
 
@@ -1523,7 +1523,7 @@ Computes the square root of X. Generates an error if X is less than 0.
 
 ## `TAN`
 
-```
+```googlesql
 TAN(X)
 ```
 
@@ -1539,7 +1539,7 @@ Computes the tangent of X where X is specified in radians. Generates an error if
 
 ## `TANH`
 
-```
+```googlesql
 TANH(X)
 ```
 
@@ -1555,7 +1555,7 @@ Computes the hyperbolic tangent of X where X is specified in radians. Doesn't fa
 
 ## `TRUNC`
 
-```
+```googlesql
 TRUNC(X [, N])
 ```
 

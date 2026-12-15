@@ -22,13 +22,13 @@ EXAMPLES
 
 The following command creates a table with ID `my-table` in `my-dataset` :
 
-```
+```bash
 gcloud alpha bq tables create /projects/myproject/datasets/my-dataset/tables/my-table --description 'My New Table'
 ```
 
 The following command creates a view with ID `my-view` in dataset `my-other-dataset` :
 
-```
+```bash
 gcloud alpha bq tables create my-view --dataset my-other-dataset --view 'SELECT field1, field3 FROM
  `my-project.my-other-dataset.my-table`'
 ```

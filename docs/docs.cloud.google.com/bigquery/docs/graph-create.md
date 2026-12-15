@@ -34,7 +34,7 @@ You might also be able to get these permissions with [custom roles](https://docs
 
 Graphs are built from existing BigQuery tables and stored in datasets. To store the tables and graph that you create in the following examples, [create a dataset](https://docs.cloud.google.com/bigquery/docs/datasets) . The following query creates a dataset called `graph_db` :
 
-```
+```googlesql
 CREATE SCHEMA IF NOT EXISTS graph_db;
 ```
 
@@ -47,7 +47,7 @@ The following tables contain information about people and accounts, and the rela
 
 To create these tables, run the following [`CREATE TABLE` statements](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) :
 
-```
+```googlesql
 CREATE OR REPLACE TABLE graph_db.Person (
   id               INT64,
   name             STRING,
@@ -90,7 +90,7 @@ CREATE OR REPLACE TABLE graph_db.AccountTransferAccount (
 
 To create a graph, you can use the [`CREATE PROPERTY GRAPH` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_create_graph) or the [visual graph modeler](https://docs.cloud.google.com/bigquery/docs/graph-modeler) . The following example uses the `CREATE PROPERTY GRAPH` statement to create a graph called `FinGraph` in the `graph_db` dataset. The `Account` and `Person` tables are the node tables. The `AccountTransferAccount` and `PersonOwnAccount` tables are the edge tables, which represent relationships between the node tables.
 
-```
+```googlesql
 CREATE OR REPLACE PROPERTY GRAPH graph_db.FinGraph
   NODE TABLES (
     graph_db.Account,
@@ -114,7 +114,7 @@ To update the data in a graph, you update the data in your node and edge tables.
 
 The following query inserts data into the tables that you created:
 
-```
+```googlesql
 INSERT INTO graph_db.Account
   (id, create_time, is_blocked, nick_name)
 VALUES
@@ -154,7 +154,7 @@ To query a graph, you run queries that use the [Graph Query Language](https://do
 
 The following query uses a [`MATCH` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-query-statements#gql_match) to find information about who Dana transferred money to:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (person:Person {name: "Dana"})-[own:Owns]->
@@ -183,7 +183,7 @@ You can also use graphs as a data source in [conversational analytics](https://d
 
 You can [visualize your graph query results](https://docs.cloud.google.com/bigquery/docs/graph-visualization#visualization-results) in a notebook by using the `%%bigquery --graph` magic command followed by your GQL query. The query must return graph elements in the JSON format. To visualize the results of the query you ran in the previous section, run the following query in a notebook code cell:
 
-```
+```googlesql
 %%bigquery --graph
 GRAPH graph_db.FinGraph
 MATCH
@@ -199,7 +199,7 @@ RETURN
 
 To delete a graph, use the [`DROP PROPERTY GRAPH` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_drop_graph) . Deleting a graph has no effect on the tables that were used to define the graph nodes and edges. The following query deletes the `FinGraph` graph:
 
-```
+```googlesql
 DROP PROPERTY GRAPH graph_db.FinGraph;
 ```
 

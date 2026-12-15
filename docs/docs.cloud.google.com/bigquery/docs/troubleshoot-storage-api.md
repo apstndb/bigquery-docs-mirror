@@ -19,7 +19,7 @@ You can query `INFORMATION_SCHEMA` views to monitor streaming ingestion health, 
 
 The following example queries `INFORMATION_SCHEMA.WRITE_API_TIMELINE_BY_PROJECT` to retrieve error counts and ingested bytes for the Storage Write API (gRPC) over the past 24 hours:
 
-```
+```googlesql
 SELECT
   start_timestamp,
   error_code,
@@ -132,7 +132,7 @@ Depending on the specific quota limit that was reached, look at `total_rows` or 
 
 For example, the following query shows total bytes ingested per minute, and the total number of quota errors:
 
-```
+```googlesql
 SELECT
  start_timestamp,
  error_code,

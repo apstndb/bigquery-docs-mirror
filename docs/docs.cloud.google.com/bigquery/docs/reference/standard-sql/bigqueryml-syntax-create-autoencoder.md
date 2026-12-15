@@ -72,7 +72,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = { 'AUTOENCODER' }
 ```
 
@@ -229,7 +229,7 @@ The number of layers in `hidden_units` must be odd, and we recommend that the se
 
 The following example defines a model architecture that uses three hidden layers with 256, 128, and 64 nodes, respectively.
 
-```
+```googlesql
 HIDDEN_UNITS = [256, 128, 64]
 ```
 
@@ -237,7 +237,7 @@ If you are running hyperparameter tuning, then you must use the `HPARAM_CANDIDAT
 
 The following example represents a neural architecture search with three candidates, which include a single layer of 8 neurons, two layers of neurons with 8 and 16 in sequence, and three layers of neurons with 16, 32 and 64 in sequence, respectively.
 
-```
+```googlesql
 hidden_units=hparam_candidates([struct([8]), struct([8, 16]), struct([16, 32, 64])])
 ```
 
@@ -247,7 +247,7 @@ The valid range for the `INT64` arrays is `[1, ∞)` .
 
 **Syntax**
 
-```
+```googlesql
 EARLY_STOP = { TRUE | FALSE }
 ```
 
@@ -291,7 +291,7 @@ An `INT64` value. The default value is `20` .
 
 **Syntax**
 
-```
+```googlesql
 WARM_START = { TRUE | FALSE }
 ```
 
@@ -343,7 +343,7 @@ An `INT64` value between `1` and `5` , inclusive. The default value is `1` .
 
 **Syntax**
 
-```
+```googlesql
 HPARAM_TUNING_ALGORITHM = { 'VIZIER_DEFAULT' | 'RANDOM_SEARCH' | 'GRID_SEARCH' }
 ```
 
@@ -365,7 +365,7 @@ Specify one of the following values:
 
 **Syntax**
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'MEAN_ABSOLUTE_ERROR' | 'MEAN_SQUARED_ERROR' | 'MEAN_SQUARED_LOG_ERROR' }
 ```
 
@@ -391,7 +391,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -399,7 +399,7 @@ A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
 BigQuery ML uses the following default values when building models:
 
-```
+```googlesql
 loss_reduction = losses_utils.ReductionV2.SUM_OVER_BATCH_SIZE
 
 batch_norm = False
@@ -439,7 +439,7 @@ For information about supported locations, see [Locations for non-remote models]
 
 The following example trains an autoencoder model against the table `mytable` .
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
 OPTIONS(MODEL_TYPE='AUTOENCODER',
         ACTIVATION_FN = 'RELU',

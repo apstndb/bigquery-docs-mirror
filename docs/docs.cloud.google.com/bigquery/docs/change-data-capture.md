@@ -96,7 +96,7 @@ When you query a [partitioned table](https://docs.cloud.google.com/bigquery/docs
 
 If your queries can tolerate slight data staleness, you can enable partition pruning and avoid full table scans by setting the `max_staleness` option on the table, for example, to 15 minutes, so that background apply jobs merge changes before queries run:
 
-```
+```googlesql
 ALTER TABLE `DATASET_NAME.TABLE_NAME`
 SET OPTIONS (
   max_staleness = INTERVAL 15 MINUTE);
@@ -118,7 +118,7 @@ A table's `max_staleness` value should generally be the higher of the following 
 
 To calculate the time it takes to apply upserted changes to an existing table, use the following SQL query to determine the 95th percentile duration of background apply jobs, plus a seven-minute buffer to allow for the BigQuery write-optimized storage (streaming buffer) conversion.
 
-```
+```googlesql
 SELECT
   project_id,
   destination_table.dataset_id,
@@ -144,7 +144,7 @@ The duration of background apply jobs is affected by several factors including t
 
 To create a table with the `max_staleness` option, use the [`CREATE TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) . The following example creates the table `employees` with a `max_staleness` limit of 10 minutes:
 
-```
+```googlesql
 CREATE TABLE employees (
   id INT64 PRIMARY KEY NOT ENFORCED,
   name STRING)
@@ -158,7 +158,7 @@ CREATE TABLE employees (
 
 To add or modify a `max_staleness` limit in an existing table, use the [`ALTER TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) . The following example changes the `max_staleness` limit of the `employees` table to 15 minutes:
 
-```
+```googlesql
 ALTER TABLE employees
 SET OPTIONS (
   max_staleness = INTERVAL 15 MINUTE);
@@ -168,7 +168,7 @@ SET OPTIONS (
 
 To determine the current `max_staleness` value of a table, query the [`INFORMATION_SCHEMA.TABLE_OPTIONS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-table-options) . The following example checks the current `max_staleness` value of the table `mytable` :
 
-```
+```googlesql
 SELECT
   option_name,
   option_value
@@ -200,7 +200,7 @@ To monitor the state of a table and to check when row modifications were last ap
 
 The following example checks the `upsert_stream_apply_watermark` value of the table `mytable` :
 
-```
+```googlesql
 SELECT upsert_stream_apply_watermark
 FROM DATASET_NAME.INFORMATION_SCHEMA.TABLES
 WHERE table_name = 'TABLE_NAME';
@@ -281,7 +281,7 @@ BigQuery CDC ingestion jobs that apply pending row modifications within the `max
 
 To configure a BigQuery reservation for use with CDC, start by [configuring a reservation](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management) in the region where your BigQuery tables are located. For guidance on the size of your reservation, see [Size and monitor `BACKGROUND` reservations](https://docs.cloud.google.com/bigquery/docs/change-data-capture#size-reservation) . Once you have created a reservation, [assign](https://docs.cloud.google.com/bigquery/docs/reservations-assignments) the BigQuery project to the reservation, and set the `job_type` option to `BACKGROUND` by running the following [`CREATE ASSIGNMENT` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) :
 
-```
+```googlesql
 CREATE ASSIGNMENT
   `ADMIN_PROJECT_ID.region-REGION.RESERVATION_NAME.ASSIGNMENT_ID`
 OPTIONS (
@@ -301,7 +301,7 @@ Replace the following:
 
 Reservations determine the amount of compute resources available to perform BigQuery compute operations. Undersizing a reservation can increase the processing time of CDC row modification operations. To size a reservation accurately, monitor historical slot consumption for the project that performs the CDC operations by querying the [`INFORMATION_SCHEMA.JOBS_TIMELINE` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline) :
 
-```
+```googlesql
 SELECT
   period_start,
   SUM(period_slot_ms) / (1000 * 60) AS slots_used

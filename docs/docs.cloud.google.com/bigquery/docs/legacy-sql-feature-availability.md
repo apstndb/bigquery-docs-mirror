@@ -494,14 +494,14 @@ The following examples demonstrate how feature availability works.
 
 A project runs a legacy SQL query during the evaluation period. Assume table `T` contains a column `X` of type `INTEGER` .
 
-```
+```sql
 #legacySQL
 SELECT X FROM T
 ```
 
 This usage ensures that all projects within the organization retain the ability to run queries that use any feature from the basic language capabilities set. For example, the following query continues to work:
 
-```
+```sql
 #legacySQL
 SELECT X FROM T WHERE X > 10
 ```
@@ -510,21 +510,21 @@ SELECT X FROM T WHERE X > 10
 
 A project uses one function from a specific function grouping. Assume table `T` contains a column `X` of type `FLOAT` .
 
-```
+```sql
 #legacySQL
 SELECT SIN(X) FROM T
 ```
 
 The use of the `SIN()` function makes the entire mathematical functions grouping available. Consequently, all projects within the organization can use any other function from that grouping, such as `COS()` .
 
-```
+```sql
 #legacySQL
 SELECT COS(X) FROM T
 ```
 
 Conversely, the following query fails after the evaluation period if no project in the organization uses any function from the aggregate functions for statistics grouping.
 
-```
+```sql
 #legacySQL
 SELECT STDDEV(X) FROM T
 ```
@@ -533,14 +533,14 @@ SELECT STDDEV(X) FROM T
 
 Assume table `X` has a column `A` ( `INTEGER` ) and table `Y` has column `B` ( `FLOAT` ). A project runs the following query during the evaluation period:
 
-```
+```sql
 #legacySQL
 SELECT SIN(A) FROM X
 ```
 
 The organization can run the following query after the evaluation period ends. The query works because the mathematical functions feature was retained by the first query. The retention is independent of the specific table, column name, or data type used, as both `INTEGER` and `FLOAT` are part of the basic language capability.
 
-```
+```sql
 #legacySQL
 SELECT COS(B) FROM Y
 ```
@@ -549,7 +549,7 @@ SELECT COS(B) FROM Y
 
 Assume table `T` contains a column `X` of type `STRING` . A project runs the following query during the evaluation period:
 
-```
+```sql
 #legacySQL
 SELECT value, AVG(FLOAT(value)) OVER (ORDER BY value) AS avg
  FROM (
@@ -560,7 +560,7 @@ SELECT value, AVG(FLOAT(value)) OVER (ORDER BY value) AS avg
 
 This query uses features from the basic language capabilities and three function groupings: basic window functions, string functions, and functions returning repeated values. All projects within the organization retain these features. Therefore, a new query that uses a different combination of functions from those same retained feature sets succeeds.
 
-```
+```sql
 #legacySQL
 SELECT value, COUNT(STRING(value)) OVER (ORDER BY value) as count
  FROM (

@@ -65,19 +65,19 @@ The [TPC-H specification](http://www.tpc.org/tpch/default5.asp) is a benchmark t
 
 4.  Go to the `dbgen` subdirectory. Use the parent directory name corresponding to your version, as in the following example:
 
-    ```
+    ```bash
     cd 2.18.0_rc2/dbgen
     ```
 
 5.  Create a makefile using the provided template:
 
-    ```
+    ```bash
     cp makefile.suite makefile
     ```
 
 6.  Edit the makefile with a text editor. For example, use vi to edit the file:
 
-    ```
+    ```bash
     vi makefile
     ```
 
@@ -97,13 +97,13 @@ The [TPC-H specification](http://www.tpc.org/tpch/default5.asp) is a benchmark t
 
 9.  Process the makefile:
 
-    ```
+    ```bash
     make
     ```
 
 10. Generate the TPC-H data using the `dbgen` tool:
 
-    ```
+    ```bash
     dbgen -v
     ```
 
@@ -119,7 +119,7 @@ The Teradata client, called [Basic Teradata Query (BTEQ)](https://docs.teradata.
 
 1.  Open the Teradata BTEQ client:
 
-    ```
+    ```bash
     bteq
     ```
 
@@ -131,14 +131,14 @@ The Teradata client, called [Basic Teradata Query (BTEQ)](https://docs.teradata.
 
 3.  Create a database named `tpch` with 2 GB of allocated space:
 
-    ```
+    ```bash
     CREATE DATABASE tpch
     AS PERM=2e+09;
     ```
 
 4.  Exit BTEQ:
 
-    ```
+    ```bash
     .QUIT
     ```
 
@@ -150,7 +150,7 @@ The following procedure shows how to create the `lineitem` table, which is the l
 
 1.  Using a text editor, create a new file named `fastload_lineitem.fl` :
 
-    ```
+    ```bash
     vi fastload_lineitem.fl
     ```
 
@@ -265,7 +265,7 @@ The following procedure shows how to create the `lineitem` table, which is the l
 
 5.  Run the FastLoad script:
 
-    ```
+    ```bash
     fastload < fastload_lineitem.fl
     ```
 
@@ -281,7 +281,7 @@ The instructions for how to migrate the schema and data to BigQuery are in a sep
 
 During the initial Google Cloud configuration steps, you're asked to create a dataset in BigQuery to hold the tables after they're migrated. Name the dataset `tpch` . The queries at the end of this quickstart assume this name, and don't require any modifications.
 
-```
+```bash
 # Use the bq utility to create the dataset
 bq mk --location=US tpch
 ```
@@ -290,7 +290,7 @@ bq mk --location=US tpch
 
 Also as part of the Google Cloud configuration steps, you must create an Identity and Access Management (IAM) service account. This service account is used to write the data into BigQuery and to store temporary data in [Cloud Storage](https://docs.cloud.google.com/storage) .
 
-```
+```bash
 # Set the PROJECT variable
 export PROJECT=$(gcloud config get-value project)
 
@@ -300,7 +300,7 @@ gcloud iam service-accounts create tpch-transfer
 
 Grant permissions to the service account that let it administer BigQuery datasets and the staging area in Cloud Storage:
 
-```
+```bash
 # Set TPCH_SVC_ACCOUNT = service account email
 export TPCH_SVC_ACCOUNT=tpch-transfer@${PROJECT}.iam.gserviceaccount.com
 
@@ -324,7 +324,7 @@ gcloud iam service-accounts add-iam-policy-binding ${TPCH_SVC_ACCOUNT} \
 
 One additional task in the Google Cloud configuration is to create a Cloud Storage bucket. This bucket is used by the BigQuery Data Transfer Service as a staging area for data files to be ingested into BigQuery.
 
-```
+```bash
 # Use gcloud storage to create the bucket
 gcloud storage buckets create gs://${PROJECT}-tpch --location=us-central1
 ```
@@ -351,7 +351,7 @@ The first query is the pricing summary report query (section 2.4.1 of the TPC-H 
 
 The following listing shows the complete query:
 
-```
+```googlesql
 SELECT
  l_returnflag,
  l_linestatus,
@@ -379,7 +379,7 @@ Run the query in Teradata:
 
 2.  Change the output display width to 500 characters:
 
-    ```
+    ```bash
     .set width 500
     ```
 
@@ -413,7 +413,7 @@ The second example query is the local supplier volume query report (section 2.4.
 
 The following listing shows the complete query:
 
-```
+```googlesql
 SELECT
  n_name AS nation,
  SUM(l_extendedprice * (1 - l_discount) / 1000) AS revenue
@@ -457,7 +457,7 @@ The final test to verify the migration is the product type profit measure query 
 
 The following listing shows the complete query:
 
-```
+```googlesql
 SELECT
  nation,
  o_year,

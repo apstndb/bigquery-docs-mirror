@@ -85,7 +85,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = { 'LINEAR_REG' | 'LOGISTIC_REG'}
 ```
 
@@ -110,7 +110,7 @@ This option accepts the following values:
 
 **Syntax**
 
-```
+```sql
 OPTIMIZE_STRATEGY = { 'AUTO_STRATEGY' | 'BATCH_GRADIENT_DESCENT' | 'NORMAL_EQUATION' }
 ```
 
@@ -141,7 +141,7 @@ This option accepts the following values:
 
 **Syntax**
 
-```
+```sql
 LEARN_RATE_STRATEGY = { 'LINE_SEARCH' | 'CONSTANT' }
 ```
 
@@ -209,7 +209,7 @@ A `BOOL` value. The default value is `FALSE` .
 
 **Syntax**
 
-```
+```sql
 FIT_INTERCEPT = { TRUE | FALSE }
 ```
 
@@ -225,7 +225,7 @@ A `BOOL` value. The default value is `TRUE` .
 
 **Syntax**
 
-```
+```sql
 CATEGORY_ENCODING_METHOD = { 'ONE_HOT_ENCODING' | 'DUMMY_ENCODING' }
 ```
 
@@ -244,7 +244,7 @@ This option accepts the following values:
 
 **Syntax**
 
-```
+```googlesql
 AUTO_CLASS_WEIGHTS = { TRUE | FALSE }
 ```
 
@@ -258,7 +258,7 @@ By default, the training data used to create the model is unweighted. If the lab
 
 To balance every class, set this option to `TRUE` . Balance is accomplished using the following formula:
 
-```
+```googlesql
 total_input_rows / (input_rows_for_class_n * number_of_unique_classes)
 ```
 
@@ -282,7 +282,7 @@ An `ARRAY` of `STRUCT` values. Each `STRUCT` contains a `STRING` value that spec
 
 A `CLASS_WEIGHTS` value might look like the following example:
 
-```
+```googlesql
 CLASS_WEIGHTS = [STRUCT('example_label', .2)]
 ```
 
@@ -290,7 +290,7 @@ CLASS_WEIGHTS = [STRUCT('example_label', .2)]
 
 **Syntax**
 
-```
+```googlesql
 ENABLE_GLOBAL_EXPLAIN = { TRUE | FALSE }
 ```
 
@@ -378,7 +378,7 @@ An `INT64` value. The default value is `20` .
 
 **Syntax**
 
-```
+```googlesql
 WARM_START = { TRUE | FALSE }
 ```
 
@@ -398,7 +398,7 @@ A `BOOL` value. The default value is `FALSE` .
 
 **Syntax**
 
-```
+```googlesql
 EARLY_STOP = { TRUE | FALSE }
 ```
 
@@ -428,7 +428,7 @@ A `FLOAT64` value. The default value is `0.01` .
 
 **Syntax**
 
-```
+```googlesql
 DATA_SPLIT_METHOD = { 'AUTO_SPLIT' | 'RANDOM' | 'CUSTOM' | 'SEQ' | 'NO_SPLIT' }
 ```
 
@@ -585,7 +585,7 @@ An `INT64` value between `1` and `5` , inclusive. The default value is `1` .
 
 **Syntax**
 
-```
+```googlesql
 HPARAM_TUNING_ALGORITHM = { 'VIZIER_DEFAULT' | 'RANDOM_SEARCH' | 'GRID_SEARCH' }
 ```
 
@@ -609,13 +609,13 @@ Specify one of the following values:
 
 For `LINEAR_REG` models:
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'R2_SCORE' | 'EXPLAINED_VARIANCE' | 'MEDIAN_ABSOLUTE_ERROR' | 'MEAN_ABSOLUTE_ERROR' | 'MEAN_SQUARED_ERROR' | 'MEAN_SQUARED_LOG_ERROR' }
 ```
 
 For `LOGISTIC_REG` models:
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'ROC_AUC' | 'PRECISION' | 'RECALL' | 'ACCURACY' | 'F1_SCORE' | 'LOG_LOSS' }
 ```
 
@@ -659,7 +659,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -696,7 +696,7 @@ The following examples create models named `mymodel` in `mydataset` in your defa
 
 The following example creates and trains a linear regression model. The learn rate is set to `0.15` , the L1 regularization is set to `1` , and the maximum number of training iterations is set to `5` .
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -719,7 +719,7 @@ WHERE
 
 The following example creates a linear regression model with a sequential data split. The split fraction is `0.3` and the split uses the `timestamp` column as the basis for the split.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -746,7 +746,7 @@ WHERE
 
 The following example creates a linear regression model using a custom data split method and trains the model by joining the data from the evaluation and training tables. All the columns in the training table and in the evaluation table are either features or the label. The query uses `SELECT *` and `UNION ALL` to append all of the data in the `split_col` column to the existing data.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -770,7 +770,7 @@ FROM
 
 The following example creates and trains a linear regression model. It uses hyperparameter tuning to improve model performance.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -791,7 +791,7 @@ FROM
 
 The following example creates a multiclass logistic regression model using the `auto_class_weights` option.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -807,7 +807,7 @@ FROM
 
 The following example creates a multiclass logistic regression model using the `class_weights` option. The label columns are `label1` , `label2` , and `label3` .
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -823,7 +823,7 @@ FROM
 
 The following example creates a logistic regression model using the `class_weights` option.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -839,7 +839,7 @@ FROM
 
 The following example creates and trains a logistic regression model. It uses hyperparameter tuning to improve model performance.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -860,7 +860,7 @@ FROM
 
 The following example trains a model after adding the columns `f1` and `f2` from the `SELECT` statement to form a new column `c` ; the columns `f1` and `f2` are omitted from the training data. Model training uses columns `f3` and `label_col` as they appear in the data source `t` .
 
-```
+```sql
 CREATE MODEL `mydataset.mymodel`
   TRANSFORM(f1 + f2 as c, * EXCEPT(f1, f2))
   OPTIONS(model_type='linear_reg', input_label_cols=['label_col'])

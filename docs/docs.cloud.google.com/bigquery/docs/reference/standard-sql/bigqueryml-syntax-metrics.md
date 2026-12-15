@@ -18,7 +18,7 @@ This document describes the `ML.METRICS` function, which lets you compute evalua
 
 For example, suppose you have a table that contains actual and predicted categories for a text classification task. You can run a query similar to the following to compute evaluation metrics for the predictions:
 
-```
+```googlesql
 SELECT *
 FROM ML.METRICS(
   TABLE `mydataset.predictions_table`,
@@ -131,7 +131,7 @@ The following examples show how to use the `ML.METRICS` function to compute eval
 
 The following example calculates classification metrics for news categories predicted by the `AI.CLASSIFY` function against actual labeled categories:
 
-```
+```googlesql
 SELECT *
 FROM ML.METRICS(
   (
@@ -164,7 +164,7 @@ The result is similar to the following:
 
 The following example calculates regression metrics for the average penguin body mass per species against the actual body mass values:
 
-```
+```googlesql
 SELECT *
 FROM ML.METRICS(
   (
@@ -197,7 +197,7 @@ The result is similar to the following:
 
 The following queries create a table of penguin body mass prediction using the [`AI.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-predict) , and then calculates regression metrics for the saved predictions:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.penguin_body_mass_predictions
 AS (
   WITH prepared_data AS (

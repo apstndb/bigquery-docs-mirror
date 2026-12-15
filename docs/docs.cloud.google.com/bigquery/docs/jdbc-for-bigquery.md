@@ -80,7 +80,7 @@ To configure your development environment with the JDBC driver, add the driver a
 
 Add the following dependency to your `pom.xml` file:
 
-```
+```java
 <dependency>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-bigquery-jdbc</artifactId>
@@ -92,7 +92,7 @@ Add the following dependency to your `pom.xml` file:
 
 Add the following dependency to your `pom.xml` file:
 
-```
+```java
 <dependency>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-bigquery-jdbc</artifactId>
@@ -111,7 +111,7 @@ Add the following dependency to your `pom.xml` file:
 
 Add the following to your `build.gradle` file:
 
-```
+```java
 dependencies {
 // ... other dependencies
 implementation("com.google.cloud:google-cloud-bigquery-jdbc:1.7.0")
@@ -124,7 +124,7 @@ To establish a connection between your Java application and BigQuery with the JD
 
 1.  Identify your connection string for the JDBC driver for BigQuery. This string captures all the required information to establish a connection between your Java application and BigQuery. The connection string has the following format:
 
-    ```
+    ```java
     jdbc:bigquery://HOST:PORT;ProjectId=PROJECT_ID;OAuthType=AUTH_TYPE;AUTH_PROPS;OTHER_PROPS
     ```
 
@@ -146,7 +146,7 @@ To establish a connection between your Java application and BigQuery with the JD
 
     - Connect with the `DriverManager` class:
 
-      ```
+      ```java
       import java.sql.Connection;
       import java.sql.DriverManager;
 
@@ -160,7 +160,7 @@ To establish a connection between your Java application and BigQuery with the JD
 
     - Connect with the `DataSource` class:
 
-      ```
+      ```java
       import com.google.cloud.bigquery.jdbc.DataSource;
       import java.sql.Connection;
       import java.sql.SQLException;
@@ -178,7 +178,7 @@ To establish a connection between your Java application and BigQuery with the JD
 
       The `DataSource` class also has setter methods that you can use to set [connection properties](https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery#connection_properties) , rather than including them in the connection string. The following is an example:
 
-      ```
+      ```java
       private static Connection getConnection() throws SQLException {
         DataSource ds = new DataSource();
         ds.setURL(jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;);
@@ -786,7 +786,7 @@ The following sections provide examples that use BigQuery features through the J
 
 The following example runs a query with a [positional parameter](https://docs.cloud.google.com/bigquery/docs/parameterized-queries) :
 
-```
+```java
 PreparedStatement preparedStatement = connection.prepareStatement(
     "SELECT * FROM MyTestTable where testColumn = ?");
 preparedStatement.setString(1, "string2");
@@ -797,7 +797,7 @@ ResultSet resultSet = statement.executeQuery(selectQuery);
 
 The following example queries the base record of `Struct` data:
 
-```
+```java
 ResultSet resultSet = statement.executeQuery("SELECT STRUCT(\"Adam\" as name, 5 as age)");
     resultSet.next();
     Struct obj = (Struct) resultSet.getObject(1);
@@ -823,7 +823,7 @@ The driver returns the base record as a struct object or a string representation
 
 The following example queries the subcomponents of a `Struct` object:
 
-```
+```java
 ResultSet resultSet = statement.executeQuery("SELECT STRUCT(\"Adam\" as name, 5 as age)");
     resultSet.next();
     Struct structObject = (Struct) resultSet.getObject(1);
@@ -835,7 +835,7 @@ ResultSet resultSet = statement.executeQuery("SELECT STRUCT(\"Adam\" as name, 5 
 
 The following example queries a standard array of repeated data, then verifies the result:
 
-```
+```java
 // Execute Query
 ResultSet resultSet = statement.executeQuery("SELECT [1,2,3]");
 resultSet.next();
@@ -850,7 +850,7 @@ for (; count < arrayObject.length; count++) {
 
 The following example queries a `Struct` array of repeated data, then verifies the result:
 
-```
+```java
 // Execute Query
 ResultSet resultSet = statement.executeQuery("SELECT "
     + "[STRUCT(\"Adam\" as name, 12 as age), "
@@ -868,7 +868,7 @@ for (int count =0; count < arrayObject.length; count++) {
 
 The following example performs a bulk-insert operation with the [`executeBatch` method](https://docs.oracle.com/javase/8/docs/api/java/sql/Statement.html#executeBatch--) .
 
-```
+```java
 Connection conn = DriverManager.getConnection(connectionUrl);
 PreparedStatement statement = null;
 Statement st = conn.createStatement();
@@ -913,7 +913,7 @@ We recommend level 6 for general troubleshooting. Levels 7 and 8 are limited to 
 
 To enable logging in the connection string, add the `LogLevel` and `LogPath` connection properties, for example:
 
-```
+```java
 jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=MyTestProject;OAuthType=3;LogLevel=6;LogPath=/tmp/jdbc-logs;
 ```
 
@@ -926,7 +926,7 @@ If your development tool doesn't allow connection string edits, you can also set
 
 For example, in a Linux or macOS environment, run the following:
 
-```
+```bash
 export BIGQUERY_JDBC_LOG_LEVEL=6
 export BIGQUERY_JDBC_LOG_PATH=/tmp/jdbc-logs
 ```
@@ -954,7 +954,7 @@ If your application already uses OpenTelemetry, you can inject your OpenTelemetr
 
 To do this, use the `BigQueryDataSource` API:
 
-```
+```java
 BigQueryDataSource dataSource = new BigQueryDataSource();
 // ... set other properties ...
 dataSource.setCustomOpenTelemetry(yourOpenTelemetryInstance);
@@ -977,7 +977,7 @@ To enable this export, set the following connection properties in your JDBC URL:
 
 The following is an example connection URL:
 
-```
+```java
 jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=your-project-id;EnableGcpTraceExporter=true;EnableGcpLogExporter=true;
 ```
 
@@ -1016,7 +1016,7 @@ If your application connects to BigQuery through a proxy server, the driver hand
 
 - **Log export and gRPC telemetry.** The automatic Google Cloud log exporter ( `EnableGcpLogExporter=true` ) and gRPC-based OpenTelemetry exporters ( `otel.exporter.otlp.protocol=grpc` ) use gRPC, which doesn't support per-connection proxy configuration. To route log export and gRPC telemetry traffic through a proxy server, configure proxy settings at the JVM level using the following system properties:
 
-  ```
+  ```bash
   -Dhttps.proxyHost=PROXY_HOST -Dhttps.proxyPort=PROXY_PORT
   ```
 

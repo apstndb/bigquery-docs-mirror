@@ -18,13 +18,13 @@ EXAMPLES
 
 To generate source DDL schemas for Teradata queries in Cloud Storage in location `us-central1` , run:
 
-```
+```bash
 gcloud alpha bq migration translation generate-source-ddl --source-dialect=teradata --target-dialect=bigquery --location=us-central1 --source-gcs-uris=gs://my-bucket/queries/ --target-gcs-path=gs://my-bucket/ddl/
 ```
 
 To upload queries from a local directory and generate source DDL schemas, run:
 
-```
+```bash
 gcloud alpha bq migration translation generate-source-ddl --source-dialect=teradata --target-dialect=bigquery --location=us-central1 --source-local-dirs=./queries=gs://my-bucket/queries/ --target-gcs-path=gs://my-bucket/ddl/
 ```
 

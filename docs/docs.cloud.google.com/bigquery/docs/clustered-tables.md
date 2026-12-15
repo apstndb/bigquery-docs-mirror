@@ -109,7 +109,7 @@ You have a clustered table named `ClusteredSalesData` . The table is partitioned
 
 You run the following query against the table. The query contains a filter on the `customer_id` column.
 
-```
+```googlesql
 SELECT
   SUM(totalSale)
 FROM

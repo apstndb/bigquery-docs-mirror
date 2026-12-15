@@ -90,7 +90,7 @@ The following code samples show you how to train a classification model with sci
 
 Use the following sample code to create and train a scikit-learn [pipeline](https://scikit-learn.org/stable/modules/compose.html#pipeline) on the [Iris](https://scikit-learn.org/stable/auto_examples/datasets/plot_iris_dataset.html) dataset. For instructions about installing and using scikit-learn, see the [scikit-learn installation guide](https://scikit-learn.org/stable/install.html) .
 
-```
+```python
 import numpy
 from sklearn.datasets import load_iris
 from sklearn.pipeline import Pipeline
@@ -117,7 +117,7 @@ pipe.fit(X, y)
 
 Use the following sample code in [sklearn-onnx](https://onnx.ai/sklearn-onnx/) to convert the scikit-learn pipeline into an ONNX model that's named `pipeline_rf.onnx` .
 
-```
+```python
 from skl2onnx import convert_sklearn
 from skl2onnx.common.data_types import FloatTensorType
 
@@ -194,7 +194,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -202,7 +202,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -235,7 +235,7 @@ To import the ONNX model into your dataset, select one of the following options:
 
 2.  In the query editor, enter the following `CREATE MODEL` statement.
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.imported_onnx_model`
       OPTIONS (MODEL_TYPE='ONNX',
        MODEL_PATH='BUCKET_PATH')
@@ -253,7 +253,7 @@ To import the ONNX model into your dataset, select one of the following options:
 
 1.  Import the ONNX model from Cloud Storage by entering the following `CREATE MODEL` statement.
 
-    ```
+    ```googlesql
     bq query --use_legacy_sql=false \
     "CREATE OR REPLACE MODEL
     `bqml_tutorial.imported_onnx_model`
@@ -274,7 +274,7 @@ To import the ONNX model into your dataset, select one of the following options:
 
     The output is similar to the following:
 
-    ```
+    ```bash
     tableId               Type
     --------------------- -------
     imported_onnx_model  MODEL
@@ -341,7 +341,7 @@ To make predictions with the imported ONNX model, choose one of the following op
 
 2.  In the query editor, enter this query that uses the `ML.PREDICT` function.
 
-    ```
+    ```googlesql
     SELECT *
       FROM ML.PREDICT(MODEL `bqml_tutorial.imported_onnx_model`,
         (

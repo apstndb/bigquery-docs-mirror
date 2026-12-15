@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete a migration workflow `projects/123/locations/eu/workflows/1234` , run:
 
-```
+```bash
 gcloud bq migration-workflows delete projects/123/locations/eu/workflows/1234
 ```
 
@@ -87,10 +87,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha bq migration-workflows delete
 ```
 
-```
+```bash
 gcloud beta bq migration-workflows delete
 ```

@@ -122,7 +122,7 @@ To specify the job location, supply the `--location` flag and set the value to y
 
 The following command requests information about a job:
 
-```
+```bash
 bq --location=LOCATION show --job=true JOB_ID
 ```
 
@@ -380,7 +380,7 @@ Issue the [`bq ls`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli
 - `--max_creation_time` : lists jobs before a supplied timestamp value. This value is represented as a [Unix epoch](https://wikipedia.org/wiki/Unix_time) timestamp in milliseconds.
 - `--max_results` or `-n` limits the results. The default is 50 results.
 
-```
+```bash
 bq ls --jobs=true --all=true \
     --min_creation_time=MIN_TIME \
     --max_creation_time=MAX_TIME \
@@ -604,7 +604,7 @@ To cancel a job, follow these steps:
 
 Use the `BQ.JOBS.CANCEL` system procedure:
 
-```
+```googlesql
 CALL BQ.JOBS.CANCEL('JOB_ID');
 ```
 
@@ -612,7 +612,7 @@ Replace ` JOB_ID ` with the ID of the job you're canceling.
 
 If you are in a different project but in the same region as the job you want to cancel, you must also include the project ID:
 
-```
+```googlesql
 CALL BQ.JOBS.CANCEL('PROJECT_ID.JOB_ID');
 ```
 
@@ -639,13 +639,13 @@ To specify the job location, supply the `--location` flag and set the value to y
 
 The following command requests job cancellation and waits for completion. If the fully qualified job ID is supplied, the `--location` flag is ignored:
 
-```
+```bash
 bq --location=LOCATION cancel JOB_ID
 ```
 
 The following command requests job cancellation and returns immediately. If the fully qualified job ID is supplied, the `--location` flag is ignored:
 
-```
+```bash
 bq --location=LOCATION --nosync cancel JOB_ID
 ```
 
@@ -839,7 +839,7 @@ To specify the job location, supply the `--location` flag and set the value to y
 
 The following command deletes a job:
 
-```
+```bash
 bq --location=location \
     --project_id=project_id \
     rm -j job_id

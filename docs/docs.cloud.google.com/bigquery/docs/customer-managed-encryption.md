@@ -214,7 +214,7 @@ Use the [`CREATE TABLE` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE DATASET_ID.TABLE_ID (
       name STRING, value INT64
     ) OPTIONS (
@@ -1183,7 +1183,7 @@ Use the [`ALTER TABLE SET OPTIONS` statement](https://docs.cloud.google.com/bigq
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE DATASET_ID.mytable
     SET OPTIONS (
       kms_key_name
@@ -1338,7 +1338,7 @@ To apply, change, or remove a dataset default key, select one of the following o
 
     - To set the default key when creating a dataset, use the [`CREATE SCHEMA` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_schema_statement) with the `default_kms_key_name` option:
 
-      ```
+      ```googlesql
       CREATE SCHEMA PROJECT_ID.DATASET_ID
       OPTIONS (
         default_kms_key_name = 'projects/KMS_PROJECT_ID/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY',
@@ -1347,7 +1347,7 @@ To apply, change, or remove a dataset default key, select one of the following o
 
     - To change the default key for a dataset, use the [`ALTER SCHEMA SET OPTIONS` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_schema_set_options_statement) :
 
-      ```
+      ```googlesql
       ALTER SCHEMA PROJECT_ID.DATASET_ID
       SET OPTIONS (
         default_kms_key_name = 'projects/KMS_PROJECT_ID/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY');
@@ -1355,7 +1355,7 @@ To apply, change, or remove a dataset default key, select one of the following o
 
     - To remove the default key from a dataset, set `default_kms_key_name` to `NULL` :
 
-      ```
+      ```googlesql
       ALTER SCHEMA PROJECT_ID.DATASET_ID
       SET OPTIONS (
         default_kms_key_name = NULL);
@@ -1413,7 +1413,7 @@ Use the [`ALTER PROJECT SET OPTIONS` statement](https://docs.cloud.google.com/bi
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER PROJECT PROJECT_ID
     SET OPTIONS (
       `region-LOCATION.default_kms_key_name`
@@ -1444,7 +1444,7 @@ BigQuery ML supports CMEK. Along with the default encryption provided by BigQuer
 
 To create an encrypted model, use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create) and specify `KMS_KEY_NAME` in the training options:
 
-```
+```googlesql
 CREATE MODEL my_dataset.my_model
     OPTIONS(
       model_type='linear_reg',
@@ -1455,7 +1455,7 @@ CREATE MODEL my_dataset.my_model
 
 The same syntax also applies to imported TensorFlow models:
 
-```
+```googlesql
 CREATE MODEL my_dataset.my_model
     OPTIONS(
       model_type='tensorflow',

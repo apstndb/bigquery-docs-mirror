@@ -46,7 +46,7 @@ To enable the Analytics Hub API for your Google Cloud project, select one of the
 
 Run the [`gcloud services enable` command](https://docs.cloud.google.com/sdk/gcloud/reference/services/enable) :
 
-```
+```bash
 gcloud services enable analyticshub.googleapis.com
 ```
 
@@ -110,7 +110,7 @@ If you provide your own Cloud KMS key, you must grant the [Cloud KMS CryptoKey E
 
 If the project doesn't have a BigQuery sharing service agent, a project owner must create the service agent by running the [`gcloud beta services identity create` command](https://docs.cloud.google.com/sdk/gcloud/reference/beta/services/identity/create) :
 
-```
+```bash
 gcloud beta services identity create --service=analyticshub.googleapis.com --project=my-dcr-project
 ```
 
@@ -164,7 +164,7 @@ Use the [`projects.locations.dataExchanges.listings.create` method](https://docs
 
 The following example shows how to call the `projects.locations.dataExchanges.listings.create` method by using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -H 'x-goog-user-project:DCR_PROJECT_ID' -X POST https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/listings?listingId=LISTING_ID -d \
     '{"bigqueryDataset":{"dataset":"projects/PROJECT_ID/datasets/DATASET_ID","selectedResources":[{"routine":"projects/PROJECT_ID/datasets/DATASET_ID/routines/ROUTINE_ID"}]},"displayName":"LISTING_NAME"}'
 ```
@@ -226,7 +226,7 @@ You can [update the query template](https://docs.cloud.google.com/bigquery/docs/
 
 The following example shows how to create a query template by using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -H 'x-goog-user-project:DCR_PROJECT_ID' -X POST https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/queryTemplates?queryTemplateId=QUERY_TEMPLATE_ID -d \
 '{
   "displayName": "DISPLAY_NAME",
@@ -295,7 +295,7 @@ To update a query template, select one of the following options:
 
 The following example shows how to update a query template by using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
  -H "Content-Type: application/json" \
  -H 'x-goog-user-project:DCR_PROJECT_ID' \
@@ -336,7 +336,7 @@ To submit a query template for review, select one of the following options:
 
 The following example shows how to submit a query template for review by using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -H 'x-goog-user-project:DCR_PROJECT_ID' -X POST https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/queryTemplates/QUERY_TEMPLATE_ID:submit
 ```
 
@@ -367,7 +367,7 @@ To delete a query template, select one of the following options:
 
 The following example shows how to delete a query template by using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -H 'x-goog-user-project:DCR_PROJECT_ID' -X DELETE https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/queryTemplates/QUERY_TEMPLATE_ID
 ```
 
@@ -412,7 +412,7 @@ To approve a query template, select one of the following options:
 
 1.  Create the routine from the query template by calling the [`jobs.query` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) :
 
-    ```
+    ```bash
     curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://bigquery.googleapis.com/bigquery/v2/projects/ROUTINE_PROJECT_ID/queries --data '{"query":"ROUTINE_CREATION_QUERY","useLegacySql":false}'
     ```
 
@@ -423,7 +423,7 @@ To approve a query template, select one of the following options:
 
 2.  Add the routine that you created to the data clean room:
 
-    ```
+    ```bash
     curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -H 'x-goog-user-project:DCR_PROJECT_ID' -X POST https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/listings?listingId=LISTING_ID -d \
     '{"bigqueryDataset":{"dataset":"projects/PROJECT_ID/datasets/DATASET_ID","selectedResources":[{"routine":"projects/PROJECT_ID/datasets/DATASET_ID/routines/ROUTINE_ID"}]},"displayName":"LISTING_NAME"}'
     ```
@@ -441,7 +441,7 @@ To approve a query template, select one of the following options:
 
 3.  Update the query template status to `APPROVED` :
 
-    ```
+    ```bash
     curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/queryTemplates/QUERY_TEMPLATE_ID:approve  --data '{}'
     ```
 
@@ -494,7 +494,7 @@ Use the [`projects.locations.dataExchanges.subscribe` method](https://docs.cloud
 
 The following example shows how to call the `projects.locations.dataExchanges.subscribe` method by using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID:subscribe  --data '{"destination":"projects/SUBSCRIBER_PROJECT_ID/locations/LOCATION","subscription":"SUBSCRIPTION"}'
 ```
 

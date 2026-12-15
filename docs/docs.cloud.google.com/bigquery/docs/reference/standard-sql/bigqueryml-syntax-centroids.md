@@ -58,7 +58,7 @@ The following examples show how to use `ML.CENTROIDS` with and without the `stan
 
 The following example retrieves centroid information from the model `mydataset.my_kmeans_model` in your default project. This model only contains numerical features.
 
-```
+```sql
 SELECT
   *
 FROM
@@ -86,7 +86,7 @@ This query returns results like the following:
 
 The following example retrieves centroid information from the model `mydataset.my_kmeans_model` in your default project. This model contains categorical features.
 
-```
+```sql
 SELECT
   *
 FROM
@@ -133,7 +133,7 @@ The following are the results from the same query against a k-means model with b
 
 The following example retrieves centroid information from the model `mydataset.my_kmeans_model` in your default project. The query in this example assumes that all features have a mean of `0` and a standard deviation of `1` .
 
-```
+```sql
 SELECT
   *
 FROM

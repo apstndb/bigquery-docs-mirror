@@ -88,7 +88,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -96,7 +96,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -121,7 +121,7 @@ Follow these steps to create the input data table:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE
       `bqml_tutorial.iowa_liquor_sales_with_weather` AS
     WITH
@@ -186,7 +186,7 @@ Follow these steps to create the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE
     OR REPLACE MODEL `bqml_tutorial.multi_time_series_arimax_model`
     OPTIONS(
@@ -219,7 +219,7 @@ Follow these steps to forecast data with the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -259,7 +259,7 @@ Follow these steps to explain the model's results:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -297,7 +297,7 @@ Follow these steps to evaluate the model's accuracy:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -332,7 +332,7 @@ Follow these steps to detect anomalies in the training data:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -360,7 +360,7 @@ Follow these steps to detect anomalies in new data:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM

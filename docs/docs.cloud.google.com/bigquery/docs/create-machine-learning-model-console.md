@@ -99,7 +99,7 @@ Create a BigQuery dataset to contain your resources:
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 

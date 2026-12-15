@@ -73,7 +73,7 @@ You must have the `bigquery.models.create` and `bigquery.models.getData` [Identi
 
 The following example retrieves training information from the model `mydataset.linear_regression` in your default project:
 
-```
+```sql
 SELECT
   *
 FROM

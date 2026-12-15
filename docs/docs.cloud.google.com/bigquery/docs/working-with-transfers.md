@@ -119,7 +119,7 @@ To list transfer configurations for particular data sources, supply the `--filte
 
 To view a particular number of transfer configurations in paginated format, supply the `--max_results` flag to specify the number of transfers. The command returns a page token you supply using the `--page_token` flag to see the next n configurations. There is a limit of 1000 configurations that will be returned if `--max_results` is omitted, and `--max_results` will not accept values greater than 1000. If your project has more than 1000 configurations, use `--max_results` and `--page_token` to iterate through them all.
 
-```
+```bash
 bq ls \
 --transfer_config \
 --transfer_location=location \
@@ -316,7 +316,7 @@ To view a particular number of transfer runs, supply the `--max_results` flag. T
 
 To list transfer runs based on run state, supply the `--filter` flag.
 
-```
+```bash
 bq ls \
 --transfer_run \
 --max_results=integer \
@@ -441,7 +441,7 @@ To view transfer run details:
 
 To view transfer run details, enter the `bq show` command and provide the transfer run's Run Name using the `--transfer_run` flag. The `--format` flag can be used to control the output format.
 
-```
+```bash
 bq show \
 --format=prettyjson \
 --transfer_run run_name
@@ -464,7 +464,7 @@ To view transfer log messages for a transfer run, enter the `bq ls` command with
 
 To view a particular number of log messages, supply the `--max_results` flag. The command returns a page token you supply using the `--page_token` flag to see the next n messages.
 
-```
+```bash
 bq ls \
 --transfer_log \
 --max_results=integer \
@@ -588,7 +588,7 @@ To update a transfer:
 
 Enter the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) , provide the transfer configuration's resource name using the `--transfer_config` flag, and supply the `--display_name` , `--params` , `--refresh_window_days` , `--schedule` , or `--target_dataset` flags. You can optionally supply a `--destination_kms_key` flag for [scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries) or [Cloud Storage](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview) transfers.
 
-```
+```bash
 bq update \
 --display_name='NAME' \
 --params='PARAMETERS' \
@@ -618,7 +618,7 @@ Examples:
 
 The following command updates the display name, target dataset, refresh window, and parameters for Google Ads transfer `projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7` :
 
-```
+```bash
 bq update \
 --display_name='My changed transfer' \
 --params='{"customer_id":"123-123-5678"}' \
@@ -630,7 +630,7 @@ bq update \
 
 The following command updates the parameters and schedule for Scheduled Query transfer `projects/myproject/locations/us/transferConfigs/5678z567-5678-5z67-5yx9-56zy3c866vw9` :
 
-```
+```bash
 bq update \
 --params='{"destination_table_name_template":"test", "write_disposition":"APPEND"}' \
 --schedule="every 24 hours" \
@@ -764,7 +764,7 @@ To update the credentials for a transfer:
 
 Enter the `bq update` command, provide the transfer configuration's resource name using the `--transfer_config` flag, and supply the `--update_credentials` flag.
 
-```
+```bash
 bq update \
 --update_credentials=boolean \
 --transfer_config \
@@ -1167,7 +1167,7 @@ For detailed instructions about each method, select the corresponding tab:
 
 To manually start a transfer run, enter the `bq mk` command with the `--transfer_run` flag:
 
-```
+```bash
 bq mk \
 --transfer_run \
 --run_time='RUN_TIME' \
@@ -1184,7 +1184,7 @@ Replace the following:
 
 To manually start a transfer run for a range of dates, enter the `bq mk` command with the `--transfer_run` flag along with a date range:
 
-```
+```bash
 bq mk \
 --transfer_run \
 --start_time='START_TIME' \
@@ -1203,7 +1203,7 @@ Replace the following:
 
 To manually start a transfer run, use the [`projects.locations.transferConfigs.startManualRuns`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/startManualRuns) method and provide the transfer configuration resource name using the parent parameter. To find the resource name of a transfer configuration, see [Get transfer details](https://docs.cloud.google.com/bigquery/docs/working-with-transfers#get_transfer_details)
 
-```
+```bash
 "requestedRunTime": "RUN_TIME"
 ```
 
@@ -1214,7 +1214,7 @@ Replace the following:
 
 To manually start a transfer run for a range of dates, provide a date range:
 
-```
+```bash
 "requestedTimeRange": {
   "startTime": "START_TIME",
   "endTime": "END_TIME"

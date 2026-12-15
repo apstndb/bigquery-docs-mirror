@@ -14,7 +14,7 @@ The following code sample shows how to use `curl` to call the `fetch_batch_ddl_s
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://bigquerymigration.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

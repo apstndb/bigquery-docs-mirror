@@ -69,7 +69,7 @@ Most `LOG` scale hyperparameters use the open lower boundary of `0` . You can st
 
 Conditional hyperparameters are supported. For example, in a boosted tree regressor model, you can only tune the [`DART_NORMALIZE_TYPE` hyperparameter](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree#dart_normalize_type) when the value of the [`BOOSTER_TYPE` hyperparameter](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree#booster_type) is `DART` . In this case, you specify both search spaces and the conditions are handled automatically, as shown in the following example:
 
-```
+```googlesql
 BOOSTER_TYPE = HPARAM_CANDIDATES(['DART', 'GBTREE'])
 DART_NORMALIZE_TYPE = HPARAM_CANDIDATES(['TREE', 'FOREST'])
 ```

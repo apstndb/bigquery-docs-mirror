@@ -64,7 +64,7 @@ Replace the following:
 
 For example:
 
-```
+```googlesql
 -- Returns metadata for views in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.VIEWS;
 
@@ -80,7 +80,7 @@ The following example retrieves all columns from the `INFORMATION_SCHEMA.VIEWS` 
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA. `` view` ; for example, `` `myproject`.mydataset.INFORMATION_SCHEMA.VIEWS `` .
 
-```
+```googlesql
 SELECT
   * EXCEPT (check_option)
 FROM
@@ -108,7 +108,7 @@ The following example retrieves the SQL query and query syntax used to define `m
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA. `` view` ; for example, `` `myproject`.mydataset.INFORMATION_SCHEMA.VIEWS `` .
 
-```
+```googlesql
 SELECT
   table_name, view_definition, use_standard_sql
 FROM

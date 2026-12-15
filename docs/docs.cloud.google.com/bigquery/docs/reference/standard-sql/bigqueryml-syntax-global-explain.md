@@ -58,7 +58,7 @@ The following examples assume your model is in your default project.
 
 This example gets global feature importance for the boosted tree regression model `mymodel` in `mydataset` . The dataset is in your default project.
 
-```
+```sql
 SELECT
   *
 FROM
@@ -69,7 +69,7 @@ FROM
 
 This example gets global feature importance for the boosted tree classifier model `mymodel` in `mydataset` . The dataset is in your default project.
 
-```
+```sql
 SELECT
   *
 FROM

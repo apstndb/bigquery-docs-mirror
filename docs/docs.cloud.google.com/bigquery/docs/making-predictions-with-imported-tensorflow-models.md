@@ -113,7 +113,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -121,7 +121,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -147,7 +147,7 @@ To import the TensorFlow model into your dataset, follow these steps.
 
 3.  In the query editor, enter this `CREATE MODEL` statement, and then click **Run** .
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.imported_tf_model`
       OPTIONS (MODEL_TYPE='TENSORFLOW',
         MODEL_PATH='gs://cloud-training-demos/txtclass/export/exporter/1549825580/*')
@@ -182,7 +182,7 @@ To import the TensorFlow model into your dataset, follow these steps.
 
     The output is similar to the following:
 
-    ```
+    ```bash
     tableId             Type
     ------------------- -------
     imported_tf_model   MODEL
@@ -192,7 +192,7 @@ To import the TensorFlow model into your dataset, follow these steps.
 
 [Insert a new job](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert) and populate the [jobs#configuration.query](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) property in the request body.
 
-```
+```json
 {
   "query": "CREATE MODEL `PROJECT_ID:bqml_tutorial.imported_tf_model` OPTIONS(MODEL_TYPE='TENSORFLOW' MODEL_PATH='gs://cloud-training-demos/txtclass/export/exporter/1549825580/*')"
 }
@@ -254,7 +254,7 @@ To make predictions with the imported TensorFlow model, follow these steps.
 
 3.  In the query editor, enter this query that uses the `ML.PREDICT` function.
 
-    ```
+    ```googlesql
     SELECT *
       FROM ML.PREDICT(MODEL `bqml_tutorial.imported_tf_model`,
         (
@@ -298,7 +298,7 @@ The results should look like this:
 
 [Insert a new job](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert) and populate the [jobs#configuration.query](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) property as in the request body. Replace `project_id` with the name of your project.
 
-```
+```json
 {
   "query": "SELECT * FROM ML.PREDICT(MODEL `project_id.bqml_tutorial.imported_tf_model`, (SELECT * FROM input_data))"
 }

@@ -55,7 +55,7 @@ Go to the **Identity and Access Management (IAM) API** page and enable the API.
 
 Run the [`gcloud services enable` command](https://docs.cloud.google.com/sdk/gcloud/reference/services/enable) :
 
-```
+```bash
 gcloud services enable iam.googleapis.com
 ```
 
@@ -85,7 +85,7 @@ To view or update conditional access policies in Cloud Shell, you must be using 
 
 To get an existing access policy and output it to a local file in JSON, use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_get-iam-policy) in Cloud Shell:
 
-```
+```bash
 bq show --format=prettyjson PROJECT_ID:DATASET > PATH_TO_FILE
 ```
 
@@ -147,7 +147,7 @@ To grant conditional access to a dataset using Cloud Shell, follow the direction
 
 For example, the following addition to the `access` section of a dataset's JSON file would grant the `roles/bigquery.dataViewer` role to `cloudysanfrancisco@gmail.com` until December 31, 2032:
 
-```
+```json
 "access": [
   {
     "role": "roles/bigquery.dataViewer",

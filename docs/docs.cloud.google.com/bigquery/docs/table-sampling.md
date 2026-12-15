@@ -18,7 +18,7 @@ Table sampling in BigQuery lets you query random subsets of data from large tabl
 
 To use table sampling in a query, include the [`TABLESAMPLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#tablesample_operator) clause. For example, the following query selects approximately 10% of a table's data:
 
-```
+```googlesql
 SELECT * FROM dataset.my_table TABLESAMPLE SYSTEM (10 PERCENT)
 ```
 
@@ -26,7 +26,7 @@ Unlike the `LIMIT` clause, `TABLESAMPLE` returns a random subset of data from a 
 
 You can combine the `TABLESAMPLE` clause with other selection conditions. The following example samples about 50% of the table and then applies a `WHERE` clause:
 
-```
+```googlesql
 SELECT *
 FROM dataset.my_table TABLESAMPLE SYSTEM (50 PERCENT)
 WHERE customer_id = 1

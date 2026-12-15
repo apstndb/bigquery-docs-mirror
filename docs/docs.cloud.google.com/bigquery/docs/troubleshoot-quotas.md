@@ -20,7 +20,7 @@ If your error message isn't listed in this document, see [HTTP status and error 
 
 If a BigQuery operation fails because of exceeding a quota, the API returns the HTTP `403 Forbidden` status code. The response body contains more information about the quota that was reached. The response body looks similar to the following:
 
-```
+```json
 {
   "code" : 403,
   "errors" : [ {
@@ -54,7 +54,7 @@ To diagnose issues, do the following:
 
   For example, the following query uses the [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) view to list all quota-related errors within the past day:
 
-  ```
+  ```googlesql
   SELECT
   job_id,
   creation_time,
@@ -132,7 +132,7 @@ Depending on the specific quota limit that was reached, look at `total_rows` or 
 
 For example, the following query shows total bytes ingested per minute, and the total number of quota errors:
 
-```
+```googlesql
 SELECT
  start_timestamp,
  error_code,
@@ -240,7 +240,7 @@ If you'd like to gather more data about where the copy jobs are coming from, you
 
 - If your copy jobs are located in a single or only a few regions, you can try querying the [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) table for specific regions. For example:
 
-  ```
+  ```googlesql
   SELECT
   creation_time, job_id, user_email, destination_table.project_id, destination_table.dataset_id, destination_table.table_id
   FROM `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.JOBS
@@ -285,7 +285,7 @@ If you would like to gather usages of exports data over recent days, you can try
 
 - Alternatively you can query [`INFORMATION_SCHEMA.JOBS_BY_PROJECT`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) to see your total extract bytes over a few days. For example, the following query returns the daily total bytes processed by `EXTRACT` jobs in the past seven days.
 
-  ```
+  ```googlesql
   SELECT
   TIMESTAMP_TRUNC(creation_time, DAY) AS day,
   SUM ( total_bytes_processed ) / POW(1024, 3) AS total_gibibytes_processed
@@ -300,7 +300,7 @@ If you would like to gather usages of exports data over recent days, you can try
 
 - You can then further refine the results by identifying the specific jobs that are consuming more bytes than expected. The following example returns the top 100 `EXTRACT` jobs which are consuming more than 100 GB processed over the past seven days.
 
-  ```
+  ```googlesql
   SELECT
   creation_time,
   job_id,
@@ -551,7 +551,7 @@ If your query usage reached the custom daily quota earlier than expected, check 
 
 To identify which jobs and users consumed the most billed bytes during the current Pacific Time day, query the [`INFORMATION_SCHEMA.JOBS_BY_PROJECT`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) view:
 
-```
+```sql
 SELECT
   user_email,
   job_id,
@@ -754,7 +754,7 @@ partitions.
 
 Because the 10,000-partition limit applies per table rather than per project, it doesn't appear on the **Quotas & System Limits** page in the Google Cloud console. To monitor the number of partitions per table in a dataset, query the [`INFORMATION_SCHEMA.PARTITIONS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-partitions) :
 
-```
+```googlesql
 SELECT
   table_name,
   COUNT(DISTINCT partition_id) AS partition_count
@@ -864,7 +864,7 @@ Metadata table updates can originate from *API calls* that modify a table's meta
 
 The following query returns a list of jobs that modify the affected table in the project within the past day. If you expect multiple projects in an organization to write to the table, replace `JOBS_BY_PROJECT` with `JOBS_BY_ORGANIZATION` .
 
-```
+```googlesql
 SELECT
  job_id,
  user_email,
@@ -966,7 +966,7 @@ If you have not identified the source from where most table operations are origi
 
     The following example finds the hourly count of jobs grouped by job type for the last 24-hour period using `JOBS_BY_PROJECT` . If you expect multiple projects to write to the table, replace `JOBS_BY_PROJECT` with `JOBS_BY_ORGANIZATION` .
 
-    ```
+    ```googlesql
     SELECT
     TIMESTAMP_TRUNC(creation_time, HOUR),
     job_type,
@@ -1107,7 +1107,7 @@ For long-term fixes, see [Long-term resolution](https://docs.cloud.google.com/bi
 
     The following is an example of a DataHub configuration snippet:
 
-    ```
+    ```yaml
     source:
       type: "bigquery"
       config:

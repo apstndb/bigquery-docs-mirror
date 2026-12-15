@@ -130,7 +130,7 @@ Replace the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.ASSIGNMENTS
 ```
 
@@ -145,7 +145,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.ASSIGNMENTS `` .
 
 The following example gets a project's currently assigned reservation and its slot capacity. This information is useful for debugging job performance by comparing the project's slot usage with the slot capacity of the reservation assigned to that project.
 
-```
+```googlesql
 SELECT
   reservation.reservation_name,
   reservation.slot_capacity

@@ -54,7 +54,7 @@ The JSON data file would look like the following. Notice that the addresses colu
 
 The schema for this table looks like the following:
 
-```
+```json
 [
     {
         "name": "id",
@@ -181,7 +181,7 @@ Use the [`CREATE TABLE` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE IF NOT EXISTS mydataset.mytable (
       id STRING,
       first_name STRING,
@@ -431,7 +431,7 @@ Use the following queries to insert nested data records into tables that have `R
 
 **Example 1**
 
-```
+```googlesql
 INSERT INTO mydataset.mytable (id,
 first_name,
 last_name,
@@ -450,7 +450,7 @@ addresses) values ("1","Johnny","Dawn","1969-01-22",
 
 **Example 2**
 
-```
+```googlesql
 INSERT INTO mydataset.mytable (id,
 first_name,
 last_name,
@@ -462,7 +462,7 @@ addresses) values ("1","Johnny","Dawn","1969-01-22",[("current","123 First Avenu
 
 To select the value of an `ARRAY` at a specific position, use an [array subscript operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#array_subscript_operator) . To access elements in a `STRUCT` , use the [dot operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#field_access_operator) . The following example selects the first name, last name, and first address listed in the `addresses` field:
 
-```
+```googlesql
 SELECT
   first_name,
   last_name,
@@ -484,7 +484,7 @@ The result is the following:
 
 To extract all elements of an `ARRAY` , use the [`UNNEST` operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#unnest_operator) with a [`CROSS JOIN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#cross_join) . The following example selects the first name, last name, address, and state for all addresses not located in New York:
 
-```
+```googlesql
 SELECT
   first_name,
   last_name,
@@ -545,7 +545,7 @@ You also have the following table, `mydataset.authors` , with complete informati
 
 If the tables are large, it might be resource intensive to join them regularly. Depending on your situation, it might be beneficial to create a single table that contains all the information:
 
-```
+```googlesql
 CREATE TABLE mydataset.denormalized_books(
   title STRING,
   authors ARRAY<STRUCT<id INT64, name STRING, date_of_birth STRING>>,
@@ -585,7 +585,7 @@ BigQuery supports loading nested and repeated data from source formats that supp
 
 The following query uses the `row_number()` function to identify duplicate records that have the same values for `last_name` and `first_name` in the examples used and sorts them by `dob` :
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.mytable AS (
   SELECT * except(row_num) FROM (
     SELECT *,

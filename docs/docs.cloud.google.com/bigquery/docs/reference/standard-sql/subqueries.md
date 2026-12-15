@@ -16,7 +16,7 @@ A subquery is a [query](https://docs.cloud.google.com/bigquery/docs/reference/st
 
 Some examples reference a table called `Players` :
 
-```
+```googlesql
 /*-----------------------------+
  | username  | level   | team  |
  +-----------------------------+
@@ -28,7 +28,7 @@ Some examples reference a table called `Players` :
 
 Some examples reference a table called `NPCs` :
 
-```
+```googlesql
 /*-------------------+
  | username  | team  |
  +-------------------+
@@ -40,7 +40,7 @@ Some examples reference a table called `NPCs` :
 
 Some examples reference a table called `Mascots` :
 
-```
+```googlesql
 /*-------------------+
  | mascot   | team   |
  +-------------------+
@@ -53,7 +53,7 @@ Some examples reference a table called `Mascots` :
 
 You can use this `WITH` clause to emulate temporary table names for `Players` and `NPCs` in subqueries that support the `WITH` clause.:
 
-```
+```googlesql
 WITH
   Players AS (
     SELECT 'gorbie' AS username, 29 AS level, 'red' AS team UNION ALL
@@ -97,7 +97,7 @@ If the subquery returns exactly one row, that single value is the scalar subquer
 
 In this example, a correlated scalar subquery returns the mascots for a list of players, using the [`Players`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) and [`Mascots`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) tables:
 
-```
+```googlesql
 SELECT
   username,
   (SELECT mascot FROM Mascots WHERE Players.team = Mascots.team) AS player_mascot
@@ -115,7 +115,7 @@ FROM
 
 In this example, an aggregate scalar subquery calculates `avg_level` , the average level of a user in the [`Players`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) table.
 
-```
+```googlesql
 SELECT
   username,
   level,
@@ -152,7 +152,7 @@ See [Array functions](https://docs.cloud.google.com/bigquery/docs/reference/stan
 
 In this example, an ARRAY subquery returns an array of usernames assigned to the red team in the [`NPCs`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) table:
 
-```
+```googlesql
 SELECT
   ARRAY(SELECT username FROM NPCs WHERE team = 'red') AS red;
 
@@ -177,7 +177,7 @@ The subquery's SELECT list must have a single column of any type and its type mu
 
 If you need to use an `IN` subquery with an array, these are equivalent:
 
-```
+```googlesql
 value [ NOT ] IN ( subquery )
 value [ NOT ] IN UNNEST( ARRAY( subquery ) )
 ```
@@ -186,7 +186,7 @@ value [ NOT ] IN UNNEST( ARRAY( subquery ) )
 
 In this example, the `IN` operator that checks to see if a username called `corba` exists within the [`Players`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) table:
 
-```
+```googlesql
 SELECT
   'corba' IN (SELECT username FROM Players) AS result;
 
@@ -211,7 +211,7 @@ Returns TRUE if the subquery produces one or more rows. Returns FALSE if the sub
 
 In this example, the `EXISTS` operator that checks to see if any rows are produced, using the [`Players`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) table:
 
-```
+```googlesql
 SELECT
   EXISTS(SELECT username FROM Players WHERE team = 'yellow') AS result;
 
@@ -236,7 +236,7 @@ With table subqueries, the outer query treats the result of the subquery as a ta
 
 In this example, a subquery returns a table of usernames from the [`Players`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) table:
 
-```
+```googlesql
 SELECT results.username
 FROM (SELECT * FROM Players) AS results;
 
@@ -251,7 +251,7 @@ FROM (SELECT * FROM Players) AS results;
 
 In this example, a list of [`NPCs`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) assigned to the red team are returned.
 
-```
+```googlesql
 SELECT
   username
 FROM (
@@ -275,7 +275,7 @@ A correlated subquery is a subquery that references a column from outside that s
 
 In this example, a list of mascots that don't have any players assigned to them are returned. The [`Mascots`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) and [`Players`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) tables are referenced.
 
-```
+```googlesql
 SELECT mascot
 FROM Mascots
 WHERE
@@ -290,7 +290,7 @@ WHERE
 
 In this example, a correlated scalar subquery returns the mascots for a list of players, using the [`Players`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) and [`Mascots`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) tables:
 
-```
+```googlesql
 SELECT
   username,
   (SELECT mascot FROM Mascots WHERE Players.team = Mascots.team) AS player_mascot
@@ -313,7 +313,7 @@ A volatile subquery is a subquery that doesn't always produce the same result ov
 
 In this example, a random number of usernames are returned from the [`Players`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries#example_tables) table.
 
-```
+```googlesql
 SELECT
   results.username
 FROM

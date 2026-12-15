@@ -39,13 +39,13 @@ To retrieve all the data from the `bikeshare_trips` table, run the following que
 
 ### Pipe syntax
 
-```
+```googlesql
 FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`;
 ```
 
 ### Standard syntax
 
-```
+```googlesql
 SELECT *
 FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`;
 ```
@@ -71,14 +71,14 @@ In the `bikeshare_trips` table, the `start_time` column is a timestamp, but you 
 
 ### Pipe syntax
 
-```
+```googlesql
 FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
 |> EXTEND CAST(start_time AS DATE) AS date;
 ```
 
 ### Standard syntax
 
-```
+```googlesql
 SELECT *, CAST(start_time AS DATE) AS date
 FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`;
 ```
@@ -106,7 +106,7 @@ You can group by date to find the total number of trips taken and the bikes used
 
 ### Pipe syntax
 
-```
+```googlesql
 FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
 |> EXTEND CAST(start_time AS DATE) AS date
 |> AGGREGATE
@@ -117,7 +117,7 @@ FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
 
 ### Standard syntax
 
-```
+```googlesql
 SELECT
   CAST(start_time AS DATE) AS date,
   COUNT(*) AS trips,
@@ -145,7 +145,7 @@ To sort the results in descending order by the `date` column, add the [`DESC`](h
 
 ### Pipe syntax
 
-```
+```googlesql
 FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
 |> EXTEND CAST(start_time AS DATE) AS date
 |> AGGREGATE
@@ -156,7 +156,7 @@ FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
 
 ### Standard syntax
 
-```
+```googlesql
 SELECT
   CAST(start_time AS DATE) AS date,
   COUNT(*) AS trips,
@@ -189,7 +189,7 @@ To update the rows in your table to display weeks instead of days, use the [`DAT
 
 ### Pipe syntax
 
-```
+```googlesql
 FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
 |> EXTEND CAST(start_time AS DATE) AS date
 |> AGGREGATE
@@ -200,7 +200,7 @@ GROUP BY DATE_TRUNC(date, WEEK) AS date DESC;
 
 ### Standard syntax
 
-```
+```googlesql
 SELECT
   DATE_TRUNC(CAST(start_time AS DATE), WEEK) AS date,
   COUNT(*) AS trips,
@@ -233,7 +233,7 @@ To apply a sliding window to your data, first copy each trip forward six additio
 
     ### Pipe syntax
 
-    ```
+    ```googlesql
     FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
     |> EXTEND CAST(start_time AS DATE) AS date
     |> CROSS JOIN UNNEST(GENERATE_ARRAY(0, 6)) AS diff_days;
@@ -241,7 +241,7 @@ To apply a sliding window to your data, first copy each trip forward six additio
 
     ### Standard syntax
 
-    ```
+    ```googlesql
     SELECT *, CAST(start_time AS DATE) AS date
     FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
     CROSS JOIN UNNEST(GENERATE_ARRAY(0, 6)) AS diff_days;
@@ -253,7 +253,7 @@ To apply a sliding window to your data, first copy each trip forward six additio
 
     ### Pipe syntax
 
-    ```
+    ```googlesql
     FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
     |> EXTEND CAST(start_time AS DATE) AS date
     |> CROSS JOIN UNNEST(GENERATE_ARRAY(0, 6)) AS diff_days
@@ -262,7 +262,7 @@ To apply a sliding window to your data, first copy each trip forward six additio
 
     ### Standard syntax
 
-    ```
+    ```googlesql
     SELECT *, DATE_ADD(date, INTERVAL diff_days DAY) AS active_date
     FROM (
       SELECT *, CAST(start_time AS DATE) AS date
@@ -276,7 +276,7 @@ To apply a sliding window to your data, first copy each trip forward six additio
 
     ### Pipe syntax
 
-    ```
+    ```googlesql
     FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
     |> EXTEND CAST(start_time AS DATE) AS date
     |> CROSS JOIN UNNEST(GENERATE_ARRAY(0, 6)) AS diff_days
@@ -288,7 +288,7 @@ To apply a sliding window to your data, first copy each trip forward six additio
 
     ### Standard syntax
 
-    ```
+    ```googlesql
     SELECT
       DATE_ADD(date, INTERVAL diff_days DAY) AS active_date,
       COUNT(DISTINCT bike_id) AS active_7d_bikes,
@@ -323,7 +323,7 @@ In the preceding query, the dates extend into the future up to six days beyond t
 
 ### Pipe syntax
 
-```
+```googlesql
 FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
 |> EXTEND CAST(start_time AS DATE) AS date
 |> EXTEND MAX(date) OVER () AS max_date
@@ -337,7 +337,7 @@ FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`
 
 ### Standard syntax
 
-```
+```googlesql
 SELECT
   DATE_ADD(date, INTERVAL diff_days DAY) AS active_date,
   COUNT(DISTINCT bike_id) AS active_7d_bikes,

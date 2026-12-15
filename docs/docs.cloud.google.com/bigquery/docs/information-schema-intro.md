@@ -63,7 +63,7 @@ An `INFORMATION_SCHEMA` view needs to be qualified with a dataset or region.
 
 When present, a dataset qualifier restricts results to the specified dataset. For example:
 
-```
+```googlesql
 -- Returns metadata for tables in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.TABLES;
 ```
@@ -92,7 +92,7 @@ Region qualifiers are represented using a `region- `` REGION` syntax. Any [datas
 
 When present, a region qualifier restricts results to the specified location. [Region qualifiers](https://docs.cloud.google.com/bigquery/docs/locations#locations_and_regions) aren't hierarchical, which means the EU multi-region does not include `europe-*` regions nor does the US multi-region include the `us-*` regions. For example, the following query returns metadata for all datasets in the `US` multi-region for the project in which the query is executing, but doesn't include datasets in the `us-west1` region:
 
-```
+```googlesql
 -- Returns metadata for all datasets in the US multi-region.
 SELECT * FROM region-us.INFORMATION_SCHEMA.SCHEMATA;
 ```
@@ -112,7 +112,7 @@ Queries against a region-qualified `INFORMATION_SCHEMA` view run in the region t
 
 When present, a project qualifier restricts results to the specified project. For example:
 
-```
+```googlesql
 -- Returns metadata for the specified project and region.
 SELECT * FROM myProject.`region-us`.INFORMATION_SCHEMA.TABLES;
 

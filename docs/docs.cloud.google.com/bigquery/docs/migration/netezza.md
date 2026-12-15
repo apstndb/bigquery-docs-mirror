@@ -111,7 +111,7 @@ In secure erase mode, you don't need an authentication key or password to decryp
 
 Netezza uses symmetric encryption; if your data is field-level encrypted, the following decrypt function can help you to read and export data:
 
-```
+```sql
 varchar = decrypt(varchar text, varchar key [, int algorithm [, varchar IV]]);
 nvarchar = decrypt(nvarchar text, nvarchar key [, int algorithm[, varchar IV]]);
 ```
@@ -212,7 +212,7 @@ GoogleSQL supports compliance with the SQL 2011 standard and has extensions that
 
 Netezza treats the days in a month as 31. The following custom UDF recreates the Netezza function with close accuracy, which you can call from your queries:
 
-```
+```googlesql
 CREATE TEMP FUNCTION months_between(date_1 DATE, date_2 DATE)
 AS (
   CASE
@@ -237,7 +237,7 @@ If you use Netezza stored procedures in ETL workloads to construct fact tables, 
 
 The following custom UDF for BigQuery corrects encoding errors in columns:
 
-```
+```googlesql
 CREATE TEMP FUNCTION ascii(X STRING)
 AS (TO_CODE_POINTS(x)[ OFFSET (0)]);
 ```

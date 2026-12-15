@@ -121,7 +121,7 @@ You can also convert a WKT text string into a `GEOGRAPHY` value by using the [`S
 
 [GeoJSON](https://geojson.org/) is a JSON-based format for geometries and spatial features. For example, the following defines a point in GeoJSON:
 
-```
+```json
 { "type": "Point", "coordinates": [-121,41] }
 ```
 
@@ -181,7 +181,7 @@ You can query a newline-delimited GeoJSON file stored in Cloud Storage by creati
 
 Example:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE mydataset.table1 OPTIONS (
   format="NEWLINE_DELIMITED_JSON",
   json_extension = 'GEOJSON',
@@ -296,7 +296,7 @@ To avoid formatting issues, you can use a function that generates standards-comp
 
 To find or to ignore the improperly formatted data, use the `SAFE` function prefix to output the problematic data. For example, the following query uses the `SAFE` prefix to retrieve improperly formatted spatial data.
 
-```
+```googlesql
 SELECT
   geojson AS bad_geojson
 FROM
@@ -326,7 +326,7 @@ For information about exporting Earth Engine data to BigQuery, see [Exporting to
 
 If your table contains separate columns for longitude and latitude, you can transform the values into geographies by using GoogleSQL [geography functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions) such as [`ST_GEOGPOINT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_geogpoint) . For example, if you have two `DOUBLE` columns for longitude and latitude, you can create a geography column with the following query:
 
-```
+```googlesql
 SELECT
   *,
   ST_GEOGPOINT(longitude, latitude) AS g
@@ -342,7 +342,7 @@ You can [partition](https://docs.cloud.google.com/bigquery/docs/partitioned-tabl
 
 If you store `GEOGRAPHY` data in a table and your queries filter data by using a spatial predicate, ensure that the table is clustered by the `GEOGRAPHY` column. This typically improves query performance and might reduce cost. A spatial predicate calls a boolean geography function and has a `GEOGRAPHY` column as one of the arguments. The following sample shows a spatial predicate that uses the `ST_DWITHIN` function:
 
-```
+```googlesql
 WHERE ST_DWITHIN(geo, ST_GeogPoint(longitude, latitude), 100)
 ```
 
@@ -350,7 +350,7 @@ WHERE ST_DWITHIN(geo, ST_GeogPoint(longitude, latitude), 100)
 
 Spatial JOINs are joins of two tables with a predicate geographic function in the `WHERE` clause. For example:
 
-```
+```googlesql
 -- how many stations within 1 mile range of each zip code?
 SELECT
     zip_code AS zip,
@@ -371,7 +371,7 @@ Spatial joins perform better when your geography data is persisted. The previous
 
 For example, the following query retrieves longitude, latitude pairs and converts them to geographic points. When you run this query, you specify a new destination table to store the query results:
 
-```
+```googlesql
 SELECT
   *,
   ST_GEOGPOINT(pLongitude, pLatitude) AS p
@@ -406,14 +406,14 @@ If the tools you're using to analyze the exported data don't understand the `GEO
 
 For example, the following query uses `ST_ASGEOJSON` to convert GeoJSON values to strings.
 
-```
+```googlesql
 SELECT
   ST_ASGEOJSON(ST_MAKELINE(ST_GEOGPOINT(1,1), ST_GEOGPOINT(3,2)))
 ```
 
 The resulting data would look like the following:
 
-```
+```bash
 { "type": "LineString", "coordinates": [ [1, 1], [1.99977145571783, 1.50022838764041], [2.49981908082299, 1.75018082434274], [3, 2] ] }
 ```
 

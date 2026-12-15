@@ -82,7 +82,7 @@ For example, `myproject.region-us.INFORMATION_SCHEMA.SHARED_DATASET_USAGE` .
 
 The following example calculates total jobs run by [subscribers](https://docs.cloud.google.com/bigquery/docs/analytics-hub-view-subscribe-listings) for a project:
 
-```
+```googlesql
 SELECT
   COUNT(DISTINCT job_id) AS num_jobs
 FROM
@@ -108,7 +108,7 @@ To check the total jobs run by subscribers, use the `WHERE` clause:
 
 The following query calculates the most used table based on the number of rows processed by subscribers.
 
-```
+```googlesql
 SELECT
   dataset_id,
   table_id,
@@ -138,7 +138,7 @@ The output is similar to the following:
 
 The following query calculates the top subscribers based on the number of bytes processed from your tables. You can also use the `num_rows_processed` column as a metric.
 
-```
+```googlesql
 SELECT
   subscriber_org_number,
   ANY_VALUE(subscriber_org_display_name) AS subscriber_org_display_name,
@@ -169,7 +169,7 @@ If your [data exchange](https://docs.cloud.google.com/bigquery/docs/analytics-hu
 2.  Retrieve the source dataset attached to the listing.
 3.  To view the usage metrics for your data exchange, use the following query:
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -191,7 +191,7 @@ AND data_exchange_id="projects/4/locations/us/dataExchanges/x1"
 
 The following query displays the usage metrics for all of the shared views present in a project:
 
-```
+```googlesql
 SELECT
   project_id,
   dataset_id,
@@ -221,7 +221,7 @@ The output is similar to the following:
 
 The following query displays the usage metrics for all of the shared table-valued functions present in a project:
 
-```
+```googlesql
 SELECT
   project_id,
   dataset_id,

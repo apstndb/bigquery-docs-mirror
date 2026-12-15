@@ -55,7 +55,6 @@
 200 https://cloud.google.com/bigquery/docs/working-with-transfers
 200 https://cloud.google.com/bigquery/docs/write-api
 200 https://cloud.google.com/bigquery/docs/write-api-streaming
-200 https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs
 404 https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer/bq-performance-troubleshooting+feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/analysis-rules/bq-dcr-feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-listings/bq-data-sharing-feedback@google.com

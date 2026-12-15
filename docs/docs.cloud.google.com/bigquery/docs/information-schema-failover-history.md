@@ -79,7 +79,7 @@ The following limitations apply to the `INFORMATION_SCHEMA.FAILOVER_HISTORY` vie
 
 The following example retrieves the failover events in `region-us` (where `US` was the destination location `to_location` of the failover) for a specific reservation and project, ordered by the most recent event:
 
-```
+```googlesql
 SELECT
   project_id,
   reservation_name,

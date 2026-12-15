@@ -80,7 +80,7 @@ Follow these steps to forecast data with the TimesFM model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       AI.FORECAST(
@@ -122,7 +122,7 @@ Follow these steps to chart the function output:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       AI.FORECAST(
@@ -155,7 +155,7 @@ Follow these steps to forecast data with the TimesFM model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       AI.FORECAST(

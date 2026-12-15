@@ -93,7 +93,7 @@ If your query references external user-defined function resources stored in Clou
 
 If you are updating a view in a project other than your default project, add the project ID to the dataset name in the following format: `project_id:dataset` .
 
-```
+```bash
 bq update \
     --use_legacy_sql=false \
     --view_udf_resource=path_to_file \
@@ -357,7 +357,7 @@ Use the [`ALTER VIEW SET OPTIONS` DDL statement](https://docs.cloud.google.com/b
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER VIEW DATASET_ID.MY_VIEW
      SET OPTIONS (
       expiration_timestamp = TIMESTAMP('NEW_TIMESTAMP'));
@@ -377,7 +377,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Issue the `bq update` command with the `--expiration` flag. If you are updating a view in a project other than your default project, add the project ID to the dataset name in the following format: `project_id:dataset` .
 
-```
+```googlesql
 bq update \
     --expiration integer \
     project_id:dataset.view
@@ -571,7 +571,7 @@ Use the [`ALTER VIEW SET OPTIONS` DDL statement](https://docs.cloud.google.com/b
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER VIEW DATASET_ID.MY_VIEW
      SET OPTIONS (
       description = 'NEW_DESCRIPTION');
@@ -591,7 +591,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Issue the `bq update` command with the `--description` flag. If you are updating a view in a project other than your default project, add the project ID to the dataset name in the following format: `[PROJECT_ID]:[DATASET]` .
 
-```
+```bash
 bq update \
     --description "description" \
     project_id:dataset.view
@@ -873,7 +873,7 @@ Use the [`DROP VIEW` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP VIEW mydataset.myview;
     ```
 
@@ -893,7 +893,7 @@ Use the `bq rm` command with the `--table` flag (or `-t` shortcut) to delete a v
 
 If the view is in a dataset in a project other than your default project, add the project ID to the dataset name in the following format: `project_id:dataset` .
 
-```
+```bash
 bq rm \
 -f \
 -t \

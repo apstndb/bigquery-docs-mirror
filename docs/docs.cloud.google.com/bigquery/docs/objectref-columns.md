@@ -42,7 +42,7 @@ Create and populate an `ObjectRef` column based on output from the `OBJ.MAKE_REF
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE PROJECT_ID.DATASET_ID.TABLE_NAME
     AS
     SELECT TABLE_NAME.*,
@@ -76,7 +76,7 @@ Create and populate an `ObjectRef` column based on data from an object table `re
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE PROJECT_ID.DATASET_ID.TABLE_NAME
     AS
     SELECT TABLE_NAME.*, OBJECT_TABLE.ref AS objectrefcolumn
@@ -116,7 +116,7 @@ Update an `ObjectRef` column by using data from an object table `ref` column:
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     UPDATE PROJECT_ID.DATASET_ID.TABLE_NAME
     SET objectrefcolumn = (SELECT ref FROM DATASET_ID.OBJECT_TABLE WHERE OBJECT_TABLE.uri = TABLE_NAME.uri)
     WHERE uri != "";
@@ -141,7 +141,7 @@ Update an `ObjectRef` column by using output from the `OBJ.FETCH_METADATA` and `
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     UPDATE PROJECT_ID.DATASET_ID.TABLE_NAME
     SET objectrefcolumn = (SELECT OBJ.MAKE_REF(uri, 'CONNECTION_ID'))
     WHERE uri != "";

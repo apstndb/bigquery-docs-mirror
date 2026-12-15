@@ -169,7 +169,7 @@ A repeated column is stored as an array, and the size is calculated based on the
 
 Syntax:
 
-```
+```googlesql
 DATA_TYPE(param[, ...])
 ```
 
@@ -186,7 +186,7 @@ A data type's parameters aren't propagated in an expression, only the data type 
 
 **Examples**
 
-```
+```googlesql
 -- Declare a variable with type parameters.
 DECLARE x STRING(10);
 
@@ -197,7 +197,7 @@ SET x = "hello";
 SET x = "this string is too long"
 ```
 
-```
+```googlesql
 -- Declare variables with type parameters.
 DECLARE x NUMERIC(10) DEFAULT 12345;
 DECLARE y NUMERIC(5, 2) DEFAULT 123.45;
@@ -233,7 +233,7 @@ Currently, GoogleSQL for BigQuery has the following rules with respect to `NULL`
 
   For example:
 
-  ```
+  ```googlesql
   SELECT CAST(NULL AS ARRAY<INT64>) IS NULL AS array_is_null;
 
   /*---------------+
@@ -247,7 +247,7 @@ Currently, GoogleSQL for BigQuery has the following rules with respect to `NULL`
 
   For example:
 
-  ```
+  ```googlesql
   WITH Items AS (
     SELECT [] AS numbers, "Empty array in query" AS description UNION ALL
     SELECT CAST(NULL AS ARRAY<INT64>), "NULL array in query")
@@ -264,7 +264,7 @@ Currently, GoogleSQL for BigQuery has the following rules with respect to `NULL`
 
   When you write a `NULL` array to a table, it's converted to an empty array. If you write `Items` to a table from the previous query, then each array is written as an empty array:
 
-  ```
+  ```googlesql
   SELECT numbers, description, numbers IS NULL AS numbers_null
   FROM Items;
 
@@ -280,7 +280,7 @@ Currently, GoogleSQL for BigQuery has the following rules with respect to `NULL`
 
   For example, this works:
 
-  ```
+  ```googlesql
   SELECT FORMAT("%T", [1, NULL, 3]) as numbers;
 
   /*--------------+
@@ -292,14 +292,14 @@ Currently, GoogleSQL for BigQuery has the following rules with respect to `NULL`
 
   But this raises an error:
 
-  ```
+  ```googlesql
   -- error
   SELECT [1, NULL, 3] as numbers;
   ```
 
 ### Declare an array type
 
-```
+```googlesql
 ARRAY<T>
 ```
 
@@ -323,7 +323,7 @@ You can construct an array using array literals or array functions.
 
 You can build an array literal in GoogleSQL using brackets ( `[` and `]` ). Each element in an array is separated by a comma.
 
-```
+```googlesql
 SELECT [1, 2, 3] AS numbers;
 
 SELECT ["apple", "pear", "orange"] AS fruit;
@@ -333,7 +333,7 @@ SELECT [true, false, true] AS booleans;
 
 You can also create arrays from any expressions that have compatible types. For example:
 
-```
+```googlesql
 SELECT [a, b, c]
 FROM
   (SELECT 5 AS a,
@@ -351,13 +351,13 @@ Notice that the second example contains three expressions: one that returns an `
 
 To declare a specific data type for an array, use angle brackets ( `<` and `>` ). For example:
 
-```
+```googlesql
 SELECT ARRAY<FLOAT64>[1, 2, 3] AS floats;
 ```
 
 Arrays of most data types, such as `INT64` or `STRING` , don't require that you declare them first.
 
-```
+```googlesql
 SELECT [1, 2, 3] AS numbers;
 ```
 
@@ -371,7 +371,7 @@ You can also construct an `ARRAY` with generated values.
 
 [`GENERATE_ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#generate_array) generates an array of values from a starting and ending value and a step value. For example, the following query generates an array that contains all of the odd integers from 11 to 33, inclusive:
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(11, 33, 2) AS odds;
 
 /*--------------------------------------------------+
@@ -383,7 +383,7 @@ SELECT GENERATE_ARRAY(11, 33, 2) AS odds;
 
 You can also generate an array of values in descending order by giving a negative step value:
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(21, 14, -1) AS countdown;
 
 /*----------------------------------+
@@ -399,7 +399,7 @@ SELECT GENERATE_ARRAY(21, 14, -1) AS countdown;
 
 You can generate a set of `DATE` values using `GENERATE_DATE_ARRAY` . For example, this query returns the current `DATE` and the following `DATE` s at 1 `WEEK` intervals up to and including a later `DATE` :
 
-```
+```googlesql
 SELECT
   GENERATE_DATE_ARRAY('2017-11-21', '2017-12-31', INTERVAL 1 WEEK)
     AS date_array;
@@ -455,7 +455,7 @@ A date value represents a Gregorian calendar date, independent of time zone. A d
 
 ### Canonical format
 
-```
+```googlesql
 YYYY-[M]M-[D]D
 ```
 
@@ -475,7 +475,7 @@ A datetime value represents a Gregorian date and a time, as they might be displa
 
 ##### Canonical format
 
-```
+```googlesql
 civil_date_part[time_part]
 
 civil_date_part:
@@ -520,67 +520,67 @@ The geography type is based on the [OGC Simple Features specification (SFS)](htt
 <td><code>Point</code></td>
 <td><p>A single location in coordinate space known as a point. A point has an x-coordinate value and a y-coordinate value, where the x-coordinate is longitude and the y-coordinate is latitude of the point on the <a href="https://en.wikipedia.org/wiki/World_Geodetic_System">WGS84 reference ellipsoid</a> .</p>
 <p>Syntax:</p>
-<pre data-fenced=""><code>POINT(x_coordinate y_coordinate)</code></pre>
+<pre class="sql"><code>POINT(x_coordinate y_coordinate)</code></pre>
 Examples:
-<pre data-fenced=""><code>POINT(32 210)</code></pre>
-<pre data-fenced=""><code>POINT EMPTY</code></pre></td>
+<pre class="sql"><code>POINT(32 210)</code></pre>
+<pre class="sql"><code>POINT EMPTY</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>LineString</code></td>
 <td><p>Represents a linestring, which is a one-dimensional geometric object, with a sequence of points and geodesic edges between them.</p>
 <p>Syntax:</p>
-<pre data-fenced=""><code>LINESTRING(point[, ...])</code></pre>
+<pre class="sql"><code>LINESTRING(point[, ...])</code></pre>
 Examples:
-<pre data-fenced=""><code>LINESTRING(1 1, 2 1, 3.1 2.88, 3 -3)</code></pre>
-<pre data-fenced=""><code>LINESTRING EMPTY</code></pre></td>
+<pre class="sql"><code>LINESTRING(1 1, 2 1, 3.1 2.88, 3 -3)</code></pre>
+<pre class="sql"><code>LINESTRING EMPTY</code></pre></td>
 </tr>
 <tr class="odd">
 <td><code>Polygon</code></td>
 <td><p>A polygon, which is represented as a planar surface defined by 1 exterior boundary and 0 or more interior boundaries. Each interior boundary defines a hole in the polygon. The boundary loops of polygons are oriented so that if you traverse the boundary vertices in order, the interior of the polygon is on the left.</p>
 <p>Syntax:</p>
-<pre data-fenced=""><code>POLYGON(interior_ring[, ...])
+<pre class="sql"><code>POLYGON(interior_ring[, ...])
 
 interior_ring:
   (point[, ...])</code></pre>
 Examples:
-<pre data-fenced=""><code>POLYGON((0 0, 2 2, 2 0, 0 0), (2 2, 3 4, 2 4, 2 2))</code></pre>
-<pre data-fenced=""><code>POLYGON EMPTY</code></pre></td>
+<pre class="sql"><code>POLYGON((0 0, 2 2, 2 0, 0 0), (2 2, 3 4, 2 4, 2 2))</code></pre>
+<pre class="sql"><code>POLYGON EMPTY</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>MultiPoint</code></td>
 <td><p>A collection of points.</p>
 <p>Syntax:</p>
-<pre data-fenced=""><code>MULTIPOINT(point[, ...])</code></pre>
+<pre class="sql"><code>MULTIPOINT(point[, ...])</code></pre>
 Examples:
-<pre data-fenced=""><code>MULTIPOINT(0 32, 123 9, 48 67)</code></pre>
-<pre data-fenced=""><code>MULTIPOINT EMPTY</code></pre></td>
+<pre class="sql"><code>MULTIPOINT(0 32, 123 9, 48 67)</code></pre>
+<pre class="sql"><code>MULTIPOINT EMPTY</code></pre></td>
 </tr>
 <tr class="odd">
 <td><code>MultiLineString</code></td>
 <td><p>Represents a multilinestring, which is a collection of linestrings.</p>
 <p>Syntax:</p>
-<pre data-fenced=""><code>MULTILINESTRING((linestring)[, ...])</code></pre>
+<pre class="sql"><code>MULTILINESTRING((linestring)[, ...])</code></pre>
 Examples:
-<pre data-fenced=""><code>MULTILINESTRING((2 2, 3 4), (5 6, 7 7))</code></pre>
-<pre data-fenced=""><code>MULTILINESTRING EMPTY</code></pre></td>
+<pre class="sql"><code>MULTILINESTRING((2 2, 3 4), (5 6, 7 7))</code></pre>
+<pre class="sql"><code>MULTILINESTRING EMPTY</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>MultiPolygon</code></td>
 <td><p>Represents a multipolygon, which is a collection of polygons.</p>
 <p>Syntax:</p>
-<pre data-fenced=""><code>MULTIPOLYGON((polygon)[, ...])</code></pre>
+<pre class="sql"><code>MULTIPOLYGON((polygon)[, ...])</code></pre>
 Examples:
-<pre data-fenced=""><code>MULTIPOLYGON(((0 -1, 1 0, 1 1, 0 -1)), ((0 0, 2 2, 3 0, 0 0), (2 2, 3 4, 2 4, 1 9)))</code></pre>
-<pre data-fenced=""><code>MULTIPOLYGON EMPTY</code></pre></td>
+<pre class="sql"><code>MULTIPOLYGON(((0 -1, 1 0, 1 1, 0 -1)), ((0 0, 2 2, 3 0, 0 0), (2 2, 3 4, 2 4, 1 9)))</code></pre>
+<pre class="sql"><code>MULTIPOLYGON EMPTY</code></pre></td>
 </tr>
 <tr class="odd">
 <td><code>GeometryCollection</code></td>
 <td><p>Represents a geometry collection with elements of different dimensions or an empty geography.</p>
 <p>Syntax:</p>
-<pre data-fenced=""><code>GEOMETRYCOLLECTION(geography_object[, ...])</code></pre>
+<pre class="sql"><code>GEOMETRYCOLLECTION(geography_object[, ...])</code></pre>
 Examples:
-<pre data-fenced=""><code>GEOMETRYCOLLECTION(MULTIPOINT(-1 2, 0 12), LINESTRING(-2 4, 0 6))</code></pre>
-<pre data-fenced=""><code>GEOMETRYCOLLECTION EMPTY</code></pre></td>
+<pre class="sql"><code>GEOMETRYCOLLECTION(MULTIPOINT(-1 2, 0 12), LINESTRING(-2 4, 0 6))</code></pre>
+<pre class="sql"><code>GEOMETRYCOLLECTION EMPTY</code></pre></td>
 </tr>
 </tbody>
 </table>
@@ -589,7 +589,7 @@ The points, linestrings and polygons of a geography value form a simple arrangem
 
 The geography that contains no points, linestrings or polygons is called an empty geography. An empty geography isn't associated with a particular geometry shape. For example, the following query produces the same results:
 
-```
+```googlesql
 SELECT
   ST_GEOGFROMTEXT('POINT EMPTY') AS a,
   ST_GEOGFROMTEXT('GEOMETRYCOLLECTION EMPTY') AS b
@@ -603,7 +603,7 @@ SELECT
 
 The structure of compound geometry objects isn't preserved if a simpler type can be produced. For example, in column `b` , `GEOMETRYCOLLECTION` with `(POINT(1 1)` and `POINT(2 2)` is converted into the simplest possible geometry, `MULTIPOINT(1 1, 2 2)` .
 
-```
+```googlesql
 SELECT
   ST_GEOGFROMTEXT('MULTIPOINT(1 1, 2 2)') AS a,
   ST_GEOGFROMTEXT('GEOMETRYCOLLECTION(POINT(1 1), POINT(2 2))') AS b
@@ -625,7 +625,7 @@ A geography is the result of, or an argument to, a [Geography Function](https://
 
 A variable with a `GRAPH_ELEMENT` type is produced by a graph query. The generated type has this format:
 
-```
+```googlesql
 GRAPH_ELEMENT<T>
 ```
 
@@ -635,7 +635,7 @@ A graph element is either a node or an edge, representing data from a matching n
 
 In the following example, `n` represents a graph element in the [`FinGraph`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#fin_graph) property graph:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person)
 RETURN n.name
@@ -643,7 +643,7 @@ RETURN n.name
 
 In the following example, the [`TYPEOF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/utility-functions#typeof) function is used to inspect the set of properties defined in the graph element type.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person)
 RETURN TYPEOF(n) AS t
@@ -664,7 +664,7 @@ LIMIT 1
 
 The graph path data type represents a sequence of nodes interleaved with edges and has this format:
 
-```
+```googlesql
 GRAPH_PATH<NODE_TYPE, EDGE_TYPE>
 ```
 
@@ -684,7 +684,7 @@ An `INTERVAL` object represents duration or amount of time, without referring to
 
 ##### Canonical format
 
-```
+```googlesql
 [sign]Y-M [sign]D [sign]H:M:S[.F]
 ```
 
@@ -705,13 +705,13 @@ You can construct an interval with an interval literal that supports a [single d
 
 #### Construct an interval with a single datetime part
 
-```
+```googlesql
 INTERVAL step_size step_unit
 ```
 
 You can construct an `INTERVAL` object with an `INT64` expression and one [interval-supported datetime part](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#interval_datetime_parts) . For example:
 
-```
+```googlesql
 -- 1 year, 0 months, 0 days, 0 hours, 0 minutes, and 0 seconds (1-0 0 0:0:0)
 INTERVAL 1 YEAR
 INTERVAL 4 QUARTER
@@ -744,7 +744,7 @@ For additional examples, see [Interval literals](https://docs.cloud.google.com/b
 
 #### Construct an interval with a datetime part range
 
-```
+```googlesql
 INTERVAL datetime_parts_string starting_datetime_part TO ending_datetime_part
 ```
 
@@ -772,7 +772,7 @@ You can use one of the following formats with the [interval-supported datetime p
 
 For example:
 
-```
+```googlesql
 -- 0 years, 8 months, 20 days, 17 hours, 0 minutes, and 0 seconds (0-8 20 17:0:0)
 INTERVAL '8 20 17' MONTH TO HOUR
 
@@ -1011,7 +1011,7 @@ You can construct a range with the `RANGE` constructor. To learn more, see [`RAN
 
 You can construct a range with a range literal. The canonical format for a range literal has the following parts:
 
-```
+```googlesql
 RANGE<T> '[lower_bound, upper_bound)'
 ```
 
@@ -1033,13 +1033,13 @@ The range type doesn't support arithmetic operators.
 |----------|-------------------------------------------|
 | `STRING` | Variable-length character (Unicode) data. |
 
-Input string values must be UTF-8 encoded and output string values will be UTF-8 encoded. Alternate encodings like CESU-8 and Modified UTF-8 aren't treated as valid UTF-8.
+Input `STRING` values must be UTF-8 encoded, and output `STRING` values are UTF-8 encoded. Alternate encodings like CESU-8 and Modified UTF-8 aren't treated as valid UTF-8.
 
 All functions and operators that act on string values operate on Unicode characters rather than bytes. For example, functions like `SUBSTR` and `LENGTH` applied to string input count the number of characters, not bytes.
 
 Each Unicode character has a numeric value called a code point assigned to it. Lower code points are assigned to lower characters. When characters are compared, the code points determine which characters are less than or greater than other characters.
 
-Most functions on strings are also defined on bytes. The bytes version operates on raw bytes rather than Unicode characters. Strings and bytes are separate types that can't be used interchangeably. There is no implicit casting in either direction. Explicit casting between string and bytes does UTF-8 encoding and decoding. Casting bytes to string returns an error if the bytes aren't valid UTF-8.
+Most functions on `STRING` values are also defined on [`BYTES` values](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#bytes_type) . The `BYTES` versions of these functions operate on raw bytes rather than Unicode characters. The `STRING` and `BYTES` data types are separate and can't be used interchangeably. There's no implicit casting in either direction. When you explicitly cast a `STRING` value to `BYTES` , the characters are encoded as UTF-8. When you cast a `BYTES` value to `STRING` , the bytes are decoded as UTF-8, and the cast returns an error if the bytes aren't valid UTF-8.
 
 To learn more about the literal representation of a string type, see [String literals](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#string_and_bytes_literals) .
 
@@ -1061,7 +1061,7 @@ To learn more about the literal representation of a struct type, see [Struct lit
 
 ### Struct type declaration
 
-```
+```googlesql
 STRUCT<T>
 ```
 
@@ -1082,7 +1082,7 @@ You can construct a struct using tuple syntax, typeless struct syntax, or typed 
 
 #### Tuple syntax
 
-```
+```googlesql
 (expr1, expr2 [, ... ])
 ```
 
@@ -1096,13 +1096,13 @@ The output type is an anonymous struct type with anonymous fields with types mat
 
 You can also use tuple syntax to compare multipart keys, for example, in a `WHERE` clause:
 
-```
+```googlesql
 WHERE (Key1,Key2) IN ( (12,34), (56,78) )
 ```
 
 #### Typeless struct syntax
 
-```
+```googlesql
 STRUCT( expr1 [AS field_name] [, ... ])
 ```
 
@@ -1121,7 +1121,7 @@ Duplicate field names are allowed. Fields without names are considered anonymous
 
 #### Typed struct syntax
 
-```
+```googlesql
 STRUCT<[field_name] field_type, ...>( expr1 [, ... ])
 ```
 
@@ -1157,7 +1157,7 @@ A time value represents a time of day, as might be displayed on a clock, indepen
 
 ##### Canonical format
 
-```
+```googlesql
 [H]H:[M]M:[S]S[.F]
 ```
 
@@ -1188,7 +1188,7 @@ A timestamp itself doesn't have a time zone. It represents the same instant in t
 
 The canonical format for a timestamp literal has the following parts:
 
-```
+```googlesql
 {
   civil_date_part[time_part [time_zone]] |
   civil_date_part[time_part[time_zone_offset]] |
@@ -1227,11 +1227,11 @@ Time zones are represented by strings in one of these canonical formats:
 
 The following timestamps are identical because the time zone offset for `America/Los_Angeles` is `-08` for the specified date and time.
 
-```
+```googlesql
 SELECT UNIX_MILLIS(TIMESTAMP '2008-12-25 15:30:00 America/Los_Angeles') AS millis;
 ```
 
-```
+```googlesql
 SELECT UNIX_MILLIS(TIMESTAMP '2008-12-25 15:30:00-08:00') AS millis;
 ```
 
@@ -1239,13 +1239,13 @@ SELECT UNIX_MILLIS(TIMESTAMP '2008-12-25 15:30:00-08:00') AS millis;
 
 You can specify UTC using the following suffix:
 
-```
+```googlesql
 {Z|z}
 ```
 
 You can also specify UTC using the following time zone name:
 
-```
+```googlesql
 Etc/UTC
 ```
 
@@ -1253,7 +1253,7 @@ The `Z` suffix is a placeholder that implies UTC when converting an [RFC 3339-fo
 
 The `Z` suffix isn't case sensitive. When using the `Z` suffix, no space is allowed between the `Z` and the rest of the timestamp. The following are examples of using the `Z` suffix and the `Etc/UTC` time zone name:
 
-```
+```googlesql
 SELECT TIMESTAMP '2014-09-27T12:30:00.45Z'
 SELECT TIMESTAMP '2014-09-27 12:30:00.45z'
 SELECT TIMESTAMP '2014-09-27T12:30:00.45 Etc/UTC'
@@ -1263,13 +1263,13 @@ SELECT TIMESTAMP '2014-09-27T12:30:00.45 Etc/UTC'
 
 You can specify the offset from UTC using the following format:
 
-```
+```googlesql
 {+|-}H[H][:M[M]]
 ```
 
 Examples:
 
-```
+```googlesql
 -08:00
 -8:15
 +3:00
@@ -1279,7 +1279,7 @@ Examples:
 
 When using this format, no space is allowed between the time zone and the rest of the timestamp.
 
-```
+```googlesql
 2014-09-27 12:30:00.45-8:00
 ```
 
@@ -1287,7 +1287,7 @@ When using this format, no space is allowed between the time zone and the rest o
 
 Format:
 
-```
+```googlesql
 tz_identifier
 ```
 
@@ -1295,7 +1295,7 @@ A time zone name is a tz identifier from the [tz database](https://www.iana.org/
 
 Examples:
 
-```
+```googlesql
 America/Los_Angeles
 America/Argentina/Buenos_Aires
 Etc/UTC
@@ -1304,7 +1304,7 @@ Pacific/Auckland
 
 When using a time zone name, a space is required between the name and the rest of the timestamp:
 
-```
+```googlesql
 2014-09-27 12:30:00.45 America/Los_Angeles
 ```
 
@@ -1326,7 +1326,7 @@ A timestamp is unaffected by daylight saving time (DST) because it represents a 
 
 - During the transition from standard time to DST, one hour is skipped. A civil time from the skipped hour is treated the same as if it were written an hour later. For example, in the `America/Los_Angeles` time zone, the hour between 2 AM and 3 AM on March 10, 2024 is skipped on a clock. The times 2:30 AM and 3:30 AM on that date are treated as the same point in time:
 
-  ```
+  ```googlesql
   SELECT
   FORMAT_TIMESTAMP("%c %Z", "2024-03-10 02:30:00 America/Los_Angeles", "UTC") AS two_thirty,
   FORMAT_TIMESTAMP("%c %Z", "2024-03-10 03:30:00 America/Los_Angeles", "UTC") AS three_thirty;
@@ -1340,7 +1340,7 @@ A timestamp is unaffected by daylight saving time (DST) because it represents a 
 
 - When there's ambiguity in how to represent a civil time in a particular time zone because of DST, the later time is chosen:
 
-  ```
+  ```googlesql
   SELECT
   FORMAT_TIMESTAMP("%c %Z", "2024-03-10 10:30:00 UTC", "America/Los_Angeles") as ten_thirty;
 
@@ -1353,7 +1353,7 @@ A timestamp is unaffected by daylight saving time (DST) because it represents a 
 
 - During the transition from DST to standard time, one hour is repeated. A civil time that shows a time during that hour is treated as if it's the earlier instance of that time. For example, in the `America/Los_Angeles` time zone, the hour between 1 AM and 2 AM on November 3, 2024, is repeated on a clock. The time 1:30 AM on that date is treated as the earlier (DST) instance of that time.
 
-  ```
+  ```googlesql
   SELECT
   FORMAT_TIMESTAMP("%c %Z", "2024-11-03 01:30:00 America/Los_Angeles", "UTC") as one_thirty,
   FORMAT_TIMESTAMP("%c %Z", "2024-11-03 02:30:00 America/Los_Angeles", "UTC") as two_thirty;

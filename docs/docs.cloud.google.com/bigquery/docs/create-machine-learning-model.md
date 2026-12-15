@@ -93,7 +93,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -101,7 +101,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -132,7 +132,7 @@ Create a logistic regression model using the Analytics sample dataset for BigQue
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.sample_model`
     OPTIONS(model_type='logistic_reg') AS
     SELECT
@@ -292,7 +292,7 @@ In this tutorial, you are using a binary classification model that detects trans
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT
     *
     FROM
@@ -434,7 +434,7 @@ Use the model to predict the number of transactions made by website visitors fro
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT
     country,
     SUM(predicted_label) as total_predicted_purchases
@@ -575,7 +575,7 @@ This query is identical to the query in the previous section except for the `GRO
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT
     fullVisitorId,
     SUM(predicted_label) as total_predicted_purchases

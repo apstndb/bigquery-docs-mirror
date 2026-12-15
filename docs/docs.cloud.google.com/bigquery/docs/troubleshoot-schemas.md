@@ -46,7 +46,7 @@ BigQuery doesn't allow dropping columns implicitly by omitting them from an API 
 
 - If you intend to remove the column from the table, run a [`DROP COLUMN` DDL statement](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas#delete_a_column) instead of omitting the column from a load or patch request:
 
-  ```
+  ```sql
   ALTER TABLE `PROJECT_ID.DATASET.TABLE`
   DROP COLUMN FIELD_NAME;
   ```
@@ -76,7 +76,7 @@ To resolve this error, do one of the following:
 
 - If the type change is a supported [column data type conversion](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas#change_a_columns_data_type) (such as `INT64` to `NUMERIC` , `INT64` to `FLOAT64` , or `NUMERIC` to `BIGNUMERIC` ), use an `ALTER TABLE ... ALTER COLUMN` DDL statement:
 
-  ```
+  ```sql
   ALTER TABLE `PROJECT_ID.DATASET.TABLE`
   ALTER COLUMN FIELD_NAME SET DATA TYPE NEW_TYPE;
   ```
@@ -156,7 +156,7 @@ To resolve this error, do one of the following:
 
   3.  Update existing rows to populate the default value:
 
-      ```
+      ```sql
       ALTER TABLE `PROJECT_ID.DATASET.TABLE`
       ADD COLUMN FIELD_NAME DATA_TYPE;
 
@@ -246,7 +246,7 @@ Instead of specifying `defaultValueExpression` when you add the column in the AP
 
 - If you haven't added the column yet, run the following statements, and then resume your loads without `defaultValueExpression` :
 
-  ```
+  ```sql
   ALTER TABLE `PROJECT_ID.DATASET.TABLE`
   ADD COLUMN FIELD_NAME DATA_TYPE;
 
@@ -321,7 +321,7 @@ Certain table schema modifications, such as dropping or renaming columns, can ca
 
 Use the [`CREATE TABLE LIKE` DDL statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_like) to recreate the destination table so that its physical schema representation matches the source table's schema, and then copy or insert the data:
 
-```
+```sql
 CREATE OR REPLACE TABLE `PROJECT_ID.DATASET.DESTINATION_TABLE`
 LIKE `PROJECT_ID.DATASET.SOURCE_TABLE`;
 

@@ -28,25 +28,25 @@ EXAMPLES
 
 To export the configuration for a job, run:
 
-```
+```bash
 gcloud alpha bq jobs config export my-job
 ```
 
 To export the configuration for a job to a file, run:
 
-```
+```bash
 gcloud alpha bq jobs config export my-job --path=/path/to/dir/
 ```
 
 To export the configuration for a job in Terraform HCL format, run:
 
-```
+```bash
 gcloud alpha bq jobs config export my-job --resource-format=terraform
 ```
 
 To export the configurations for all jobs within a project, run:
 
-```
+```bash
 gcloud alpha bq jobs config export --all
 ```
 

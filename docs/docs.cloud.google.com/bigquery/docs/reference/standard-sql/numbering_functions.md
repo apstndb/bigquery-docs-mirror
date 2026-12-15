@@ -23,7 +23,7 @@ Numbering functions assign values to each row based on their position within the
 
 ## `CUME_DIST`
 
-```
+```googlesql
 CUME_DIST()
 OVER over_clause
 
@@ -48,7 +48,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Example**
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -82,7 +82,7 @@ FROM finishers;
 
 ## `DENSE_RANK`
 
-```
+```googlesql
 DENSE_RANK()
 OVER over_clause
 
@@ -107,7 +107,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Examples**
 
-```
+```googlesql
 WITH Numbers AS
  (SELECT 1 as x
   UNION ALL SELECT 2
@@ -134,7 +134,7 @@ FROM Numbers
  +-------------------------*/
 ```
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -168,7 +168,7 @@ FROM finishers;
 
 ## `NTILE`
 
-```
+```googlesql
 NTILE(constant_integer_expression)
 OVER over_clause
 
@@ -193,7 +193,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Example**
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -227,7 +227,7 @@ FROM finishers;
 
 ## `PERCENT_RANK`
 
-```
+```googlesql
 PERCENT_RANK()
 OVER over_clause
 
@@ -252,7 +252,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Example**
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -286,7 +286,7 @@ FROM finishers;
 
 ## `RANK`
 
-```
+```googlesql
 RANK()
 OVER over_clause
 
@@ -311,7 +311,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Examples**
 
-```
+```googlesql
 WITH Numbers AS
  (SELECT 1 as x
   UNION ALL SELECT 2
@@ -338,7 +338,7 @@ FROM Numbers
  +-------------------------*/
 ```
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -372,7 +372,7 @@ FROM finishers;
 
 ## `ROW_NUMBER`
 
-```
+```googlesql
 ROW_NUMBER()
 OVER over_clause
 
@@ -399,7 +399,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Examples**
 
-```
+```googlesql
 WITH Numbers AS
  (SELECT 1 as x
   UNION ALL SELECT 2
@@ -426,7 +426,7 @@ FROM Numbers
  +-------------------------*/
 ```
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,

@@ -66,7 +66,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = { 'PCA' }
 ```
 
@@ -116,7 +116,7 @@ A `FLOAT64` value in the range `(0, 1)` .
 
 **Syntax**
 
-```
+```sql
 SCALE_FEATURES = { TRUE | FALSE }
 ```
 
@@ -132,7 +132,7 @@ A `BOOL` value. The default value is `TRUE` .
 
 **Syntax**
 
-```
+```sql
 PCA_SOLVER = { 'FULL' | 'RANDOMIZED' | 'AUTO' }
 ```
 
@@ -185,7 +185,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -207,7 +207,7 @@ The following examples create models named `mymodel` in `mydataset` in your defa
 
 This example creates a PCA model with four principal components.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -222,7 +222,7 @@ FROM `mydataset.mytable`
 
 This example performs dimensionality reduction with the `mydataset.iris_pca` PCA model with input features.
 
-```
+```sql
 CREATE MODEL
   `mydataset.iris_pca`
 OPTIONS
@@ -239,7 +239,7 @@ FROM `bigquery-public-data.ml_datasets.iris`;
 
 The following sample transforms the input features using the `mydataset.iris_pca` model into a lower dimensional space, which is then used to train the `mydataset.iris_logistic` model. `mydataset.iris_logistic` will be a better ML model if the original input features are afflicted by the curse of dimensionality.
 
-```
+```sql
 CREATE MODEL
   `mydataset.iris_logistic`
 OPTIONS
@@ -266,7 +266,7 @@ FROM
 
 This example creates a PCA model, where the number of principal components is selected such that the percentage of variance explained by them is greater than 0.8.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS

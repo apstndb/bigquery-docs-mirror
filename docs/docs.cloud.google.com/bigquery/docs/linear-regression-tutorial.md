@@ -102,7 +102,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -110,7 +110,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -160,7 +160,7 @@ Run the query that creates your linear regression model:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.penguins_model`
     OPTIONS
       (model_type='linear_reg',
@@ -275,7 +275,7 @@ After creating the model, evaluate the model's performance by using the [`ML.EVA
 
 For input, the `ML.EVALUATE` function takes the trained model and a dataset that matches the schema of the data that you used to train the model. In a production environment, you should evaluate the model on different data than the data you used to train the model. If you run `ML.EVALUATE` without providing input data, the function retrieves the evaluation metrics calculated during training. These metrics are calculated by using the automatically reserved evaluation dataset:
 
-```
+```googlesql
 SELECT
       *
     FROM
@@ -288,7 +288,7 @@ Run the `ML.EVALUATE` query:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     SELECT
         *
       FROM
@@ -355,7 +355,7 @@ Run the `ML.PREDICT` query:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     SELECT
     *
     FROM
@@ -417,7 +417,7 @@ Run the `ML.EXPLAIN_PREDICT` query:
 
 1.  In the query editor, run the following query:
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -482,7 +482,7 @@ Retrain and get global explanations for the model:
 
 1.  In the query editor, run the following query to retrain the model:
 
-    ```
+    ```googlesql
     #standardSQL
     CREATE OR REPLACE MODEL `bqml_tutorial.penguins_model`
     OPTIONS (
@@ -500,7 +500,7 @@ Retrain and get global explanations for the model:
 
 2.  In the query editor, run the following query to get global explanations:
 
-    ```
+    ```googlesql
     SELECT
     *
     FROM

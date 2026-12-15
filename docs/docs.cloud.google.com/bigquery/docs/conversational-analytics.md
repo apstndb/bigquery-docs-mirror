@@ -271,7 +271,7 @@ To view a data agent's labels, follow these steps:
 
 Use the label to analyze your agent-generated jobs. For example, to check how many jobs were run by a data agent, run the following query against the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :
 
-```
+```googlesql
 SELECT
   COUNT(*) AS job_count
 FROM

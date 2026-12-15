@@ -128,7 +128,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -136,7 +136,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -152,7 +152,7 @@ Create tables of training and evaluation data based on the public [`task955_wiki
 
 2.  In Cloud Shell, create tables of test and evaluation data:
 
-    ```
+    ```bash
     python3 -m pip install pandas pyarrow fsspec huggingface_hub
 
     python3 -c "import pandas as pd; df_train = pd.read_parquet('hf://datasets/Lots-of-LoRAs/task955_wiki_auto_style_transfer/data/train-00000-of-00001.parquet').drop('id', axis=1); df_train['output'] = [x[0] for x in df_train['output']]; df_train.to_json('wiki_auto_style_transfer_train.jsonl', orient='records', lines=True);"
@@ -172,7 +172,7 @@ The input training data is a prompt that asks the model to elaborate a sentence 
 
 2.  In the query editor, run the following statement to view an example of input and output data:
 
-    ```
+    ```googlesql
     SELECT * FROM bqml_tutorial.wiki_auto_style_transfer_train LIMIT 1;
     ```
 
@@ -240,7 +240,7 @@ Create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/st
 
 2.  In the query editor, run the following statement to create a remote model:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.gemini_baseline`
     REMOTE WITH CONNECTION DEFAULT
     OPTIONS (ENDPOINT = 'gemini-2.5-pro');
@@ -256,7 +256,7 @@ To see how the remote model performs on the evaluation data without any tuning, 
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT result, ground_truth
     FROM
       AI.GENERATE_TEXT(
@@ -296,7 +296,7 @@ To perform a more detailed evaluation of the model performance, use the [`ML.EVA
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       ML.EVALUATE(
@@ -332,7 +332,7 @@ Create a remote model very similar to the one you created in [Create a model](ht
 
 2.  In the query editor, run the following statement to create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-tuned) :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.gemini_tuned`
       REMOTE
         WITH CONNECTION DEFAULT
@@ -356,7 +356,7 @@ To see how the tuned model performs on the evaluation data, run the `AI.GENERATE
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT result, ground_truth
     FROM
       AI.GENERATE_TEXT(
@@ -379,7 +379,7 @@ To see how the tuned model's responses compare to ideal responses, use the `ML.E
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       ML.EVALUATE(

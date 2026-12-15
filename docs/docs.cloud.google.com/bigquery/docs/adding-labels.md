@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 BigQuery labels let you attach key-value metadata to your resources. This metadata helps you organize workloads, filter assets, and track billing costs across projects.
 
-You can add labels to [datasets](https://docs.cloud.google.com/bigquery/docs/adding-labels#adding_dataset_labels) , [tables and views](https://docs.cloud.google.com/bigquery/docs/adding-labels#adding_table_and_view_labels) , [jobs](https://docs.cloud.google.com/bigquery/docs/adding-labels#job-label) , [job sessions](https://docs.cloud.google.com/bigquery/docs/adding-labels#adding-label-to-session) , and [reservations](https://docs.cloud.google.com/bigquery/docs/adding-labels#reservation) . For more information about labels in BigQuery, see [Introduction to labels](https://docs.cloud.google.com/bigquery/docs/labels-intro) .
+You can add labels to [datasets](https://docs.cloud.google.com/bigquery/docs/adding-labels#adding_dataset_labels) , [tables and views](https://docs.cloud.google.com/bigquery/docs/adding-labels#adding_table_and_view_labels) , [jobs](https://docs.cloud.google.com/bigquery/docs/adding-labels#job-label) , [job sessions](https://docs.cloud.google.com/bigquery/docs/adding-labels#adding-label-to-session) , and [reservations](https://docs.cloud.google.com/bigquery/docs/adding-labels#reservation) . You can't apply BigQuery labels when using the BigQuery Storage Write API (gRPC) to ingest data. For more information about labels in BigQuery, see [Introduction to labels](https://docs.cloud.google.com/bigquery/docs/labels-intro) .
 
 ## Before you begin
 
@@ -56,7 +56,7 @@ Use the [`ALTER SCHEMA SET OPTIONS` DDL statement](https://docs.cloud.google.com
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER SCHEMA mydataset
     SET OPTIONS (
       labels = [('sensitivity', 'high')]);
@@ -72,7 +72,7 @@ To add a label to an existing dataset, use the `bq update` command with the `set
 
 If the dataset is in a project other than your default project, specify the project ID in the following format: `PROJECT_ID:DATASET` .
 
-```
+```bash
 bq update --set_label KEY:VALUE PROJECT_ID:DATASET
 ```
 
@@ -292,7 +292,7 @@ Use the [`ALTER TABLE SET OPTIONS` DDL statement](https://docs.cloud.google.com/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mytable
     SET OPTIONS (
       labels = [('department', 'shipping'), ('cost_center', 'logistics')]);
@@ -308,7 +308,7 @@ To add a label to an existing table or view, use the `bq update` command with th
 
 If the table or view is in a project other than your default project, specify the project ID in the following format: `PROJECT_ID:DATASET` .
 
-```
+```bash
 bq update \
 --set_label KEY:VALUE \
 PROJECT_ID:DATASET.TABLE_OR_VIEW
@@ -530,7 +530,7 @@ To add a label to a job:
 
 To add a label to a query job, use the `bq query` command with the `--label` flag. To add multiple labels, repeat the flag. The flag indicates that your query uses GoogleSQL syntax.
 
-```
+```bash
 bq query --label KEY:VALUE  'QUERY'
 ```
 
@@ -605,7 +605,7 @@ If you run queries in a [session](https://docs.cloud.google.com/bigquery/docs/se
 
 Set the [`@@query_label`](https://docs.cloud.google.com/bigquery/docs/reference/system-variables) system variable in the session by running the following query:
 
-```
+```googlesql
 SET @@query_label = "KEY:VALUE";
 ```
 
@@ -613,7 +613,7 @@ SET @@query_label = "KEY:VALUE";
 
 Example:
 
-```
+```googlesql
 SET @@query_label = "cost_center:logistics";
 ```
 
@@ -673,7 +673,7 @@ To add a label to a reservation, use the [`ALTER RESERVATION SET OPTIONS` DDL st
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION myreservation
     SET OPTIONS (
       labels = [('sensitivity', 'high')]);
@@ -687,7 +687,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 To add a label to a reservation, use the `bq update` command with the `set_label` flag and the `--reservation` flag. To add multiple labels, repeat the `set_label` flag.
 
-```
+```bash
 bq update --set_label KEY:VALUE --location LOCATION --reservation RESERVATION_NAME
 ```
 
@@ -728,7 +728,7 @@ To add a label without a value, use the [`ALTER TABLE SET OPTIONS` DDL statement
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mytable
     SET OPTIONS (
       labels=[("key1", ""), ("key2", "")]);
@@ -742,7 +742,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 To add a label without a value to an existing resource, use the `bq update` command with the `set_label` flag. Specify the key, followed by a colon, but leave the value unspecified.
 
-```
+```bash
 bq update --set_label KEY: RESOURCE_ID
 ```
 

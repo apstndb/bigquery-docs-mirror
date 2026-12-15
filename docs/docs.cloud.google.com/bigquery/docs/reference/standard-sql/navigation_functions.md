@@ -26,7 +26,7 @@ For all navigation functions, the result data type is the same type as `value_ex
 
 ## `FIRST_VALUE`
 
-```
+```googlesql
 FIRST_VALUE (value_expression [{RESPECT | IGNORE} NULLS])
 OVER over_clause
 
@@ -60,7 +60,7 @@ Same type as `value_expression` .
 
 The following example computes the fastest time for each division.
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -106,7 +106,7 @@ FROM (
 
 ## `LAG`
 
-```
+```googlesql
 LAG (value_expression[, offset [, default_expression]])
 OVER over_clause
 
@@ -141,7 +141,7 @@ Same type as `value_expression` .
 
 The following example illustrates a basic use of the `LAG` function.
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -180,7 +180,7 @@ FROM finishers;
 
 This next example uses the optional `offset` parameter.
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -219,7 +219,7 @@ FROM finishers;
 
 The following example replaces NULL values with a default value.
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -258,7 +258,7 @@ FROM finishers;
 
 ## `LAST_VALUE`
 
-```
+```googlesql
 LAST_VALUE (value_expression [{RESPECT | IGNORE} NULLS])
 OVER over_clause
 
@@ -292,7 +292,7 @@ Same type as `value_expression` .
 
 The following example computes the slowest time for each division.
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -338,7 +338,7 @@ FROM (
 
 ## `LEAD`
 
-```
+```googlesql
 LEAD (value_expression[, offset [, default_expression]])
 OVER over_clause
 
@@ -373,7 +373,7 @@ Same type as `value_expression` .
 
 The following example illustrates a basic use of the `LEAD` function.
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -412,7 +412,7 @@ FROM finishers;
 
 This next example uses the optional `offset` parameter.
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -451,7 +451,7 @@ FROM finishers;
 
 The following example replaces NULL values with a default value.
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -490,7 +490,7 @@ FROM finishers;
 
 ## `NTH_VALUE`
 
-```
+```googlesql
 NTH_VALUE (value_expression, constant_integer_expression [{RESPECT | IGNORE} NULLS])
 OVER over_clause
 
@@ -523,7 +523,7 @@ Same type as `value_expression` .
 
 **Examples**
 
-```
+```googlesql
 WITH finishers AS
  (SELECT 'Sophia Liu' as name,
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
@@ -573,7 +573,7 @@ FROM (
 
 ## `PERCENTILE_CONT`
 
-```
+```googlesql
 PERCENTILE_CONT (value_expression, percentile [{RESPECT | IGNORE} NULLS])
 OVER over_clause
 
@@ -620,7 +620,7 @@ The return data type is determined by the argument types with the following tabl
 
 The following example computes the value for some percentiles from a column of values while ignoring nulls.
 
-```
+```googlesql
 SELECT
   PERCENTILE_CONT(x, 0) OVER() AS min,
   PERCENTILE_CONT(x, 0.01) OVER() AS percentile1,
@@ -638,7 +638,7 @@ FROM UNNEST([0, 3, NULL, 1, 2]) AS x LIMIT 1;
 
 The following example computes the value for some percentiles from a column of values while respecting nulls.
 
-```
+```googlesql
 SELECT
   PERCENTILE_CONT(x, 0 RESPECT NULLS) OVER() AS min,
   PERCENTILE_CONT(x, 0.01 RESPECT NULLS) OVER() AS percentile1,
@@ -656,7 +656,7 @@ FROM UNNEST([0, 3, NULL, 1, 2]) AS x LIMIT 1;
 
 ## `PERCENTILE_DISC`
 
-```
+```googlesql
 PERCENTILE_DISC (value_expression, percentile [{RESPECT | IGNORE} NULLS])
 OVER over_clause
 
@@ -694,7 +694,7 @@ Same type as `value_expression` .
 
 The following example computes the value for some percentiles from a column of values while ignoring nulls.
 
-```
+```googlesql
 SELECT
   x,
   PERCENTILE_DISC(x, 0) OVER() AS min,
@@ -714,7 +714,7 @@ FROM UNNEST(['c', NULL, 'b', 'a']) AS x;
 
 The following example computes the value for some percentiles from a column of values while respecting nulls.
 
-```
+```googlesql
 SELECT
   x,
   PERCENTILE_DISC(x, 0 RESPECT NULLS) OVER() AS min,

@@ -26,19 +26,19 @@ EXAMPLES
 
 To validate the tables configured under `./validation_config` with validation workflows in location `eu` , run:
 
-```
+```bash
 gcloud alpha bq migration validation run validation_config --location=eu
 ```
 
 To validate only the tables `sales.orders` and `sales.customers` , staging the source samples under `gs://my-bucket/validation/` , run:
 
-```
+```bash
 gcloud alpha bq migration validation run validation_config --location=eu --tables=sales.orders,sales.customers --gcs-path=gs://my-bucket/validation/
 ```
 
 To only compare the schemas and aggregates of the configured tables, run:
 
-```
+```bash
 gcloud alpha bq migration validation run validation_config --location=eu --validation-types=schema,aggregate
 ```
 

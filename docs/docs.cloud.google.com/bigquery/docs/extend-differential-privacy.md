@@ -16,7 +16,7 @@ The privacy parameters in this document's examples aren't recommendations, so wo
 
 BigQuery differential privacy supports calls to multi-cloud data sources like AWS S3. The following example queries an external source of data, `foo.wikidata` , and applies differential privacy. For more information about the syntax of the differential privacy clause, see [Differential privacy clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#dp_clause) .
 
-```
+```googlesql
 SELECT
   WITH
     DIFFERENTIAL_PRIVACY
@@ -69,7 +69,7 @@ To create and push a Docker image with required dependencies, follow these steps
 
 3.  Save the following text to the [Dockerfile](https://docs.docker.com/engine/reference/builder/#:%7E:text=A%20Dockerfile%20is%20a%20text,can%20use%20in%20a%20Dockerfile%20) .
 
-    ```
+    ```bash
       # Debian 11 is recommended.
       FROM debian:11-slim
 
@@ -152,7 +152,7 @@ To create and push a Docker image with required dependencies, follow these steps
 
 4.  Run the following command.
 
-    ```
+    ```bash
     IMAGE=gcr.io/PROJECT_ID/DOCKER_IMAGE:0.0.1
     # Build and push the image.
     docker build -t "${IMAGE}"
@@ -170,7 +170,7 @@ To create and push a Docker image with required dependencies, follow these steps
 
 1.  To create a stored procedure, use the [CREATE PROCEDURE](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_procedure) statement.
 
-    ```
+    ```googlesql
     CREATE OR REPLACE
     PROCEDURE
       `PROJECT_ID.DATASET_ID.pipeline_dp_example_spark_proc`()
@@ -239,7 +239,7 @@ To create and push a Docker image with required dependencies, follow these steps
 
 2.  Use the [CALL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement to call the procedure.
 
-    ```
+    ```googlesql
     CALL `PROJECT_ID.DATASET_ID.pipeline_dp_example_spark_proc`()
     ```
 

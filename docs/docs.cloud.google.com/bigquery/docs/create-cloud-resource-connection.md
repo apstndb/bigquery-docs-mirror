@@ -93,7 +93,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -116,7 +116,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -139,7 +139,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -452,7 +452,7 @@ Use the [`GRANT` statement](https://docs.cloud.google.com/bigquery/docs/referenc
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     GRANT `roles/storage.objectUser`
     ON PROJECT `PROJECT_ID`
     TO "connection:CONNECTION_NAME";

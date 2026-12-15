@@ -131,7 +131,7 @@ Federated queries are subject to the optimization technique known as SQL pushdow
 
 When you use the `EXTERNAL_QUERY` function, SQL pushdowns work by rewriting the original query. In the following example, the `EXTERNAL_QUERY` function is used to communicate with a Cloud SQL database:
 
-```
+```googlesql
 SELECT COUNT(*)
 FROM (
   SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID", "select * from operations_table")
@@ -143,7 +143,7 @@ Replace `CONNECTION_ID` with the ID of the BigQuery connection.
 
 Without SQL pushdowns, the following query is sent to Cloud SQL:
 
-```
+```googlesql
 SELECT *
 FROM operations_table
 ```
@@ -152,7 +152,7 @@ When this query is executed, the entire table is sent back to BigQuery, even tho
 
 With SQL pushdowns, the following query is sent to Cloud SQL:
 
-```
+```googlesql
 SELECT `a`, `b`
 FROM (
   SELECT * FROM operations_table) t
@@ -222,14 +222,14 @@ The following are supported SQL functions by data source:
 
   - PostgreSQL `NUMERIC` values read from Spanner are handled in accordance with the [Spanner to BigQuery type mapping](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions#spanner-mapping) . For example, if a numeric column has the `1.1234567891` value, then the following query returns 0 rows:
 
-    ```
+    ```googlesql
     SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID", "SELECT * from
     operations_table where numeric_col = 1.123456789")
     ```
 
     However the following statement returns 1 row based on GoogleSQL semantics:
 
-    ```
+    ```googlesql
     SELECT * from operations_table where numeric_col = 1.123456789
     ```
 
@@ -255,7 +255,7 @@ An external data source might have a collation set on a column (for example, cas
 
 Consider the following example where you have a `flag` column with a case-insensitive collation in the external data source:
 
-```
+```googlesql
 SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID", "select * from operations_table where flag = 'Y'")
 ```
 
@@ -265,7 +265,7 @@ The preceding query returns rows where `flag` is `y` or `Y` because the query is
 
 However, for query federation with Cloud SQL, SAP Datasphere, AlloyDB, Oracle, MySQL, or PostgreSQL data sources, if you add a filter on your main query, the query is executed on the BigQuery side with the default collation. See the following query:
 
-```
+```googlesql
 SELECT * FROM
   (
     SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID", "select * from operations_table")
@@ -275,7 +275,7 @@ WHERE flag = 'Y'
 
 Due to the default case-sensitive [collation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/collation-concepts) in BigQuery, the preceding query only returns rows where the flag is `Y` and filters out rows where the flag is `y` . To make your `WHERE` clause case-insensitive, specify the collation in the query:
 
-```
+```googlesql
 SELECT * FROM
   (
     SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID", "select * from operations_table")

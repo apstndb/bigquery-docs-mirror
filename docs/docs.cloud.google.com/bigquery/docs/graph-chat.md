@@ -49,7 +49,7 @@ To chat with a graph, you can either [create a data agent](https://docs.cloud.go
 
 Conversational analytics can write GQL queries to answer questions about your graph and display the output as a visualization. For example, you can enter `Show the connection between Tina Fletcher's orders and distribution centers` into the chat. The agent might run a GQL query similar to the following:
 
-```
+```googlesql
 GRAPH `bigquery-public-data.thelook_ecommerce.graph`
 MATCH p = (u:User {id: 32})
           <-[:placed_order]-(o:`Order`)
@@ -69,7 +69,7 @@ Conversational analytics can use measures defined on your graph to help accurate
 
 The agent uses the `user_count` measure on the `User` node to avoid overcounting the number of customers. The query used to calculate the response might look similar to the following:
 
-```
+```googlesql
 SELECT
   DistributionCenter_id,
   DistributionCenter_name,

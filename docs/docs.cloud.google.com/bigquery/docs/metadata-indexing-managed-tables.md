@@ -20,7 +20,7 @@ To see the last metadata index refresh time of a table, query the `LAST_METADATA
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```sql
     SELECT
       project_id,
       project_number,
@@ -45,7 +45,7 @@ You can also view column metadata index usage with the `metadata_cache_statistic
 
 For example, the following displays column metadata index usage for the `my-job` job:
 
-```
+```googlesql
 SELECT metadata_cache_statistics
 FROM `region-US`.INFORMATION_SCHEMA.JOBS
 WHERE job_id = 'my-job';
@@ -53,7 +53,7 @@ WHERE job_id = 'my-job';
 
 As another example, the following displays the number of jobs that used column metadata index for the `my-table` table:
 
-```
+```googlesql
 SELECT COUNT(*)
 FROM
   `region-US`.INFORMATION_SCHEMA.JOBS,
@@ -90,7 +90,7 @@ After setting up your reservation, select one of the following methods to assign
 
 Use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) .
 
-```
+```bash
 bq mk \
   --project_id=ADMIN_PROJECT_ID \
   --location=LOCATION \
@@ -116,7 +116,7 @@ To assign a reservation to a project, use the [`CREATE ASSIGNMENT` DDL statement
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```sql
     CREATE ASSIGNMENT
     ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID
     OPTIONS (
@@ -138,7 +138,7 @@ To assign a reservation to a project, use the [`CREATE ASSIGNMENT` DDL statement
 
 After you set up your dedicated indexing jobs, you can view information about the indexing jobs with the [`JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) . The following SQL sample shows the five most recent refresh jobs in `PROJECT_NAME` .
 
-```
+```sql
 SELECT *
 FROM
   region-us.INFORMATION_SCHEMA.JOBS

@@ -97,7 +97,7 @@ To assign an organization to a reservation, use the [`CREATE ASSIGNMENT` DDL sta
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE ASSIGNMENT
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
     OPTIONS (
@@ -216,7 +216,7 @@ To create project caps through these scheduling policy assignments, select one o
 
 To create a project scheduling policy assignment, use the `CREATE ASSIGNMENT` DDL statement with the `scheduling_policy_max_slots` and `scheduling_policy_concurrency` options.
 
-```
+```sql
 CREATE ASSIGNMENT
   `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
 OPTIONS (
@@ -262,7 +262,7 @@ Replace the following:
 
 To modify or remove an existing scheduling policy assignment, use the `ALTER ASSIGNMENT` DDL statement:
 
-```
+```sql
 ALTER ASSIGNMENT
   `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
 SET OPTIONS (
@@ -322,7 +322,7 @@ To assign a project to a reservation, use the [`CREATE ASSIGNMENT` DDL statement
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE ASSIGNMENT
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
     OPTIONS(
@@ -535,7 +535,7 @@ The `principal` option supports the following [IAM v2 principal](https://docs.cl
 
 To create a user-specific assignment, use the `CREATE ASSIGNMENT` DDL statement with the `principal` option.
 
-```
+```sql
 CREATE ASSIGNMENT
   `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
 OPTIONS (
@@ -594,7 +594,7 @@ To assign a project to `none` , use the [`CREATE ASSIGNMENT` DDL statement](http
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE ASSIGNMENT
       `ADMIN_PROJECT_ID.region-LOCATION.none.ASSIGNMENT_ID`
     OPTIONS(
@@ -647,7 +647,7 @@ To authenticate to BigQuery, set up Application Default Credentials. For more in
 
 The following example assigns a project to `none` :
 
-```
+```terraform
 resource "google_bigquery_reservation_assignment" "default" {
   assignee    = "projects/PROJECT_ID"
   job_type    = "QUERY"
@@ -767,7 +767,7 @@ Set the `@@reservation` system variable in the session to assign the reservation
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SET @@reservation='RESERVATION';
     SELECT QUERY;
     ```
@@ -784,7 +784,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 For example, the following query uses the [`SET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#set) statement to set the reservation to the `test-reservation` in the `US` multi-region, then calls a basic query:
 
-```
+```sql
 SET @@reservation='projects/project1/locations/US/reservations/test-reservation';
 SELECT 42;
 ```
@@ -797,7 +797,7 @@ SELECT 42;
 
 2.  In Cloud Shell, run the query by using the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--reservation_id` flag:
 
-    ```
+    ```bash
     bq query --use_legacy_sql=false --reservation_id=RESERVATION_ID
     'QUERY'
     ```
@@ -810,7 +810,7 @@ SELECT 42;
 
     For example, the following query runs in the `test-reservation` reservation in the `US` multi-region:
 
-    ```
+    ```bash
     bq query --reservation_id=project1.US:test-reservation 'SELECT 42;'
     ```
 
@@ -818,7 +818,7 @@ SELECT 42;
 
 Set the `reservation` property on a [`QueryJobConfig`](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJobConfig#google_cloud_bigquery_job_QueryJobConfig_reservation) object:
 
-```
+```python
 from google.cloud import bigquery
 
 # Construct a BigQuery client object.
@@ -1013,7 +1013,7 @@ You can create, update, and delete conditional assignments using the [`CREATE AS
 
 - **Create a conditional assignment:**
 
-  ```
+  ```sql
   CREATE ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
   OPTIONS (
     assignee = 'projects/PROJECT_ID',
@@ -1029,7 +1029,7 @@ You can create, update, and delete conditional assignments using the [`CREATE AS
 
 - **Update an assignment:**
 
-  ```
+  ```sql
   ALTER ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
   SET OPTIONS (
     precedence = 30,
@@ -1042,7 +1042,7 @@ You can create, update, and delete conditional assignments using the [`CREATE AS
 
 - **Clear a condition:**
 
-  ```
+  ```sql
   ALTER ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
   SET OPTIONS (
     condition = NULL
@@ -1051,7 +1051,7 @@ You can create, update, and delete conditional assignments using the [`CREATE AS
 
 - **Delete an assignment:**
 
-  ```
+  ```sql
   DROP ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`;
   ```
 
@@ -1065,11 +1065,11 @@ Replace the following:
 
 ### bq
 
-Conditional assignment flags require the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) version `581.0.0` or later (check your version with `gcloud version` ). You can specify condition fields individually ( `--condition_expression` , `--condition_title` , `--condition_description` ) or pass a single JSON string with `--condition` . You can't combine `--condition` with the individual condition flags.
+The `--condition` and `--precedence` flags require the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) version `583.0.0` or later, and the individual condition flags ( `--condition_expression` , `--condition_title` , and `--condition_description` ) require version `593.0.0` or later (check your version with `gcloud version` ). You can specify condition fields individually or pass a single JSON string with `--condition` . You can't combine `--condition` with the individual condition flags.
 
 - **Create a conditional assignment:**
 
-  ```
+  ```bash
   bq mk \
     --project_id=ADMIN_PROJECT_ID \
     --location=LOCATION \
@@ -1086,7 +1086,7 @@ Conditional assignment flags require the [Google Cloud CLI](https://docs.cloud.g
 
 - **Update an assignment:**
 
-  ```
+  ```bash
   bq update \
     --reservation_assignment \
     --precedence=30 \
@@ -1097,7 +1097,7 @@ Conditional assignment flags require the [Google Cloud CLI](https://docs.cloud.g
 
 - **Clear a condition:**
 
-  ```
+  ```bash
   bq update \
     --reservation_assignment \
     --condition="" \
@@ -1106,7 +1106,7 @@ Conditional assignment flags require the [Google Cloud CLI](https://docs.cloud.g
 
 - **List or delete assignments:**
 
-  ```
+  ```bash
   bq ls \
     --reservation_assignment \
     --project_id=ADMIN_PROJECT_ID \
@@ -1133,7 +1133,7 @@ Use the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/r
 
 - **Create a conditional assignment:** Use the [`assignments.create`](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments/create) method:
 
-  ```
+  ```bash
   curl -X POST \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -1152,7 +1152,7 @@ Use the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/r
 
 - **Update an assignment:** Use the [`assignments.patch`](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments/patch) method to update `precedence` and `condition` :
 
-  ```
+  ```bash
   curl -X PATCH \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -1170,7 +1170,7 @@ Use the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/r
 
 - **List assignments across the resource hierarchy:** List all assignments that apply to a project across its folders and organization:
 
-  ```
+  ```bash
   curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://bigqueryreservation.googleapis.com/v1/projects/ADMIN_PROJECT_ID/locations/LOCATION:searchAllAssignments?query=assignee%3Dprojects%2FPROJECT_ID"
@@ -1188,7 +1188,7 @@ Replace the following:
 
 Run a test query with a label or custom job ID, then confirm which reservation ran it:
 
-```
+```bash
 bq query \
   --use_legacy_sql=false \
   --location=LOCATION \
@@ -1207,7 +1207,7 @@ You can confirm the assigned reservation in three places:
 
 - **[`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :**
 
-  ```
+  ```sql
   SELECT
     creation_time,
     job_id,
@@ -1237,15 +1237,15 @@ Conditional assignments and precedence support a subset of interfaces during Pre
 
 The following table summarizes surface support during Preview:
 
-| Surface                                                                                                                             | Preview status | Notes                                                                                                                                                                             |
-|-------------------------------------------------------------------------------------------------------------------------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| SQL DDL                                                                                                                             | Supported      | Create, update, clear, and drop conditional or prioritized assignments using `CREATE ASSIGNMENT` , `ALTER ASSIGNMENT` , and `DROP ASSIGNMENT` .                                   |
-| bq command-line tool ( `581.0.0` or later)                                                                                          | Supported      | Create, update, list, and delete conditional or prioritized assignments.                                                                                                          |
-| BigQuery Reservation API ( `v1` )                                                                                                   | Supported      | Create, list, search across the hierarchy, move, update, and delete assignments with conditions and precedence.                                                                   |
-| Google Cloud console                                                                                                                | Not in Preview | Use SQL DDL, the bq command-line tool, or the BigQuery Reservation API during Preview.                                                                                            |
-| Job history ( `INFORMATION_SCHEMA.JOBS` )                                                                                           | Supported      | Shows the resolved reservation and labels for every completed or running job.                                                                                                     |
-| Assignment views ( [`INFORMATION_SCHEMA.ASSIGNMENTS`](https://docs.cloud.google.com/bigquery/docs/information-schema-assignments) ) | Not in Preview | Condition and precedence columns aren't exposed in assignment or assignment-change views during Preview. Use `bq ls` or the BigQuery Reservation API to inspect rule definitions. |
-| Terraform                                                                                                                           | Not in Preview | Use SQL DDL, the bq command-line tool, or the BigQuery Reservation API during Preview.                                                                                            |
+| Surface                                                                                                                             | Preview status | Notes                                                                                                                                                                                                                                                                                   |
+|-------------------------------------------------------------------------------------------------------------------------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| SQL DDL                                                                                                                             | Supported      | Create, update, clear, and drop conditional or prioritized assignments using `CREATE ASSIGNMENT` , `ALTER ASSIGNMENT` , and `DROP ASSIGNMENT` .                                                                                                                                         |
+| bq command-line tool ( `583.0.0` or later)                                                                                          | Supported      | Create, update, list, and delete conditional or prioritized assignments. Requires Google Cloud CLI version `583.0.0` or later for `--condition` and `--precedence` , or version `593.0.0` or later for `--condition_expression` , `--condition_title` , and `--condition_description` . |
+| BigQuery Reservation API ( `v1` )                                                                                                   | Supported      | Create, list, search across the hierarchy, move, update, and delete assignments with conditions and precedence.                                                                                                                                                                         |
+| Google Cloud console                                                                                                                | Not in Preview | Use SQL DDL, the bq command-line tool, or the BigQuery Reservation API during Preview.                                                                                                                                                                                                  |
+| Job history ( `INFORMATION_SCHEMA.JOBS` )                                                                                           | Supported      | Shows the resolved reservation and labels for every completed or running job.                                                                                                                                                                                                           |
+| Assignment views ( [`INFORMATION_SCHEMA.ASSIGNMENTS`](https://docs.cloud.google.com/bigquery/docs/information-schema-assignments) ) | Not in Preview | Condition and precedence columns aren't exposed in assignment or assignment-change views during Preview. Use `bq ls` or the BigQuery Reservation API to inspect rule definitions.                                                                                                       |
+| Terraform                                                                                                                           | Not in Preview | Use SQL DDL, the bq command-line tool, or the BigQuery Reservation API during Preview.                                                                                                                                                                                                  |
 
 #### Limitations of conditional assignments
 
@@ -1296,7 +1296,7 @@ To find which reservation your project's query jobs are assigned to, query the [
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
         assignment_id
       FROM `region-LOCATION`.INFORMATION_SCHEMA.ASSIGNMENTS_BY_PROJECT
@@ -1444,7 +1444,7 @@ Use the [`DROP ASSIGNMENT` DDL statement](https://docs.cloud.google.com/bigquery
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP ASSIGNMENT
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`;
     ```

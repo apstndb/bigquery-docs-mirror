@@ -60,7 +60,7 @@ ML.FEATURES_AT_TIME(
 
   Running this query:
 
-  ```
+  ```sql
   SELECT *
   FROM
     ML.FEATURES_AT_TIME(
@@ -94,7 +94,7 @@ The `ML.FEATURES_AT_TIME` function returns the input table rows that meet the po
 
 This example shows a how to retrain a model using only features that were created or updated before `2023-01-01 12:00:00+00` :
 
-```
+```sql
 CREATE OR REPLACE
   `mydataset.mymodel` OPTIONS (WARM_START = TRUE)
 AS
@@ -111,7 +111,7 @@ FROM
 
 This example shows how to get predictions from a model based on features that were created or updated before `2023-01-01 12:00:00+00` :
 
-```
+```sql
 SELECT
   *
 FROM
@@ -133,7 +133,7 @@ FROM
 
 This is a contrived example that you can use to see the output of the function:
 
-```
+```sql
 WITH
   feature_table AS (
     SELECT * FROM UNNEST(

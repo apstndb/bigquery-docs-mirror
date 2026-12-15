@@ -616,7 +616,7 @@ To build a temporary table in BigQuery, do the following:
 
 2.  Create the temporary table in the dataset, with a table name prefix of `temp` . For example, to create a table that expires in one hour, do this:
 
-    ```
+    ```googlesql
     CREATE TABLE temp.name (col1, col2, ...)
     OPTIONS(expiration_timestamp = TIMESTAMP_ADD(CURRENT_TIMESTAMP(),
     INTERVAL 1 HOUR));

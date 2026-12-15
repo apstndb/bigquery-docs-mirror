@@ -60,7 +60,7 @@ Use the [`CREATE SCHEMA` DDL statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SCHEMA mydataset
     OPTIONS (
       location = 'aws-us-east-1');
@@ -74,7 +74,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 In a command-line environment, create a dataset using the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) :
 
-```
+```bash
 bq --location=LOCATION mk \
     --dataset \
 PROJECT_ID:DATASET_NAME
@@ -185,7 +185,7 @@ To create a BigLake table, use the [`CREATE EXTERNAL TABLE` statement](https://d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE DATASET_NAME.TABLE_NAME
       WITH CONNECTION `AWS_LOCATION.CONNECTION_NAME`
       OPTIONS (
@@ -229,7 +229,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Example:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE awsdataset.awstable
   WITH CONNECTION `aws-us-east-1.s3-read-connection`
   OPTIONS (
@@ -244,7 +244,7 @@ CREATE EXTERNAL TABLE awsdataset.awstable
 
 Create a [table definition file](https://docs.cloud.google.com/bigquery/external-table-definition) :
 
-```
+```bash
 bq mkdef  \
 --source_format=DATA_FORMAT \
 --connection_id=AWS_LOCATION.CONNECTION_NAME \
@@ -272,7 +272,7 @@ Replace the following:
 
 Next, create the BigLake table:
 
-```
+```bash
 bq mk --max_staleness=STALENESS_INTERVAL --external_table_definition=table_def DATASET_NAME.TABLE_NAME
 ```
 
@@ -290,7 +290,7 @@ Replace the following:
 
 For example, the following command creates a new BigLake table, `awsdataset.awstable` , which can query your Amazon S3 data that's stored at the path `s3://s3-bucket/path/file.csv` and has a read connection in the location `aws-us-east-1` :
 
-```
+```bash
 bq mkdef  \
 --autodetect \
 --source_format=CSV \
@@ -442,7 +442,7 @@ Use the [`CREATE EXTERNAL TABLE` DDL statement](https://docs.cloud.google.com/bi
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
     WITH PARTITION COLUMNS
     (
@@ -502,7 +502,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following example creates a BigLake table over partitioned data in Amazon S3. The schema is autodetected.
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `my_dataset.my_table`
 WITH PARTITION COLUMNS
 (
@@ -521,7 +521,7 @@ OPTIONS(
 
 First, use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) command to create a table definition file:
 
-```
+```bash
 bq mkdef \
 --source_format=SOURCE_FORMAT \
 --connection_id=REGION.CONNECTION_ID \
@@ -561,13 +561,13 @@ Replace the following:
 
 If `PARTITIONING_MODE` is `CUSTOM` , include the partition key schema in the source URI prefix, using the following format:
 
-```
+```bash
 --hive_partitioning_source_uri_prefix=URI_SHARED_PREFIX/{KEY1:TYPE1}/{KEY2:TYPE2}/...
 ```
 
 After you create the table definition file, use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) command to create the BigLake table:
 
-```
+```bash
 bq mk --max_staleness=STALENESS_INTERVAL \
 --external_table_definition=DEFINITION_FILE \
 DATASET_NAME.TABLE_NAME \
@@ -760,12 +760,12 @@ Use the `--location` flag to set the job's processing location to the [BigQuery 
 
 **Example**
 
-```
+```googlesql
 bq query --use_legacy_sql=false --location=us-east4 \
 "SELECT * FROM region-aws-us-east-1.INFORMATION_SCHEMA.JOBS limit 10;"
 ```
 
-```
+```googlesql
 bq query --use_legacy_sql=false --location=asia-northeast3 \
 "SELECT * FROM region-aws-ap-northeast-2.INFORMATION_SCHEMA.JOBS limit 10;"
 ```
@@ -776,7 +776,7 @@ If you are [running jobs programmatically](https://docs.cloud.google.com/bigquer
 
 The following example lists the metadata refresh jobs in last six hours:
 
-```
+```googlesql
 SELECT
  *
 FROM
@@ -851,7 +851,7 @@ An egress rule block defines the allowed access from within a perimeter to resou
 
 Egress rules can be configured using a JSON file, or a YAML file. The following sample uses the `.yaml` format:
 
-```
+```yaml
 - egressTo:
     operations:
     - serviceName: bigquery.googleapis.com
@@ -898,7 +898,7 @@ Egress rules can be configured using a JSON file, or a YAML file. The following 
 
 The following example is a policy that allows egress operations from inside the perimeter to the `s3://mybucket` Amazon S3 location in AWS.
 
-```
+```yaml
 - egressTo:
     operations:
     - serviceName: bigquery.googleapis.com
@@ -913,7 +913,7 @@ The following example is a policy that allows egress operations from inside the 
 
 The following example allows egress operations to a Blob Storage container:
 
-```
+```yaml
 - egressTo:
     operations:
     - serviceName: bigquery.googleapis.com
@@ -931,7 +931,7 @@ For more information about egress policies, see the [Egress rules reference](htt
 
 To add the egress policy when you create a new service perimeter, use the [`gcloud access-context-manager perimeters create` command](https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/create) . For example, the following command creates a new perimeter named `omniPerimeter` that includes the project with project number `12345` , restricts the BigQuery API, and adds an egress policy defined in the `egress.yaml` file:
 
-```
+```bash
 gcloud access-context-manager perimeters create omniPerimeter \
     --title="Omni Perimeter" \
     --resources=projects/12345 \
@@ -941,7 +941,7 @@ gcloud access-context-manager perimeters create omniPerimeter \
 
 To add the egress policy to an existing service perimeter, use the [`gcloud access-context-manager perimeters update` command](https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/update) . For example, the following command adds an egress policy defined in the `egress.yaml` file to an existing service perimeter named `omniPerimeter` :
 
-```
+```bash
 gcloud access-context-manager perimeters update omniPerimeter
     --set-egress-policies=egress.yaml
 ```
@@ -950,7 +950,7 @@ gcloud access-context-manager perimeters update omniPerimeter
 
 To verify the perimeter, use the [`gcloud access-context-manager perimeters describe` command](https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/describe) :
 
-```
+```bash
 gcloud access-context-manager perimeters describe PERIMETER_NAME
 ```
 
@@ -958,7 +958,7 @@ Replace ` PERIMETER_NAME ` with the name of the perimeter.
 
 For example, the following command describes the perimeter `omniPerimeter` :
 
-```
+```bash
 gcloud access-context-manager perimeters describe omniPerimeter
 ```
 
@@ -976,7 +976,7 @@ To apply an S3 bucket policy, use the AWS CLI or Terraform:
 
 Run the following command to apply an S3 bucket policy that includes a condition using the `aws:SourceVpc` attribute:
 
-```
+```bash
 aws s3api put-bucket-policy \
     --bucket=BUCKET_NAME \
     --policy "{
@@ -1009,7 +1009,7 @@ Replace the following:
 
 Add the following to your Terraform configuration file:
 
-```
+```terraform
 resource "aws_s3_bucket" "example" {
     bucket = "BUCKET_NAME"
   }

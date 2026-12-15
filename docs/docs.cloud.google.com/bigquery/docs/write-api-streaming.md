@@ -349,7 +349,7 @@ To learn how to install and use the client library for BigQuery, see [BigQuery c
 
 To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
 
-```
+```javascript
 const {adapt, managedwriter} = require('@google-cloud/bigquery-storage');
 const {WriterClient, JSONWriter} = managedwriter;
 
@@ -436,7 +436,7 @@ async function appendJSONRowsDefaultStream() {
 
 This example shows how to insert a record with two fields using the default stream:
 
-```
+```python
 from google.cloud import bigquery_storage_v1
 from google.cloud.bigquery_storage_v1 import types
 from google.cloud.bigquery_storage_v1 import writer
@@ -614,7 +614,7 @@ You enable [multiplexing](https://docs.cloud.google.com/bigquery/docs/write-api-
 
 After enabling the connection pool, the Java client library manages your connections in the background, scaling up connections if the existing connections are considered too busy. For automatic scaling up to be more effective, you should consider lowering the `maxInflightRequests` limit.
 
-```
+```java
 // One possible way for constructing StreamWriter
 StreamWriter.newBuilder(streamName)
               .setWriterSchema(protoSchema)
@@ -632,7 +632,7 @@ To enable multiplexing in Go, see [Connection Sharing (Multiplexing)](https://pk
 
 To enable multiplexing in Rust, call the `with_multiplexing(true)` method when you build a default stream writer:
 
-```
+```rust
 let writer = client
     .open_default_stream(table_name)
     .with_multiplexing(true)
@@ -882,7 +882,7 @@ To learn how to install and use the client library for BigQuery, see [BigQuery c
 
 To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
 
-```
+```javascript
 const {adapt, managedwriter} = require('@google-cloud/bigquery-storage');
 const {WriterClient, JSONWriter} = managedwriter;
 
@@ -1052,7 +1052,7 @@ The following code shows how to ingest data using the Apache Arrow format.
 
 This example shows how to ingest a serialized PyArrow table using the default stream. For a more detailed, end-to-end example, see the [PyArrow example on GitHub](https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigquery-storage/samples/pyarrow) .
 
-```
+```python
 from google.cloud.bigquery_storage_v1 import types as gapic_types
 from google.cloud.bigquery_storage_v1.writer import AppendRowsStream
 from google.cloud import bigquery_storage_v1

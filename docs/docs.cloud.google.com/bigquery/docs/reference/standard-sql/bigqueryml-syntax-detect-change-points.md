@@ -72,7 +72,7 @@ The `ML.DETECT_CHANGE_POINTS` function takes the following arguments:
 
 The following query shows how to detect change points in the number of taxi rides taken per day:
 
-```
+```googlesql
 WITH
   daily_trips AS (
     SELECT

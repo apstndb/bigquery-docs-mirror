@@ -39,7 +39,7 @@ This document describes how to create a Cloud Storage BigLake table.
 
 6.  Ensure that your version of the Google Cloud SDK is 366.0.0 or later:
 
-    ```
+    ```bash
     gcloud version
     ```
 
@@ -134,7 +134,7 @@ Use the [`CREATE EXTERNAL TABLE` DDL statement](https://docs.cloud.google.com/bi
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
       WITH CONNECTION {`PROJECT_ID.REGION.CONNECTION_ID` | DEFAULT}
       OPTIONS (
@@ -207,7 +207,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq mkdef` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) to create a table definition file, and then pass the path to the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) as follows:
 
-```
+```bash
 bq mkdef \
     --connection_id=CONNECTION_ID \
     --source_format=SOURCE_FORMAT \
@@ -262,7 +262,7 @@ Replace the following:
 
 Example:
 
-```
+```bash
 bq mkdef
     --connection_id=myconnection
     --metadata_cache_mode=CACHE_MODE
@@ -278,7 +278,7 @@ bq mk
 
 To use schema auto-detection, set the `--autodetect=true` flag in the `mkdef` command and omit the schema:
 
-```
+```bash
 bq mkdef \
     --connection_id=myconnection \
     --metadata_cache_mode=CACHE_MODE \
@@ -296,7 +296,7 @@ bq mk \
 
 Instead of creating a table definition file, you can pass the table definition directly to the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) . Use the `@connection` decorator to specify the connection to use at the end of the [`--external_table_definition`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#external_table_definition_flag) flag.
 
-```
+```bash
 bq mk --table \
   --external_table_definition=@SOURCE_FORMAT=BUCKET_PATH@projects/PROJECT_ID/locations/REGION/connections/CONNECTION_ID \
   DATASET_NAME.TABLE_NAME \
@@ -588,7 +588,7 @@ Use the [`CREATE EXTERNAL TABLE` DDL statement](https://docs.cloud.google.com/bi
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
     WITH PARTITION COLUMNS
     (
@@ -656,7 +656,7 @@ The following example creates a BigLake table over partitioned data where:
 - The metadata cache staleness interval for the table is 1 day.
 - The metadata cache refreshes automatically.
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `my_dataset.my_table`
 WITH PARTITION COLUMNS
 (
@@ -677,7 +677,7 @@ The following example creates a BigLake table over partitioned data where:
 - The metadata cache staleness interval for the table is 8 hours.
 - The metadata cache must be manually refreshed.
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `my_dataset.my_table`
 (
   ProductId INTEGER,
@@ -701,7 +701,7 @@ OPTIONS(
 
 First, use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) command to create a table definition file:
 
-```
+```bash
 bq mkdef \
 --source_format=SOURCE_FORMAT \
 --connection_id=REGION.CONNECTION_ID \
@@ -748,13 +748,13 @@ Replace the following:
 
 If `PARTITIONING_MODE` is `CUSTOM` , include the partition key schema in the source URI prefix, using the following format:
 
-```
+```bash
 --hive_partitioning_source_uri_prefix=GCS_URI_SHARED_PREFIX/{KEY1:TYPE1}/{KEY2:TYPE2}/...
 ```
 
 After you create the table definition file, use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) command to create the BigLake table:
 
-```
+```bash
 bq mk --external_table_definition=DEFINITION_FILE \
 --max_staleness=STALENESS_INTERVAL \
 DATASET_NAME.TABLE_NAME \
@@ -1032,7 +1032,7 @@ For example, let's say you want to limit row access for the table `mytable` in t
 
 You can create a row-level filter for Kim ( `kim@example.com` ) that restricts their access to rows where `country` is equal to `US` .
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY only_us_filter
 ON mydataset.mytable
 GRANT TO ('user:kim@example.com')
@@ -1041,7 +1041,7 @@ FILTER USING (country = 'US');
 
 Then, Kim runs the following query:
 
-```
+```googlesql
 SELECT * FROM projectid.mydataset.mytable;
 ```
 
@@ -1075,7 +1075,7 @@ Use the [`CREATE OR REPLACE EXTERNAL TABLE` DDL statement](https://docs.cloud.go
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE
       `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
       WITH CONNECTION {`REGION.CONNECTION_ID` | DEFAULT}
@@ -1151,7 +1151,7 @@ Use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cl
 
 1.  Generate an [external table definition](https://docs.cloud.google.com/bigquery/external-table-definition#table-definition) , that describes the aspects of the table to change:
 
-    ```
+    ```bash
     bq mkdef --connection_id=PROJECT_ID.REGION.CONNECTION_ID \
     --source_format=TABLE_FORMAT \
     --metadata_cache_mode=CACHE_MODE \
@@ -1196,7 +1196,7 @@ Use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cl
 
 2.  Update the table using the new external table definition:
 
-    ```
+    ```bash
     bq update --max_staleness=STALENESS_INTERVAL \
     --external_table_definition=/tmp/DEFINITION_FILE \
     PROJECT_ID:DATASET.EXTERNAL_TABLE_NAME

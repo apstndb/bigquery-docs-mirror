@@ -146,7 +146,7 @@ This section includes example queries of the `INFORMATION_SCHEMA.SEARCH_INDEXES_
 
 The following example illustrates if the total indexed base table size across an organization, utilizing shared slots within the US multi-region, exceeds 100 TB:
 
-```
+```sql
 WITH
  indexed_base_table_size AS (
  SELECT
@@ -190,7 +190,7 @@ The result is similar to the following:
 
 The following example gives the breakdown on each project in a US multi-region with the total size of indexed base tables:
 
-```
+```sql
 SELECT
  search_index.project_id,
  search_index.use_background_reservation,
@@ -231,7 +231,7 @@ The result is similar to the following:
 
 This following example returns all search indexes that are throttled within the organization and region:
 
-```
+```sql
 SELECT project_id, index_schema, table_name, index_name
 FROM
  `region-us`.INFORMATION_SCHEMA.SEARCH_INDEXES_BY_ORGANIZATION

@@ -24,7 +24,7 @@ To use the .NET samples on this page in a local development environment, install
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -44,7 +44,7 @@ To use the Go samples on this page in a local development environment, install a
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -64,7 +64,7 @@ To use the Java samples on this page in a local development environment, install
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -84,7 +84,7 @@ To use the Node.js samples on this page in a local development environment, inst
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -104,7 +104,7 @@ To use the PHP samples on this page in a local development environment, install 
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -124,7 +124,7 @@ To use the Python samples on this page in a local development environment, insta
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -144,7 +144,7 @@ To use the Ruby samples on this page in a local development environment, install
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 

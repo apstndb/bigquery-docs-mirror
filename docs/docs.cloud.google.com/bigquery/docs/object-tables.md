@@ -91,11 +91,11 @@ Create a [Cloud resource connection](https://docs.cloud.google.com/bigquery/docs
 
 1.  Go to the **BigQuery** page.
 
-2.  In the left pane, click database **Data Explorer** :
+2.  In the left pane, click **Explorer** :
 
-    ![Highlighted button for the Data pane.](https://docs.cloud.google.com/static/bigquery/images/data-explorer-tab.png)
+    ![Highlighted button for the Explorer pane.](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
 
-3.  In the **Data** pane, click **Add data** .
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
@@ -165,7 +165,7 @@ Use the [`CREATE EXTERNAL TABLE` statement](https://docs.cloud.google.com/bigque
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE `PROJECT_ID.DATASET_ID.TABLE_NAME`
     WITH CONNECTION {`PROJECT_ID.REGION.CONNECTION_ID`| DEFAULT}
     OPTIONS(
@@ -221,7 +221,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following example creates an object table with a metadata cache staleness interval of 1 day:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `my_dataset.object_table`
 WITH CONNECTION `us.my-connection`
 OPTIONS(
@@ -234,7 +234,7 @@ OPTIONS(
 
 The following example creates an object table over the objects in three Cloud Storage buckets:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `my_dataset.object_table`
 WITH CONNECTION `us.my-connection`
 OPTIONS(
@@ -245,7 +245,7 @@ OPTIONS(
 
 The following example creates an object table over just the PDF objects in a Cloud Storage bucket:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `my_dataset.object_table`
 WITH CONNECTION `us.my-connection`
 OPTIONS(
@@ -258,7 +258,7 @@ OPTIONS(
 
 Use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) .
 
-```
+```bash
 bq mk --table \
 --external_table_definition=BUCKET_PATH@REGION.CONNECTION_ID \
 --object_metadata=SIMPLE \
@@ -307,7 +307,7 @@ Replace the following:
 
 The following example creates an object table with a metadata cache staleness interval of 1 day:
 
-```
+```bash
 bq mk --table \
 --external_table_definition=gs://mybucket/*@us.my-connection \
 --object_metadata=SIMPLE \
@@ -318,7 +318,7 @@ my_dataset.object_table
 
 The following example creates an object table over the objects in three Cloud Storage buckets:
 
-```
+```bash
 bq mk --table \
 --external_table_definition=gs://bucket1/*,gs://bucket2/folder1/*,gs://bucket3/*@us.my-connection \
 --object_metadata=SIMPLE \
@@ -327,7 +327,7 @@ my_dataset.object_table
 
 The following example creates an object table over just the PDF objects in a Cloud Storage bucket:
 
-```
+```bash
 bq mk --table \
 --external_table_definition=gs://bucket1/*.pdf@us.my-connection \
 --object_metadata=SIMPLE \
@@ -492,7 +492,7 @@ Each Terraform configuration file must have its own directory (also called a *ro
 
 You can query an object table like any other BigQuery, for example:
 
-```
+```bash
 SELECT *
 FROM mydataset.myobjecttable;
 ```

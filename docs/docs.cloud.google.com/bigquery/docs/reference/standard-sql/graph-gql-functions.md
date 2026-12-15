@@ -27,7 +27,7 @@ All GoogleSQL [functions](https://docs.cloud.google.com/bigquery/docs/reference/
 
 ## `DESTINATION_NODE_ID`
 
-```
+```googlesql
 DESTINATION_NODE_ID(edge_element)
 ```
 
@@ -49,7 +49,7 @@ Returns `NULL` if `edge_element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (:Person)-[o:Owns]->(a:Account)
 RETURN a.id AS account_id, DESTINATION_NODE_ID(o) AS destination_node_id
@@ -67,7 +67,7 @@ Note that the actual identifiers obtained may be different from what's shown abo
 
 ## `EDGES`
 
-```
+```googlesql
 EDGES(graph_path)
 ```
 
@@ -89,7 +89,7 @@ If `graph_path` is `NULL` , returns `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 LET es = EDGES(p)
@@ -98,7 +98,7 @@ RETURN TO_JSON(es) AS edges
 
 ## `ELEMENT_ID`
 
-```
+```googlesql
 ELEMENT_ID(element)
 ```
 
@@ -120,7 +120,7 @@ Returns `NULL` if `element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (p:Person)-[o:Owns]->(:Account)
 RETURN p.name AS name, ELEMENT_ID(p) AS node_element_id, ELEMENT_ID(o) AS edge_element_id
@@ -138,7 +138,7 @@ Note that the actual identifiers obtained may be different from what's shown abo
 
 ## `IS_ACYCLIC`
 
-```
+```googlesql
 IS_ACYCLIC(graph_path)
 ```
 
@@ -162,7 +162,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 RETURN src.id AS source_account_id, IS_ACYCLIC(p) AS is_acyclic_path
@@ -182,7 +182,7 @@ RETURN src.id AS source_account_id, IS_ACYCLIC(p) AS is_acyclic_path
 
 ## `IS_SIMPLE`
 
-```
+```googlesql
 IS_SIMPLE(graph_path)
 ```
 
@@ -204,7 +204,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(a1:Account)-[t1:Transfers where t1.amount > 200]->
         (a2:Account)-[t2:Transfers where t2.amount > 200]->
@@ -225,7 +225,7 @@ RETURN
 
 ## `IS_TRAIL`
 
-```
+```googlesql
 IS_TRAIL(graph_path)
 ```
 
@@ -247,7 +247,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   p=(a1:Account)-[t1:Transfers]->(a2:Account)-[t2:Transfers]->
@@ -267,7 +267,7 @@ RETURN
 
 ## `LABELS`
 
-```
+```googlesql
 LABELS(element)
 ```
 
@@ -289,7 +289,7 @@ Returns `NULL` if `element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person|Account)
 RETURN LABELS(n) AS label, n.id
@@ -308,7 +308,7 @@ RETURN LABELS(n) AS label, n.id
 
 ## `NODES`
 
-```
+```googlesql
 NODES(graph_path)
 ```
 
@@ -330,7 +330,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 LET ns = NODES(p)
@@ -354,7 +354,7 @@ RETURN
 
 ## `PATH_FIRST`
 
-```
+```googlesql
 PATH_FIRST(graph_path)
 ```
 
@@ -376,7 +376,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 LET f = PATH_FIRST(p)
@@ -399,7 +399,7 @@ RETURN
 
 ## `PATH_LAST`
 
-```
+```googlesql
 PATH_LAST(graph_path)
 ```
 
@@ -421,7 +421,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 LET f = PATH_LAST(p)
@@ -444,7 +444,7 @@ RETURN
 
 ## `PATH_LENGTH`
 
-```
+```googlesql
 PATH_LENGTH(graph_path)
 ```
 
@@ -466,7 +466,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 RETURN PATH_LENGTH(p) AS results
@@ -486,7 +486,7 @@ RETURN PATH_LENGTH(p) AS results
 
 ## `SOURCE_NODE_ID`
 
-```
+```googlesql
 SOURCE_NODE_ID(edge_element)
 ```
 
@@ -508,7 +508,7 @@ Returns `NULL` if `edge_element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (p:Person)-[o:Owns]->(:Account)
 RETURN p.name AS name, SOURCE_NODE_ID(o) AS source_node_id
@@ -544,7 +544,7 @@ Some aggregates use an `ORDER BY` clause, such as the `ARRAY_AGG` , `STRING_AGG`
 
 In the following query, the `SUM` function horizontally aggregates over an array ( `arr` ), and then produces the sum of the values in `arr` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 LET arr = [1, 2, 3]
 LET total = SUM(arr)
@@ -559,7 +559,7 @@ RETURN total
 
 In the following query, the `SUM` function horizontally aggregates over an array of structs ( `arr` ), and then produces the sum of the `x` fields in the array:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 LET arr = [STRUCT(1 as x, 10 as y), STRUCT(2, 9), STRUCT(3, 8)]
 LET total = SUM(arr.x)
@@ -574,7 +574,7 @@ RETURN total
 
 In the following query, the `AVG` function horizontally aggregates over an array of structs ( `arr` ), and then produces the average of the `x` and `y` fields in the array:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 LET arr = [STRUCT(1 as x, 10 as y), STRUCT(2, 9), STRUCT(3, 8)]
 LET avg_sum = AVG(arr.x + arr.y)
@@ -589,7 +589,7 @@ RETURN avg_sum
 
 The `ARRAY_AGG` function can be used as a projection when horizontally aggregating. The resulting array is in the same order as the array that's horizontally aggregated over.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 LET arr = [STRUCT(1 as x, 9 as y), STRUCT(2, 9), STRUCT(4, 8)]
 LET result = ARRAY_AGG(arr.x + arr.y)
@@ -604,7 +604,7 @@ RETURN result
 
 The following query produces an error because two arrays were passed into the `AVG` aggregate function:
 
-```
+```googlesql
 -- ERROR: Horizontal aggregation on more than one array-typed variable
 -- isn't allowed
 GRAPH graph_db.FinGraph
@@ -618,7 +618,7 @@ The following query demonstrates a common pitfall. All instances of the array th
 
 To resolve this error, move expressions that use the entire array outside of the horizontal aggregation.
 
-```
+```googlesql
 -- ERROR: No matching signature for function ARRAY_LENGTH for argument types: INT64
 GRAPH graph_db.FinGraph
 LET arr1 = [1, 2, 3]
@@ -628,7 +628,7 @@ RETURN bad_avg_val
 
 The fix:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 LET arr1 = [1, 2, 3]
 LET len = ARRAY_LENGTH(arr1)
@@ -638,7 +638,7 @@ RETURN avg_val
 
 In the following query, the `COUNT` function counts the unique amount transfers with one to three hops between a source account ( `src` ) and a destination account ( `dst` ):
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src:Account)-[e:Transfers]->{1, 3}(dst:Account)
 WHERE src != dst
@@ -659,7 +659,7 @@ RETURN src.id as src_id, num_transfers, unique_amount_transfers, dst.id AS desti
 
 In the following query, the `SUM` function takes a group variable called `e` that represents an array of transfers, and then sums the amount for each transfer. Horizontal aggregation isn't allowed in the `RETURN` statement. `ARRAY_AGG` is a vertical aggregate over the result set, which is grouped implicitly by the non-aggregated columns ( `source_account_id` , `destination_account_id` ). `ARRAY_AGG` produces one row for each distinct destination account.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src:Account {id: 7})-[e:Transfers]->{1,2}(dst:Account)
 LET total_amount = SUM(e.amount)

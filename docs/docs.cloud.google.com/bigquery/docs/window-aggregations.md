@@ -88,7 +88,7 @@ You can use this function in real-time event processing to group events by time 
 
 ### Syntax
 
-```
+```googlesql
 TUMBLE(TABLE table, "timestamp_column", window_size)
 ```
 
@@ -138,7 +138,7 @@ BigQuery continuous queries bill you based on the [compute capacity (slots) cons
 
 The following query shows you how to query a taxi rides table to get a streaming average number of rides, number of passengers, and average fare per taxi every 30 minutes, and export this data into a table in BigQuery:
 
-```
+```googlesql
 INSERT INTO
  `real_time_taxi_streaming.driver_stats`
 
@@ -172,7 +172,7 @@ GROUP BY
 
 The following example computes multiple distinct and standard aggregations within the same one-minute tumbling window:
 
-```
+```sql
 INSERT INTO `my_project.analytics.checkout_1m_summary` (
   window_start,
   window_end,
@@ -203,7 +203,7 @@ GROUP BY window_start, window_end, region;
 
 The following example aggregates two independent event streams in one continuous query and returns unified alert metrics in a single destination table:
 
-```
+```sql
 INSERT INTO `my_project.analytics.service_alerts` (
   window_start,
   window_end,

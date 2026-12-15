@@ -100,13 +100,13 @@ Replace the following:
 
 The following example shows how to return storage information for tables in a specified project in an organization:
 
-```
+```googlesql
 SELECT * FROM myProject.`region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE_BY_ORGANIZATION;
 ```
 
 The following example shows how to return storage information by project for tables in an organization:
 
-```
+```googlesql
 SELECT * FROM `region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE_BY_ORGANIZATION;
 ```
 
@@ -114,7 +114,7 @@ SELECT * FROM `region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE_BY
 
 The following example shows the usage for all tables in the organization for the most recent usage date.
 
-```
+```googlesql
 SELECT
   usage_date,
   project_id,

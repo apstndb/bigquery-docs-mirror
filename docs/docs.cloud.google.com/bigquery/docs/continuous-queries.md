@@ -10,6 +10,8 @@ data_source: docs.cloud.google.com
 
 [Continuous queries](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction) in BigQuery are SQL statements that run continuously and let you process incoming data in near real time. You can create and run continuous queries to write or export output rows to BigQuery tables, [Apache Iceberg managed tables](https://docs.cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery) , Pub/Sub topics, Bigtable tables, or Spanner tables.
 
+Continuous queries don't support [column-level](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) or [row-level](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro) security, and you can't run a continuous query from a [data canvas](https://docs.cloud.google.com/bigquery/docs/data-canvas) . When exporting data to Bigtable, Spanner, or [Pub/Sub locational endpoints](https://docs.cloud.google.com/pubsub/docs/reference/service_apis_overview#pubsub_endpoints) , you can only target resources within the same Google Cloud regional boundary as the dataset that contains the table you're querying.
+
 ## Choose an account type
 
 You can create and run a continuous query job by using a user account, or you can create a continuous query job by using a user account and then run it by using a [service account](https://docs.cloud.google.com/iam/docs/service-account-overview) . You must use a service account to run a continuous query that exports results to a Pub/Sub topic.
@@ -198,7 +200,7 @@ Don't provide an `end_timestamp` argument to the `APPENDS` function when you use
 
 The following example shows how to start a continuous query from a particular point in time by using the `APPENDS` function, when querying a BigQuery table or Iceberg managed table that is receiving streaming taxi ride information:
 
-```
+```googlesql
 EXPORT DATA
   OPTIONS (format = 'CLOUD_PUBSUB',
     uri = 'https://pubsub.googleapis.com/projects/myproject/topics/taxi-real-time-rides') AS (
@@ -225,7 +227,7 @@ The following example shows how to backfill older data from a BigQuery table rec
 
 1.  Run a standard query to backfill data up to a particular point in time:
 
-    ```
+    ```googlesql
     INSERT INTO `myproject.real_time_taxi_streaming.transformed_taxirides`
     SELECT
       timestamp,
@@ -246,7 +248,7 @@ The following example shows how to backfill older data from a BigQuery table rec
 
 2.  Run a continuous query from the point in time at which the query stopped:
 
-    ```
+    ```googlesql
     INSERT INTO `myproject.real_time_taxi_streaming.transformed_taxirides`
     SELECT
       timestamp,
@@ -295,7 +297,7 @@ Follow these steps to run a continuous query:
 
 2.  In Cloud Shell, run the continuous query by using the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--continuous` flag:
 
-    ```
+    ```bash
     bq query --use_legacy_sql=false --continuous=true
     'QUERY'
     ```
@@ -306,7 +308,7 @@ Follow these steps to run a continuous query:
 
 Run the continuous query by calling the [`jobs.insert` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert) . You must set the `continuous` field to `true` in the [`JobConfigurationQuery`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery) of the [`Job` resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job) that you pass in. You can optionally control how long the query runs by setting the [`jobTimeoutMs` field](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfiguration.FIELDS.job_timeout_ms) .
 
-```
+```bash
 curl --request POST \
   "https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/jobs" \
   --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -366,7 +368,7 @@ Follow these steps to use a service account to run a continuous query:
     - Use the `--connection_property` flag to specify a service account to use.
     - Optional: Set the `--job_timeout_ms` flag to limit the query runtime.
 
-    ```
+    ```bash
     bq query --project_id=PROJECT_ID --use_legacy_sql=false \
     --continuous=true --connection_property=service_account=SERVICE_ACCOUNT_EMAIL \
     'QUERY'
@@ -391,7 +393,7 @@ Follow these steps to use a service account to run a continuous query:
 
     You can optionally control how long the query runs by setting the [`jobTimeoutMs` field](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfiguration.FIELDS.job_timeout_ms) in the [`JobConfiguration` resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#jobconfiguration) .
 
-    ```
+    ```bash
     curl --request POST \
       "https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/jobs" \
       --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -440,7 +442,7 @@ The following SQL examples show common use cases for continuous queries.
 
 The following example shows a continuous query that filters data from a BigQuery table that is receiving streaming taxi ride information, and publishes the data for canceled rides to a Pub/Sub topic in real time with message attributes:
 
-```
+```googlesql
 EXPORT DATA
   OPTIONS (
     format = 'CLOUD_PUBSUB',
@@ -470,7 +472,7 @@ AS (
 
 The following example shows a continuous query that filters data from a BigQuery table that is receiving streaming taxi ride information, and exports the data into a Bigtable table in real time:
 
-```
+```googlesql
 EXPORT DATA
   OPTIONS (
     format = 'CLOUD_BIGTABLE',
@@ -501,7 +503,7 @@ AS (
 
 The following example shows a continuous query that filters data from a BigQuery table that is receiving streaming taxi ride information, and then exports the data into a Spanner table in real time:
 
-```
+```googlesql
 EXPORT DATA
  OPTIONS (
    format = 'CLOUD_SPANNER',
@@ -540,7 +542,7 @@ EXPORT DATA
 
 The following example shows a continuous query that filters and transforms data from a BigQuery table that is receiving streaming taxi ride information, and then writes the data to another BigQuery table or Iceberg managed table in real time. This makes the data available for further downstream analysis in BigQuery or your open-format lakehouse.
 
-```
+```googlesql
 INSERT INTO `myproject.real_time_taxi_streaming.transformed_taxirides`
 SELECT
   timestamp,
@@ -567,7 +569,7 @@ To write continuous query output into an Iceberg managed table, replace `myproje
 
 The following example shows a continuous query which uses an Agent Platform model to generate an advertisement for taxi riders based on their current latitude and longitude, and then exports the results into a Pub/Sub topic in real time:
 
-```
+```googlesql
 EXPORT DATA
   OPTIONS (
     format = 'CLOUD_PUBSUB',
@@ -619,7 +621,7 @@ The following example shows a continuous query that performs a `JOIN` and window
 
 Suppose you want to join a taxi rides table to a taxi requests table to understand taxi health in each neighborhood every five minutes. Using aggregate functions, you can capture the taxi demand volume per neighborhood and the minimum, maximum, average, and standard deviation distance a rider was from a taxi when they requested a ride.
 
-```
+```googlesql
 INSERT INTO
  `real_time_taxi_streaming.neighborhood_taxi_health`
 WITH potential_matches AS (
@@ -671,7 +673,7 @@ The following examples show how to encapsulate custom transformation logic in a 
 
 To use a persistent SQL UDF, first create the function in a standard BigQuery query:
 
-```
+```googlesql
 CREATE FUNCTION `myproject.real_time_taxi_streaming.calculate_fare_per_passenger`(
   meter_reading FLOAT64,
   passenger_count INT64)
@@ -683,7 +685,7 @@ AS (
 
 After creating the persistent SQL UDF, call it in a continuous query:
 
-```
+```googlesql
 INSERT INTO `myproject.real_time_taxi_streaming.transformed_taxirides`
 SELECT
   timestamp,
@@ -704,7 +706,7 @@ WHERE
 
 Alternatively, you can define and call a temporary SQL UDF directly within the continuous query job:
 
-```
+```googlesql
 CREATE TEMP FUNCTION calculate_fare_per_passenger(
   meter_reading FLOAT64,
   passenger_count INT64)
@@ -742,7 +744,7 @@ Follow these steps to modify the SQL used in a continuous query:
 
 4.  Get the `end_time` value for the original continuous query job by using the `INFORMATION_SCHEMA` [`JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :
 
-    ```
+    ```googlesql
     SELECT end_time
     FROM `PROJECT_ID.region-REGION`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
     WHERE

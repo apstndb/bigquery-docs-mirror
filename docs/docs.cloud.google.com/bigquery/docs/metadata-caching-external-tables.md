@@ -56,7 +56,7 @@ For more information on setting metadata caching options for object tables, see 
 
 To find information about metadata cache refresh jobs, query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) , as shown in the following example:
 
-```
+```sql
 SELECT *
 FROM `region-us.INFORMATION_SCHEMA.JOBS`
 WHERE job_id LIKE '%metadata_cache_refresh%'

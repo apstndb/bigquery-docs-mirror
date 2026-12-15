@@ -33,7 +33,7 @@ When session mode is enabled and there is no exception handler, the transaction 
 
 The following example shows an exception handler that rolls back a transaction:
 
-```
+```googlesql
 BEGIN
 
   BEGIN TRANSACTION;
@@ -79,7 +79,7 @@ Within a transaction, the following date/time functions have special behaviors:
 
 This example assumes there are two tables named `Inventory` and `NewArrivals` , created as follows:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.Inventory
 (
  product string,
@@ -112,7 +112,7 @@ The `Inventory` table contains information about current inventory, and `NewArri
 
 The following transaction updates `Inventory` with new arrivals and deletes the corresponding records from `NewArrivals` . Assuming that all statements complete successfully, the changes in both tables are committed atomically as a single transaction.
 
-```
+```googlesql
 BEGIN TRANSACTION;
 
 -- Create a temporary table that holds new arrivals from 'warehouse #1'.
@@ -176,7 +176,7 @@ The following examples show how to find information about your transactions.
 
 The following query returns all transactions that were successfully committed.
 
-```
+```googlesql
 SELECT transaction_id, parent_job_id, query
 FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
 WHERE statement_type = "COMMIT_TRANSACTION" AND error_result IS NULL;
@@ -184,7 +184,7 @@ WHERE statement_type = "COMMIT_TRANSACTION" AND error_result IS NULL;
 
 The following query returns all transactions that were successfully rolled back.
 
-```
+```googlesql
 SELECT
   transaction_id, parent_job_id, query
 FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
@@ -195,7 +195,7 @@ WHERE statement_type = "ROLLBACK_TRANSACTION" AND error_result IS NULL;
 
 The following query returns the starting and ending times for a specified transaction ID.
 
-```
+```googlesql
 SELECT transaction_id, start_time, end_time, statement_type
 FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_USER
 WHERE transaction_id = "TRANSACTION_ID"
@@ -208,7 +208,7 @@ ORDER BY start_time;
 
 The following query gets the transaction associated with a specified job ID. It returns `NULL` if the job is not running within a multi-statement transaction.
 
-```
+```googlesql
 SELECT transaction_id
 FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
 WHERE job_id = 'JOB_ID';
@@ -218,7 +218,7 @@ WHERE job_id = 'JOB_ID';
 
 The following query returns information about the job that is currently running within a specified transaction, if any.
 
-```
+```googlesql
 SELECT job_id, query, start_time, total_slot_ms
 FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
 WHERE transaction_id = 'TRANSACTION_ID' AND state = RUNNING;
@@ -228,7 +228,7 @@ WHERE transaction_id = 'TRANSACTION_ID' AND state = RUNNING;
 
 The following query returns the active transactions that affect a specified table. For each active transaction, if the transaction is running as part of multi-statement queries such as within a [stored procedure](https://docs.cloud.google.com/bigquery/docs/procedures) , then it also returns the parent job ID. If the transaction is running within a session, then it also returns the session info.
 
-```
+```googlesql
 WITH running_transactions AS (
   SELECT DISTINCT transaction_id
   FROM
@@ -254,7 +254,7 @@ WHERE
 
 The following query returns the active transactions for a particular job, specified by the ID of the job that is running the multi-statement transaction.
 
-```
+```googlesql
 SELECT DISTINCT transaction_id
 FROM
   `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
@@ -276,7 +276,7 @@ When a transaction or DML statement fails with a concurrent update error, a quer
 
 For cross-project workloads, you can query the [`INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-by-organization) view instead of `INFORMATION_SCHEMA.JOBS_BY_PROJECT` . The following query joins child DML jobs with their parent jobs in `INFORMATION_SCHEMA.JOBS_BY_PROJECT` to identify mutating jobs, scripts, or sessions that overlapped with a failed job:
 
-```
+```googlesql
 SELECT
   child_jobs.job_id,
   child_jobs.parent_job_id,

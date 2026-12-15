@@ -14,7 +14,7 @@ Managing sessions and I/O operations in BigQuery DataFrames lets you control you
 
 BigQuery DataFrames uses a local session object internally to manage metadata. Each [`DataFrame`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) and [`Series`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.Series.html) object connects to a session, each session connects to a [location](https://docs.cloud.google.com/bigquery/docs/locations) , and each query in a session runs in the location where you created the session. Use the following code sample to manually create a session and use it for loading data:
 
-```
+```python
 import bigframes
 import bigframes.pandas as bpd
 
@@ -34,7 +34,7 @@ df2 = bpd.DataFrame({"my_col": [1, 2, 3]}, session=session)
 
 You can't combine data from multiple session instances, even if you initialize them with the same settings. The following code sample shows that trying to combine data from different session instances causes an error:
 
-```
+```python
 import bigframes
 import bigframes.pandas as bpd
 
@@ -58,7 +58,7 @@ BigQuery DataFrames provides a default global session that you can access with t
 
 The following code sample shows how to set options for the global session:
 
-```
+```python
 import bigframes.pandas as bpd
 
 # Set project ID for the global session
@@ -71,7 +71,7 @@ To reset the global session's location or project, close the current session by 
 
 Many BigQuery DataFrames built-in functions use the global session by default. The following code sample shows how built-in functions use the global session:
 
-```
+```python
 # The following two statements are essentially the same
 df = bpd.read_gbq("bigquery-public-data.ml_datasets.penguins")
 df = bpd.get_global_session().read_gbq("bigquery-public-data.ml_datasets.penguins")
@@ -81,7 +81,7 @@ df = bpd.get_global_session().read_gbq("bigquery-public-data.ml_datasets.penguin
 
 You can create [`DataFrames`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) and [`Series`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.Series.html) objects with built-in Python or NumPy data structures, similar to how you create objects with pandas. Use the following code sample to create an object:
 
-```
+```python
 import numpy as np
 
 import bigframes.pandas as bpd
@@ -102,7 +102,7 @@ s = bpd.Series(np.arange(10))
 
 To convert `pandas` objects to [`DataFrames`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) objects using the [`read_pandas()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_pandas.html) method or constructors, use the following code sample:
 
-```
+```python
 import numpy as np
 import pandas as pd
 
@@ -118,7 +118,7 @@ df_2 = bpd.DataFrame(pd_df)
 
 To use the [`to_pandas()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.to_pandas.html) method to load BigQuery DataFrames data into your memory, use the following code sample:
 
-```
+```python
 import bigframes.pandas as bpd
 
 bf_df = bpd.DataFrame({"my_col": [1, 2, 3]})
@@ -134,7 +134,7 @@ bf_s.to_pandas()
 
 Loading a large amount of data can take a lot of time and resources. To see how much data is being processed, use the `dry_run=True` parameter in the [`to_pandas()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.to_pandas.html) call. Use the following code sample to perform a dry run:
 
-```
+```python
 import bigframes.pandas as bpd
 
 df = bpd.read_gbq("bigquery-public-data.ml_datasets.penguins")
@@ -147,7 +147,7 @@ df.to_pandas(dry_run=True)
 
 You can read data from compatible files into a BigQuery DataFrames. These files can be on your local machine or in Cloud Storage. Use the following code sample to read data from a CSV file:
 
-```
+```python
 import bigframes.pandas as bpd
 
 # Read a CSV file from GCS
@@ -156,7 +156,7 @@ df = bpd.read_csv("gs://cloud-samples-data/bigquery/us-states/us-states.csv")
 
 To save your BigQuery DataFrames to local files or Cloud Storage files using the [`to_csv`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.to_csv.html) method, use the following code sample:
 
-```
+```python
 import bigframes.pandas as bpd
 
 df = bpd.DataFrame({"my_col": [1, 2, 3]})
@@ -168,7 +168,7 @@ df.to_csv(f"gs://{YOUR_BUCKET}/myfile*.csv")
 
 To create BigQuery DataFrames using BigQuery table references and the [`bigframes.pandas.read_gbq`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq.html) function, use the following code sample:
 
-```
+```python
 import bigframes.pandas as bpd
 
 df = bpd.read_gbq("bigquery-public-data.ml_datasets.penguins")
@@ -176,7 +176,7 @@ df = bpd.read_gbq("bigquery-public-data.ml_datasets.penguins")
 
 To use a SQL string with the [`read_gbq()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq.html) function to read data into BigQuery DataFrames, use the following code sample:
 
-```
+```python
 import bigframes.pandas as bpd
 
 sql = """
@@ -192,7 +192,7 @@ df = bpd.read_gbq(sql)
 
 To save your [`DataFrame`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) object to a BigQuery table, use the [`to_gbq()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.to_gbq.html) method of your [`DataFrame`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) object. The following code sample shows how to do that:
 
-```
+```python
 import bigframes.pandas as bpd
 
 df = bpd.DataFrame({"my_col": [1, 2, 3]})

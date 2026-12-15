@@ -43,7 +43,7 @@ To run a SQL query in a notebook, follow these steps:
 
 2.  Enter the following query:
 
-    ```
+    ```googlesql
     SELECT * FROM `bigquery-public-data.ml_datasets.penguins`;
     ```
 
@@ -55,7 +55,7 @@ To run a SQL query in a notebook, follow these steps:
 
 5.  Enter the following query, which references the DataFrame you just created and filters the results to only include female penguins:
 
-    ```
+    ```googlesql
     SELECT * FROM {df} WHERE sex = 'FEMALE';
     ```
 

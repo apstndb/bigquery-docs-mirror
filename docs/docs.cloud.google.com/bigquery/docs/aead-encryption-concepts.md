@@ -28,7 +28,7 @@ The representation of a keyset in GoogleSQL is as a serialized [google.crypto.ti
 
 The following is an example of an AEAD keyset, represented as a JSON string, with three keys.
 
-```
+```json
 {
   "primaryKeyId": 569259624,
   "key": [

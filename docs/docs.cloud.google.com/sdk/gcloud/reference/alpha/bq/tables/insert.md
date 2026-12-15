@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command inserts rows from `data_file.json` into `my-table` in `my-dataset` :
 
-```
+```bash
 gcloud alpha bq tables insert --table /projects/myproject/datasets/my-dataset/tables/my-table --data data_file.json
 ```
 

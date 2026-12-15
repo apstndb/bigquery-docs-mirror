@@ -209,7 +209,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for tables in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.TABLES;
 ```
@@ -229,7 +229,7 @@ To run the query against a project other than your default project, add the proj
 
 > **Note:** `INFORMATION_SCHEMA` view names are case-sensitive.
 
-```
+```googlesql
 SELECT
   table_catalog, table_schema, table_name, table_type,
   is_insertable_into, creation_time, ddl
@@ -258,7 +258,7 @@ The following example retrieves table metadata for all tables of type `CLONE` or
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA. `` view` ; for example, `` `myproject`.mydataset.INFORMATION_SCHEMA.TABLES `` .
 
-```
+```googlesql
 SELECT
     table_name, table_type, base_table_catalog,
     base_table_schema, base_table_name, snapshot_time_ms
@@ -287,7 +287,7 @@ The following example retrieves `table_name` and `ddl` columns from the `INFORMA
 
 Because the table you're querying is in another project, you add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA. `` view` . In this example, the value is `` `bigquery-public-data`.census_bureau_usa.INFORMATION_SCHEMA.TABLES `` .
 
-```
+```googlesql
 SELECT
   table_name, ddl
 FROM

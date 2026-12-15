@@ -28,7 +28,7 @@ Simplifying shapes is most useful for improving the cost and performance of a da
 
 The following code sample shows how to use the `ST_SIMPLIFY` function on a base table that has a `GEOGRAPHY` column named `geom` . The code simplifies shapes and removes points without disturbing any edge of a shape by more than the given tolerance of 1.0 meters.
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW project.dataset.base_mv
   CLUSTER BY geom
 AS (
@@ -41,7 +41,7 @@ AS (
 
 The following code sample shows how to use the `ST_SNAPTOGRID` function to snap the points to a grid with a resolution of 0.00001 degrees:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW project.dataset.base_mv
   CLUSTER BY geom
 AS (
@@ -108,7 +108,7 @@ For example, consider finding the ten buildings nearest to a particular anchor b
 
 For this example, you can also use Overture Maps data in BigQuery to create a separate table of building shapes corresponding to an area of interest and a vector called `geom_vector` . The area of interest in this example is the city of Norfolk, VA, United States, represented by [FIPS code](https://en.wikipedia.org/wiki/Federal_Information_Processing_Standard_state_code) 51710, as shown in the following code sample:
 
-```
+```googlesql
 CREATE TABLE vector_search.norfolk_buildings
 AS (
   SELECT
@@ -125,7 +125,7 @@ AS (
 
 The following code sample shows how to create a vector index on the table:
 
-```
+```googlesql
 CREATE
   vector index building_vector_index
 ON
@@ -135,7 +135,7 @@ ON
 
 This query identifies the 10 buildings nearest to a particular anchor building:
 
-```
+```googlesql
 SELECT base.*
 FROM
   VECTOR_SEARCH(

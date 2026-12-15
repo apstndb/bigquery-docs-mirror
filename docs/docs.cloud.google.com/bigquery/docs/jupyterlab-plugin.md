@@ -24,7 +24,7 @@ To install and use the BigQuery JupyterLab plugin, follow these steps:
 
 1.  In your local terminal, check to make sure you have Python 3.8 or later installed on your system:
 
-    ```
+    ```bash
     python3 --version
     ```
 
@@ -32,43 +32,43 @@ To install and use the BigQuery JupyterLab plugin, follow these steps:
 
 3.  In your local terminal, [initialize the gcloud CLI](https://docs.cloud.google.com/sdk/docs/initialize) :
 
-    ```
+    ```bash
     gcloud init
     ```
 
 4.  Install Pipenv, a Python virtual environment tool:
 
-    ```
+    ```bash
     pip3 install pipenv
     ```
 
 5.  Create a new virtual environment:
 
-    ```
+    ```bash
     pipenv shell
     ```
 
 6.  Install JupyterLab in the new virtual environment:
 
-    ```
+    ```bash
     pipenv install jupyterlab
     ```
 
 7.  Install the BigQuery JupyterLab plugin:
 
-    ```
+    ```bash
     pipenv install bigquery-jupyter-plugin
     ```
 
 8.  If your installed version of JupyterLab is earlier than 4.0.0, then enable the plugin extension:
 
-    ```
+    ```bash
     jupyter server extension enable bigquery_jupyter_plugin
     ```
 
 9.  Launch JupyterLab:
 
-    ```
+    ```bash
     jupyter lab
     ```
 

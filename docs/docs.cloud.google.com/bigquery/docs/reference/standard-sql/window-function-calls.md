@@ -71,7 +71,7 @@ A single result for each row in the input.
 
 ### Defining the `OVER` clause
 
-```
+```googlesql
 function_name ( [ argument_list ] ) OVER over_clause
 
 over_clause:
@@ -106,7 +106,7 @@ These queries use a named window:
 
 ### Defining the window specification
 
-```
+```googlesql
 window_specification:
   [ named_window ]
   [ PARTITION BY partition_expression [, ...] ]
@@ -140,19 +140,19 @@ If neither the `ORDER BY` clause nor window frame clause are present, the window
 
 For aggregate analytic functions, if the `ORDER BY` clause is present but the window frame clause isn't, the following window frame clause is used by default:
 
-```
+```googlesql
 RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
 ```
 
 For example, the following queries are equivalent:
 
-```
+```googlesql
 SELECT book, LAST_VALUE(book)
   OVER (ORDER BY year)
 FROM Library
 ```
 
-```
+```googlesql
 SELECT book, LAST_VALUE(book)
   OVER (
     ORDER BY year
@@ -170,7 +170,7 @@ If you use a named window in your window specifications, these rules apply:
 
 - The order of clauses matters. `PARTITION BY` must come first, followed by `ORDER BY` and `window_frame_clause` . If you add a named window, its window specifications are processed first.
 
-  ```
+  ```googlesql
   --this works:
   SELECT item, purchases, LAST_VALUE(item)
     OVER (ItemWindow ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) AS most_popular
@@ -217,7 +217,7 @@ These queries define how rows are ordered in a partition:
 
 ### Defining the window frame clause
 
-```
+```googlesql
 window_frame_clause:
   { rows_range } { frame_start | frame_between }
 
@@ -332,7 +332,7 @@ These queries compute values with the current row as a boundary:
 
 ### Referencing a named window
 
-```
+```googlesql
 SELECT query_expr,
   function_name ( [ argument_list ] ) OVER over_clause
 FROM from_item
@@ -374,7 +374,7 @@ The following tables are used in the subsequent aggregate analytic query example
 
 Some examples reference a table called `Produce` :
 
-```
+```googlesql
 WITH Produce AS
  (SELECT 'kale' as item, 23 as purchases, 'vegetable' as category
   UNION ALL SELECT 'banana', 2, 'fruit'
@@ -400,7 +400,7 @@ SELECT * FROM Produce
 
 Some examples reference a table called `Employees` :
 
-```
+```googlesql
 WITH Employees AS
  (SELECT 'Isabella' as name, 2 as department, DATE(1997, 09, 28) as start_date
   UNION ALL SELECT 'Anthony', 1, DATE(1995, 11, 29)
@@ -426,7 +426,7 @@ SELECT * FROM Employees
 
 Some examples reference a table called `Farm` :
 
-```
+```googlesql
 WITH Farm AS
  (SELECT 'cat' as animal, 23 as population, 'mammal' as category
   UNION ALL SELECT 'duck', 3, 'bird'
@@ -459,7 +459,7 @@ This computes a grand total for all items in the [`Produce`](https://docs.cloud.
 - ( **banana** , **apple** , **leek** , **cabbage** , **<span class="mark"> lettuce </span>** , **kale** ) = 54 total purchases
 - ( **banana** , **apple** , **leek** , **cabbage** , **lettuce** , **<span class="mark"> kale </span>** ) = 54 total purchases
 
-```
+```googlesql
 SELECT item, purchases, category, SUM(purchases)
   OVER () AS total_purchases
 FROM Produce
@@ -489,7 +489,7 @@ This computes a subtotal for each category in the [`Produce`](https://docs.cloud
   - ( **leek** , **cabbage** , **<span class="mark"> lettuce </span>** , **kale** ) = 44 total purchases
   - ( **leek** , **cabbage** , **lettuce** , **<span class="mark"> kale </span>** ) = 44 total purchases
 
-```
+```googlesql
 SELECT item, purchases, category, SUM(purchases)
   OVER (
     PARTITION BY category
@@ -523,7 +523,7 @@ This computes a cumulative sum for each category in the [`Produce`](https://docs
   - ( **leek** , **cabbage** , **<span class="mark"> lettuce </span>** , kale) = 21 total purchases
   - ( **leek** , **cabbage** , **lettuce** , **<span class="mark"> kale </span>** ) = 44 total purchases
 
-```
+```googlesql
 SELECT item, purchases, category, SUM(purchases)
   OVER (
     PARTITION BY category
@@ -546,7 +546,7 @@ FROM Produce
 
 This does the same thing as the preceding example. You don't have to add `CURRENT ROW` as a boundary unless you would like to for readability.
 
-```
+```googlesql
 SELECT item, purchases, category, SUM(purchases)
   OVER (
     PARTITION BY category
@@ -565,7 +565,7 @@ In this example, all items in the [`Produce`](https://docs.cloud.google.com/bigq
 - ( **banana** , **leek** , **apple** , cabbage, <span class="mark"> lettuce </span> , kale) = 12
 - ( **banana** , **leek** , **apple** , **cabbage** , lettuce, <span class="mark"> kale </span> ) = 21
 
-```
+```googlesql
 SELECT item, purchases, category, SUM(purchases)
   OVER (
     ORDER BY purchases
@@ -596,7 +596,7 @@ This computes a moving average in the [`Produce`](https://docs.cloud.google.com/
 - (banana, leek, apple, **cabbage** , **<span class="mark"> lettuce </span>** , **kale** ) = 14 average purchases
 - (banana, leek, apple, cabbage, **lettuce** , **<span class="mark"> kale </span>** ) = 16.5 average purchases
 
-```
+```googlesql
 SELECT item, purchases, category, AVG(purchases)
   OVER (
     ORDER BY purchases
@@ -627,7 +627,7 @@ This example gets the number of animals that have a similar population count in 
 - (goose, **dog** , **ox** , **goat** , **<span class="mark"> duck </span>** , cat) = 4 animals between population range 2-4.
 - (goose, dog, ox, goat, duck, **<span class="mark"> cat </span>** ) = 1 animal between population range 22-24.
 
-```
+```googlesql
 SELECT animal, population, category, COUNT(*)
   OVER (
     ORDER BY population
@@ -660,7 +660,7 @@ This example gets the most popular item in each category. It defines how rows in
   - ( **leek** , **cabbage** , **<span class="mark"> lettuce </span>** , **kale** ) = kale is most popular
   - ( **leek** , **cabbage** , **lettuce** , **<span class="mark"> kale </span>** ) = kale is most popular
 
-```
+```googlesql
 SELECT item, purchases, category, LAST_VALUE(item)
   OVER (
     PARTITION BY category
@@ -694,7 +694,7 @@ This example gets the most popular item in a specific window frame, using the [`
   - (leek, **cabbage** , **<span class="mark"> lettuce </span>** , **kale** ) = kale is most popular
   - (leek, cabbage, **lettuce** , **<span class="mark"> kale </span>** ) = kale is most popular
 
-```
+```googlesql
 SELECT item, purchases, category, LAST_VALUE(item)
   OVER (
     PARTITION BY category
@@ -717,7 +717,7 @@ FROM Produce
 
 This example returns the same results as the preceding example, but it includes a named window called `ItemWindow` . Some of the window specifications are defined directly in the `OVER` clause and some are defined in the named window.
 
-```
+```googlesql
 SELECT item, purchases, category, LAST_VALUE(item)
   OVER (
     ItemWindow
@@ -742,7 +742,7 @@ This example calculates the rank of each employee within their department, based
   - ( **Isabella** , **<span class="mark"> Daniel </span>** , **Jose** ) = Assign rank 2 to Daniel
   - ( **Isabella** , **Daniel** , **<span class="mark"> Jose </span>** ) = Assign rank 3 to Jose
 
-```
+```googlesql
 SELECT name, department, start_date,
   RANK() OVER (PARTITION BY department ORDER BY start_date) AS rank
 FROM Employees;
@@ -763,7 +763,7 @@ FROM Employees;
 
 You can define some of your logic in a named window and some of it in a window frame clause. This logic is combined. Here is an example, using the [`Produce`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#produce_table) table.
 
-```
+```googlesql
 SELECT item, purchases, category, LAST_VALUE(item)
   OVER (ItemWindow) AS most_popular
 FROM Produce
@@ -786,7 +786,7 @@ WINDOW ItemWindow AS (
 
 You can also get the previous results with these examples:
 
-```
+```googlesql
 SELECT item, purchases, category, LAST_VALUE(item)
   OVER (ItemWindow) AS most_popular
 FROM Produce
@@ -797,7 +797,7 @@ WINDOW
   ItemWindow AS (c)
 ```
 
-```
+```googlesql
 SELECT item, purchases, category, LAST_VALUE(item)
   OVER (ItemWindow ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) AS most_popular
 FROM Produce
@@ -809,7 +809,7 @@ WINDOW
 
 The following example produces an error because a window frame clause has been defined twice:
 
-```
+```googlesql
 SELECT item, purchases, category, LAST_VALUE(item)
   OVER (
     ItemWindow

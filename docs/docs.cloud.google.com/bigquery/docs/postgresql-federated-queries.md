@@ -42,7 +42,7 @@ PostgreSQL federated queries are subject to the following limitations:
 
 - `CREATE TABLE ... AS SELECT` (CTAS) statements fail with `Unsupported type INT32` or `Unsupported type FLOAT` errors if the query selects 16-bit integer columns ( `int2` , `smallint` , `smallserial` ) or single-precision float columns ( `float4` , `real` ). To save query results into a new BigQuery table, explicitly cast integer columns to `INT64` and float columns to `FLOAT64` in your query:
 
-  ```
+  ```googlesql
   CREATE TABLE mydataset.mytable AS
   SELECT
   CAST(small_col AS INT64) AS small_col,
@@ -87,7 +87,7 @@ To send a federated query to PostgreSQL from a GoogleSQL query, use the [`EXTERN
 
 The following example is a federated query that joins customer records in BigQuery named `mydataset.customers` with transactional sales orders in PostgreSQL:
 
-```
+```googlesql
 SELECT
   c.customer_id,
   c.name,
@@ -112,7 +112,7 @@ You can query the PostgreSQL `information_schema` tables using `EXTERNAL_QUERY` 
 
 ### List all tables in a schema
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'projects/PROJECT_ID/locations/LOCATION/connections/CONNECTION_ID',
@@ -124,7 +124,7 @@ FROM EXTERNAL_QUERY(
 
 ### View columns and data types in a table
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'projects/PROJECT_ID/locations/LOCATION/connections/CONNECTION_ID',

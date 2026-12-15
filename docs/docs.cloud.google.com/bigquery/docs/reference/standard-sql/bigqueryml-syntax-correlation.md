@@ -60,7 +60,7 @@ The `ML.CORRELATION` function returns a table where each row represents the corr
 
 The following examples show how to use the `ML.CORRELATION` function with the `my_dataset.marketing_sample` table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE my_dataset.marketing_sample AS (
   -- New York data
   SELECT 'USA' AS country, 'New York' AS city, 'Electronics' AS product_category, 100 AS ad_spend, 150 AS budget, 1000 AS revenue UNION ALL
@@ -100,7 +100,7 @@ CREATE OR REPLACE TABLE my_dataset.marketing_sample AS (
 
 The following example calculates the Pearson correlation between `revenue` and `ad_spend` from the table `my_dataset.marketing_sample` and uses `country` as a dimension column:
 
-```
+```googlesql
 SELECT country, segment, correlation, segment_size
 FROM ML.CORRELATION(
   TABLE my_dataset.marketing_sample,
@@ -125,7 +125,7 @@ The first row of the result contains `NULL` for country because it corresponds t
 
 The following example calculates the correlation of `revenue` with `ad_spend` and `budget` , sliced by `city` and `product_category` , from the table `my_dataset.marketing_sample` :
 
-```
+```googlesql
 SELECT *
 FROM ML.CORRELATION(
   (SELECT * FROM my_dataset.marketing_sample WHERE country = 'USA'),
@@ -152,7 +152,7 @@ LIMIT 5;
 
 The following example shows how to use the `segment` column to label your rows clearly for reporting. If a city is `NULL` and *isn't* in the segment array, it's a global aggregate. If a city is `NULL` and *is* in the segment array, it's missing data.
 
-```
+```googlesql
 SELECT
   -- Create a clean label for reporting
   CASE

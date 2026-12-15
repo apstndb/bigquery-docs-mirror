@@ -39,7 +39,7 @@ Enable the necessary APIs, configure your MySQL database, and grant Identity and
 
 3.  In your MySQL database, create a dedicated database user with `SELECT` privileges on the tables or database that you intend to query:
 
-    ```
+    ```sql
     CREATE USER 'USER_NAME'@'%' IDENTIFIED BY 'PASSWORD';
     GRANT SELECT ON DATABASE_NAME.* TO 'USER_NAME'@'%';
     FLUSH PRIVILEGES;
@@ -110,7 +110,7 @@ You can connect BigQuery to MySQL in the Google Cloud console or the bq command-
 
 Use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) with the `--connection` flag:
 
-```
+```bash
 bq mk --connection \
   --location=LOCATION \
   --project_id=PROJECT_ID \

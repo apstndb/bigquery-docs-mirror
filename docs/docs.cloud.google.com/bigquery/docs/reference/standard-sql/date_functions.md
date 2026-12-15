@@ -28,15 +28,15 @@ GoogleSQL for BigQuery supports the following date functions.
 
 ## `CURRENT_DATE`
 
-```
+```googlesql
 CURRENT_DATE()
 ```
 
-```
+```googlesql
 CURRENT_DATE(time_zone_expression)
 ```
 
-```
+```googlesql
 CURRENT_DATE
 ```
 
@@ -58,7 +58,7 @@ The current date value is set at the start of the query statement that contains 
 
 The following query produces the current date in the default time zone:
 
-```
+```googlesql
 SELECT CURRENT_DATE() AS the_date;
 
 /*--------------+
@@ -70,7 +70,7 @@ SELECT CURRENT_DATE() AS the_date;
 
 The following queries produce the current date in a specified time zone:
 
-```
+```googlesql
 SELECT CURRENT_DATE('America/Los_Angeles') AS the_date;
 
 /*--------------+
@@ -80,7 +80,7 @@ SELECT CURRENT_DATE('America/Los_Angeles') AS the_date;
  +--------------*/
 ```
 
-```
+```googlesql
 SELECT CURRENT_DATE('-08') AS the_date;
 
 /*--------------+
@@ -92,7 +92,7 @@ SELECT CURRENT_DATE('-08') AS the_date;
 
 The following query produces the current date in the default time zone. Parentheses aren't needed if the function has no arguments.
 
-```
+```googlesql
 SELECT CURRENT_DATE AS the_date;
 
 /*--------------+
@@ -104,19 +104,19 @@ SELECT CURRENT_DATE AS the_date;
 
 ## `DATE`
 
-```
+```googlesql
 DATE(year, month, day)
 ```
 
-```
+```googlesql
 DATE(timestamp_expression)
 ```
 
-```
+```googlesql
 DATE(timestamp_expression, time_zone_expression)
 ```
 
-```
+```googlesql
 DATE(datetime_expression)
 ```
 
@@ -139,7 +139,7 @@ This function supports the following arguments:
 
 **Example**
 
-```
+```googlesql
 SELECT
   DATE(2016, 12, 25) AS date_ymd,
   DATE(DATETIME '2016-12-25 23:59:59') AS date_dt,
@@ -154,7 +154,7 @@ SELECT
 
 ## `DATE_ADD`
 
-```
+```googlesql
 DATE_ADD(date_expression, INTERVAL step_size step_unit)
 ```
 
@@ -178,7 +178,7 @@ DATE
 
 **Example**
 
-```
+```googlesql
 SELECT DATE_ADD(DATE '2008-12-25', INTERVAL 5 DAY) AS five_days_later;
 
 /*--------------------+
@@ -190,7 +190,7 @@ SELECT DATE_ADD(DATE '2008-12-25', INTERVAL 5 DAY) AS five_days_later;
 
 ## `DATE_DIFF`
 
-```
+```googlesql
 DATE_DIFF(end_date, start_date, granularity)
 ```
 
@@ -227,7 +227,7 @@ If `end_date` is earlier than `start_date` , the output is 0 or negative. Decima
 
 **Examples**
 
-```
+```googlesql
 SELECT DATE_DIFF(DATE '2010-07-07', DATE '2008-12-25', DAY) AS days_diff;
 
 /*-----------+
@@ -239,7 +239,7 @@ SELECT DATE_DIFF(DATE '2010-07-07', DATE '2008-12-25', DAY) AS days_diff;
 
 In the following example, `DATE_DIFF` truncates the output rather than rounding it. Both 3 years 11 months (3.9 years) and 3 years 1 month (3.1 years) truncate to 3 years, and their negative counterparts truncate to -3 years:
 
-```
+```googlesql
 SELECT
   DATE_DIFF(DATE '2023-11-30', DATE '2020-01-01', YEAR) AS diff_3_9,
   DATE_DIFF(DATE '2023-02-01', DATE '2020-01-01', YEAR) AS diff_3_1,
@@ -253,7 +253,7 @@ SELECT
  +----------+----------+-------------------+-------------------*/
 ```
 
-```
+```googlesql
 SELECT
   DATE_DIFF(DATE '2017-10-15', DATE '2017-10-14', DAY) AS days_diff,
   DATE_DIFF(DATE '2017-10-15', DATE '2017-10-14', WEEK) AS weeks_diff;
@@ -269,7 +269,7 @@ The example above shows the result of `DATE_DIFF` for two days in succession. `D
 
 The following example shows the result of `DATE_DIFF` for two dates in different years. `DATE_DIFF` with the date part `YEAR` returns 3 because it counts the number of Gregorian calendar year boundaries between the two dates. `DATE_DIFF` with the date part `ISOYEAR` returns 2 because the second date belongs to the ISO year 2015. The first Thursday of the 2015 calendar year was 2015-01-01, so the ISO year 2015 begins on the preceding Monday, 2014-12-29.
 
-```
+```googlesql
 SELECT
   DATE_DIFF('2017-12-30', '2014-12-30', YEAR) AS year_diff,
   DATE_DIFF('2017-12-30', '2014-12-30', ISOYEAR) AS isoyear_diff;
@@ -283,7 +283,7 @@ SELECT
 
 The following example shows the result of `DATE_DIFF` for two days in succession. The first date falls on a Monday and the second date falls on a Sunday. `DATE_DIFF` with the date part `WEEK` returns 0 because this date part uses weeks that begin on Sunday. `DATE_DIFF` with the date part `WEEK(MONDAY)` returns 1. `DATE_DIFF` with the date part `ISOWEEK` also returns 1 because ISO weeks begin on Monday.
 
-```
+```googlesql
 SELECT
   DATE_DIFF('2017-12-18', '2017-12-17', WEEK) AS week_diff,
   DATE_DIFF('2017-12-18', '2017-12-17', WEEK(MONDAY)) AS week_weekday_diff,
@@ -298,7 +298,7 @@ SELECT
 
 ## `DATE_FROM_UNIX_DATE`
 
-```
+```googlesql
 DATE_FROM_UNIX_DATE(int64_expression)
 ```
 
@@ -312,7 +312,7 @@ DATE
 
 **Example**
 
-```
+```googlesql
 SELECT DATE_FROM_UNIX_DATE(14238) AS date_from_epoch;
 
 /*-----------------+
@@ -324,7 +324,7 @@ SELECT DATE_FROM_UNIX_DATE(14238) AS date_from_epoch;
 
 ## `DATE_SUB`
 
-```
+```googlesql
 DATE_SUB(date_expression, INTERVAL step_size step_unit)
 ```
 
@@ -348,7 +348,7 @@ DATE
 
 **Example**
 
-```
+```googlesql
 SELECT DATE_SUB(DATE '2008-12-25', INTERVAL 5 DAY) AS five_days_ago;
 
 /*---------------+
@@ -360,15 +360,15 @@ SELECT DATE_SUB(DATE '2008-12-25', INTERVAL 5 DAY) AS five_days_ago;
 
 ## `DATE_TRUNC`
 
-```
+```googlesql
 DATE_TRUNC(date_value, date_granularity)
 ```
 
-```
+```googlesql
 DATE_TRUNC(datetime_value, datetime_granularity)
 ```
 
-```
+```googlesql
 DATE_TRUNC(timestamp_value, timestamp_granularity[, time_zone])
 ```
 
@@ -447,7 +447,7 @@ The same data type as the first argument passed into this function.
 
 **Examples**
 
-```
+```googlesql
 SELECT DATE_TRUNC(DATE '2008-12-25', MONTH) AS month;
 
 /*------------+
@@ -459,7 +459,7 @@ SELECT DATE_TRUNC(DATE '2008-12-25', MONTH) AS month;
 
 In the following example, the original date falls on a Sunday. Because the `date_part` is `WEEK(MONDAY)` , `DATE_TRUNC` returns the `DATE` for the preceding Monday.
 
-```
+```googlesql
 SELECT date AS original, DATE_TRUNC(date, WEEK(MONDAY)) AS truncated
 FROM (SELECT DATE('2017-11-05') AS date);
 
@@ -472,7 +472,7 @@ FROM (SELECT DATE('2017-11-05') AS date);
 
 In the following example, the original `date_expression` is in the Gregorian calendar year 2015. However, `DATE_TRUNC` with the `ISOYEAR` date part truncates the `date_expression` to the beginning of the ISO year, not the Gregorian calendar year. The first Thursday of the 2015 calendar year was 2015-01-01, so the ISO year 2015 begins on the preceding Monday, 2014-12-29. Therefore the ISO year boundary preceding the `date_expression` 2015-06-15 is 2014-12-29.
 
-```
+```googlesql
 SELECT
   DATE_TRUNC('2015-06-15', ISOYEAR) AS isoyear_boundary,
   EXTRACT(ISOYEAR FROM DATE '2015-06-15') AS isoyear_number;
@@ -486,7 +486,7 @@ SELECT
 
 ## `EXTRACT`
 
-```
+```googlesql
 EXTRACT(part FROM date_expression)
 ```
 
@@ -513,7 +513,7 @@ INT64
 
 In the following example, `EXTRACT` returns a value corresponding to the `DAY` date part.
 
-```
+```googlesql
 SELECT EXTRACT(DAY FROM DATE '2013-12-25') AS the_day;
 
 /*---------+
@@ -525,7 +525,7 @@ SELECT EXTRACT(DAY FROM DATE '2013-12-25') AS the_day;
 
 In the following example, `EXTRACT` returns values corresponding to different date parts from a column of dates near the end of the year.
 
-```
+```googlesql
 SELECT
   date,
   EXTRACT(ISOYEAR FROM date) AS isoyear,
@@ -561,7 +561,7 @@ ORDER BY date;
 
 In the following example, `date_expression` falls on a Sunday. `EXTRACT` calculates the first column using weeks that begin on Sunday, and it calculates the second column using weeks that begin on Monday.
 
-```
+```googlesql
 WITH table AS (SELECT DATE('2017-11-05') AS date)
 SELECT
   date,
@@ -577,7 +577,7 @@ SELECT
 
 ## `FORMAT_DATE`
 
-```
+```googlesql
 FORMAT_DATE(format_string, date_expr)
 ```
 
@@ -596,7 +596,7 @@ Formats a `DATE` value according to a specified format string.
 
 **Examples**
 
-```
+```googlesql
 SELECT FORMAT_DATE('%x', DATE '2008-12-25') AS US_format;
 
 /*------------+
@@ -606,7 +606,7 @@ SELECT FORMAT_DATE('%x', DATE '2008-12-25') AS US_format;
  +------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT_DATE('%b-%d-%Y', DATE '2008-12-25') AS formatted;
 
 /*-------------+
@@ -616,7 +616,7 @@ SELECT FORMAT_DATE('%b-%d-%Y', DATE '2008-12-25') AS formatted;
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT_DATE('%b %Y', DATE '2008-12-25') AS formatted;
 
 /*-------------+
@@ -628,7 +628,7 @@ SELECT FORMAT_DATE('%b %Y', DATE '2008-12-25') AS formatted;
 
 ## `LAST_DAY`
 
-```
+```googlesql
 LAST_DAY(date_expression[, date_part])
 ```
 
@@ -656,7 +656,7 @@ If `date_expression` is `NULL` , this function returns `NULL` . If the resulting
 
 These both return the last day of the month:
 
-```
+```googlesql
 SELECT LAST_DAY(DATE '2008-11-25', MONTH) AS last_day
 
 /*------------+
@@ -666,7 +666,7 @@ SELECT LAST_DAY(DATE '2008-11-25', MONTH) AS last_day
  +------------*/
 ```
 
-```
+```googlesql
 SELECT LAST_DAY(DATE '2008-11-25') AS last_day
 
 /*------------+
@@ -678,7 +678,7 @@ SELECT LAST_DAY(DATE '2008-11-25') AS last_day
 
 This returns the last day of the year:
 
-```
+```googlesql
 SELECT LAST_DAY(DATE '2008-11-25', YEAR) AS last_day
 
 /*------------+
@@ -690,7 +690,7 @@ SELECT LAST_DAY(DATE '2008-11-25', YEAR) AS last_day
 
 This returns the last day of the week for a week that starts on a Sunday:
 
-```
+```googlesql
 SELECT LAST_DAY(DATE '2008-11-10', WEEK(SUNDAY)) AS last_day
 
 /*------------+
@@ -702,7 +702,7 @@ SELECT LAST_DAY(DATE '2008-11-10', WEEK(SUNDAY)) AS last_day
 
 This returns the last day of the week for a week that starts on a Monday:
 
-```
+```googlesql
 SELECT LAST_DAY(DATE '2008-11-10', WEEK(MONDAY)) AS last_day
 
 /*------------+
@@ -714,7 +714,7 @@ SELECT LAST_DAY(DATE '2008-11-10', WEEK(MONDAY)) AS last_day
 
 ## `PARSE_DATE`
 
-```
+```googlesql
 PARSE_DATE(format_string, date_string)
 ```
 
@@ -731,7 +731,7 @@ Converts a `STRING` value to a `DATE` value.
 
 Each element in `date_string` must have a corresponding element in `format_string` . The location of each element in `format_string` must match the location of each element in `date_string` .
 
-```
+```googlesql
 -- This works because elements on both sides match.
 SELECT PARSE_DATE('%A %b %e %Y', 'Thursday Dec 25 2008');
 
@@ -762,7 +762,7 @@ The following additional considerations apply when using the `PARSE_DATE` functi
 
 This example converts a `MM/DD/YY` formatted string to a `DATE` object:
 
-```
+```googlesql
 SELECT PARSE_DATE('%x', '12/25/08') AS parsed;
 
 /*------------+
@@ -774,7 +774,7 @@ SELECT PARSE_DATE('%x', '12/25/08') AS parsed;
 
 This example converts a `YYYYMMDD` formatted string to a `DATE` object:
 
-```
+```googlesql
 SELECT PARSE_DATE('%Y%m%d', '20081225') AS parsed;
 
 /*------------+
@@ -786,7 +786,7 @@ SELECT PARSE_DATE('%Y%m%d', '20081225') AS parsed;
 
 ## `UNIX_DATE`
 
-```
+```googlesql
 UNIX_DATE(date_expression)
 ```
 
@@ -800,7 +800,7 @@ INT64
 
 **Example**
 
-```
+```googlesql
 SELECT UNIX_DATE(DATE '2008-12-25') AS days_from_epoch;
 
 /*-----------------+

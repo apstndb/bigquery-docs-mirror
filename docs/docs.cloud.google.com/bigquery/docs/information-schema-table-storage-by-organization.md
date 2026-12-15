@@ -243,7 +243,7 @@ SELECT * FROM `region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_BY_ORGANIZATION;
 
 The following example shows you which projects in an organization are currently using the most storage.
 
-```
+```googlesql
 SELECT
   project_id,
   SUM(total_logical_bytes) AS total_logical_bytes

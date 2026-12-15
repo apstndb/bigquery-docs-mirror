@@ -37,7 +37,7 @@ ML.NGRAMS(array_input, range [, separator])
 
 The following example outputs all possible 2-token and 3-token combinations for a set of three input strings:
 
-```
+```sql
 SELECT
   ML.NGRAMS(['a', 'b', 'c'], [2,3], '#') AS output;
 ```

@@ -59,7 +59,7 @@ Replace the following:
 
 The following query shows the constraints for a single table in a dataset:
 
-```
+```googlesql
 SELECT *
 FROM PROJECT_ID.DATASET.INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE
 WHERE table_name = TABLE;
@@ -73,7 +73,7 @@ Replace the following:
 
 Conversely, the following query shows the constraints for all tables in a single dataset.
 
-```
+```googlesql
 SELECT *
 FROM PROJECT_ID.DATASET.INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE;
 ```

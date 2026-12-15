@@ -56,7 +56,7 @@ To create an IVF vector index, use the [`CREATE VECTOR INDEX`](https://docs.clou
 
     To create an [IVF](https://docs.cloud.google.com/bigquery/docs/vector-index#ivf-index) vector index:
 
-    ```
+    ```googlesql
     CREATE [ OR REPLACE ] VECTOR INDEX [ IF NOT EXISTS ] INDEX_NAME
     ON DATASET_NAME.TABLE_NAME(COLUMN_NAME)
     STORING(STORED_COLUMN_NAME [, ...])
@@ -93,7 +93,7 @@ To create an IVF vector index, use the [`CREATE VECTOR INDEX`](https://docs.clou
 
 The following example creates a vector index on the `embedding` column of `my_table` :
 
-```
+```googlesql
 CREATE TABLE my_dataset.my_table(embedding ARRAY<FLOAT64>);
 
 CREATE VECTOR INDEX my_index ON my_dataset.my_table(embedding)
@@ -102,7 +102,7 @@ OPTIONS(index_type = 'IVF');
 
 The following example creates a vector index on the `embedding` column of `my_table` , and specifies the distance type to use and the IVF options:
 
-```
+```googlesql
 CREATE TABLE my_dataset.my_table(embedding ARRAY<FLOAT64>);
 
 CREATE VECTOR INDEX my_index ON my_dataset.my_table(embedding)
@@ -112,7 +112,7 @@ ivf_options = '{"num_lists": 2500}')
 
 The following example creates a table with [autonomous embedding generation](https://docs.cloud.google.com/bigquery/docs/autonomous-embedding-generation) enabled and creates a vector index on the table. The `description_embedding` embedding column is automatically generated based on the `description` column.
 
-```
+```googlesql
 CREATE TABLE mydataset.products (
   description STRING,
   description_embedding STRUCT<result ARRAY<FLOAT64>, status STRING>
@@ -133,7 +133,7 @@ To create a TreeAH vector index, use the [`CREATE VECTOR INDEX`](https://docs.cl
 
 2.  In the query editor, run the following SQL statement:
 
-    ```
+    ```googlesql
     CREATE [ OR REPLACE ] VECTOR INDEX [ IF NOT EXISTS ] INDEX_NAME
     ON DATASET_NAME.TABLE_NAME(COLUMN_NAME)
     STORING(STORED_COLUMN_NAME [, ...])
@@ -171,7 +171,7 @@ To create a TreeAH vector index, use the [`CREATE VECTOR INDEX`](https://docs.cl
 
 The following example creates a vector index on the `embedding` column of `my_table` , and specifies the distance type to use and the TreeAH options:
 
-```
+```googlesql
 CREATE TABLE my_dataset.my_table(id INT64, embedding ARRAY<FLOAT64>);
 
 CREATE VECTOR INDEX my_index ON my_dataset.my_table(embedding)
@@ -183,7 +183,7 @@ tree_ah_options = '{"normalization_type": "L2"}');
 
 To improve the performance of [hybrid search](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#hybrid-search) queries, you can add the keyword information that is needed for processing a lexical search to your vector index by specifying `lexical_search_columns` in your `CREATE VECTOR INDEX` statement. This can be done for any existing type of vector index such as IVF or TreeAH. The following example `CREATE VECTOR INDEX` statement includes keyword information. In this example, the `lexical_search_columns` option lists all the columns that are used for the lexical portion of a hybrid search query. Any column added to the `lexical_search_columns` list must also be added as a stored column in the `STORING` clause:
 
-```
+```googlesql
 CREATE [ OR REPLACE ] VECTOR INDEX [ IF NOT EXISTS ] INDEX_NAME
 ON DATASET_NAME.TABLE_NAME(COLUMN_NAME)
 STORING(STORED_COLUMN_NAME [, ...])
@@ -196,7 +196,7 @@ OPTIONS(
 
 The following [hybrid search](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#hybrid-search) example creates a vector index on the embedding column in `my_table` . The `header` , `content` , and `footer` columns are used for lexical search in hybrid search queries:
 
-```
+```googlesql
 CREATE VECTOR INDEX `hybrid_index`
 ON `my_dataset.my_table`(`embedding`)
     STORING(`header`, `content`, `footer`)
@@ -225,7 +225,7 @@ To create a pre-filter, the `WHERE` clause of the query must apply to the base t
 
 The following example shows how to create a pre-filter:
 
-```
+```googlesql
 -- Pre-filter on a stored column. The index speeds up the query.
 SELECT *
 FROM
@@ -267,7 +267,7 @@ To create a post-filter, the `WHERE` clause of the query must be applied outside
 
 The following example shows how to create a post-filter:
 
-```
+```googlesql
 -- Use post-filters. The index is used, but the entire table is searched and
 -- the post-filtering might reduce the number of results.
 SELECT query.test_id, base.type, distance
@@ -306,7 +306,7 @@ To store columns, list them in the `STORING` clause of the [`CREATE VECTOR INDEX
 
 The following example creates a vector index with stored columns, and then runs a vector search query that only selects stored columns:
 
-```
+```googlesql
 -- Create a table that contains an embedding.
 CREATE TABLE my_dataset.my_table(embedding ARRAY<FLOAT64>, type STRING, creation_time DATETIME, id INT64);
 
@@ -345,7 +345,7 @@ Partitioning a vector index is only recommended if you use pre-filtering to limi
 
 To create a partitioned index, use the `PARTITION BY` clause of the [`CREATE VECTOR INDEX` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_vector_index_statement) . The `PARTITION BY` clause that you specify in the `CREATE VECTOR INDEX` statement must be the same as the `PARTITION BY` clause specified in the [`CREATE TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) of the table that you are creating the vector index on, as shown in the following example:
 
-```
+```googlesql
 -- Create a date-partitioned table.
 CREATE TABLE my_dataset.my_table(
   embeddings ARRAY,
@@ -364,7 +364,7 @@ If the table uses integer range or time-unit column partitioning, the partitioni
 
 To use the vector index partition, filter on the partitioning column in the base table subquery of the `VECTOR_SEARCH` or `AI.SEARCH` call. In the following example, the `samples.items` table is partitioned by the `produced_date` column, so the base table subquery in the `VECTOR_SEARCH` statement filters on the `produced_date` column:
 
-```
+```googlesql
 SELECT query.id, base.id, distance
 FROM VECTOR_SEARCH(
   (SELECT * FROM my_dataset.my_table WHERE produced_date = '2025-01-01'),
@@ -379,7 +379,7 @@ FROM VECTOR_SEARCH(
 
 Create a partitioned vector index on a datetime-partitioned table:
 
-```
+```googlesql
 -- Create a datetime-partitioned table.
 CREATE TABLE my_dataset.my_table(
   id INT64,
@@ -396,7 +396,7 @@ OPTIONS(index_type='TREE_AH', distance_type='COSINE');
 
 Create a partitioned vector index on a timestamp-partitioned table:
 
-```
+```googlesql
 -- Create a timestamp-partitioned table.
 CREATE TABLE my_dataset.my_table(
   id INT64,
@@ -413,7 +413,7 @@ OPTIONS(index_type='TREE_AH', distance_type='COSINE');
 
 Create a partitioned vector index on an integer range-partitioned table:
 
-```
+```googlesql
 -- Create an integer range-partitioned table.
 CREATE TABLE my_dataset.my_table(
   id INT64,
@@ -429,7 +429,7 @@ OPTIONS(index_type='TREE_AH', distance_type='COSINE');
 
 Create a partitioned vector index on an ingestion time-partitioned table:
 
-```
+```googlesql
 -- Create an ingestion time-partitioned table.
 CREATE TABLE my_dataset.my_table(
   id INT64,
@@ -479,7 +479,7 @@ You can monitor the health of your vector indexes by querying `INFORMATION_SCHEM
 
 The following example shows all active vector indexes on tables in the dataset `my_dataset` , located in the project `my_project` . It includes their names, the DDL statements used to create them, and their coverage percentage. If an indexed base table is less than 10 MB, then its index is not populated, in which case the `coverage_percentage` value is 0.
 
-```
+```googlesql
 SELECT table_name, index_name, ddl, coverage_percentage
 FROM my_project.my_dataset.INFORMATION_SCHEMA.VECTOR_INDEXES
 WHERE index_status = 'ACTIVE';
@@ -507,7 +507,7 @@ The result is similar to the following:
 
 The following query extracts information on columns that have vector indexes:
 
-```
+```googlesql
 SELECT table_name, index_name, index_column_name, index_field_path
 FROM my_project.dataset.INFORMATION_SCHEMA.VECTOR_INDEX_COLUMNS;
 ```
@@ -528,7 +528,7 @@ The result is similar to the following:
 
 The following query extracts information on vector index options:
 
-```
+```googlesql
 SELECT table_name, index_name, option_name, option_type, option_value
 FROM my_project.dataset.INFORMATION_SCHEMA.VECTOR_INDEX_OPTIONS;
 ```
@@ -624,7 +624,7 @@ Use the [`CREATE ASSIGNMENT` DDL statement](https://docs.cloud.google.com/bigque
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE ASSIGNMENT
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
     OPTIONS (
@@ -676,7 +676,7 @@ Replace the following:
 
 A new indexing job is created every time an index is created or updated on a single table. To view information about the job, query the [`INFORMATION_SCHEMA.JOBS*` views](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) . You can filter for indexing jobs by setting `` job_type IS NULL AND SEARCH(job_id, '`search_index`') `` in the `WHERE` clause of your query. The following example lists the five most recent indexing jobs in the project `my_project` :
 
-```
+```googlesql
 SELECT *
 FROM
  region-us.INFORMATION_SCHEMA.JOBS
@@ -712,7 +712,7 @@ The number of slots you need for an index-management job on a table depends on t
 
 The best way to assess the number of slots you need to efficiently run your index-management jobs is to monitor your slot utilization and adjust the reservation size accordingly. The following query produces the daily slot usage for index-management jobs. Only the past 30 days are included in the region `us-west1` :
 
-```
+```googlesql
 SELECT
   TIMESTAMP_TRUNC(job.creation_time, DAY) AS usage_date,
   -- Aggregate total_slots_ms used for index-management jobs in a day and divide
@@ -740,7 +740,7 @@ When table data changes significantly after a vector index is created, the vecto
 
 If you want to improve recall without increasing search query latency, rebuild the vector index. Alternatively, you can increase the value of the vector search's `fraction_lists_to_search` option to improve recall, but this typically makes the search query slower. To find out when an index was last built, run the following query:
 
-```
+```googlesql
 SELECT last_model_build_time
 FROM DATASET_NAME.INFORMATION_SCHEMA.VECTOR_INDEXES
 WHERE table_name = TABLE_NAME;
@@ -756,7 +756,7 @@ Follow these steps to rebuild a vector index:
 
 2.  In the query editor, run the following SQL statement to check the indexed table's data drift:
 
-    ```
+    ```googlesql
     SELECT * FROM VECTOR_INDEX.STATISTICS(TABLE DATASET_NAME.TABLE_NAME);
     ```
 
@@ -769,7 +769,7 @@ Follow these steps to rebuild a vector index:
 
 3.  If the `VECTOR_INDEX.STATISTICS` function indicates that table data drift is significant, run the following SQL statement to rebuild the vector index:
 
-    ```
+    ```googlesql
     ALTER VECTOR INDEX IF EXISTS INDEX_NAME
     ON DATASET_NAME.TABLE_NAME
     REBUILD;
@@ -785,7 +785,7 @@ Follow these steps to rebuild a vector index:
 
 To monitor your index rebuild, query the [`INFORMATION_SCHEMA.VECTOR_INDEXES` view](https://docs.cloud.google.com/bigquery/docs/information-schema-vector-indexes) . For example, the following query shows the rebuild status of all indexes on tables in the dataset `my_dataset` in the project `my_project` . If an index has no ongoing rebuild, then the value for `last_index_alteration_info` is `NULL` .
 
-```
+```googlesql
 SELECT
   table_name,
   index_name,
@@ -817,7 +817,7 @@ When you no longer need a vector index or want to change which column is indexed
 
 2.  In the query editor, run the following SQL statement:
 
-    ```
+    ```googlesql
     DROP VECTOR INDEX INDEX_NAME ON DATASET_NAME.TABLE_NAME;
     ```
 

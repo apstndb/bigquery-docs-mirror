@@ -114,7 +114,7 @@ All comparison operators have the same priority, but comparison operators aren't
 
 ### Field access operator
 
-```
+```googlesql
 expression.fieldname[. ...]
 ```
 
@@ -140,7 +140,7 @@ Input values:
 
 In the following example, the field access operations are `.address` and `.country` .
 
-```
+```googlesql
 SELECT
   STRUCT(
     STRUCT('Yonge Street' AS street, 'Canada' AS country)
@@ -157,7 +157,7 @@ SELECT
 
 > **Note:** Syntax characters enclosed in double quotes ( `""` ) are literal and required.
 
-```
+```googlesql
 array_expression "[" array_subscript_specifier "]"
 
 array_subscript_specifier:
@@ -191,7 +191,7 @@ Input values:
 
 In following query, the array subscript operator is used to return values at specific position in `item_array` . This query also shows what happens when you reference an index ( `6` ) in an array that's out of range. If the `SAFE` prefix is included, `NULL` is returned, otherwise an error is produced.
 
-```
+```googlesql
 SELECT
   ["coffee", "tea", "milk"] AS item_array,
   ["coffee", "tea", "milk"][0] AS item_index,
@@ -208,12 +208,12 @@ SELECT
 
 When you reference an index that's out of range in an array, and a positional keyword that begins with `SAFE` isn't included, an error is produced. For example:
 
-```
+```googlesql
 -- Error. Array index 6 is out of bounds.
 SELECT ["coffee", "tea", "milk"][6] AS item_offset
 ```
 
-```
+```googlesql
 -- Error. Array index 6 is out of bounds.
 SELECT ["coffee", "tea", "milk"][OFFSET(6)] AS item_offset
 ```
@@ -222,7 +222,7 @@ SELECT ["coffee", "tea", "milk"][OFFSET(6)] AS item_offset
 
 > **Note:** Syntax characters enclosed in double quotes ( `""` ) are literal and required.
 
-```
+```googlesql
 struct_expression "[" struct_subscript_specifier "]"
 
 struct_subscript_specifier:
@@ -250,7 +250,7 @@ Gets the value of a field at a selected position in a struct.
 
 In following query, the struct subscript operator is used to return values at specific locations in `item_struct` using position keywords. This query also shows what happens when you reference an index ( `6` ) in an struct that's out of range.
 
-```
+```googlesql
 SELECT
   STRUCT<INT64, STRING, BOOL>(23, "tea", FALSE)[0] AS field_index,
   STRUCT<INT64, STRING, BOOL>(23, "tea", FALSE)[OFFSET(0)] AS field_offset,
@@ -265,12 +265,12 @@ SELECT
 
 When you reference an index that's out of range in a struct, an error is produced. For example:
 
-```
+```googlesql
 -- Error: Field ordinal 6 is out of bounds in STRUCT
 SELECT STRUCT<INT64, STRING, BOOL>(23, "tea", FALSE)[6] AS field_offset
 ```
 
-```
+```googlesql
 -- Error: Field ordinal 6 is out of bounds in STRUCT
 SELECT STRUCT<INT64, STRING, BOOL>(23, "tea", FALSE)[OFFSET(6)] AS field_offset
 ```
@@ -279,11 +279,11 @@ SELECT STRUCT<INT64, STRING, BOOL>(23, "tea", FALSE)[OFFSET(6)] AS field_offset
 
 > **Note:** Syntax characters enclosed in double quotes ( `""` ) are literal and required.
 
-```
+```googlesql
 json_expression "[" array_element_id "]"
 ```
 
-```
+```googlesql
 json_expression "[" field_name "]"
 ```
 
@@ -311,7 +311,7 @@ In the following example:
 - `[0]` is a JSON subscript expression with an element offset that accesses the zeroth element of an array in the JSON value.
 - `['name']` is a JSON subscript expression with a field name that accesses a field.
 
-```
+```googlesql
 SELECT json_value.class.students[0]['name'] AS first_student
 FROM
   UNNEST(
@@ -379,7 +379,7 @@ Result types for Unary Minus:
 
 Operators '+' and '-' can be used for arithmetic operations on dates.
 
-```
+```googlesql
 date_expression + int64_expression
 int64_expression + date_expression
 date_expression - int64_expression
@@ -395,7 +395,7 @@ Adds or subtracts `int64_expression` days to or from `date_expression` . This is
 
 **Example**
 
-```
+```googlesql
 SELECT DATE "2020-09-22" + 1 AS day_later, DATE "2020-09-22" - 7 AS week_ago
 
 /*------------+------------+
@@ -407,7 +407,7 @@ SELECT DATE "2020-09-22" + 1 AS day_later, DATE "2020-09-22" - 7 AS week_ago
 
 ### Datetime subtraction
 
-```
+```googlesql
 date_expression - date_expression
 timestamp_expression - timestamp_expression
 datetime_expression - datetime_expression
@@ -423,7 +423,7 @@ Computes the difference between two datetime values as an interval.
 
 **Example**
 
-```
+```googlesql
 SELECT
   DATE "2021-05-20" - DATE "2020-04-19" AS date_diff,
   TIMESTAMP "2021-06-01 12:34:56.789" - TIMESTAMP "2021-05-31 00:00:00" AS time_diff
@@ -439,7 +439,7 @@ SELECT
 
 **Addition and subtraction**
 
-```
+```googlesql
 date_expression + interval_expression = DATETIME
 date_expression - interval_expression = DATETIME
 timestamp_expression + interval_expression = TIMESTAMP
@@ -454,7 +454,7 @@ Adds an interval to a datetime value or subtracts an interval from a datetime va
 
 **Example**
 
-```
+```googlesql
 SELECT
   DATE "2021-04-20" + INTERVAL 25 HOUR AS date_plus,
   TIMESTAMP "2021-05-02 00:01:02.345+00" - INTERVAL 10 SECOND AS time_minus;
@@ -468,7 +468,7 @@ SELECT
 
 **Multiplication and division**
 
-```
+```googlesql
 interval_expression * integer_expression = INTERVAL
 interval_expression / integer_expression = INTERVAL
 ```
@@ -479,7 +479,7 @@ Multiplies or divides an interval value by an integer.
 
 **Example**
 
-```
+```googlesql
 SELECT
   INTERVAL '1:2:3' HOUR TO SECOND * 10 AS mul1,
   INTERVAL 35 SECOND * 4 AS mul2,
@@ -534,7 +534,7 @@ The order of evaluation of operands to `AND` and `OR` can vary, and evaluation c
 
 The examples in this section reference a table called `entry_table` :
 
-```
+```googlesql
 /*-------+
  | entry |
  +-------+
@@ -545,7 +545,7 @@ The examples in this section reference a table called `entry_table` :
  +-------*/
 ```
 
-```
+```googlesql
 SELECT 'a' FROM entry_table WHERE entry = 'a'
 
 -- a => 'a' = 'a' => TRUE
@@ -559,7 +559,7 @@ SELECT 'a' FROM entry_table WHERE entry = 'a'
  +-------*/
 ```
 
-```
+```googlesql
 SELECT entry FROM entry_table WHERE NOT (entry = 'a')
 
 -- a => NOT('a' = 'a') => NOT(TRUE) => FALSE
@@ -574,7 +574,7 @@ SELECT entry FROM entry_table WHERE NOT (entry = 'a')
  +-------*/
 ```
 
-```
+```googlesql
 SELECT entry FROM entry_table WHERE entry IS NULL
 
 -- a => 'a' IS NULL => FALSE
@@ -609,7 +609,7 @@ GoogleSQL supports the following graph-specific predicates in graph expressions.
 
 ### `ALL_DIFFERENT` predicate
 
-```
+```googlesql
 ALL_DIFFERENT(element, element[, ...])
 ```
 
@@ -631,7 +631,7 @@ Produces an error if `element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (a1:Account)-[t1:Transfers]->(a2:Account)-[t2:Transfers]->
@@ -651,7 +651,7 @@ RETURN
 
 ### `IS DESTINATION` predicate
 
-```
+```googlesql
 node IS [ NOT ] DESTINATION [ OF ] edge
 ```
 
@@ -666,7 +666,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE a IS DESTINATION of transfer
@@ -683,7 +683,7 @@ RETURN a.id AS a_id, b.id AS b_id
  +-------------*/
 ```
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE b IS DESTINATION of transfer
@@ -702,7 +702,7 @@ RETURN a.id AS a_id, b.id AS b_id
 
 ### `IS SOURCE` predicate
 
-```
+```googlesql
 node IS [ NOT ] SOURCE [ OF ] edge
 ```
 
@@ -717,7 +717,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE a IS SOURCE of transfer
@@ -734,7 +734,7 @@ RETURN a.id AS a_id, b.id AS b_id
  +-------------*/
 ```
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE b IS SOURCE of transfer
@@ -753,7 +753,7 @@ RETURN a.id AS a_id, b.id AS b_id
 
 ### `SAME` predicate
 
-```
+```googlesql
 SAME (element, element[, ...])
 ```
 
@@ -773,7 +773,7 @@ Produces an error if `element` is `NULL` .
 
 The following query returns the source and destination IDs for transfers between different accounts:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src:Account)<-[transfer:Transfers]-(dest:Account)
 WHERE NOT SAME(src, dest)
@@ -842,7 +842,7 @@ The following rules apply when comparing these data types:
 
 ### `EXISTS` operator
 
-```
+```googlesql
 EXISTS( subquery )
 ```
 
@@ -854,7 +854,7 @@ Returns `TRUE` if the subquery produces one or more rows. Returns `FALSE` if the
 
 In this example, the `EXISTS` operator returns `FALSE` because there are no rows in `Words` where the direction is `south` :
 
-```
+```googlesql
 WITH Words AS (
   SELECT 'Intend' as value, 'east' as direction UNION ALL
   SELECT 'Secure', 'north' UNION ALL
@@ -873,7 +873,7 @@ SELECT EXISTS( SELECT value FROM Words WHERE direction = 'south' ) as result;
 
 The `IN` operator supports the following syntax:
 
-```
+```googlesql
 search_value [NOT] IN value_set
 
 value_set:
@@ -898,7 +898,7 @@ Checks for an equal value in a set of values. [Semantic rules](https://docs.clou
 
   - `UNNEST(array_expression)` : An [UNNEST operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#unnest_operator) that returns a column of values from an array expression. This is equivalent to:
 
-    ```
+    ```googlesql
     IN (SELECT element FROM UNNEST(array_expression) AS element)
     ```
 
@@ -934,37 +934,37 @@ For example:
 
 The semantics of:
 
-```
+```googlesql
 x IN (y, z, ...)
 ```
 
 are defined as equivalent to:
 
-```
+```googlesql
 (x = y) OR (x = z) OR ...
 ```
 
 and the subquery and array forms are defined similarly.
 
-```
+```googlesql
 x NOT IN ...
 ```
 
 is equivalent to:
 
-```
+```googlesql
 NOT(x IN ...)
 ```
 
 The `UNNEST` form treats an array scan like `UNNEST` in the [`FROM`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#from_clause) clause:
 
-```
+```googlesql
 x [NOT] IN UNNEST(<array expression>)
 ```
 
 This form is often used with array parameters. For example:
 
-```
+```googlesql
 x IN UNNEST(@array_parameter)
 ```
 
@@ -972,7 +972,7 @@ See the [Arrays](https://docs.cloud.google.com/bigquery/docs/arrays#filtering_ar
 
 `IN` can be used with multi-part keys by using the struct constructor syntax. For example:
 
-```
+```googlesql
 (Key1, Key2) IN ( (12,34), (56,78) )
 (Key1, Key2) IN ( SELECT (table.a, table.b) FROM table )
 ```
@@ -987,7 +987,7 @@ See the [Struct Type](https://docs.cloud.google.com/bigquery/docs/reference/stan
 
 You can use these `WITH` clauses to emulate temporary tables for `Words` and `Items` in the following examples:
 
-```
+```googlesql
 WITH Words AS (
   SELECT 'Intend' as value UNION ALL
   SELECT 'Secure' UNION ALL
@@ -1008,7 +1008,7 @@ SELECT * FROM Words;
  +----------*/
 ```
 
-```
+```googlesql
 WITH
   Items AS (
     SELECT STRUCT('blue' AS color, 'round' AS shape) AS info UNION ALL
@@ -1028,7 +1028,7 @@ SELECT * FROM Items;
 
 Example with `IN` and an expression:
 
-```
+```googlesql
 SELECT * FROM Words WHERE value IN ('Intend', 'Secure');
 
 /*----------+
@@ -1042,7 +1042,7 @@ SELECT * FROM Words WHERE value IN ('Intend', 'Secure');
 
 Example with `NOT IN` and an expression:
 
-```
+```googlesql
 SELECT * FROM Words WHERE value NOT IN ('Intend');
 
 /*----------+
@@ -1056,7 +1056,7 @@ SELECT * FROM Words WHERE value NOT IN ('Intend');
 
 Example with `IN` , a scalar subquery, and an expression:
 
-```
+```googlesql
 SELECT * FROM Words WHERE value IN ((SELECT 'Intend'), 'Clarity');
 
 /*----------+
@@ -1070,7 +1070,7 @@ SELECT * FROM Words WHERE value IN ((SELECT 'Intend'), 'Clarity');
 
 Example with `IN` and an `UNNEST` operation:
 
-```
+```googlesql
 SELECT * FROM Words WHERE value IN UNNEST(['Secure', 'Clarity']);
 
 /*----------+
@@ -1083,7 +1083,7 @@ SELECT * FROM Words WHERE value IN UNNEST(['Secure', 'Clarity']);
 
 Example with `IN` and a struct:
 
-```
+```googlesql
 SELECT
   Items.info as item
 FROM
@@ -1114,7 +1114,7 @@ IS operators return TRUE or FALSE for the condition they are testing. They never
 
 ### `IS DISTINCT FROM` operator
 
-```
+```googlesql
 expression_1 IS [NOT] DISTINCT FROM expression_2
 ```
 
@@ -1152,43 +1152,43 @@ Input values:
 
 These return `TRUE` :
 
-```
+```googlesql
 SELECT 1 IS DISTINCT FROM 2
 ```
 
-```
+```googlesql
 SELECT 1 IS DISTINCT FROM NULL
 ```
 
-```
+```googlesql
 SELECT 1 IS NOT DISTINCT FROM 1
 ```
 
-```
+```googlesql
 SELECT NULL IS NOT DISTINCT FROM NULL
 ```
 
 These return `FALSE` :
 
-```
+```googlesql
 SELECT NULL IS DISTINCT FROM NULL
 ```
 
-```
+```googlesql
 SELECT 1 IS DISTINCT FROM 1
 ```
 
-```
+```googlesql
 SELECT 1 IS NOT DISTINCT FROM 2
 ```
 
-```
+```googlesql
 SELECT 1 IS NOT DISTINCT FROM NULL
 ```
 
 ### `LIKE` operator
 
-```
+```googlesql
 expression [NOT] LIKE pattern
 ```
 
@@ -1252,39 +1252,39 @@ This operator supports [collation](https://docs.cloud.google.com/bigquery/docs/r
 
 The following examples illustrate how you can check to see if the string in the first operand matches a pattern specified by the second operand.
 
-```
+```googlesql
 -- Returns TRUE
 SELECT 'apple' LIKE 'a%';
 ```
 
-```
+```googlesql
 -- Returns FALSE
 SELECT '%a' LIKE 'apple';
 ```
 
-```
+```googlesql
 -- Returns FALSE
 SELECT 'apple' NOT LIKE 'a%';
 ```
 
-```
+```googlesql
 -- Returns TRUE
 SELECT '%a' NOT LIKE 'apple';
 ```
 
-```
+```googlesql
 -- Produces an error
 SELECT NULL LIKE 'a%';
 ```
 
-```
+```googlesql
 -- Produces an error
 SELECT 'apple' LIKE NULL;
 ```
 
 The following example illustrates how to search multiple patterns in an array to find a match with the `LIKE` operator:
 
-```
+```googlesql
 WITH Words AS
  (SELECT 'Intend with clarity.' as value UNION ALL
   SELECT 'Secure with intention.' UNION ALL
@@ -1306,49 +1306,49 @@ FROM Words WHERE
 
 The following examples illustrate how collation can be used with the `LIKE` operator.
 
-```
+```googlesql
 -- Returns FALSE
 'Foo' LIKE '%foo%'
 ```
 
-```
+```googlesql
 -- Returns TRUE
 COLLATE('Foo', 'und:ci') LIKE COLLATE('%foo%', 'und:ci');
 ```
 
-```
+```googlesql
 -- Returns TRUE
 COLLATE('Foo', 'und:ci') = COLLATE('foo', 'und:ci');
 ```
 
-```
+```googlesql
 -- Produces an error
 COLLATE('Foo', 'und:ci') LIKE COLLATE('%foo%', 'binary');
 ```
 
-```
+```googlesql
 -- Produces an error
 COLLATE('Foo', 'und:ci') LIKE COLLATE('%f_o%', 'und:ci');
 ```
 
-```
+```googlesql
 -- Returns TRUE
 COLLATE('Foo_', 'und:ci') LIKE COLLATE('%foo\\_%', 'und:ci');
 ```
 
 There are two capital forms of `ß` . We can use either `SS` or `ẞ` as upper case. While the difference between `ß` and `ẞ` is case difference (tertiary difference), the difference between sharp `s` and `ss` is secondary and considered not equal using the `und:ci` collator. For example:
 
-```
+```googlesql
 -- Returns FALSE
 'MASSE' LIKE 'Maße';
 ```
 
-```
+```googlesql
 -- Returns FALSE
 COLLATE('MASSE', 'und:ci') LIKE '%Maße%';
 ```
 
-```
+```googlesql
 -- Returns FALSE
 COLLATE('MASSE', 'und:ci') = COLLATE('Maße', 'und:ci');
 ```
@@ -1360,17 +1360,17 @@ The kana differences in Japanese are considered as tertiary or quaternary differ
 
 For example:
 
-```
+```googlesql
 -- Returns FALSE
 '\u3042' LIKE '%\u30A2%';
 ```
 
-```
+```googlesql
 -- Returns TRUE
 COLLATE('\u3042', 'und:ci') LIKE COLLATE('%\u30A2%', 'und:ci');
 ```
 
-```
+```googlesql
 -- Returns TRUE
 COLLATE('\u3042', 'und:ci') = COLLATE('\u30A2', 'und:ci');
 ```
@@ -1383,29 +1383,29 @@ When comparing two strings, the `und:ci` collator compares the collation units b
 
 In the following examples, the difference between `'\u0061\u030A'` and `'\u00C5'` is tertiary.
 
-```
+```googlesql
 -- Returns FALSE
 '\u0061\u030A' LIKE '%\u00C5%';
 ```
 
-```
+```googlesql
 -- Returns TRUE
 COLLATE('\u0061\u030A', 'und:ci') LIKE '%\u00C5%';
 ```
 
-```
+```googlesql
 -- Returns TRUE
 COLLATE('\u0061\u030A', 'und:ci') = COLLATE('\u00C5', 'und:ci');
 ```
 
 In the following example, `'\u0083'` is a `NO BREAK HERE` character and is ignored.
 
-```
+```googlesql
 -- Returns FALSE
 '\u0083' LIKE '';
 ```
 
-```
+```googlesql
 -- Returns TRUE
 COLLATE('\u0083', 'und:ci') LIKE '';
 ```
@@ -1414,7 +1414,7 @@ COLLATE('\u0083', 'und:ci') LIKE '';
 
 The quantified `LIKE` operator supports the following syntax:
 
-```
+```googlesql
 search_value [NOT] LIKE quantifier patterns
 
 quantifier:
@@ -1500,7 +1500,7 @@ When using the quantified `NOT LIKE` operator with `ALL` , the following semanti
 
 You can use these `WITH` clauses to emulate temporary tables for `Words` in the following examples:
 
-```
+```googlesql
 WITH Words AS
  (SELECT 'Intend with clarity.' as value UNION ALL
   SELECT 'Secure with intention.' UNION ALL
@@ -1517,7 +1517,7 @@ WITH Words AS
 
 The following example checks to see if the `Intend%` or `%intention%` pattern exists in a value and produces that value if either pattern is found:
 
-```
+```googlesql
 SELECT * FROM Words WHERE value LIKE ANY ('Intend%', '%intention%');
 
 /*------------------------+
@@ -1532,7 +1532,7 @@ The following example checks to see if the `%ity%` pattern exists in a value and
 
 Example with `LIKE ALL` :
 
-```
+```googlesql
 SELECT * FROM Words WHERE value LIKE ALL ('%ity%');
 
 /*-----------------------+
@@ -1545,7 +1545,7 @@ SELECT * FROM Words WHERE value LIKE ALL ('%ity%');
 
 The following example checks to see if the `%ity%` pattern exists in a value produces that value if the pattern isn't found:
 
-```
+```googlesql
 SELECT * FROM Words WHERE value NOT LIKE ('%ity%');
 
 /*------------------------+
@@ -1557,7 +1557,7 @@ SELECT * FROM Words WHERE value NOT LIKE ('%ity%');
 
 You can pass in an array for `patterns` . For example:
 
-```
+```googlesql
 SELECT * FROM Words WHERE value LIKE ANY UNNEST(['%ion%', '%and%']);
 
 /*------------------------+
@@ -1570,7 +1570,7 @@ SELECT * FROM Words WHERE value LIKE ANY UNNEST(['%ion%', '%and%']);
 
 The following queries illustrate some of the semantic rules for the quantified `LIKE` operator:
 
-```
+```googlesql
 SELECT
   NULL LIKE ANY ('a', 'b'), -- NULL
   'a' LIKE ANY ('a', 'c'), -- TRUE
@@ -1584,7 +1584,7 @@ SELECT
   'a' NOT LIKE ANY ('b', NULL); -- TRUE
 ```
 
-```
+```googlesql
 SELECT
   NULL LIKE SOME ('a', 'b'), -- NULL
   'a' LIKE SOME ('a', 'c'), -- TRUE
@@ -1598,7 +1598,7 @@ SELECT
   'a' NOT LIKE SOME ('b', NULL); -- TRUE
 ```
 
-```
+```googlesql
 SELECT
   NULL LIKE ALL ('a', 'b'), -- NULL
   'a' LIKE ALL ('a', '%a%'), -- TRUE
@@ -1614,14 +1614,14 @@ SELECT
 
 The following queries illustrate some of the semantic rules for the quantified `LIKE` operator and collation:
 
-```
+```googlesql
 SELECT
   COLLATE('a', 'und:ci') LIKE ALL ('a', 'A'), -- TRUE
   'a' LIKE ALL (COLLATE('a', 'und:ci'), 'A'), -- TRUE
   'a' LIKE ALL ('%A%', COLLATE('a', 'und:ci')); -- TRUE
 ```
 
-```
+```googlesql
 -- ERROR: BYTES and STRING values can't be used together.
 SELECT b'a' LIKE ALL (COLLATE('a', 'und:ci'), 'A');
 ```
@@ -1640,7 +1640,7 @@ The concatenation operator combines multiple values into one.
 
 ### `WITH` expression
 
-```
+```googlesql
 WITH(variable_assignment[, ...], result_expression)
 
 variable_assignment:
@@ -1674,7 +1674,7 @@ Creates one or more variables. Each variable can be used in subsequent expressio
 
 The following example first concatenates variable `a` with `b` , then variable `b` with `c` :
 
-```
+```googlesql
 SELECT WITH(a AS '123',               -- a is '123'
             b AS CONCAT(a, '456'),    -- b is '123456'
             c AS '789',               -- c is '789'
@@ -1689,7 +1689,7 @@ SELECT WITH(a AS '123',               -- a is '123'
 
 In the following example, the volatile expression `RAND()` is evaluated once. The value of the result expression is always `0.0` :
 
-```
+```googlesql
 SELECT WITH(a AS RAND(), a - a);
 
 /*---------+
@@ -1701,7 +1701,7 @@ SELECT WITH(a AS RAND(), a - a);
 
 Aggregate or analytic function results can be stored in variables.
 
-```
+```googlesql
 SELECT WITH(s AS SUM(input), c AS COUNT(input), s/c)
 FROM UNNEST([1.0, 2.0, 3.0]) AS input;
 
@@ -1714,7 +1714,7 @@ FROM UNNEST([1.0, 2.0, 3.0]) AS input;
 
 Variables can't be used in aggregate or analytic function call arguments.
 
-```
+```googlesql
 SELECT WITH(diff AS a - b, AVG(diff))
 FROM UNNEST([
               STRUCT(1 AS a, 2 AS b),
@@ -1728,7 +1728,7 @@ FROM UNNEST([
 
 A `WITH` expression is different from a `WITH` clause. The following example shows a query that uses both:
 
-```
+```googlesql
 WITH my_table AS (
   SELECT 1 AS x, 2 AS y
   UNION ALL

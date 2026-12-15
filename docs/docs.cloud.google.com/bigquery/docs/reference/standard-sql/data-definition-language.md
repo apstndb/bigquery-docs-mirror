@@ -45,7 +45,7 @@ You can run DDL statements by using the Google Cloud console, by using the bq co
 
 3.  Enter the DDL statement into the **Query editor** text area. For example:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.newtable ( x INT64 )
     ```
 
@@ -55,7 +55,7 @@ You can run DDL statements by using the Google Cloud console, by using the bq co
 
 Enter the [`bq query`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) command and supply the DDL statement as the query parameter. Set the `use_legacy_sql` flag to `false` .
 
-```
+```bash
 bq query --use_legacy_sql=false \
   'CREATE TABLE mydataset.newtable ( x INT64 )'
 ```
@@ -266,7 +266,7 @@ Creates a new dataset.
 
 ### Syntax
 
-```
+```googlesql
 CREATE SCHEMA [ IF NOT EXISTS ]
 [project_name.]dataset_name
 [DEFAULT COLLATE collate_specification]
@@ -416,7 +416,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates a dataset with a default table expiration and a set of labels.
 
-```
+```googlesql
 CREATE SCHEMA mydataset
 OPTIONS(
   location="us",
@@ -429,7 +429,7 @@ OPTIONS(
 
 The following example creates a case-insensitive dataset. Both the dataset name and table names inside the dataset are case-insensitive.
 
-```
+```googlesql
 CREATE SCHEMA mydataset
 OPTIONS(
   is_case_insensitive=TRUE
@@ -440,7 +440,7 @@ OPTIONS(
 
 The following example creates a dataset with a collation specification.
 
-```
+```googlesql
 CREATE SCHEMA mydataset
 DEFAULT COLLATE 'und:ci'
 ```
@@ -451,7 +451,7 @@ Creates a new table.
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] [ TEMP | TEMPORARY ] TABLE [ IF NOT EXISTS ]
 table_name
 [(
@@ -544,7 +544,7 @@ This statement supports the following variants, which have the same limitations:
 
 > **Note:** Constraints cannot be specified on `ARRAY` or `STRUCT` elements.
 
-```
+```googlesql
 column :=
   column_name column_schema
 
@@ -594,7 +594,7 @@ identity_column :=
 
   If `simple_type` is a `STRING` , it supports an additional clause for [collation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/collation-concepts#collate_spec_details) , which defines how a resulting `STRING` can be compared and sorted. The syntax looks like this:
 
-  ```
+  ```googlesql
   STRING COLLATE collate_specification
   ```
 
@@ -912,7 +912,7 @@ If the `OPTIONS` clause includes any expiration options, then the `bigquery.tabl
 
 The following example creates a partitioned table named `newtable` in `mydataset` :
 
-```
+```googlesql
 CREATE TABLE mydataset.newtable
 (
   x INT64 OPTIONS(description="An optional INTEGER field"),
@@ -960,7 +960,7 @@ The table option list specifies the:
 
 The following example creates a table named `top_words` in `mydataset` from a query:
 
-```
+```googlesql
 CREATE TABLE mydataset.top_words
 OPTIONS(
   description="Top ten words per Shakespeare corpus"
@@ -994,7 +994,7 @@ The table option list specifies the:
 
 The following example creates a table named `newtable` in `mydataset` only if no table named `newtable` exists in `mydataset` . If the table name exists in the dataset, no error is returned, and no action is taken.
 
-```
+```googlesql
 CREATE TABLE IF NOT EXISTS mydataset.newtable (x INT64, y STRUCT <a ARRAY <STRING>, b BOOL>)
 OPTIONS(
   expiration_timestamp=TIMESTAMP "2025-01-01 00:00:00 UTC",
@@ -1023,7 +1023,7 @@ The table option list specifies the:
 
 The following example creates a table named `newtable` in `mydataset` , and if `newtable` exists in `mydataset` , it is overwritten with an empty table.
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.newtable (x INT64, y STRUCT <a ARRAY <STRING>, b BOOL>)
 OPTIONS(
   expiration_timestamp=TIMESTAMP "2025-01-01 00:00:00 UTC",
@@ -1052,7 +1052,7 @@ The table option list specifies the:
 
 The following example creates a table named `newtable` in `mydataset` . The `NOT NULL` modifier in the column definition list of a `CREATE TABLE` statement specifies that a column or field is created in `REQUIRED` mode.
 
-```
+```googlesql
 CREATE TABLE mydataset.newtable (
   x INT64 NOT NULL,
   y STRUCT <
@@ -1086,7 +1086,7 @@ The following examples create a table named `newtable` in `mydataset` with colum
 
 All `STRING` column schemas in this table are collated with `'und:ci'` :
 
-```
+```googlesql
 CREATE TABLE mydataset.newtable (
   a STRING,
   b STRING,
@@ -1100,7 +1100,7 @@ DEFAULT COLLATE 'und:ci';
 
 Only `b` and `y` are collated with `'und:ci'` :
 
-```
+```googlesql
 CREATE TABLE mydataset.newtable (
   a STRING,
   b STRING COLLATE 'und:ci',
@@ -1115,7 +1115,7 @@ CREATE TABLE mydataset.newtable (
 
 The following example creates a table named `newtable` in `mydataset` . The parameters in parentheses specify that the column contains a parameterized data type. See [Parameterized Data Types](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#parameterized_data_types) for more information about parameterized types.
 
-```
+```googlesql
 CREATE TABLE mydataset.newtable (
   x STRING(10),
   y STRUCT <
@@ -1143,7 +1143,7 @@ The table schema contains 3 columns:
 
 The following example creates a [partitioned table](https://docs.cloud.google.com/bigquery/docs/partitioned-tables#date_timestamp_partitioned_tables) named `newtable` in `mydataset` using a `DATE` column:
 
-```
+```googlesql
 CREATE TABLE mydataset.newtable (transaction_id INT64, transaction_date DATE)
 PARTITION BY transaction_date
 OPTIONS(
@@ -1168,7 +1168,7 @@ The table option list specifies the:
 
 The following example creates a [partitioned table](https://docs.cloud.google.com/bigquery/docs/partitioned-tables#date_timestamp_partitioned_tables) named `days_with_rain` in `mydataset` using a `DATE` column:
 
-```
+```googlesql
 CREATE TABLE mydataset.days_with_rain
 PARTITION BY date
 OPTIONS (
@@ -1204,7 +1204,7 @@ The table option list specifies the:
 
 The following example creates a [clustered table](https://docs.cloud.google.com/bigquery/docs/clustered-tables) named `myclusteredtable` in `mydataset` . The table is a [partitioned table](https://docs.cloud.google.com/bigquery/docs/partitioned-tables) , partitioned by a truncated `TIMESTAMP` column and clustered by a `STRING` column named `customer_id` .
 
-```
+```googlesql
 CREATE TABLE mydataset.myclusteredtable
 (
   input_timestamp TIMESTAMP,
@@ -1236,7 +1236,7 @@ The table option list specifies the:
 
 The following example creates a [clustered table](https://docs.cloud.google.com/bigquery/docs/clustered-tables) named `myclusteredtable` in `mydataset` . The table is an [ingestion-time partitioned table](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables) .
 
-```
+```googlesql
 CREATE TABLE mydataset.myclusteredtable
 (
   customer_id STRING,
@@ -1267,7 +1267,7 @@ The table option list specifies the:
 
 The following example creates a [clustered table](https://docs.cloud.google.com/bigquery/docs/clustered-tables) named `myclusteredtable` in `mydataset` . The table is not partitioned.
 
-```
+```googlesql
 CREATE TABLE mydataset.myclusteredtable
 (
   customer_id STRING,
@@ -1295,7 +1295,7 @@ The table option list specifies the:
 
 The following example creates a table named `embedded_table` in `mydataset` with an [autonomous embedding generation](https://docs.cloud.google.com/bigquery/docs/autonomous-embedding-generation) column `embedding` that generates embeddings from `content` column:
 
-```
+```googlesql
 CREATE TABLE mydataset.embedded_table (
   id INT64,
   content STRING,
@@ -1316,7 +1316,7 @@ CREATE TABLE mydataset.embedded_table (
 
 The following example creates a partitioned and [clustered table](https://docs.cloud.google.com/bigquery/docs/clustered-tables) named `myclusteredtable` in `mydataset` using the result of a query.
 
-```
+```googlesql
 CREATE TABLE mydataset.myclusteredtable
 (
   input_timestamp TIMESTAMP,
@@ -1350,7 +1350,7 @@ The table option list specifies the:
 
 The following example creates a [clustered table](https://docs.cloud.google.com/bigquery/docs/clustered-tables) named `myclusteredtable` in `mydataset` using the result of a query. The table is not partitioned.
 
-```
+```googlesql
 CREATE TABLE mydataset.myclusteredtable
 (
   customer_id STRING,
@@ -1379,7 +1379,7 @@ The table option list specifies the:
 
 The following example creates a table named `embedded_table` in `mydataset` with an [autonomous embedding generation](https://docs.cloud.google.com/bigquery/docs/autonomous-embedding-generation) column `embedding` that generates embeddings from `content` column:
 
-```
+```googlesql
 CREATE TABLE mydataset.embedded_table (
   id INT64,
   content STRING,
@@ -1402,7 +1402,7 @@ CREATE TABLE mydataset.embedded_table (
 
 The following example creates a table that contains an identity column called `id` . The ID values start at 0 and increment by at least 2. Because `ALWAYS` is specified, you can't insert your own values into the `id` column. It can only contain system-generated values.
 
-```
+```googlesql
 CREATE TABLE mydataset.identity_table (
   name STRING,
   id INT64 GENERATED ALWAYS AS IDENTITY(START WITH 0 INCREMENT BY 2)
@@ -1413,7 +1413,7 @@ CREATE TABLE mydataset.identity_table (
 
 The following example creates a temporary table named `Example` and inserts values into it.
 
-```
+```googlesql
 CREATE TEMP TABLE Example
 (
   x INT64,
@@ -1432,7 +1432,7 @@ FROM Example;
 
 This script returns the following output:
 
-```
+```googlesql
 +-----+---+-----+
 | Row | x | y   |
 +-----+---|-----+
@@ -1449,7 +1449,7 @@ Suppose you have a BigLake table named `myawsdataset.orders` that references dat
 
 First, display information about the `myawsdataset.orders` table:
 
-```
+```bash
 bq show myawsdataset.orders;
 ```
 
@@ -1469,7 +1469,7 @@ The output is similar to the following:
 
 Next, display information about the `myotherdataset.shipments` table:
 
-```
+```bash
 bq show myotherdataset.shipments
 ```
 
@@ -1490,7 +1490,7 @@ The output is similar to the following. Some columns are omitted to simplify the
 
 Now, using the `CREATE TABLE AS SELECT` statement you can selectively load data to the `myotherdataset.orders` table in the US multi-region:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE
   myotherdataset.orders
   PARTITION BY DATE_TRUNC(l_commitdate, YEAR) AS
@@ -1506,7 +1506,7 @@ WHERE
 
 You can then perform a join operation with the newly created table:
 
-```
+```googlesql
 SELECT
   orders.l_orderkey,
   orders.l_orderkey,
@@ -1528,7 +1528,7 @@ WHERE orders.l_returnflag = 'R'; -- 'R' means refunded.
 
 When new data is available, append the data of the 1993 year to the destination table using the `INSERT INTO SELECT` statement:
 
-```
+```googlesql
 INSERT INTO
    myotherdataset.orders
  SELECT
@@ -1543,7 +1543,7 @@ INSERT INTO
 
 The following example inserts data into an ingestion-time partitioned table:
 
-```
+```googlesql
 CREATE TABLE
  mydataset.orders(id String, numeric_id INT64)
 PARTITION BY _PARTITIONDATE;
@@ -1551,7 +1551,7 @@ PARTITION BY _PARTITIONDATE;
 
 After creating a partitioned table, you can insert data into the ingestion-time partitioned table:
 
-```
+```googlesql
 INSERT INTO
  mydataset.orders(
    _PARTITIONTIME,
@@ -1573,7 +1573,7 @@ Creates a new table with all of the same metadata of another table.
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ]
 table_name
 LIKE [[project_name.]dataset_name.]source_table_name
@@ -1612,7 +1612,7 @@ If the `OPTIONS` clause includes any expiration options, then the `bigquery.tabl
 
 The following example creates a new table named `newtable` in `mydataset` with the same metadata as `sourcetable` :
 
-```
+```googlesql
 CREATE TABLE mydataset.newtable
 LIKE mydataset.sourcetable
 ```
@@ -1621,7 +1621,7 @@ LIKE mydataset.sourcetable
 
 The following example creates a new table named `newtable` in `mydataset` with the same metadata as `sourcetable` and the data from the `SELECT` statement:
 
-```
+```googlesql
 CREATE TABLE mydataset.newtable
 LIKE mydataset.sourcetable
 AS SELECT * FROM mydataset.myothertable
@@ -1633,7 +1633,7 @@ Creates a table that has the same metadata and data as another table. The source
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ] table_name
 COPY source_table_name
 ...
@@ -1672,7 +1672,7 @@ Creates a [table snapshot](https://docs.cloud.google.com/bigquery/docs/table-sna
 
 ### Syntax
 
-```
+```googlesql
 CREATE SNAPSHOT TABLE [ IF NOT EXISTS ] table_snapshot_name
 CLONE source_table_name
 [FOR SYSTEM_TIME AS OF time_expression]
@@ -1761,7 +1761,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates a table snapshot of the table `myproject.mydataset.mytable` . The table snapshot is created in the dataset `mydataset` and is named `mytablesnapshot` :
 
-```
+```googlesql
 CREATE SNAPSHOT TABLE `myproject.mydataset.mytablesnapshot`
 CLONE `myproject.mydataset.mytable`
 OPTIONS(
@@ -1787,7 +1787,7 @@ The table snapshot option list specifies the following:
 
 The following example creates a table snapshot of the table `myproject.mydataset.mytable` . The table snapshot is created in the dataset `mydataset` and is named `mytablesnapshot` :
 
-```
+```googlesql
 CREATE SNAPSHOT TABLE IF NOT EXISTS `myproject.mydataset.mytablesnapshot`
 CLONE `myproject.mydataset.mytable`
 OPTIONS(
@@ -1817,7 +1817,7 @@ Creates a [table clone](https://docs.cloud.google.com/bigquery/docs/table-clones
 
 ### Syntax
 
-```
+```googlesql
 CREATE TABLE [ IF NOT EXISTS ]
 destination_table_name
 CLONE source_table_name [FOR SYSTEM_TIME AS OF time_expression]
@@ -1870,7 +1870,7 @@ If the `OPTIONS` clause includes any expiration options, then the `bigquery.tabl
 
 The following example creates the table `myproject.mydataset.mytable` from the table snapshot `myproject.mydataset.mytablesnapshot` :
 
-```
+```googlesql
 CREATE TABLE `myproject.mydataset.mytable`
 CLONE `myproject.mydataset.mytablesnapshot`
 OPTIONS(
@@ -1896,7 +1896,7 @@ The table option list specifies the following:
 
 The following example creates the table clone `myproject.mydataset.mytableclone` based on the table `myproject.mydataset.mytable` :
 
-```
+```googlesql
 CREATE TABLE IF NOT EXISTS `myproject.mydataset.mytableclone`
 CLONE `myproject.mydataset.mytable`
 OPTIONS(
@@ -1926,7 +1926,7 @@ Creates a new view.
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] VIEW [ IF NOT EXISTS ] view_name
 [(view_column_name_list)]
 [OPTIONS(view_option_list)]
@@ -1963,7 +1963,7 @@ view_column :=
 
 The view's column name list is optional. The names must be unique but do not have to be the same as the column names of the underlying SQL query. For example, if your view is created with the following statement:
 
-```
+```googlesql
 CREATE VIEW mydataset.age_groups(age, count) AS SELECT age, COUNT(*)
 FROM mydataset.people
 group by age;
@@ -1971,7 +1971,7 @@ group by age;
 
 Then you can query it with:
 
-```
+```googlesql
 SELECT age, count from mydataset.age_groups;
 ```
 
@@ -2166,7 +2166,7 @@ The following policies are available in the [`privacy_policy` view option](https
 
 If the view is created in the same project used to run the `CREATE VIEW` statement, the view body `query_expression` can reference entities without specifying the project; the default project is the project which owns the view. Consider the sample query below.
 
-```
+```googlesql
 CREATE VIEW myProject.myDataset.myView AS SELECT * FROM anotherDataset.myTable;
 ```
 
@@ -2194,7 +2194,7 @@ If the `OPTIONS` clause includes an expiration time, you also need the `bigquery
 
 The following example creates a view named `newview` in `mydataset` :
 
-```
+```googlesql
 CREATE VIEW `myproject.mydataset.newview`
 OPTIONS(
   expiration_timestamp=TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL 48 HOUR),
@@ -2224,7 +2224,7 @@ The view option list specifies the:
 
 The following example creates a view named `newview` in `mydataset` only if no view named `newview` exists in `mydataset` . If the view name exists in the dataset, no error is returned, and no action is taken.
 
-```
+```googlesql
 CREATE VIEW IF NOT EXISTS `myproject.mydataset.newview`
 OPTIONS(
   expiration_timestamp=TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL 48 HOUR),
@@ -2250,7 +2250,7 @@ The view option list specifies the:
 
 The following example creates a view named `newview` in `mydataset` , and if `newview` exists in `mydataset` , it is overwritten using the specified query expression.
 
-```
+```googlesql
 CREATE OR REPLACE VIEW `myproject.mydataset.newview`
 OPTIONS(
   expiration_timestamp=TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL 48 HOUR),
@@ -2276,7 +2276,7 @@ The view option list specifies the:
 
 The following example creates a view named `newview` in `mydataset` . This view definition provides the column description for each column in `mytable` . You can rename columns from the original query.
 
-```
+```googlesql
 CREATE VIEW `myproject.mydataset.newview` (
   column_1_new_name OPTIONS (DESCRIPTION='Description of the column 1 contents'),
   column_2_new_name OPTIONS (DESCRIPTION='Description of the column 2 contents'),
@@ -2291,7 +2291,7 @@ Creates a new materialized view.
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] MATERIALIZED VIEW [ IF NOT EXISTS ] materialized_view_name
 [PARTITION BY partition_expression]
 [CLUSTER BY clustering_column_list]
@@ -2329,7 +2329,7 @@ AS query_expression
 
 If the materialized view is created in the same project used to run the `CREATE MATERIALIZED VIEW` statement, the materialized view body `query_expression` can reference entities without specifying the project; the default project is the project which owns the materialized view. Consider the sample query below.
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW myProject.myDataset.myView AS SELECT * FROM anotherDataset.myTable;
 ```
 
@@ -2378,7 +2378,7 @@ If the `OPTIONS` clause includes any expiration options, then the `bigquery.tabl
 
 The following example creates a materialized view named `new_mv` in `mydataset` :
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW `myproject.mydataset.new_mv`
 OPTIONS(
   expiration_timestamp=TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL 48 HOUR),
@@ -2416,7 +2416,7 @@ The materialized view option list specifies the:
 
 The following example creates a materialized view named `new_mv` in `mydataset` only if no materialized view named `new_mv` exists in `mydataset` . If the materialized view name exists in the dataset, no error is returned, and no action is taken.
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW IF NOT EXISTS `myproject.mydataset.new_mv`
 OPTIONS(
   expiration_timestamp=TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL 48 HOUR),
@@ -2444,7 +2444,7 @@ The materialized view option list specifies the:
 
 The following example creates a materialized view named `new_mv` in `mydataset` , partitioned by the `col_datetime` column and clustered by the `col_int` column:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW `myproject.mydataset.new_mv`
 PARTITION BY DATE(col_datetime)
 CLUSTER BY col_int
@@ -2463,7 +2463,7 @@ For more information, see [Create materialized view replicas](https://docs.cloud
 
 ### Syntax
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW replica_name
 [OPTIONS(materialized_view_replica_option_list)]
 AS REPLICA OF source_materialized_view_name
@@ -2505,7 +2505,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates a materialized view replica named `mv_replica` in `bq_dataset` :
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW `myproject.bq_dataset.mv_replica`
 OPTIONS(
   replication_interval_seconds=600
@@ -2524,7 +2524,7 @@ A federated dataset is a connection between BigQuery and an external data source
 
 ### Syntax
 
-```
+```googlesql
 CREATE EXTERNAL SCHEMA [ IF NOT EXISTS ] dataset_name
 [WITH CONNECTION connection_name]
 [OPTIONS(external_schema_option_list)]
@@ -2575,7 +2575,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates an AWS Glue federated dataset:
 
-```
+```googlesql
 CREATE EXTERNAL SCHEMA mydataset
 WITH CONNECTION myproject.`aws-us-east-1`.myconnection
   OPTIONS (
@@ -2591,7 +2591,7 @@ External tables let BigQuery query data that is stored outside of BigQuery stora
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] EXTERNAL TABLE [ IF NOT EXISTS ] table_name
 [(
   column_name column_schema,
@@ -2932,7 +2932,7 @@ If the `OPTIONS` clause includes an expiration time, then the `bigquery.tables.d
 
 The following example creates a BigLake table and explicitly specifies the schema. It also specifies refreshing metadata cache automatically at a system-defined interval.
 
-```
+```googlesql
 CREATE OR REPLACE EXTERNAL TABLE mydataset.newtable (x INT64, y STRING, z BOOL)
   WITH CONNECTION myconnection
   OPTIONS(
@@ -2943,7 +2943,7 @@ CREATE OR REPLACE EXTERNAL TABLE mydataset.newtable (x INT64, y STRING, z BOOL)
 
 The following example creates an external table from multiple URIs. The data format is CSV. This example uses schema auto-detection.
 
-```
+```googlesql
 CREATE EXTERNAL TABLE dataset.CsvTable OPTIONS (
   format = 'CSV',
   uris = ['gs://bucket/path1.csv', 'gs://bucket/path2.csv']
@@ -2952,7 +2952,7 @@ CREATE EXTERNAL TABLE dataset.CsvTable OPTIONS (
 
 The following example creates an external table from a CSV file and explicitly specifies the schema. It also specifies the field delimiter ( `'|'` ) and sets the maximum number of bad records allowed.
 
-```
+```googlesql
 CREATE OR REPLACE EXTERNAL TABLE dataset.CsvTable
 (
   x INT64,
@@ -2968,7 +2968,7 @@ OPTIONS (
 
 The following example creates an externally partitioned table. It uses schema auto-detection to detect both the file schema and the hive partitioning layout. If the external path is `gs://bucket/path/field_1=first/field_2=1/data.parquet` , the partition columns are detected as `field_1` ( `STRING` ) and `field_2` ( `INT64` ).
 
-```
+```googlesql
 CREATE EXTERNAL TABLE dataset.AutoHivePartitionedTable
 WITH PARTITION COLUMNS
 OPTIONS (
@@ -2980,7 +2980,7 @@ OPTIONS (
 
 The following example creates an externally partitioned table by explicitly specifying the partition columns. This example assumes that the external file path has the pattern `gs://bucket/path/field_1=first/field_2=1/data.parquet` .
 
-```
+```googlesql
 CREATE EXTERNAL TABLE dataset.CustomHivePartitionedTable
 WITH PARTITION COLUMNS (
   field_1 STRING, -- column order must match the external path
@@ -3000,7 +3000,7 @@ Creates a new [user-defined function](https://docs.cloud.google.com/bigquery/doc
 
 To create a SQL UDF, use the following syntax:
 
-```
+```googlesql
 CREATE [ OR REPLACE ] [ TEMPORARY | TEMP ] FUNCTION [ IF NOT EXISTS ]
     [[project_name.]dataset_name.]function_name
     ([named_parameter[, ...]])
@@ -3015,7 +3015,7 @@ named_parameter:
 
 To create a JavaScript UDF, use the following syntax:
 
-```
+```googlesql
 CREATE [OR REPLACE] [TEMPORARY | TEMP] FUNCTION [IF NOT EXISTS]
     [[project_name.]dataset_name.]function_name
     ([named_parameter[, ...]])
@@ -3040,7 +3040,7 @@ To create a Python UDF, use the following syntax:
 
 > **Note:** For support during the preview, email <bq-python-udf-feedback@google.com> .
 
-```
+```sql
 CREATE [OR REPLACE] FUNCTION [IF NOT EXISTS]
     [project_name.]dataset_name.function_name
     ([named_parameter[, ...]])
@@ -3056,7 +3056,7 @@ named_parameter:
 
 To create a remote function, use the following syntax:
 
-```
+```googlesql
 CREATE [OR REPLACE] [TEMPORARY | TEMP] FUNCTION [IF NOT EXISTS]
     [[project_name.]dataset_name.]function_name
     ([named_parameter[, ...]])
@@ -3159,7 +3159,7 @@ To create a remote function, additional [IAM permissions](https://docs.cloud.goo
 
 The following example creates a persistent SQL UDF named `multiplyInputs` in a dataset named `mydataset` .
 
-```
+```googlesql
 CREATE FUNCTION mydataset.multiplyInputs(x FLOAT64, y FLOAT64)
 RETURNS FLOAT64
 AS (x * y);
@@ -3169,7 +3169,7 @@ AS (x * y);
 
 The following example creates a temporary JavaScript UDF named `multiplyInputs` and calls it from inside a `SELECT` statement.
 
-```
+```googlesql
 CREATE TEMP FUNCTION multiplyInputs(x FLOAT64, y FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -3185,7 +3185,7 @@ SELECT multiplyInputs(a, b) FROM (SELECT 3 as a, 2 as b);
 
 The following example creates a temporary remote function named `tempRemoteMultiplyInputs` in `US` location, using a connection called `myconnection` in the 'US' region.
 
-```
+```googlesql
 CREATE TEMP FUNCTION tempRemoteMultiplyInputs(x FLOAT64, y FLOAT64)
 RETURNS FLOAT64
 REMOTE WITH CONNECTION us.myconnection
@@ -3194,7 +3194,7 @@ OPTIONS(endpoint="https://us-central1-myproject.cloudfunctions.net/multiply");
 
 The following example creates a persistent remote function named `remoteMultiplyInputs` in a dataset named `mydataset` using a connection called `myconnection` . The location and project of the dataset and the connection must match.
 
-```
+```googlesql
 CREATE FUNCTION mydataset.remoteMultiplyInputs(x FLOAT64, y FLOAT64)
 RETURNS FLOAT64
 REMOTE WITH CONNECTION us.myconnection
@@ -3205,7 +3205,7 @@ OPTIONS(endpoint="https://us-central1-myproject.cloudfunctions.net/multiply");
 
 The following example creates a Python UDF named `multiplyInputs` .
 
-```
+```sql
 CREATE FUNCTION mydataset.multiplyInputs(x FLOAT64, y FLOAT64)
 RETURNS FLOAT64
 LANGUAGE python
@@ -3227,7 +3227,7 @@ Creates a new SQL [user-defined aggregate function](https://docs.cloud.google.co
 
 To create a SQL UDAF, use the following syntax:
 
-```
+```googlesql
 CREATE
   [ OR REPLACE ]
   [ { TEMPORARY | TEMP } ]
@@ -3288,7 +3288,7 @@ In addition, the `OR REPLACE` clause requires the `bigquery.routines.update` per
 
 The following example shows a persistent SQL UDAF that includes a non-aggregate function parameter. Inside the function definition, the aggregate `SUM` method takes the aggregate function parameter dividend, while the non-aggregate division operator ( `/` ) takes the non-aggregate function parameter divisor.
 
-```
+```googlesql
 CREATE AGGREGATE FUNCTION myProject.myDataset.ScaledSum(
   dividend FLOAT64,
   divisor FLOAT64 NOT AGGREGATE)
@@ -3320,7 +3320,7 @@ Creates a new [JavaScript user-defined aggregate function](https://docs.cloud.go
 
 To create a JavaScript UDAF, use the following syntax:
 
-```
+```googlesql
 CREATE
   [ OR REPLACE ]
   [ { TEMPORARY | TEMP } ]
@@ -3404,7 +3404,7 @@ The JavaScript function body must include the following exportable JavaScript fu
 
   **Syntax:**
 
-  ```
+  ```javascript
   export function initialState([nonAggregateParam]){...}
   ```
 
@@ -3414,11 +3414,11 @@ The JavaScript function body must include the following exportable JavaScript fu
 
   **Examples:**
 
-  ```
+  ```javascript
   export function initialState(){...}
   ```
 
-  ```
+  ```javascript
   export function initialState(initialSum){...}
   ```
 
@@ -3426,7 +3426,7 @@ The JavaScript function body must include the following exportable JavaScript fu
 
   **Syntax:**
 
-  ```
+  ```javascript
   export function aggregate(state, aggregateParam[, ...][, nonAggregateParam]){...}
   ```
 
@@ -3440,7 +3440,7 @@ The JavaScript function body must include the following exportable JavaScript fu
 
   **Example:**
 
-  ```
+  ```javascript
   export function aggregate(currentState, aggX, aggWeight, initialSum)
   ```
 
@@ -3448,7 +3448,7 @@ The JavaScript function body must include the following exportable JavaScript fu
 
   **Syntax:**
 
-  ```
+  ```javascript
   export function merge(state, partialState[, nonAggregateParam]){...}
   ```
 
@@ -3466,7 +3466,7 @@ The JavaScript function body must include the following exportable JavaScript fu
 
   **Example:**
 
-  ```
+  ```javascript
   export function merge(currentState, partialState, initialSum)
   ```
 
@@ -3474,7 +3474,7 @@ The JavaScript function body must include the following exportable JavaScript fu
 
   **Syntax:**
 
-  ```
+  ```javascript
   export function finalize(state[, nonAggregateParam]){...}
   ```
 
@@ -3488,7 +3488,7 @@ The JavaScript function body must include the following exportable JavaScript fu
 
   **Example:**
 
-  ```
+  ```javascript
   export function finalize(finalState, initialSum)
   ```
 
@@ -3500,7 +3500,7 @@ If you want to work with non-serializable aggregation states, the JavaScript UDA
 
   Syntax:
 
-  ```
+  ```javascript
   export function serialize(state[, nonAggregateParam]){...}
   ```
 
@@ -3512,7 +3512,7 @@ If you want to work with non-serializable aggregation states, the JavaScript UDA
 
   Example:
 
-  ```
+  ```javascript
   export function serialize(stateToSerialize, initialSum)
   ```
 
@@ -3520,7 +3520,7 @@ If you want to work with non-serializable aggregation states, the JavaScript UDA
 
   Syntax:
 
-  ```
+  ```javascript
   export function deserialize(serializedState[, nonAggregateParam]){...}
   ```
 
@@ -3532,7 +3532,7 @@ If you want to work with non-serializable aggregation states, the JavaScript UDA
 
   Example:
 
-  ```
+  ```javascript
   export function deserialize(stateToDeserialize, initialSum)
   ```
 
@@ -3552,7 +3552,7 @@ In addition, the `OR REPLACE` clause requires the `bigquery.routines.update` per
 
 A JavaScript UDAF is similar to a JavaScript UDF, but defines an aggregate function instead of a scalar function. In the following example, a temporary JavaScript UDAF calculates the sum of all rows that have a positive value. The JavaScript UDAF body is quoted within a raw string:
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION SumPositive(x FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -3590,7 +3590,7 @@ FROM numbers;
 
 A JavaScript UDAF can have aggregate and non-aggregate parameters. In the following example, the JavaScript UDAF calculates the weighted average for `x` after starting with an initial sum ( `initialSum` ). `x` and `weight` are aggregate parameters, and `initialSum` is a non-aggregate parameter:
 
-```
+```googlesql
 CREATE OR REPLACE AGGREGATE FUNCTION my_project.my_dataset.WeightedAverage(
     x INT64,
     weight FLOAT64,
@@ -3634,7 +3634,7 @@ Creates a new [table function](https://docs.cloud.google.com/bigquery/docs/table
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] TABLE FUNCTION [ IF NOT EXISTS ]
   [[project_name.]dataset_name.]function_name
   ( [ function_parameter [, ...] ] )
@@ -3688,7 +3688,7 @@ In addition, the `OR REPLACE` clause requires `bigquery.routines.update` permiss
 
 The following table function takes an `INT64` parameter that is used to filter the results of a query:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE FUNCTION mydataset.names_by_year(y INT64)
 AS
   SELECT year, name, SUM(number) AS total
@@ -3699,7 +3699,7 @@ AS
 
 The following example specifies the return `TABLE` type in the `RETURNS` clause:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE FUNCTION mydataset.names_by_year(y INT64)
 RETURNS TABLE<name STRING, year INT64, total INT64>
 AS
@@ -3711,7 +3711,7 @@ AS
 
 The following example computes total sales for items with the name `item_name` from the `orders` table:
 
-```
+```googlesql
 CREATE TABLE FUNCTION mydataset.compute_sales (
   orders TABLE<item STRING, sales INT64>, item_name STRING)
 AS (
@@ -3730,7 +3730,7 @@ Creates a new [procedure](https://docs.cloud.google.com/bigquery/docs/procedures
 
 To create a [GoogleSQL stored procedure](https://docs.cloud.google.com/bigquery/docs/procedures) , use the following syntax:
 
-```
+```googlesql
 CREATE [OR REPLACE] PROCEDURE [IF NOT EXISTS]
 [[project_name.]dataset_name.]procedure_name (procedure_argument[, ...] )
 [OPTIONS(procedure_option_list)]
@@ -3745,7 +3745,7 @@ procedure_argument_mode: IN | OUT | INOUT
 
 To create a [stored procedure for Apache Spark](https://docs.cloud.google.com/bigquery/docs/spark-procedures) , use the following syntax:
 
-```
+```googlesql
 CREATE [OR REPLACE] PROCEDURE [IF NOT EXISTS]
 [[project_name.]dataset_name.]procedure_name (procedure_argument[, ...] )
 [EXTERNAL SECURITY external_security]
@@ -3854,7 +3854,7 @@ Example: <code>runtime_version="1.1"</code></td>
 <td><p>A key-value pair to include properties for stored procedures for Spark.</p>
 <p>Stored procedures for Spark support most of the <a href="https://spark.apache.org/docs/latest/configuration.html#spark-properties">Spark properties</a> and a list of <a href="https://docs.cloud.google.com/dataproc-serverless/docs/concepts/properties#custom_spark_properties">Managed Service for Apache Spark properties</a> . If you specify unsupported Spark properties such as YARN-related Spark properties, BigQuery fails to create the stored procedure. You can add Spark properties using the following format: <code>[("key1","value1"),("key2", "value2")]</code></p>
 For example:
-<pre data-fenced=""><code>bq query --nouse_legacy_sql --dry_run
+<pre class="bash"><code>bq query --nouse_legacy_sql --dry_run
 &#39;CREATE PROCEDURE my_bq_project.my_dataset.spark_proc()
 WITH CONNECTION `my-project-id.us.my-connection`
 OPTIONS(
@@ -3946,7 +3946,7 @@ An `OUT` or `INOUT` argument can be assigned a value using `SET` , in which case
 
 Procedure bodies can reference entities without specifying the project; the default project is the project which owns the procedure, not necessarily the project used to run the `CREATE PROCEDURE` statement. Consider the sample query below.
 
-```
+```googlesql
 CREATE PROCEDURE myProject.myDataset.QueryTable()
 BEGIN
   SELECT * FROM anotherDataset.myTable;
@@ -3977,7 +3977,7 @@ You can also see [examples of stored procedures for Apache Spark](https://docs.c
 
 The following example creates a SQL procedure that both takes `x` as an input argument and returns `x` as output; because no argument mode is present for the argument `delta` , it is an input argument. The procedure consists of a block containing a single statement, which assigns the sum of the two input arguments to `x` .
 
-```
+```googlesql
 CREATE PROCEDURE mydataset.AddDelta(INOUT x INT64, delta INT64)
 BEGIN
   SET x = x + delta;
@@ -3986,7 +3986,7 @@ END;
 
 The following example calls the `AddDelta` procedure from the example above, passing it the variable `accumulator` both times; because the changes to `x` within `AddDelta` are visible outside of `AddDelta` , these procedure calls increment `accumulator` by a total of 8.
 
-```
+```googlesql
 DECLARE accumulator INT64 DEFAULT 0;
 CALL mydataset.AddDelta(accumulator, 5);
 CALL mydataset.AddDelta(accumulator, 3);
@@ -3995,7 +3995,7 @@ SELECT accumulator;
 
 This returns the following:
 
-```
+```googlesql
 +-------------+
 | accumulator |
 +-------------+
@@ -4005,7 +4005,7 @@ This returns the following:
 
 The following example creates the procedure `SelectFromTablesAndAppend` , which takes `target_date` as an input argument and returns `rows_added` as an output. The procedure creates a temporary table `DataForTargetDate` from a query; then, it calculates the number of rows in `DataForTargetDate` and assigns the result to `rows_added` . Next, it inserts a new row into `TargetTable` , passing the value of `target_date` as one of the column names. Finally, it drops the table `DataForTargetDate` and returns `rows_added` .
 
-```
+```googlesql
 CREATE PROCEDURE mydataset.SelectFromTablesAndAppend(
   target_date DATE, OUT rows_added INT64)
 BEGIN
@@ -4028,7 +4028,7 @@ END;
 
 The following example declares a variable `rows_added` , then passes it as an argument to the `SelectFromTablesAndAppend` procedure from the previous example, along with the value of `CURRENT_DATE` ; then it returns a message stating how many rows were added.
 
-```
+```googlesql
 DECLARE rows_added INT64;
 CALL mydataset.SelectFromTablesAndAppend(CURRENT_DATE(), rows_added);
 SELECT FORMAT('Added %d rows', rows_added);
@@ -4040,7 +4040,7 @@ Creates or replaces a [row-level access policy](https://docs.cloud.google.com/bi
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] ROW ACCESS POLICY [ IF NOT EXISTS ]
 row_access_policy_name ON table_name
 [GRANT TO (grantee_list)]
@@ -4110,7 +4110,7 @@ Purchases [slots](https://docs.cloud.google.com/bigquery/docs/slots) by creating
 
 ### Syntax
 
-```
+```googlesql
 CREATE CAPACITY
 `project_id.location_id.commitment_id`
 OPTIONS (capacity_commitment_option_list);
@@ -4148,7 +4148,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates a capacity commitment of 100 annual slots that are located in the `region-us` region and managed by a project `admin_project` :
 
-```
+```googlesql
 CREATE CAPACITY `admin_project.region-us.my-commitment`
 OPTIONS (
   slot_count = 100,
@@ -4161,7 +4161,7 @@ Creates a reservation. For more information, see [Introduction to Reservations](
 
 ### Syntax
 
-```
+```googlesql
 CREATE RESERVATION
 `project_id.location_id.reservation_id`
 OPTIONS (reservation_option_list);
@@ -4206,7 +4206,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates a reservation of 100 slots in the project `admin_project` :
 
-```
+```googlesql
 CREATE RESERVATION `admin_project.region-us.prod`
 OPTIONS (
   slot_capacity = 100);
@@ -4218,7 +4218,7 @@ Assigns a project, folder, or organization to a reservation.
 
 ### Syntax
 
-```
+```googlesql
 CREATE ASSIGNMENT
 `project_id.location_id.reservation_id.assignment_id`
 OPTIONS (assignment_option_list)
@@ -4262,7 +4262,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example assigns the project `my_project` to the `prod` reservation for query jobs:
 
-```
+```googlesql
 CREATE ASSIGNMENT `admin_project.region-us.prod.my_assignment`
 OPTIONS (
   assignee = 'projects/my_project',
@@ -4271,7 +4271,7 @@ OPTIONS (
 
 The following example assigns an organization to the `prod` reservation for pipeline jobs, such as load and extract jobs:
 
-```
+```googlesql
 CREATE ASSIGNMENT `admin_project.region-us.prod.my_assignment`
 OPTIONS (
   assignee = 'organizations/1234',
@@ -4280,7 +4280,7 @@ OPTIONS (
 
 The following example creates a conditional assignment with a precedence of `20` that routes `QUERY` jobs with the `env = prod` label and a job ID starting with `etl_` to the `prod` reservation:
 
-```
+```googlesql
 CREATE ASSIGNMENT `admin_project.region-us.prod.my_assignment`
 OPTIONS (
   assignee = 'projects/my_project',
@@ -4301,7 +4301,7 @@ A search index enables efficient queries using the [`SEARCH`](https://docs.cloud
 
 ### Syntax
 
-```
+```googlesql
 CREATE SEARCH INDEX [ IF NOT EXISTS ] index_name
 ON table_name({ALL COLUMNS [WITH COLUMN OPTIONS(column [, ...])] | column [, ...]})
 [OPTIONS(index_option_list)]
@@ -4381,7 +4381,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates a search index called `my_index` on all string columns of `my_table` . In this case, the index is only created on column `a` .
 
-```
+```googlesql
 CREATE TABLE dataset.my_table(a STRING, b INT64);
 
 CREATE SEARCH INDEX my_index
@@ -4390,7 +4390,7 @@ ON dataset.my_table(ALL COLUMNS);
 
 The following example creates a search index on columns `a` , `my_struct.string_field` , and `b` that uses the `NO_OP_ANALYZER` text analyzer. It sets the default index column granularity to `COLUMN` and overrides the setting for column `a` to `GLOBAL` .
 
-```
+```googlesql
 CREATE TABLE dataset.complex_table(
   a STRING,
   my_struct STRUCT <string_field STRING, int_field INT64>,
@@ -4417,7 +4417,7 @@ Creates a new AI index on a table. An AI index is a managed, self-optimizing ind
 
 ### Syntax
 
-```
+```googlesql
 CREATE AI INDEX [ IF NOT EXISTS ] index_name
 ON table_name({ AUTO COLUMNS | column_name [, ...] });
 ```
@@ -4455,14 +4455,14 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates an AI index using `AUTO COLUMNS` :
 
-```
+```googlesql
 CREATE AI INDEX products_ai_index
 ON mydataset.products(AUTO COLUMNS);
 ```
 
 The following example creates an AI index on specific columns:
 
-```
+```googlesql
 CREATE AI INDEX products_ai_index
 ON mydataset.products(name, description);
 ```
@@ -4475,7 +4475,7 @@ A vector index lets you perform a [vector search](https://docs.cloud.google.com/
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] VECTOR INDEX [ IF NOT EXISTS ] index_name
 ON table_name(column_name)
 [STORING(stored_column_name [, ...])]
@@ -4539,14 +4539,14 @@ The following examples show how to create vector indexes with different options.
 
 This example creates a vector index of type `IVF` on the `embedding` column of `my_table` :
 
-```
+```googlesql
 CREATE VECTOR INDEX my_index ON my_dataset.my_table(embedding)
 OPTIONS (index_type = 'IVF');
 ```
 
 The following example creates a vector index on the `embedding` column of `my_table` , and specifies the distance type to use and the IVF options:
 
-```
+```googlesql
 CREATE VECTOR INDEX my_index ON my_dataset.my_table(embedding)
 OPTIONS (
   index_type = 'IVF',
@@ -4556,7 +4556,7 @@ OPTIONS (
 
 The following example creates a vector index on the `embedding` column of `my_table` , and specifies the distance type to use and the `TREE_AH` options:
 
-```
+```googlesql
 CREATE VECTOR INDEX my_index ON my_dataset.my_table(embedding)
 OPTIONS (
   index_type = 'TREE_AH',
@@ -4576,7 +4576,7 @@ Creates or replaces a [data policy](https://docs.cloud.google.com/bigquery/docs/
 
 ### Syntax
 
-```
+```googlesql
 CREATE [ OR REPLACE ] DATA_POLICY [ IF NOT EXISTS ] `project_id.region-location_id.data_policy_id`
 OPTIONS(index_option_list);
 ```
@@ -4620,7 +4620,7 @@ Creates a connection. For more information, see [Introduction to connections](ht
 
 ### Syntax
 
-```
+```googlesql
 CREATE CONNECTION [IF NOT EXISTS] `[[project_id.]location.]connection_id`
 OPTIONS (connection_option_list);
 ```
@@ -4654,7 +4654,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates a Cloud resource connection named `my_cloud_resource_connection` :
 
-```
+```googlesql
 CREATE CONNECTION IF NOT EXISTS `us.my_cloud_resource_connection`
 OPTIONS (
   connection_type = "CLOUD_RESOURCE",
@@ -4669,7 +4669,7 @@ Sets [collation specifications](https://docs.cloud.google.com/bigquery/docs/refe
 
 ### Syntax
 
-```
+```googlesql
 ALTER SCHEMA [IF EXISTS]
 [project_name.]dataset_name
 SET DEFAULT COLLATE collate_specification
@@ -4702,11 +4702,11 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 Assume you have an existing table, `mytable_a` , in a dataset called `mydataset` . For example:
 
-```
+```googlesql
 CREATE SCHEMA mydataset
 ```
 
-```
+```googlesql
 CREATE TABLE mydataset.mytable_a
 (
   number INT64,
@@ -4724,14 +4724,14 @@ CREATE TABLE mydataset.mytable_a
 
 At a later time, you decide to add a collation specification to your dataset. For example:
 
-```
+```googlesql
 ALTER SCHEMA mydataset
 SET DEFAULT COLLATE 'und:ci'
 ```
 
 If you create a new table for your dataset, it inherits `COLLATE 'und:ci'` for all `STRING` columns. For example, collation is added to `characters` when you create the `mytable_b` table in the `mydataset` dataset:
 
-```
+```googlesql
 CREATE TABLE mydataset.mytable_b
 (
   amount INT64,
@@ -4765,7 +4765,7 @@ The statement runs in the location of the dataset if the dataset exists, unless 
 
 ### Syntax
 
-```
+```googlesql
 ALTER SCHEMA [IF EXISTS]
 [project_name.]dataset_name
 SET OPTIONS(schema_set_options_list)
@@ -4900,7 +4900,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example sets the default table expiration.
 
-```
+```googlesql
 ALTER SCHEMA mydataset
 SET OPTIONS(
   default_table_expiration_days=3.75
@@ -4911,7 +4911,7 @@ SET OPTIONS(
 
 The following example turns on case insensitivity for the name of a dataset and the table names within that dataset.
 
-```
+```googlesql
 ALTER SCHEMA mydataset
 SET OPTIONS(
   is_case_insensitive=TRUE
@@ -4924,7 +4924,7 @@ Adds a replica to a schema ( [preview](https://cloud.google.com/products/#produc
 
 ### Syntax
 
-```
+```googlesql
 ALTER SCHEMA [IF EXISTS]
 [project_name.]dataset_name
 ADD REPLICA replica_name [OPTIONS(add_replica_options_list)]
@@ -4958,7 +4958,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
 The following example adds a secondary replica that is named `EU` in the `EU` multi-region to a schema that is named `cross_region_dataset` :
 
-```
+```googlesql
 ALTER SCHEMA cross_region_dataset
 ADD REPLICA `EU` OPTIONS(location=`eu`);
 ```
@@ -4969,7 +4969,7 @@ Drops a replica from a schema ( [preview](https://cloud.google.com/products/#pro
 
 ### Syntax
 
-```
+```googlesql
 ALTER SCHEMA [IF EXISTS] dataset_name
 DROP REPLICA replica_name
 ```
@@ -4988,7 +4988,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
 The following example removes a replica that is located in the `us-east4` region from the `cross_region_dataset` dataset:
 
-```
+```googlesql
 ALTER SCHEMA [IF EXISTS] cross_region_dataset
 DROP REPLICA `us-east4`
 ```
@@ -4999,7 +4999,7 @@ Sets the options on a table.
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name
 SET OPTIONS(table_set_options_list)
 ```
@@ -5190,7 +5190,7 @@ If the `OPTIONS` clause includes any expiration options, then the `bigquery.tabl
 
 The following example sets the expiration timestamp on a table to seven days from the execution time of the `ALTER TABLE` statement, and sets the description as well:
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 SET OPTIONS (
   expiration_timestamp=TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL 7 DAY),
@@ -5202,7 +5202,7 @@ SET OPTIONS (
 
 The following example sets the [`timePartitioning.requirePartitionFilter`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#TimePartitioning) attribute on a [partitioned table](https://docs.cloud.google.com/bigquery/docs/partitioned-tables) :
 
-```
+```googlesql
 ALTER TABLE mydataset.mypartitionedtable
 SET OPTIONS (require_partition_filter=true)
 ```
@@ -5213,7 +5213,7 @@ Queries that reference this table must use a filter on the partitioning column, 
 
 The following example clears the expiration timestamp on a table so that it will not expire:
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 SET OPTIONS (expiration_timestamp=NULL)
 ```
@@ -5224,7 +5224,7 @@ Adds one or more new columns to an existing table schema.
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE table_name
 ADD COLUMN [IF NOT EXISTS] column [, ...]
 ```
@@ -5278,7 +5278,7 @@ The following example adds the following columns to an existing table named `myt
 - Column `C` of type `NUMERIC` with `REPEATED` mode.
 - Column `D` of type `DATE` with a description.
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
   ADD COLUMN A STRING,
   ADD COLUMN IF NOT EXISTS B GEOGRAPHY,
@@ -5297,7 +5297,7 @@ The following example adds a column named `A` of type `STRUCT` that contains the
 - Column `D` of type `INT64` with `REQUIRED` mode.
 - Column `E` of type `TIMESTAMP` with a description.
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
    ADD COLUMN A STRUCT<
        B GEOGRAPHY,
@@ -5315,7 +5315,7 @@ The new `STRUCT` named `A` is nullable, but the nested column `D` within `A` is 
 
 When you create a new column for your table, you can specifically assign a new collation specification to that column.
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 ADD COLUMN word STRING COLLATE 'und:ci'
 ```
@@ -5328,7 +5328,7 @@ ADD COLUMN word STRING COLLATE 'und:ci'
 
 The following example adds an [automatically generated embedding](https://docs.cloud.google.com/bigquery/docs/autonomous-embedding-generation) column `embedding` that generates embeddings from `content` column to the existing table `embedded_table` in `mydataset` :
 
-```
+```googlesql
 ALTER TABLE mydataset.embedded_table
   ADD COLUMN embedding
     STRUCT, status STRING>
@@ -5348,7 +5348,7 @@ Adds a [foreign key constraint](https://docs.cloud.google.com/bigquery/docs/prim
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [[project_name.]dataset_name.]fk_table_name
 ADD [CONSTRAINT [IF NOT EXISTS] constraint_name] FOREIGN KEY (fk_column_name[, ...])
 REFERENCES pk_table_name(pk_column_name[,...]) NOT ENFORCED
@@ -5381,20 +5381,20 @@ The following example adds the `my_fk_name` foreign key constraint to the `fk_ta
 
 1.  Add a primary key to the `pk_table` table:
 
-    ```
+    ```googlesql
     ALTER TABLE pk_table
     ADD PRIMARY KEY (x,y) NOT ENFORCED;
     ```
 
 2.  Create a table named `fk_table` for the foreign key.
 
-    ```
+    ```googlesql
     CREATE TABLE fk_table(x int64, y int64, i int64, j int64, u int64, v int64);
     ```
 
 3.  Add the `my_fk_name` foreign key constraint to the `fk_table` .
 
-    ```
+    ```googlesql
     ALTER TABLE fk_table
     ADD CONSTRAINT my_fk_name FOREIGN KEY (u, v)
     REFERENCES pk_table(x, y) NOT ENFORCED
@@ -5404,20 +5404,20 @@ The following example adds the `fk` and `fk2` foreign key constraints to the `fk
 
 1.  Add a primary key to the `pk_table` table:
 
-    ```
+    ```googlesql
     ALTER TABLE pk_table
     ADD PRIMARY KEY (x,y) NOT ENFORCED;
     ```
 
 2.  Create a table named `fk_table` for multiple foreign key constraints.
 
-    ```
+    ```googlesql
     CREATE TABLE fk_table(x int64, y int64, i int64, j int64, u int64, v int64);
     ```
 
 3.  Add the `fk` and `fk2` constraints to `fk_table` in one statement.
 
-    ```
+    ```googlesql
     ALTER TABLE fk_table
     ADD PRIMARY KEY (x,y) NOT ENFORCED,
     ADD CONSTRAINT fk FOREIGN KEY (u, v) REFERENCES pk_table(x, y) NOT ENFORCED,
@@ -5430,7 +5430,7 @@ Adds a [primary key](https://docs.cloud.google.com/bigquery/docs/primary-foreign
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [[project_name.]dataset_name.]table_name
 ADD PRIMARY KEY(column_list) NOT ENFORCED;
 ```
@@ -5455,7 +5455,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example adds the primary key constraint of `x` and `y` to the `pk_table` table.
 
-```
+```googlesql
 ALTER TABLE pk_table ADD PRIMARY KEY (x,y) NOT ENFORCED;
 ```
 
@@ -5469,7 +5469,7 @@ The `ALTER TABLE RENAME TO` statement recreates the table in the destination dat
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name
 RENAME TO new_table_name
 ```
@@ -5507,7 +5507,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example renames the table `mydataset.mytable` to `mydataset.mynewtable` :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable RENAME TO mynewtable
 ```
 
@@ -5519,7 +5519,7 @@ Renames one or more columns in an existing table schema.
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name
 RENAME COLUMN [IF EXISTS] column_to_column[, ...]
 
@@ -5584,7 +5584,7 @@ The following example renames columns from an existing table named `mytable` :
 - Column `A` -\> `columnA`
 - Column `B` -\> `columnB`
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
   RENAME COLUMN A TO columnA,
   RENAME COLUMN IF EXISTS B TO columnB
@@ -5594,7 +5594,7 @@ If column `A` does not exist, then the statement fails. If column `B` does not e
 
 The following example swaps the names of `columnA` and `columnB` :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
   RENAME COLUMN columnA TO temp_col,
   RENAME COLUMN columnB TO columnA,
@@ -5607,7 +5607,7 @@ Drops one or more columns from an existing table schema.
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE table_name
 DROP COLUMN [IF EXISTS] column_name [, ...]
 ```
@@ -5668,7 +5668,7 @@ The following example drops the following columns from an existing table named `
 - Column `A`
 - Column `B`
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
   DROP COLUMN A,
   DROP COLUMN IF EXISTS B
@@ -5692,7 +5692,7 @@ Drops a constraint from an existing table. You can use this statement to drop [f
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [[project_name.]dataset_name.]table_name
 DROP CONSTRAINT [IF EXISTS] constraint_name;
 ```
@@ -5718,7 +5718,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example drops the constraint `myConstraint` from the existing table `myTable` .
 
-```
+```googlesql
 ALTER TABLE mytable DROP CONSTRAINT myConstraint;
 ```
 
@@ -5728,7 +5728,7 @@ Drops a [primary key](https://docs.cloud.google.com/bigquery/docs/primary-foreig
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [[project_name.]dataset_name.]table_name
 DROP PRIMARY KEY [IF EXISTS];
 ```
@@ -5753,7 +5753,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example drops all primary keys from the existing table `myTable` .
 
-```
+```googlesql
 ALTER TABLE myTable
 DROP PRIMARY KEY;
 ```
@@ -5764,7 +5764,7 @@ Sets [collation specifications](https://docs.cloud.google.com/bigquery/docs/refe
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE
   table_name
   SET DEFAULT COLLATE collate_specification
@@ -5791,7 +5791,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 Assume you have an existing table, `mytable` , in a schema called `mydataset` .
 
-```
+```googlesql
 CREATE TABLE mydataset.mytable
 (
   number INT64,
@@ -5811,7 +5811,7 @@ When you create `mytable` , all `STRING` columns inherit `COLLATE 'und:ci'` . Th
 
 At a later time, you decide to change the collation specification for your table.
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 SET DEFAULT COLLATE ''
 ```
@@ -5828,7 +5828,7 @@ Although you have updated the collation specification, your existing column, `wo
 
 However, if you create a new column for your table, the new column includes the new collation specification. In the following example a column called `name` is added. Because the new collation specification is empty, the default collation specification is used.
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 ADD COLUMN name STRING
 ```
@@ -5848,7 +5848,7 @@ Sets options, such as the column description, on a column in a table or view in 
 
 ### Syntax
 
-```
+```googlesql
 ALTER { TABLE | VIEW } [IF EXISTS] name
 ALTER COLUMN [IF EXISTS] column_name
 SET OPTIONS({ column_set_options_list | view_column_set_options_list })
@@ -5970,7 +5970,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example sets a new description on a table column called `price` :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 ALTER COLUMN price
 SET OPTIONS (description = 'Price per unit');
@@ -5978,7 +5978,7 @@ SET OPTIONS (description = 'Price per unit');
 
 The following example sets a new description on a view column called `total` :
 
-```
+```googlesql
 ALTER VIEW mydataset.myview
 ALTER COLUMN total
 SET OPTIONS (description = 'Total sales of the product');
@@ -5990,7 +5990,7 @@ Removes a `NOT NULL` constraint from a column in a table in BigQuery.
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name
 ALTER COLUMN [IF EXISTS] column DROP NOT NULL
 ```
@@ -6024,7 +6024,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example removes the `NOT NULL` constraint from a column called `mycolumn` :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 ALTER COLUMN mycolumn
 DROP NOT NULL
@@ -6036,7 +6036,7 @@ Changes the data type of a column in a table in BigQuery to a less restrictive d
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name
 ALTER COLUMN [IF EXISTS] column_name SET DATA TYPE column_schema
 ```
@@ -6089,7 +6089,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example changes the data type of column `c1` from an `INT64` to `NUMERIC` :
 
-```
+```googlesql
 CREATE TABLE dataset.my_table(c1 INT64);
 
 ALTER TABLE dataset.my_table ALTER COLUMN c1 SET DATA TYPE NUMERIC;
@@ -6099,7 +6099,7 @@ ALTER TABLE dataset.my_table ALTER COLUMN c1 SET DATA TYPE NUMERIC;
 
 The following example changes the data type of one of the fields in the `s1` column:
 
-```
+```googlesql
 CREATE TABLE dataset.my_table(s1 STRUCT <a INT64, b STRING>);
 
 ALTER TABLE dataset.my_table ALTER COLUMN s1
@@ -6110,7 +6110,7 @@ SET DATA TYPE STRUCT <a NUMERIC, b STRING>;
 
 The following example changes the precision of a parameterized data type column:
 
-```
+```googlesql
 CREATE TABLE dataset.my_table (pt NUMERIC(7,2));
 
 ALTER TABLE dataset.my_table
@@ -6124,7 +6124,7 @@ Sets the [default value](https://docs.cloud.google.com/bigquery/docs/default-val
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name ALTER COLUMN [IF EXISTS] column_name
 SET DEFAULT default_expression;
 ```
@@ -6173,7 +6173,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example sets the default value of the column `mycolumn` to the current time:
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 ALTER COLUMN mycolumn
 SET DEFAULT CURRENT_TIME();
@@ -6185,7 +6185,7 @@ Changes a regular column into an [identity column](https://docs.cloud.google.com
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name ALTER COLUMN [IF EXISTS] column_name
 SET GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY (
   [ START WITH start_value ]
@@ -6228,7 +6228,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example changes the column `id` into an identity column. Generated values for this column are greater than or equal to 100 and differ by multiples of 10.
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 ALTER COLUMN id
 SET GENERATED AS IDENTITY (
@@ -6243,7 +6243,7 @@ Removes the [default value](https://docs.cloud.google.com/bigquery/docs/default-
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name ALTER COLUMN [IF EXISTS] column_name
 DROP DEFAULT;
 ```
@@ -6271,7 +6271,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example removes the default value from the column `mycolumn` :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 ALTER COLUMN mycolumn
 DROP DEFAULT;
@@ -6283,7 +6283,7 @@ Removes identity generation from an [identity column](https://docs.cloud.google.
 
 ### Syntax
 
-```
+```googlesql
 ALTER TABLE [IF EXISTS] table_name ALTER COLUMN [IF EXISTS] column_name
 DROP GENERATED;
 ```
@@ -6311,7 +6311,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example removes the property of being an identity column from the column `id_col` :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 ALTER COLUMN id_col
 DROP GENERATED;
@@ -6323,7 +6323,7 @@ Sets the options on a [view](https://docs.cloud.google.com/bigquery/docs/views) 
 
 ### Syntax
 
-```
+```googlesql
 ALTER VIEW [IF EXISTS] view_name
 SET OPTIONS(view_set_options_list)
 ```
@@ -6438,7 +6438,7 @@ If the `OPTIONS` clause includes any expiration options, then the `bigquery.tabl
 
 The following example sets the expiration timestamp on a view to seven days from the execution time of the `ALTER VIEW` statement, and sets the description as well:
 
-```
+```googlesql
 ALTER VIEW mydataset.myview
 SET OPTIONS (
   expiration_timestamp=TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL 7 DAY),
@@ -6452,7 +6452,7 @@ Sets the options on a materialized view.
 
 ### Syntax
 
-```
+```googlesql
 ALTER MATERIALIZED VIEW [IF EXISTS] materialized_view_name
 SET OPTIONS(materialized_view_set_options_list)
 ```
@@ -6507,7 +6507,7 @@ If the `OPTIONS` clause includes any expiration options, then the `bigquery.tabl
 
 The following example enables refresh and sets the refresh interval to 20 minutes on a materialized view:
 
-```
+```googlesql
 ALTER MATERIALIZED VIEW mydataset.my_mv
 SET OPTIONS (
   enable_refresh=true,
@@ -6521,7 +6521,7 @@ Sets the options on an organization.
 
 ### Syntax
 
-```
+```googlesql
 ALTER ORGANIZATION
 SET OPTIONS (
   organization_set_options_list);
@@ -6662,7 +6662,7 @@ The `ALTER ORGANIZATION SET OPTIONS` statement requires the following [IAM permi
 
 The following example sets the default time zone to America/Chicago and the default query job timeout to one hour for an organization in the US region:
 
-```
+```googlesql
 ALTER ORGANIZATION
 SET OPTIONS (
   `region-us.default_time_zone` = "America/Chicago",
@@ -6672,7 +6672,7 @@ SET OPTIONS (
 
 The following example sets the default time zone, the default query job timeout, the default interactive and batch queue timeouts, and the default Cloud KMS key, clearing the organization level default settings:
 
-```
+```googlesql
 ALTER ORGANIZATION
 SET OPTIONS (
   `region-us.default_time_zone` = NULL,
@@ -6688,7 +6688,7 @@ Sets the options on a project.
 
 ### Syntax
 
-```
+```googlesql
 ALTER PROJECT project_id
 SET OPTIONS (project_set_options_list);
 ```
@@ -6857,7 +6857,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example sets the default time zone to `America/New_York` and the default query job timeout to 30 minutes for a project in the `us` region.
 
-```
+```googlesql
 ALTER PROJECT project_id
 SET OPTIONS (
   `region-us.default_time_zone` = "America/New_York",
@@ -6867,7 +6867,7 @@ SET OPTIONS (
 
 The following example sets the default time zone, the default query job timeout, the default Cloud KMS key to `NULL` , and the default interactive and batch queue timeouts and default sql dialect, clearing the project level default settings:
 
-```
+```googlesql
 ALTER PROJECT project_id
 SET OPTIONS (
   `region-us.default_time_zone` = NULL,
@@ -6884,7 +6884,7 @@ Sets the options on BigQuery BI Engine capacity.
 
 ### Syntax
 
-```
+```googlesql
 ALTER BI_CAPACITY `project_id.location_id.default`
 SET OPTIONS(bi_capacity_options_list)
 ```
@@ -6926,7 +6926,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 #### Allocating BI Engine capacity without preferred tables
 
-```
+```googlesql
 ALTER BI_CAPACITY `my-project.region-us.default`
 SET OPTIONS(
   size_gb = 250
@@ -6935,7 +6935,7 @@ SET OPTIONS(
 
 #### Deallocating BI capacity
 
-```
+```googlesql
 ALTER BI_CAPACITY `my-project.region-us.default`
 SET OPTIONS(
   size_gb = 0
@@ -6944,7 +6944,7 @@ SET OPTIONS(
 
 #### Removing a set of preferred tables from reservation
 
-```
+```googlesql
 ALTER BI_CAPACITY `my-project.region-us.default`
 SET OPTIONS(
   preferred_tables = NULL
@@ -6953,7 +6953,7 @@ SET OPTIONS(
 
 #### Allocating BI Capacity with preferred tables list
 
-```
+```googlesql
 ALTER BI_CAPACITY `my-project.region-us.default`
 SET OPTIONS(
   size_gb = 250,
@@ -6964,7 +6964,7 @@ SET OPTIONS(
 
 #### Overwriting list of preferred tables without changing the size
 
-```
+```googlesql
 ALTER BI_CAPACITY `region-us.default`
 SET OPTIONS(
   preferred_tables = ["dataset1.table1",
@@ -6978,7 +6978,7 @@ Alters an existing capacity commitment.
 
 ### Syntax
 
-```
+```googlesql
 ALTER CAPACITY `project_id.location_id.commitment_id`
 SET OPTIONS (alter_capacity_commitment_option_list);
 ```
@@ -7013,7 +7013,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example changes a capacity commitment to a three-year plan that is located in the `region-us` region and managed by a project `admin_project` :
 
-```
+```googlesql
 ALTER CAPACITY `admin_project.region-us.my-commitment`
 SET OPTIONS (
   plan = 'THREE_YEAR');
@@ -7025,7 +7025,7 @@ Alters an existing reservation.
 
 ### Syntax
 
-```
+```googlesql
 ALTER RESERVATION `project_id.location_id.reservation_id`
 SET OPTIONS (alter_reservation_option_list);
 ```
@@ -7067,7 +7067,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example changes an autoscaling reservation to 300 baseline slots and 400 autoscaling slots for a max reservation size of 700. These slots are located in the `region-us` region and managed by a project `admin_project` :
 
-```
+```googlesql
 ALTER RESERVATION `admin_project.region-us.my-reservation`
 SET OPTIONS (
   slot_capacity = 300,
@@ -7080,7 +7080,7 @@ Alters an existing reservation assignment.
 
 ### Syntax
 
-```
+```googlesql
 ALTER ASSIGNMENT `project_id.location_id.reservation_id.assignment_id`
 SET OPTIONS (alter_assignment_option_list);
 ```
@@ -7120,7 +7120,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example updates an existing assignment with a new precedence and condition:
 
-```
+```googlesql
 ALTER ASSIGNMENT `admin_project.region-us.prod.my_assignment`
 SET OPTIONS (
   precedence = 30,
@@ -7134,7 +7134,7 @@ SET OPTIONS (
 
 The following example removes a condition from an assignment:
 
-```
+```googlesql
 ALTER ASSIGNMENT `admin_project.region-us.prod.my_assignment`
 SET OPTIONS (
   condition = NULL);
@@ -7150,7 +7150,7 @@ Alters an existing [search index](https://docs.cloud.google.com/bigquery/docs/se
 
 ### Syntax
 
-```
+```googlesql
 ALTER SEARCH INDEX [ IF EXISTS ] index_name ON table_name
 alter_action [, ...]
 [ REBUILD ]
@@ -7206,7 +7206,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example creates a search index called `my_index` on all string columns of `my_table` . In this case, columns `a` and `my_struct.string_field` are indexed.
 
-```
+```googlesql
 CREATE TABLE dataset.complex_table(
   a STRING,
   my_struct STRUCT <string_field STRING, int_field INT64>,
@@ -7220,7 +7220,7 @@ OPTIONS (data_types = ['STRING']);
 
 The following query adds column `b` to the index, and specifies the index granularity as `COLUMN` :
 
-```
+```googlesql
 ALTER SEARCH INDEX my_index ON dataset.complex_table
 ADD COLUMN b OPTIONS (data_types = ['INT64'],
                       index_granularity = 'COLUMN');
@@ -7228,28 +7228,28 @@ ADD COLUMN b OPTIONS (data_types = ['INT64'],
 
 The following query adds the struct subfield `int_field` to the index by including `INT64` as an indexed type on the column `my_struct` :
 
-```
+```googlesql
 ALTER SEARCH INDEX my_index ON dataset.complex_table
 ALTER COLUMN my_struct SET OPTIONS(data_types = ['STRING', 'INT64']);
 ```
 
 To index all `INT64` columns and subfields, you can change the top level `data_types` option from `['STRING']` to `['STRING', 'INT64']` :
 
-```
+```googlesql
 ALTER SEARCH INDEX my_index ON dataset.complex_table
 SET OPTIONS(data_types = ['STRING', 'INT64']);
 ```
 
 To drop the indexed column `a` , run the following query:
 
-```
+```googlesql
 ALTER SEARCH INDEX my_index ON dataset.complex_table
 DROP COLUMN a;
 ```
 
 To specify multiple types of alterations in a single statement, specify `REBUILD` at the end of the statement:
 
-```
+```googlesql
 ALTER SEARCH INDEX my_index ON dataset.complex_table
   ADD COLUMN b OPTIONS(data_types = ['INT64'], index_granularity = 'COLUMN'),
   ALTER COLUMN my_struct SET OPTIONS(data_types = ['STRING', 'INT64']),
@@ -7264,7 +7264,7 @@ Rebuild a [vector index](https://docs.cloud.google.com/bigquery/docs/vector-inde
 
 ### Syntax
 
-```
+```googlesql
 ALTER VECTOR INDEX [ IF EXISTS ] index_name
 ON table_name
 REBUILD;
@@ -7300,7 +7300,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
 The following example rebuilds the `index1` vector index on the `sales` table:
 
-```
+```googlesql
 ALTER VECTOR INDEX IF EXISTS index1
 ON mydataset.sales
 REBUILD;
@@ -7316,7 +7316,7 @@ REBUILD;
 
 ### Syntax
 
-```
+```googlesql
 ALTER DATA_POLICY [ IF EXISTS ] `project_id.region-location_id.data_policy_id`
 SET OPTIONS (alter_option_list);
 ```
@@ -7356,7 +7356,7 @@ Modifies an existing connection.
 
 ### Syntax
 
-```
+```googlesql
 ALTER CONNECTION [IF EXISTS] `[[project_id.]location.]connection_id`
 SET OPTIONS (alter_connection_option_list);
 ```
@@ -7389,7 +7389,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example modifies the description of the `my_cloud_resource_connection` connection:
 
-```
+```googlesql
 ALTER CONNECTION `us.my_cloud_resource_connection`
 SET OPTIONS (
   description = "Updated description for my Cloud resource connection"
@@ -7402,7 +7402,7 @@ Deletes a dataset.
 
 ### Syntax
 
-```
+```googlesql
 DROP [EXTERNAL] SCHEMA [IF EXISTS]
 [project_name.]dataset_name
 [ CASCADE | RESTRICT ]
@@ -7439,13 +7439,13 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes the dataset named `mydataset` . If the dataset does not exist or is not empty, then the statement returns an error.
 
-```
+```googlesql
 DROP SCHEMA mydataset
 ```
 
 The following example drops the dataset named `mydataset` and any resources in that dataset. If the dataset does not exist, then no error is returned.
 
-```
+```googlesql
 DROP SCHEMA IF EXISTS mydataset CASCADE
 ```
 
@@ -7459,7 +7459,7 @@ DROP SCHEMA IF EXISTS mydataset CASCADE
 
 ### Syntax
 
-```
+```googlesql
 UNDROP SCHEMA [IF NOT EXISTS]
 [project_name.]dataset_name
 [OPTIONS (location="us")]
@@ -7492,7 +7492,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example undeletes the dataset named `mydataset` . If the dataset already exists or has passed the time travel window, then the statement returns an error.
 
-```
+```googlesql
 UNDROP SCHEMA mydataset;
 ```
 
@@ -7502,7 +7502,7 @@ Deletes a table or [table clone](https://docs.cloud.google.com/bigquery/docs/tab
 
 ### Syntax
 
-```
+```googlesql
 DROP TABLE [IF EXISTS] table_name
 ```
 
@@ -7527,7 +7527,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes a table named `mytable` in the `mydataset` :
 
-```
+```googlesql
 DROP TABLE mydataset.mytable
 ```
 
@@ -7539,7 +7539,7 @@ If the table name does not exist in the dataset, the following error is returned
 
 The following example deletes a table named `mytable` in `mydataset` only if the table exists. If the table name does not exist in the dataset, no error is returned, and no action is taken.
 
-```
+```googlesql
 DROP TABLE IF EXISTS mydataset.mytable
 ```
 
@@ -7549,7 +7549,7 @@ Deletes a [table snapshot](https://docs.cloud.google.com/bigquery/docs/table-sna
 
 ### Syntax
 
-```
+```googlesql
 DROP SNAPSHOT TABLE [IF EXISTS] table_snapshot_name
 ```
 
@@ -7573,7 +7573,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes the table snapshot named `mytablesnapshot` in the `mydataset` dataset:
 
-```
+```googlesql
 DROP SNAPSHOT TABLE mydataset.mytablesnapshot
 ```
 
@@ -7585,7 +7585,7 @@ If the table snapshot does not exist in the dataset, then the following error is
 
 The following example deletes the table snapshot named `mytablesnapshot` in the `mydataset` dataset.
 
-```
+```googlesql
 DROP SNAPSHOT TABLE IF EXISTS mydataset.mytablesnapshot
 ```
 
@@ -7601,7 +7601,7 @@ Deletes an external table.
 
 ### Syntax
 
-```
+```googlesql
 DROP EXTERNAL TABLE [IF EXISTS] table_name
 ```
 
@@ -7632,13 +7632,13 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example drops the external table named `external_table` from the dataset `mydataset` . It returns an error if the external table does not exist.
 
-```
+```googlesql
 DROP EXTERNAL TABLE mydataset.external_table
 ```
 
 The following example drops the external table named `external_table` from the dataset `mydataset` . If the external table does not exist, no error is returned.
 
-```
+```googlesql
 DROP EXTERNAL TABLE IF EXISTS mydataset.external_table
 ```
 
@@ -7648,7 +7648,7 @@ Deletes a view.
 
 ### Syntax
 
-```
+```googlesql
 DROP VIEW [IF EXISTS] view_name
 ```
 
@@ -7673,7 +7673,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes a view named `myview` in `mydataset` :
 
-```
+```googlesql
 DROP VIEW mydataset.myview
 ```
 
@@ -7685,7 +7685,7 @@ If the view name does not exist in the dataset, the following error is returned:
 
 The following example deletes a view named `myview` in `mydataset` only if the view exists. If the view name does not exist in the dataset, no error is returned, and no action is taken.
 
-```
+```googlesql
 DROP VIEW IF EXISTS mydataset.myview
 ```
 
@@ -7695,7 +7695,7 @@ Deletes a materialized view.
 
 ### Syntax
 
-```
+```googlesql
 DROP MATERIALIZED VIEW [IF EXISTS] mv_name
 ```
 
@@ -7720,7 +7720,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes a materialized view named `my_mv` in `mydataset` :
 
-```
+```googlesql
 DROP MATERIALIZED VIEW mydataset.my_mv
 ```
 
@@ -7734,7 +7734,7 @@ If you are deleting a materialized view in another project, you must specify the
 
 The following example deletes a materialized view named `my_mv` in `mydataset` only if the materialized view exists. If the materialized view name does not exist in the dataset, no error is returned, and no action is taken.
 
-```
+```googlesql
 DROP MATERIALIZED VIEW IF EXISTS mydataset.my_mv
 ```
 
@@ -7746,7 +7746,7 @@ Deletes a persistent user-defined function (UDF) or user-defined aggregate funct
 
 ### Syntax
 
-```
+```googlesql
 DROP FUNCTION [IF EXISTS] [[project_name.]dataset_name.]function_name
 ```
 
@@ -7772,13 +7772,13 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example statement deletes the function `parseJsonAsStruct` contained in the dataset `mydataset` .
 
-```
+```googlesql
 DROP FUNCTION mydataset.parseJsonAsStruct;
 ```
 
 The following example statement deletes the function `parseJsonAsStruct` from the dataset `sample_dataset` in the project `other_project` .
 
-```
+```googlesql
 DROP FUNCTION `other_project`.sample_dataset.parseJsonAsStruct;
 ```
 
@@ -7792,7 +7792,7 @@ Deletes a [table function](https://docs.cloud.google.com/bigquery/docs/table-fun
 
 ### Syntax
 
-```
+```googlesql
 DROP TABLE FUNCTION [IF EXISTS] [[project_name.]dataset_name.]function_name
 ```
 
@@ -7818,7 +7818,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes a table function named `my_table_function` :
 
-```
+```googlesql
 DROP TABLE FUNCTION mydataset.my_table_function;
 ```
 
@@ -7828,7 +7828,7 @@ Deletes a stored procedure.
 
 ### Syntax
 
-```
+```googlesql
 DROP PROCEDURE [IF EXISTS] [[project_name.]dataset_name.]procedure_name
 ```
 
@@ -7854,13 +7854,13 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example statement deletes the procedure `myprocedure` contained in the dataset `mydataset` .
 
-```
+```googlesql
 DROP PROCEDURE mydataset.myProcedure;
 ```
 
 The following example statement deletes the procedure `myProcedure` from the dataset `sample_dataset` in the project `other_project` .
 
-```
+```googlesql
 DROP PROCEDURE `other-project`.sample_dataset.myprocedure;
 ```
 
@@ -7872,12 +7872,12 @@ Deletes a row-level access policy.
 
 ### Syntax
 
-```
+```googlesql
 DROP ROW ACCESS POLICY [ IF EXISTS ]
 row_access_policy_name ON table_name;
 ```
 
-```
+```googlesql
 DROP ALL ROW ACCESS POLICIES ON table_name;
 ```
 
@@ -7903,13 +7903,13 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 Delete a row-level access policy from a table:
 
-```
+```googlesql
 DROP ROW ACCESS POLICY my_row_filter ON project.dataset.my_table;
 ```
 
 Delete all the row-level access policies from a table:
 
-```
+```googlesql
 DROP ALL ROW ACCESS POLICIES ON project.dataset.my_table;
 ```
 
@@ -7919,7 +7919,7 @@ Deletes a capacity commitment.
 
 ### Syntax
 
-```
+```googlesql
 DROP CAPACITY [IF EXISTS]
 project_id.location.capacity-commitment-id
 ```
@@ -7945,7 +7945,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes the capacity commitment:
 
-```
+```googlesql
 DROP CAPACITY `admin_project.region-us.1234`
 ```
 
@@ -7955,7 +7955,7 @@ Deletes a reservation.
 
 ### Syntax
 
-```
+```googlesql
 DROP RESERVATION [IF EXISTS]
 project_id.location.reservation_id
 ```
@@ -7979,7 +7979,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes the reservation `prod` :
 
-```
+```googlesql
 DROP RESERVATION `admin_project.region-us.prod`
 ```
 
@@ -7989,7 +7989,7 @@ Deletes a reservation assignment.
 
 ### Syntax
 
-```
+```googlesql
 DROP ASSIGNMENT [IF EXISTS]
 project_id.location.reservation_id.assignment_id
 ```
@@ -8016,7 +8016,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes an assignment from the reservation named `prod` :
 
-```
+```googlesql
 DROP ASSIGNMENT `admin_project.region-us.prod.1234`
 ```
 
@@ -8026,7 +8026,7 @@ Deletes a search index on a table.
 
 ### Syntax
 
-```
+```googlesql
 DROP SEARCH INDEX [ IF EXISTS ] index_name ON table_name
 ```
 
@@ -8048,7 +8048,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes a search index `my_index` from `my_table` :
 
-```
+```googlesql
 DROP SEARCH INDEX my_index ON dataset.my_table;
 ```
 
@@ -8062,7 +8062,7 @@ Deletes an AI index on a table.
 
 ### Syntax
 
-```
+```googlesql
 DROP AI INDEX [ IF EXISTS ] index_name ON table_name;
 ```
 
@@ -8085,7 +8085,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes an AI index named `products_ai_index` from the table `mydataset.products` :
 
-```
+```googlesql
 DROP AI INDEX IF EXISTS products_ai_index ON mydataset.products;
 ```
 
@@ -8095,7 +8095,7 @@ Deletes a vector index on a table.
 
 ### Syntax
 
-```
+```googlesql
 DROP VECTOR INDEX [ IF EXISTS ] index_name ON table_name
 ```
 
@@ -8117,7 +8117,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes a vector index `my_index` from `my_table` :
 
-```
+```googlesql
 DROP VECTOR INDEX my_index ON dataset.my_table;
 ```
 
@@ -8133,7 +8133,7 @@ Deletes a data policy in a project.
 
 ### Syntax
 
-```
+```googlesql
 DROP DATA_POLICY [ IF EXISTS ] `myproject.region-us.data_policy_name`;
 ```
 
@@ -8157,7 +8157,7 @@ Deletes an existing connection.
 
 ### Syntax
 
-```
+```googlesql
 DROP CONNECTION [IF EXISTS] `[[project_id.]location.]connection_id`;
 ```
 
@@ -8179,7 +8179,7 @@ This statement requires the following [IAM permissions](https://docs.cloud.googl
 
 The following example deletes the `my_cloud_resource_connection` connection:
 
-```
+```googlesql
 DROP CONNECTION IF EXISTS `us.my_cloud_resource_connection`;
 ```
 
@@ -8187,7 +8187,7 @@ DROP CONNECTION IF EXISTS `us.my_cloud_resource_connection`;
 
 Use the following syntax when specifying the path of a [table resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.type) , including standard tables, views, materialized views, external tables, and table snapshots.
 
-```
+```googlesql
 table_path :=
   [[project_name.]dataset_name.]table_name
 ```

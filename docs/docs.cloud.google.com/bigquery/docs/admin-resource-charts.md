@@ -515,7 +515,7 @@ You may need to adjust your autoscaling `max_slots` to avoid higher costs. The f
 
 The following query provides details on your reservations past job performance:
 
-```
+```googlesql
 SELECT
     AVG(TIMESTAMP_DIFF(end_time, creation_time, MILLISECOND)) as avg_latency_ms,
     SUM(total_bytes_processed) as total_bytes,
@@ -538,7 +538,7 @@ Replace the following:
 
 The following example gets the job details over a five day period:
 
-```
+```googlesql
 SELECT
     AVG(TIMESTAMP_DIFF(end_time, creation_time, MILLISECOND)) as avg_latency_ms,
     SUM(total_bytes_processed) as total_bytes,

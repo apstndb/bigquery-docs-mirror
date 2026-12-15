@@ -30,7 +30,7 @@ A node pattern matches nodes in your graph. This pattern contains matching paren
 
 The following query returns all nodes in the graph. The variable `n` , a graph pattern variable, binds to the matching nodes. In this case, the node pattern matches all nodes in the graph.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n)
 RETURN LABELS(n) AS label, n.id;
@@ -51,7 +51,7 @@ This query returns `label` and `id` :
 
 The following query matches all nodes in the graph that have the `Person` [label](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-patterns#label_expression_definition) . The query returns the label and some properties of the matched nodes.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (p:Person)
 RETURN LABELS(p) AS label, p.id, p.name;
@@ -69,7 +69,7 @@ This query returns the following properties of the matched nodes:
 
 You can create a [label expression](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-patterns#label_expression_definition) with one or more logical operators. For example, the following query matches all nodes in the graph that have either the `Person` or `Account` label. The graph pattern variable `n` exposes all [properties](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#element_table_property_definition) from nodes with the `Person` or `Account` label.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person|Account)
 RETURN LABELS(n) AS label, n.id, n.birthday, n.create_time;
@@ -96,7 +96,7 @@ Note the following in the results of this query:
 
 The following query matches all nodes in the graph that have the `Person` label and the property `id` equal to `1` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (p:Person {id: 1})
 RETURN LABELS(p) AS label, p.id, p.name, p.birthday;
@@ -112,7 +112,7 @@ You can use the `WHERE` clause to form more complex filtering conditions on labe
 
 The following query uses the `WHERE` clause to filter on nodes for which the property `birthday` is before `1990-01-10` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (p:Person WHERE p.birthday < '1990-01-10')
 RETURN LABELS(p) AS label, p.name, p.birthday;
@@ -133,7 +133,7 @@ An edge pattern matches edges or relationships between nodes. Edge patterns are 
 
 This query returns all edges in the graph with the `Transfers` label. The query binds the graph pattern variable `e` to the matching edges.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH -[e:Transfers]->
 RETURN e.Id as src_account, e.order_number;
@@ -153,7 +153,7 @@ The result is similar to the following:
 
 The edge pattern in the following query uses a label expression and a property filter to find all edges labeled `Transfers` that match a specified order number:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH -[e:Transfers {order_number: "304120005529714"}]->
 RETURN e.Id AS src_account, e.order_number;
@@ -170,7 +170,7 @@ The result is similar to the following:
 
 You can use the `any direction` edge pattern ( `-[]-` ) in a query to match edges in either direction. The following query finds all transfers with a blocked account:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (account:Account)-[transfer:Transfers]-(:Account {is_blocked:true})
 RETURN transfer.order_number, transfer.amount;
@@ -195,7 +195,7 @@ The following query finds all transfers to an account initiated from an account 
 
 Each matched result represents a path from a `Person` node when `id` is equal to `2` through a connected `Account` node using an `Owns` edge, into another `Account` node using a `Transfers` edge.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (p:Person {id: 2})-[:Owns]->(account:Account)-[t:Transfers]->
@@ -221,7 +221,7 @@ To find paths of a variable length, you can apply a quantifier to an edge patter
 
 The query applies the quantifier `{1, 3}` to the edge pattern `-[e:Transfers]->` . This instructs the query to match paths that repeat the `Transfers` edge pattern one, two, or three times. The `WHERE` clause is used to exclude the source account from the results. The `ARRAY_LENGTH` function is used to access the [`group variable`](https://docs.cloud.google.com/bigquery/docs/graph-query-overview#group-variables) `e` .
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src:Account {id: 7})-[e:Transfers]->{1, 3}(dst:Account)
 WHERE src != dst
@@ -247,7 +247,7 @@ The following query finds paths between `Account` nodes with one to two `Transfe
 
 The parenthesized path pattern is quantified, and its `WHERE` clause specifies conditions for the repeated pattern.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (src:Account)
@@ -278,7 +278,7 @@ In the following example, the variable `e` is accessed as follows:
 - As a group variable bound to an array of edge elements in `ARRAY_LENGTH(e)` in the `RETURN` statement when it's outside the quantified pattern.
 - As a group variable bound to an array of edge elements, which is aggregated by `SUM(e.amount)` outside the quantified pattern. This is an example of [horizontal aggregation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-gql-functions#gql-horiz-agg-func-calls) .
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (src:Account {id: 7})-[e:Transfers WHERE e.amount > 100]->{0,2}
@@ -307,7 +307,7 @@ The following query finds all reachable unique accounts that are one or two `Tra
 
 The `ANY` path search prefix ensures that the query returns only one path between a unique pair of `src` and `dst` `Account` nodes. In the following example, although you can reach the `Account` node with `{id: 16}` in two different paths from the source `Account` node, the query returns only one path.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ANY (src:Account {id: 7})-[e:Transfers]->{1,2}(dst:Account)
 LET ids_in_path = ARRAY_CONCAT(ARRAY_AGG(e.Id), [dst.Id])
@@ -327,7 +327,7 @@ The `ANY SHORTEST` path search prefix returns a single path for each pair of sou
 
 For example, the following query finds one of the shortest paths between an `Account` node with `id` value of `7` and an `Account` node with an `id` value of `20` . The query considers paths with one to three `Transfers` edges.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ANY SHORTEST (src:Account {id: 7})-[e:Transfers]->{1, 3}(dst:Account {id: 20})
 RETURN src.id AS src_account_id, dst.id AS dst_account_id, ARRAY_LENGTH(e) AS path_length;
@@ -345,7 +345,7 @@ The `ANY CHEAPEST` path search prefix ensures that for each pair of source and d
 
 The following query finds a path with the minimum total compute cost between `Account` nodes. This cost is based on the sum of the `amount` property of the `Transfers` edges. The search considers paths with one to three `Transfers` edges.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ANY CHEAPEST (src:Account)-[e:Transfers COST e.amount]->{1,3}(dst:Account)
 LET total_cost = sum(e.amount)
@@ -383,7 +383,7 @@ The variable `interm` acts as a common link between the two path patterns, which
 
 > **Note:** If there is no shared variable among the path patterns, a [cross join](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#cross_join) is performed between the collection of matches for each path pattern.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (src:Account)-[t1:Transfers]->(interm:Account)-[t2:Transfers]->(dst:Account),
@@ -410,7 +410,7 @@ You can chain multiple graph statements together to form a [linear query stateme
 
 For example, you can use linear query statements to find the maximum transfer to a blocked account. The following query finds the account and its owner with the largest outgoing transfer to a blocked account.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src_account:Account)-[transfer:Transfers]->(dst_account:Account {is_blocked:true})
 ORDER BY transfer.amount DESC
@@ -576,7 +576,7 @@ BigQuery Graph doesn't support returning graph elements as query results. To ret
 
 #### Return graph elements as JSON
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Account {id: 7})
 -- Returning a graph element in the final results is NOT allowed. Instead, use
@@ -596,7 +596,7 @@ You can chain multiple graph linear query statements using the `NEXT` keyword. T
 
 The following example finds the owner of the account with the most incoming transfers by chaining multiple graph linear statements. You can use the same variable, for example, `account` , to refer to the same graph element across multiple linear statements.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (:Account)-[:Transfers]->(account:Account)
 RETURN account, COUNT(*) AS num_incoming_transfers
@@ -624,7 +624,7 @@ You can use all GoogleSQL [functions](https://docs.cloud.google.com/bigquery/doc
 
 The following query includes a mix of GQL and SQL functions and operators within a graph query:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (person:Person)-[o:Owns]->(account:Account)
 WHERE person IS SOURCE OF o
@@ -659,7 +659,7 @@ A *subquery* is a query that is nested in another query. The following rules app
 
 The following query illustrates the use of the `VALUE` subquery. The subquery is enclosed in braces `{}` prefixed by the `VALUE` keyword. The query returns the total number of transfers initiated from an account.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (p:Person)-[:Owns]->(account:Account)
 RETURN p.name, account.id AS account_id, VALUE {
@@ -686,7 +686,7 @@ You can query BigQuery Graph with parameters. For more information, see the [syn
 
 The following query matches `Person` nodes that have an `id` value that matches a query parameter:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (person:Person {id: @id})
 RETURN person.name;
@@ -700,7 +700,7 @@ The `GRAPH_TABLE` operator takes a linear graph query and returns its result in 
 
 For example, you can create a `CreditReports` table and insert a few credit reports, as shown in the following example:
 
-```
+```googlesql
 CREATE TABLE graph_db.CreditReports (
   person_id     INT64 NOT NULL,
   create_time   TIMESTAMP NOT NULL,
@@ -709,7 +709,7 @@ CREATE TABLE graph_db.CreditReports (
 );
 ```
 
-```
+```googlesql
 INSERT INTO graph_db.CreditReports (person_id, create_time, score)
 VALUES
   (1,"2020-01-10 06:22:20.222", 700),
@@ -719,7 +719,7 @@ VALUES
 
 Next, you can identify specific persons through graph pattern matching in `GRAPH_TABLE` and join the graph query results with the `CreditReports` table to retrieve credit scores.
 
-```
+```googlesql
 SELECT
   gt.person.id,
   credit.score AS latest_credit_score
@@ -748,13 +748,13 @@ You can optimize query performance by structuring your GQL queries to minimize t
 
 To keep intermediate result sets small and speed up query execution, write your graph queries so that path traversal starts from lower cardinality nodes, regardless of the direction of path traversal. The following `MATCH` statement uses property filters to reduce the number of possible starting nodes instead of computing all matches and then filtering:
 
-```
+```googlesql
 MATCH (p:Person {id: 10})-[own:Owns]->(a:Account)
 ```
 
 This is especially important for quantified path queries:
 
-```
+```googlesql
 MATCH (p:Person {id: 10})-[own:Owns]->{1,3}(a:Account)
 ```
 
@@ -764,7 +764,7 @@ BigQuery Graph schemas are directional, which means that each edge has a source 
 
 The following `MATCH` statement combines two directional traversals with `UNION ALL` :
 
-```
+```googlesql
 MATCH (a1:Account {id: 7})-[t:Transfers]->(a2:Account)
 ...
 UNION ALL
@@ -776,7 +776,7 @@ MATCH (a1:Account  {id: 7})<-[t:Transfers]-(a2:Account)
 
 Quantified path queries can return duplicate paths between source nodes and destination nodes. If your goal is to check for connectivity and you don't require all possible paths, use `ANY` or `ANY SHORTEST` to reduce redundant computations and improve path lookup efficiency. For example, the following `MATCH` statement uses `ANY SHORTEST` to keep only one path between each pair of nodes:
 
-```
+```googlesql
 MATCH ANY SHORTEST (a1:Account)-[t:Transfers]->{1,3}(a2:Account)
 ```
 
@@ -786,7 +786,7 @@ If node or edge labels are omitted in a query, BigQuery Graph enumerates all qua
 
 For example, the following query specifies the `Account` and `Transfers` labels:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a1:Account)-[t:Transfers]->(a2:Account)
 RETURN COUNT(*) AS num_transfers;
@@ -794,7 +794,7 @@ RETURN COUNT(*) AS num_transfers;
 
 Avoid omitting labels, because it might scan other unneeded relationships between nodes. In the following query, `a1` can represent an account or a person, and `t` can represent a transfer or an account ownership.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a1)-[t]->(a2)
 RETURN COUNT(*) AS num_transfers;
@@ -806,7 +806,7 @@ BigQuery Graph lets you include multiple `MATCH` statements in a single graph qu
 
 For example, the following queries are equivalent, but the first one performs better because it uses a single `MATCH` statement:
 
-```
+```googlesql
 -- Preferred syntax.
 GRAPH graph_db.FinGraph
 MATCH
@@ -815,7 +815,7 @@ MATCH
 RETURN o.account_id, t.amount;
 ```
 
-```
+```googlesql
 -- Avoid this syntax.
 GRAPH graph_db.FinGraph
 MATCH (p:Person {id: 1})-[o:Owns]->(a:Account)
@@ -831,7 +831,7 @@ To optimize a query of a graph with super nodes, use the [`ROW_NUMBER()` functio
 
 For example, if some accounts in `FinGraph` have a large number of transactions, you can use `ROW_NUMBER()` to limit the number of `Transfers` edges to consider for each `Account` and avoid an inefficient query:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a1:Account)-[e1:Transfers WHERE e1 IN {
   GRAPH graph_db.FinGraph
@@ -848,7 +848,7 @@ RETURN COUNT(*) AS cnt;
 
 You can improve query efficiency by using `ROW_NUMBER()` to sample intermediate nodes in multi-hop queries. This technique limits the number of paths that the query considers for each intermediate node. To do this, break a multi-hop query into multiple `MATCH` statements separated by `NEXT` , and apply `ROW_NUMBER()` at the midpoint where you need to sample:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a1:Account)-[e1:Transfers]->(a2:Account)
 -- Sample 5 destination nodes per a1 source node

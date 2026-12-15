@@ -14,7 +14,7 @@ BigQuery supports the following system procedures, which can be used similarly t
 
 **Syntax**
 
-```
+```sql
 CALL BQ.ABORT_SESSION([session_id]);
 ```
 
@@ -30,7 +30,7 @@ For more information, see [Terminating sessions](https://docs.cloud.google.com/b
 
 **Syntax**
 
-```
+```sql
 CALL BQ.JOBS.CANCEL(job);
 ```
 
@@ -50,7 +50,7 @@ For more information, see [Canceling a job](https://docs.cloud.google.com/bigque
 
 **Syntax**
 
-```
+```sql
 CALL BQ.CANCEL_INDEX_ALTERATION(table_name, index_name);
 ```
 
@@ -64,7 +64,7 @@ You must run this procedure in the same location as the indexed table. To set th
 
 **Example**
 
-```
+```sql
 CALL BQ.CANCEL_INDEX_ALTERATION('my_project.my_dataset.indexed_table', 'my_index');
 ```
 
@@ -72,7 +72,7 @@ CALL BQ.CANCEL_INDEX_ALTERATION('my_project.my_dataset.indexed_table', 'my_index
 
 **Syntax**
 
-```
+```sql
 CALL BQ.REFRESH_EXTERNAL_METADATA_CACHE(table_name [, [subdirectory_uri, …]]);
 ```
 
@@ -90,13 +90,13 @@ For BigLake tables, you can optionally specify one or more subdirectories of the
 
 To refresh all of the metadata for a table:
 
-```
+```sql
 CALL BQ.REFRESH_EXTERNAL_METADATA_CACHE('myproject.test_db.test_table')
 ```
 
 To selectively refresh the metadata for a BigLake table:
 
-```
+```sql
 CALL BQ.REFRESH_EXTERNAL_METADATA_CACHE('myproject.test_db.test_table', ['gs://source/uri/sub/path/d1/*', 'gs://source/uri/sub/path/d2/*'])
 ```
 
@@ -109,7 +109,7 @@ CALL BQ.REFRESH_EXTERNAL_METADATA_CACHE('myproject.test_db.test_table', ['gs://s
 
 **Syntax**
 
-```
+```sql
 CALL BQ.REFRESH_MATERIALIZED_VIEW(view_name);
 ```
 
@@ -125,7 +125,7 @@ For more information, see [Manual refresh](https://docs.cloud.google.com/bigquer
 
 **Syntax**
 
-```
+```sql
 CALL BQ.SHOW_GRAPH_EXPAND_SCHEMA(
   graph_name
   [, start_node [, flatten_results] ]
@@ -146,7 +146,7 @@ Each column returned by the `GRAPH_EXPAND` TVF represents as property in the gra
 
 **Examples**
 
-```
+```sql
 DECLARE schema STRING;
 CALL BQ.SHOW_GRAPH_EXPAND_SCHEMA('my_project.my_dataset.my_graph', schema);
 SELECT schema;

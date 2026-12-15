@@ -84,7 +84,7 @@ The following examples demonstrate how a BigQuery query might look before and af
 
 Consider the following example query that analyzes Search Ads campaign performance from the past 30 days using the old Search Ads 360 reporting API.
 
-```
+```googlesql
 SELECT
   c.accountId,
   c.campaign,
@@ -110,7 +110,7 @@ ORDER BY
 
 When mapped to be compatible with the new Search Ads 360 reporting API, the same query is converted to the following:
 
-```
+```googlesql
 SELECT
   c.customer_id,
   c.campaign_name,

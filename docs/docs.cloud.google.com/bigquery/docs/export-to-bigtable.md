@@ -102,7 +102,7 @@ The following types of data are supported when they're written to Bigtable:
 <br />
 
 For example:
-<pre data-fenced=""><code>JSON &#39;{&quot;FIELD1&quot;: &quot;VALUE1&quot;, &quot;FIELD2&quot;: &quot;VALUE2&quot;}&#39; as MY_COLUMN_FAMILY</code></pre>
+<pre class="json"><code>JSON &#39;{&quot;FIELD1&quot;: &quot;VALUE1&quot;, &quot;FIELD2&quot;: &quot;VALUE2&quot;}&#39; as MY_COLUMN_FAMILY</code></pre>
 Where values <var translate="no"> VALUE1 </var> and <var translate="no"> VALUE2 </var> are written to Bigtable as columns <var translate="no"> FIELD1 </var> and <var translate="no"> FIELD2 </var> to the column family <var translate="no"> MY_COLUMN_FAMILY </var> .
 <blockquote>
 <strong>Note:</strong> A JSON document nested in another <code>JSON</code> or <code>STRUCT</code> type is written to Bigtable as a string. Exporting a <code>STRUCT</code> value nested in another struct is subject to limitations explained in the <a href="https://docs.cloud.google.com/bigquery/docs/export-to-bigtable#bigtable_options">Configure exports with <code>bigtable_options</code></a> section.
@@ -114,7 +114,7 @@ Where values <var translate="no"> VALUE1 </var> and <var translate="no"> VALUE2 
 <br />
 
 For example:
-<pre data-fenced=""><code>STRUCT&lt;FIELD1  STRING, FIELD2 INTEGER&gt; as MY_COLUMN_FAMILY</code></pre>
+<pre class="json"><code>STRUCT&lt;FIELD1  STRING, FIELD2 INTEGER&gt; as MY_COLUMN_FAMILY</code></pre>
 Where values <var translate="no"> FIELD1 </var> and <var translate="no"> FIELD2 </var> are written to Bigtable as columns <var translate="no"> FIELD1 </var> and <var translate="no"> FIELD2 </var> to the column family <var translate="no"> MY_COLUMN_FAMILY </var> .</td>
 </tr>
 </tbody>
@@ -132,7 +132,7 @@ These supported data types are similar to reading from [external Bigtable tables
 
 - When exporting a `NULL` value of the `STRUCT` or `JSON` type, all column values belonging to the corresponding column family of the affected row are deleted. You should cast the `NULL` value to the `STRUCT` or `JSON` type in order for the SQL engine to attach a correct type to it. The following query deletes all data from column family `column_family1` with a set of given row keys:
 
-  ```
+  ```googlesql
   EXPORT DATA OPTIONS (...) AS
   SELECT
     rowkey,
@@ -145,7 +145,7 @@ These supported data types are similar to reading from [external Bigtable tables
 
 You can use the `bigtable_options` configuration during an export to bridge the differences between BigQuery and Bigtable storage models. The configuration is expressed in the form of a JSON string, as seen in the following example:
 
-```
+```json
 EXPORT DATA OPTIONS(
    uri="https://bigtable.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/appProfiles/APP_PROFILE_ID/tables/TABLE",
    bigtable_options = """{
@@ -193,7 +193,7 @@ By default, standalone result columns of types other than `STRUCT` or `JSON` are
 
 To demonstrate how these data types are written, consider the following SQL example, where `column` and `column2` are standalone result columns:
 
-```
+```googlesql
 SELECT
   x as column1, y as column2
 FROM table
@@ -203,7 +203,7 @@ In this example query, `SELECT x as column1` writes values to Bigtable under the
 
 You can change how these types are written in an export using the [`bigtable_options`](https://docs.cloud.google.com/bigquery/docs/export-to-bigtable#bigtable_options) configuration, as seen in the following example:
 
-```
+```json
 EXPORT DATA OPTIONS (
   …
   bigtable_options="""{
@@ -243,7 +243,7 @@ If you use the preceding `bigtable_options` configuration with table `T` , the f
 
 To auto-create new column families in a Bigtable table, set the [`auto_create_column_families` option](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements#bigtable_export_option) in the `EXPORT DATA` statement to `true` . This option requires the `bigtable.tables.update` permission, which is included in roles such as Bigtable Administrator ( `roles/bigtable.admin` ).
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
 uri="https://bigtable.googleapis.com/projects/PROJECT-ID/instances/INSTANCE-ID/appProfiles/APP_PROFILE_ID/tables/TABLE",
 format="CLOUD_BIGTABLE",
@@ -263,7 +263,7 @@ Bigtable doesn't support timestamps earlier than Unix epoch (1970-01-01T00:00:00
 
 The following query writes cells for `product` and `amount` columns with the timestamp specified in the `order_timestamp` column of table `T` .
 
-```
+```json
 EXPORT DATA OPTIONS (...) AS
 SELECT
   rowkey,
@@ -290,7 +290,7 @@ You can use this method to generate multiple versions of column values in the sa
 
 The user then executes the following `EXPORT DATA` statement:
 
-```
+```json
 EXPORT DATA OPTIONS (
 uri="https://bigtable.googleapis.com/projects/PROJECT-ID/instances/INSTANCE-ID/appProfiles/APP_PROFILE_ID/tables/TABLE",
 format="CLOUD_BIGTABLE"

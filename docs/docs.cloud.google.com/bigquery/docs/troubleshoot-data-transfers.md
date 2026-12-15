@@ -22,7 +22,7 @@ You can query the [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigq
 
 The following example queries `INFORMATION_SCHEMA.JOBS` to retrieve error details for failed load jobs over the past 24 hours:
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,

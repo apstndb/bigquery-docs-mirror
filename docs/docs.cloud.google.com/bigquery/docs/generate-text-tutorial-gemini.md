@@ -109,7 +109,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -117,7 +117,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -133,7 +133,7 @@ Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.gemini_model`
      REMOTE WITH CONNECTION DEFAULT
      OPTIONS (ENDPOINT = 'gemini-3.5-flash-lite');
@@ -165,7 +165,7 @@ Use the [`AI.GENERATE_TEXT` function](https://docs.cloud.google.com/bigquery/doc
 
 2.  In the query editor, run the following statement to extract three keywords from five movie reviews:
 
-    ```
+    ```googlesql
     SELECT
       title, result, review
     FROM
@@ -209,7 +209,7 @@ Use the [`AI.GENERATE_TEXT` function](https://docs.cloud.google.com/bigquery/doc
 
 2.  In the query editor, run the following statement to perform sentiment analysis on five movie reviews:
 
-    ```
+    ```googlesql
     SELECT
       title, result, review
     FROM
@@ -281,7 +281,7 @@ If you want to reuse the project, then delete the resources that you created for
 
 Delete the `bqml_tutorial` dataset and the remote model:
 
-```
+```bash
 bq rm --dataset --recursive bqml_tutorial
 ```
 

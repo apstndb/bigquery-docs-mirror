@@ -54,7 +54,7 @@ Replace the following:
 
 The following example retrieves all changes of the `default_query_job_timeout_ms option` option:
 
-```
+```googlesql
 SELECT
   *
 FROM

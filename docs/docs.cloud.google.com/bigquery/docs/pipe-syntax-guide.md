@@ -43,7 +43,7 @@ Pipe syntax has the following key characteristics:
 
 Consider the following table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.Produce AS (
   SELECT 'apples' AS item, 2 AS sales, 'fruit' AS category
   UNION ALL
@@ -58,7 +58,7 @@ The following queries each contain valid pipe syntax that shows how you can buil
 
 Queries can [start with a `FROM` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#from_queries) and don't need to contain a pipe symbol:
 
-```
+```googlesql
 -- View the table.
 FROM mydataset.Produce;
 
@@ -74,7 +74,7 @@ FROM mydataset.Produce;
 
 You can filter with a [`WHERE` pipe operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#where_pipe_operator) :
 
-```
+```googlesql
 -- Filter items with no sales.
 FROM mydataset.Produce
 |> WHERE sales > 0;
@@ -90,7 +90,7 @@ FROM mydataset.Produce
 
 To perform aggregation, use the [`AGGREGATE` pipe operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#aggregate_pipe_operator) , followed by any number of aggregate functions, followed by a `GROUP BY` clause. The `GROUP BY` clause is part of the `AGGREGATE` pipe operator and isn't separated by a pipe symbol ( `|>` ).
 
-```
+```googlesql
 -- Compute total sales by item.
 FROM mydataset.Produce
 |> WHERE sales > 0
@@ -107,7 +107,7 @@ FROM mydataset.Produce
 
 Now suppose you have the following table that contains an ID for each item:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.ItemData AS (
   SELECT 'apples' AS item, '123' AS id
   UNION ALL
@@ -119,7 +119,7 @@ CREATE OR REPLACE TABLE mydataset.ItemData AS (
 
 You can use the [`JOIN` pipe operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#join_pipe_operator) to join the results of the previous query with this table to include each item's ID:
 
-```
+```googlesql
 FROM mydataset.Produce
 |> WHERE sales > 0
 |> AGGREGATE SUM(sales) AS total_sales, COUNT(*) AS num_sales
@@ -161,7 +161,7 @@ The [`EXTEND` pipe operator](https://docs.cloud.google.com/bigquery/docs/referen
 
 Consider the following table that contains two test scores for each person:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.Scores AS (
   SELECT 'Alex' AS student, 9 AS score1, 10 AS score2, 10 AS points_possible
   UNION ALL
@@ -177,7 +177,7 @@ CREATE OR REPLACE TABLE mydataset.Scores AS (
 
 Suppose you want to compute the average raw score and average percentage score that each student received on the test. In standard syntax, later columns in a `SELECT` statement don't have visibility to earlier aliases. To avoid a subquery, you have to repeat the expression for the average:
 
-```
+```googlesql
 SELECT student,
   (score1 + score2) / 2 AS average_score,
   (score1 + score2) / 2 / points_possible AS average_percent
@@ -186,7 +186,7 @@ FROM mydataset.Scores;
 
 The `EXTEND` pipe operator can reference previously used aliases, making the query easier to read and less error prone:
 
-```
+```googlesql
 FROM mydataset.Scores
 |> EXTEND (score1 + score2) / 2 AS average_score
 |> EXTEND average_score / points_possible AS average_percent
@@ -204,7 +204,7 @@ FROM mydataset.Scores
 
 The [`SET` pipe operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#set_pipe_operator) lets you replace the value of columns in the current table. The `SET` pipe operator is similar to the `SELECT * REPLACE (expression AS column)` statement. You can reference the original value by qualifying the column name with a table alias.
 
-```
+```googlesql
 FROM (SELECT 3 AS x, 5 AS y)
 |> SET x = 2 * x;
 
@@ -219,7 +219,7 @@ FROM (SELECT 3 AS x, 5 AS y)
 
 The [`DROP` pipe operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#drop_pipe_operator) lets you remove columns from the current table. The `DROP` pipe operator is similar to the `SELECT * EXCEPT(column)` statement. After a column is dropped you can still reference the original value by qualifying the column name with a table alias.
 
-```
+```googlesql
 FROM (SELECT 1 AS x, 2 AS y) AS t
 |> DROP x;
 
@@ -234,7 +234,7 @@ FROM (SELECT 1 AS x, 2 AS y) AS t
 
 The [`RENAME` pipe operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#rename_pipe_operator) lets you rename columns from the current table. The `RENAME` pipe operator is similar to the `SELECT * EXCEPT(old_column), old_column AS new_column` statement.
 
-```
+```googlesql
 FROM (SELECT 1 AS x, 2 AS y, 3 AS z) AS t
 |> RENAME y AS w;
 
@@ -251,7 +251,7 @@ To perform aggregation in pipe syntax, use the [`AGGREGATE` pipe operator](https
 
 The examples in this section use the `Produce` table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.Produce AS (
   SELECT 'apples' AS item, 2 AS sales, 'fruit' AS category
   UNION ALL
@@ -271,7 +271,7 @@ CREATE OR REPLACE TABLE mydataset.Produce AS (
  +---------+-------+-----------*/
 ```
 
-```
+```googlesql
 FROM mydataset.Produce
 |> AGGREGATE SUM(sales) AS total, COUNT(*) AS num_records
    GROUP BY item, category;
@@ -289,7 +289,7 @@ If you are ready to order your results immediately following aggregation, you ca
 
 If you want to order all columns, then you can replace the `GROUP BY` clause with a [`GROUP AND ORDER BY` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#shorthand_order_pipe_syntax) , which orders every column in ascending order by default. You can specify `DESC` following the columns that you want to order in descending order. For example, the following three queries are equivalent:
 
-```
+```googlesql
 -- Use a separate ORDER BY clause.
 FROM mydataset.Produce
 |> AGGREGATE SUM(sales) AS total, COUNT(*) AS num_records
@@ -297,14 +297,14 @@ FROM mydataset.Produce
 |> ORDER BY category DESC, item;
 ```
 
-```
+```googlesql
 -- Explicitly mark how to order columns in the GROUP BY clause.
 FROM mydataset.Produce
 |> AGGREGATE SUM(sales) AS total, COUNT(*) AS num_records
    GROUP BY category DESC, item ASC;
 ```
 
-```
+```googlesql
 -- Only mark descending columns in the GROUP AND ORDER BY clause.
 FROM mydataset.Produce
 |> AGGREGATE SUM(sales) AS total, COUNT(*) AS num_records
@@ -315,7 +315,7 @@ The advantage of using a `GROUP AND ORDER BY` clause is that you don't have to r
 
 To perform full table aggregation, use `GROUP BY()` or omit the `GROUP BY` clause entirely:
 
-```
+```googlesql
 FROM mydataset.Produce
 |> AGGREGATE SUM(sales) AS total, COUNT(*) AS num_records;
 
@@ -332,7 +332,7 @@ The [`JOIN` pipe operator](https://docs.cloud.google.com/bigquery/docs/reference
 
 The following examples reference the `Produce` and `ItemData` tables:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.Produce AS (
   SELECT 'apples' AS item, 2 AS sales, 'fruit' AS category
   UNION ALL
@@ -343,7 +343,7 @@ CREATE OR REPLACE TABLE mydataset.Produce AS (
   SELECT 'bananas' AS item, 15 AS sales, 'fruit' AS category);
 ```
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.ItemData AS (
   SELECT 'apples' AS item, '123' AS id
   UNION ALL
@@ -355,7 +355,7 @@ CREATE OR REPLACE TABLE mydataset.ItemData AS (
 
 The following example uses a `USING` clause and avoids column ambiguity:
 
-```
+```googlesql
 FROM mydataset.Produce
 |> JOIN mydataset.ItemData USING(item)
 |> WHERE item = 'apples';
@@ -370,7 +370,7 @@ FROM mydataset.Produce
 
 To reference columns in the current table, such as to disambiguate columns in an `ON` clause, you need to alias the current table by using the [`AS` pipe operator](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax#as_pipe_operator) . You can optionally alias the joined table. You can reference both aliases following subsequent pipe operators:
 
-```
+```googlesql
 FROM mydataset.Produce
 |> AS produce_table
 |> JOIN mydataset.ItemData AS item_table
@@ -387,7 +387,7 @@ FROM mydataset.Produce
 
 The right-hand side of the join doesn't have visibility to the left-hand side of the join, which means you can't join the current table with itself. For example, the following query fails:
 
-```
+```googlesql
 -- This query doesn't work.
 FROM mydataset.Produce
 |> AS produce_table
@@ -396,7 +396,7 @@ FROM mydataset.Produce
 
 To perform a self-join with a modified table, you can use a common table expression (CTE) inside of a `WITH` clause.
 
-```
+```googlesql
 WITH cte_table AS (
   FROM mydataset.Produce
   |> WHERE item = 'carrots'
@@ -409,7 +409,7 @@ FROM cte_table
 
 Consider the following table with information about customer orders:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.CustomerOrders AS (
   SELECT 1 AS customer_id, 100 AS order_id, 'WA' AS state, 5 AS cost, 'clothing' AS item_type
   UNION ALL
@@ -428,7 +428,7 @@ CREATE OR REPLACE TABLE mydataset.CustomerOrders AS (
 
 Suppose you want to know, for each state and item type, the average amount spent by repeat customers. You could write the query in the following way:
 
-```
+```googlesql
 SELECT state, item_type, AVG(total_cost) AS average
 FROM
   (
@@ -452,7 +452,7 @@ To make sense of this query, it needs to be read from the inside out. The column
 
 The following equivalent query is written using pipe syntax:
 
-```
+```googlesql
 FROM mydataset.CustomerOrders
 |> AGGREGATE SUM(cost) AS total_cost, GROUP BY customer_id, state, item_type
 |> EXTEND COUNT(*) OVER (PARTITION BY customer_id) AS num_orders

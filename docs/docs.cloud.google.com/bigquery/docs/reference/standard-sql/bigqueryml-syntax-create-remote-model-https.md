@@ -74,7 +74,7 @@ The `INPUT` and `OUTPUT` field names must be identical as the field names of the
 
 If the Gemini Enterprise Agent Platform request looks like the following example:
 
-```
+```json
 {
   "instances": [
     { "f1": 10, "f2": 12.3, "f3": "abc", "f4": [1, 2, 3, 4] },
@@ -85,13 +85,13 @@ If the Gemini Enterprise Agent Platform request looks like the following example
 
 The `INPUT` statement must be:
 
-```
+```sql
 INPUT(f1 INT64, f2 FLOAT64, f3 STRING, f4 ARRAY<INT64>)
 ```
 
 If the Gemini Enterprise Agent Platform response looks like the following example:
 
-```
+```json
 {
   "predictions": [
     {
@@ -108,7 +108,7 @@ If the Gemini Enterprise Agent Platform response looks like the following exampl
 
 The `OUTPUT` statement must be:
 
-```
+```sql
 OUTPUT(out1 INT64, out2 INT64)
 ```
 
@@ -116,7 +116,7 @@ OUTPUT(out1 INT64, out2 INT64)
 
 **Syntax**
 
-```
+```googlesql
 `[PROJECT_ID].[LOCATION].[CONNECTION_ID]`
 ```
 
@@ -140,7 +140,7 @@ If you are using the remote model to analyze unstructured data from an [object t
 
 **Example**
 
-```
+```googlesql
 `myproject.us.my_connection`
 ```
 
@@ -148,7 +148,7 @@ If you are using the remote model to analyze unstructured data from an [object t
 
 **Syntax**
 
-```
+```sql
 ENDPOINT = vertex_ai_https_endpoint
 ```
 
@@ -160,7 +160,7 @@ To learn more about deploying a model to a shared public endpoint, see [Create a
 
 The following example shows how to create a remote model that uses a shared public endpoint:
 
-```
+```sql
 ENDPOINT = 'https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/endpoints/1234'
 ```
 

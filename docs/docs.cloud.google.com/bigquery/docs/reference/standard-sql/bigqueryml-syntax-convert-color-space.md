@@ -45,7 +45,7 @@ The first array in the struct represents the dimensions of the image, and the se
 
 The following example uses the `ML.CONVERT_COLOR_SPACE` function within the `ML.PREDICT` function to change the color space for input images from `RGB` to `GRAYSCALE` :
 
-```
+```sql
 CREATE OR REPLACE TABLE mydataset.model_output
 AS (
   SELECT *

@@ -24,7 +24,7 @@ You can use the `AI.GENERATE_DOUBLE` function to perform tasks such as classific
 
 For example, the following query rates the sentiment of BBC news article titles:
 
-```
+```googlesql
 SELECT
   title,
   AI.GENERATE_DOUBLE(
@@ -55,7 +55,7 @@ When you analyze unstructured data, that data must meet the following requiremen
 
 ## Syntax
 
-```
+```googlesql
 AI.GENERATE_DOUBLE(
   [ prompt => ] 'PROMPT',
   [, endpoint => 'ENDPOINT']
@@ -87,7 +87,7 @@ AI.GENERATE_DOUBLE(
 
 - `ENDPOINT` : a `STRING` value that specifies the Agent Platform endpoint to use for the model. You can specify any [generally available](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#generally_available_models) or [preview](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#preview_models) Gemini model. If you specify the model name, BigQuery ML automatically identifies and uses the full endpoint of the model. If you don't specify an `ENDPOINT` value, BigQuery ML selects a recent stable version of Gemini to use. The default endpoint is `gemini-3.5-flash-lite` . You can also specify the [global endpoint](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#use_the_global_endpoint) . For example, specify the following endpoint:
 
-  ```
+  ```bash
   https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/GEMINI_ENDPOINT
   ```
 
@@ -159,7 +159,7 @@ The following examples assume that you have granted the [Agent Platform User rol
 
 To determine the population of each city in millions, you can call the `AI.GENERATE_DOUBLE` function and select the `result` field in the output by running the following query:
 
-```
+```googlesql
 SELECT
   city,
   AI.GENERATE_DOUBLE(('What is the population of ', city, ' in millions?')).result
@@ -183,7 +183,7 @@ The result is similar to the following:
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and scores each file between `0.0` and `1.0` :
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
@@ -204,7 +204,7 @@ Disabling the thinking budget is useful for tasks that don't require complex rea
 
 The following query shows how to set the `model_params` argument to set the model's thinking budget to `0` for the request:
 
-```
+```googlesql
 SELECT
   city,
   AI.GENERATE_DOUBLE(('What is the population of ', city, ' in millions?'),

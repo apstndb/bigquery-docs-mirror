@@ -153,7 +153,7 @@ Jobs running in reservations with more than one project assigned can experience 
 
 To understand whether a job requested any additional slots, look at the estimated runnable units metric, which is [`estimatedRunnableUnits`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#querytimelinesample) from the Job API response, or `period_estimated_runnable_units` in the [`INFORMATION_SCHEMA.JOBS_TIMELINE` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline) . If the value for this metric is more than 0, then the job could have benefited from additional slots at that time. To estimate the percentage of the job execution time where the job would have benefited from additional slots, run the following query against the [`INFORMATION_SCHEMA.JOBS_TIMELINE` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline) :
 
-```
+```googlesql
 SELECT
   ROUND(COUNTIF(period_estimated_runnable_units > 0) / COUNT(*) * 100, 1) AS execution_duration_percentage
 FROM `myproject`.`region-us`.INFORMATION_SCHEMA.JOBS_TIMELINE
@@ -316,7 +316,7 @@ To address this error, try the following:
 
 To identify which job was concurrently updating the table when the error occurred, run a query against the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :
 
-```
+```googlesql
 SELECT
   job_id,
   query,
@@ -424,7 +424,7 @@ This error typically occurs for one of two reasons:
 
 To determine why the destination table was deleted, query the [`INFORMATION_SCHEMA.TABLE_STORAGE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage) view:
 
-```
+```sql
 SELECT
   table_name,
   deleted,
@@ -616,7 +616,7 @@ Use the error message to identify the subtype and resolution:
 
 - **Query or dry run execution time limit ( `Operation timed out after 6.0 hours` or `Dry run query timed out.` ):** Reduce the amount of work performed by your operation so that it completes within the [6-hour query execution time limit](https://docs.cloud.google.com/bigquery/quotas#query_jobs) —for example, by filtering on partitioned or clustered columns, simplifying complex joins, or splitting large queries into smaller stages. You can also compare the execution time of previous runs by querying the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :
 
-  ```
+  ```googlesql
   SELECT TIMESTAMP_DIFF(end_time, start_time, SECOND) AS runtime_in_seconds
   FROM `region-us`.INFORMATION_SCHEMA.JOBS
   WHERE statement_type = 'QUERY'
@@ -706,7 +706,7 @@ This error occurs when you exceed the [limit of 20 mutating DML statements](http
 
 To check the jobs in `PENDING` status that fill the queue alongside the `RUNNING` jobs that might be blocking them from dequeuing, query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :
 
-```
+```googlesql
 SELECT
   project_id,
   job_id,
@@ -894,7 +894,7 @@ This can happen with `ORDER BY ... LIMIT ... OFFSET ...` queries. Due to impleme
 
 To address this error, avoid large `OFFSET` values in `ORDER BY` ... `LIMIT` queries. Alternatively, use the scalable `ROW_NUMBER()` window function to assign ranks based on the chosen order, and then filter these ranks in a `WHERE` clause. For example:
 
-```
+```sql
 SELECT ...
 FROM (
   SELECT ROW_NUMBER() OVER (ORDER BY ...) AS rn
@@ -919,7 +919,7 @@ To address this error, do the following:
 
 4.  *Analyze input data size* : Large individual rows can contribute to memory exhaustion. Check the size of your largest rows using:
 
-    ```
+    ```sql
     SELECT BYTE_LENGTH(TO_JSON_STRING(t)) AS row_size
     FROM your_table AS t
     ORDER BY row_size DESC
@@ -962,7 +962,7 @@ To address this error, try the following options:
 
 You can proactively monitor queries that are approaching the complexity limit by using the `query_info.resource_warning` field in the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) . The following example returns queries with high resource usage for the last three days:
 
-```
+```googlesql
 SELECT
   ANY_VALUE(query) AS query,
   MAX(query_info.resource_warning) AS resource_warning

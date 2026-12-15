@@ -360,7 +360,7 @@ The `INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION` view includes jobs run by projects
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION
 ```
 
@@ -375,7 +375,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION 
 
 The following example demonstrates how to find the five jobs that scanned the most bytes in an organization for the current day. You can filter further on `statement_type` to query for additional information such as loads, exports, and queries.
 
-```
+```googlesql
 SELECT
   job_id,
   user_email,
@@ -407,7 +407,7 @@ The result is similar to the following:
 
 The following query provides a summary of the top Connected Sheets users in your organization over the last 30 days, ranked by their total billed data. The query aggregates the total number of queries, total bytes billed, and total slot milliseconds for each user. This information is useful for understanding adoption and for identifying top consumers of resources.
 
-```
+```googlesql
 SELECT
   user_email,
   COUNT(*) AS total_queries,
@@ -449,7 +449,7 @@ The result looks similar to the following:
 
 The following query provides a detailed log of every individual job run by Connected Sheets. This information is useful for auditing and identifying specific high-cost queries.
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,

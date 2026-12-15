@@ -37,7 +37,7 @@ ML.STANDARD_SCALER(numerical_expression) OVER()
 
 The following example scales a set of numerical expressions to have a mean of `0` and standard deviation of `1` :
 
-```
+```sql
 SELECT
   f, ML.STANDARD_SCALER(f) OVER() AS output
 FROM

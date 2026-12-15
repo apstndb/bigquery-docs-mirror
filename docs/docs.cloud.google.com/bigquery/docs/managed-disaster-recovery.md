@@ -214,7 +214,7 @@ To create a reservation, use the [`CREATE RESERVATION` data definition language 
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     OPTIONS (
@@ -269,7 +269,7 @@ To add or change a secondary location to a reservation, use the [`ALTER RESERVAT
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     SET OPTIONS (
@@ -319,7 +319,7 @@ To attach a dataset to a reservation, use the [`ALTER SCHEMA SET OPTIONS` DDL st
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER SCHEMA
       `DATASET_NAME`
     SET OPTIONS (
@@ -339,7 +339,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 To attach a dataset to a reservation, call the [`datasets.patch` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/patch) or [`datasets.update` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/update) and set the `failover_reservation_id` field.
 
-```
+```json
 PATCH https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/datasets/DATASET_ID
 
 {
@@ -373,7 +373,7 @@ To detach a dataset from a reservation, use the [`ALTER SCHEMA SET OPTIONS` DDL 
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER SCHEMA
       `DATASET_NAME`
     SET OPTIONS (
@@ -392,7 +392,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 To detach a dataset from a reservation, call the [`datasets.patch` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/patch) or [`datasets.update` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/update) and set the `failover_reservation_id` field to an empty string.
 
-```
+```json
 PATCH https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/datasets/DATASET_ID
 
 {
@@ -424,7 +424,7 @@ To add or change a secondary location to a reservation, use the [`ALTER RESERVAT
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     SET OPTIONS (
@@ -492,7 +492,7 @@ To view these metrics in Monitoring, do the following:
 
 To determine the state of your replicas, query the [`INFORMATION_SCHEMA.SCHEMATA_REPLICAS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-schemata-replicas) . For example:
 
-```
+```googlesql
 SELECT
   schema_name,
   replica_name,
@@ -507,7 +507,7 @@ WHERE
 
 The following query returns the jobs from the last seven days that would fail if their datasets were failover datasets. To query jobs across an organization, replace `INFORMATION_SCHEMA.JOBS` with [`INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-by-organization) and omit `jobs.query` because the `INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION` view doesn't include query text:
 
-```
+```googlesql
 SELECT
   jobs.project_id AS job_project_id,
   jobs.job_id,

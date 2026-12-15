@@ -58,7 +58,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for search index options in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.SEARCH_INDEX_OPTIONS;
 ```
@@ -67,7 +67,7 @@ SELECT * FROM myDataset.INFORMATION_SCHEMA.SEARCH_INDEX_OPTIONS;
 
 The following example creates three search index options for columns of `table1` and then extracts those options from fields that are indexed:
 
-```
+```googlesql
 CREATE SEARCH INDEX myIndex ON `mydataset.table1` (ALL COLUMNS) OPTIONS (
   analyzer = 'LOG_ANALYZER',
   analyzer_options = '{ "delimiters" : [".", "-"] }',
@@ -93,7 +93,7 @@ The result is similar to the following:
 
 The following example creates one search index option for columns of `table1` and then extracts those options from fields that are indexed. If an option doesn't exist, the default option is produced:
 
-```
+```googlesql
 CREATE SEARCH INDEX myIndex ON `mydataset.table1` (ALL COLUMNS) OPTIONS (
   analyzer = 'NO_OP_ANALYZER'
 );
@@ -116,7 +116,7 @@ The result is similar to the following:
 
 The following example creates no search index options for columns of `table1` and then extracts the default options from fields that are indexed:
 
-```
+```googlesql
 CREATE SEARCH INDEX myIndex ON `mydataset.table1` (ALL COLUMNS);
 
 SELECT index_name, option_name, option_type, option_value

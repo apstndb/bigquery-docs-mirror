@@ -122,7 +122,7 @@ The following example uses the [`CREATE TABLE` statement](https://docs.cloud.goo
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.trips AS (
       SELECT
         bike_id,
@@ -155,7 +155,7 @@ For more information, see [Creating a new table from an existing table](https://
 
     - `--replace` : If the destination table exists, it is overwritten with the query results.
 
-      ```
+      ```bash
       bq --location=location query \
       --destination_table project_id:dataset.table \
       --use_legacy_sql=false 'query'
@@ -181,7 +181,7 @@ For more information, see [Creating a new table from an existing table](https://
 
       Enter the following command to write query results to a destination table named `mytable` in `mydataset` . The dataset is in your default project. Since no write disposition flag is specified in the command, the table must be new or empty. Otherwise, an `Already exists` error is returned. The query retrieves data from the [USA Name Data public dataset](https://console.cloud.google.com/marketplace/product/social-security-administration/us-names) .
 
-      ```
+      ```bash
       bq query \
       --destination_table mydataset.mytable \
       --use_legacy_sql=false \
@@ -198,7 +198,7 @@ For more information, see [Creating a new table from an existing table](https://
 
       Enter the following command to use query results to overwrite a destination table named `mytable` in `mydataset` . The dataset is in your default project. The command uses the `--replace` flag to overwrite the destination table.
 
-      ```
+      ```bash
       bq query \
       --destination_table mydataset.mytable \
       --replace \
@@ -216,7 +216,7 @@ For more information, see [Creating a new table from an existing table](https://
 
       Enter the following command to append query results to a destination table named `mytable` in `mydataset` . The dataset is in `my-other-project` , not your default project. The command uses the `--append_table` flag to append the query results to the destination table.
 
-      ```
+      ```bash
       bq query \
       --append_table \
       --use_legacy_sql=false \
@@ -320,7 +320,7 @@ To authenticate to BigQuery, set up Application Default Credentials. For more in
 
 To save query results to a permanent table, set the [destination table](https://cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.QueryJobConfiguration.Builder#com_google_cloud_bigquery_QueryJobConfiguration_Builder_setDestinationTable_com_google_cloud_bigquery_TableId_) to the desired [TableId](https://cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.TableId) in a [QueryJobConfiguration](https://cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.QueryJobConfiguration) .
 
-```
+```java
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -505,7 +505,7 @@ To control the write disposition for an existing destination table, specify one 
 - `--append_table` : if the destination table exists, the query results are appended to it.
 - `--replace` : if the destination table exists, it's overwritten with the query results.
 
-```
+```bash
 bq --location=location query \
 --destination_table PROJECT_ID:DATASET.TABLE \
 --use_legacy_sql=true \

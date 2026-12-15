@@ -58,7 +58,7 @@ Query the [`INFORMATION_SCHEMA.TABLE_SNAPSHOTS` view](https://docs.cloud.google.
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -88,7 +88,7 @@ The result looks similar to the following:
 
 Enter the following command in the Cloud Shell:
 
-```
+```bash
 bq ls \
 PROJECT_ID:DATASET_NAME
 ```
@@ -121,7 +121,7 @@ Call the [`tables.list`](https://docs.cloud.google.com/bigquery/docs/reference/r
 
 You can list the table snapshots of a specified base table by querying the `INFORMATION_SCHEMA.TABLE_SNAPSHOTS` view:
 
-```
+```googlesql
 SELECT
   *
 FROM

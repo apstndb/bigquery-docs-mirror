@@ -35,7 +35,7 @@ BigQuery Omni writes to the specified Blob Storage location regardless of any ex
 
 2.  In the **Query editor** field, enter a GoogleSQL export query:
 
-    ```
+    ```bash
     EXPORT DATA WITH CONNECTION \`CONNECTION_REGION.CONNECTION_NAME\`
     OPTIONS(
       uri="azure://AZURE_STORAGE_ACCOUNT_NAME.blob.core.windows.net/CONTAINER_NAME/FILE_PATH/*",

@@ -91,7 +91,7 @@ To share a saved query, follow these steps:
 
 ## Grant public access to a saved query
 
-You can grant public access to a BigQuery Studio saved query by granting the Code Viewer ( [roles/dataform.codeViewer](https://docs.cloud.google.com/dataform/docs/access-control#dataform.codeViewer) ) role on the saved query to the `allAuthenticatedUsers` principal.
+You can grant public access to a BigQuery Studio saved query by granting the Code Viewer ( [roles/dataform.codeViewer](https://docs.cloud.google.com/dataform/docs/access-control#dataform.codeViewer) ) role on the saved query to the `allAuthenticatedUsers` principal. You can't grant access to saved queries to the [`allUsers`](https://docs.cloud.google.com/iam/docs/principals-overview#all-users) principal.
 
 When you assign an IAM role to the `allAuthenticatedUsers` principal, service accounts and all users on the internet who have authenticated with a Google Account are granted that role. This includes accounts that aren't connected to a Google Workspace account or Cloud Identity domain, such as personal Gmail accounts. Users who aren't authenticated, such as anonymous visitors, aren't included. For more information, see [All authenticated users](https://docs.cloud.google.com/iam/docs/principals-overview#all-authenticated-users) .
 
@@ -357,7 +357,7 @@ To share a classic saved query, follow these steps:
 
 ### Migrate classic saved queries
 
-To batch migrate classic saved queries, you must be granted the [required roles](https://docs.cloud.google.com/bigquery/docs/manage-saved-queries#required_roles) . The permissions granted by these roles determine the type of classic saved queries you can migrate.
+To batch migrate classic saved queries, you must be granted the [required roles](https://docs.cloud.google.com/bigquery/docs/manage-saved-queries#required_roles) . The permissions granted by these roles determine the type of classic saved queries you can migrate. If your Google Cloud project contains more than 2,500 classic saved queries, you can't use batch migration to migrate them.
 
 You can batch migrate the following classic saved queries:
 

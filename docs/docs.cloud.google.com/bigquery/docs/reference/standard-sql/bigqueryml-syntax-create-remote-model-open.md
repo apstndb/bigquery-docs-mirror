@@ -70,7 +70,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```googlesql
 `[PROJECT_ID].[LOCATION].[CONNECTION_ID]`
 ```
 
@@ -92,7 +92,7 @@ You must grant the [Agent Platform User role](https://docs.cloud.google.com/iam/
 
 **Example**
 
-```
+```googlesql
 `myproject.us.my_connection`
 ```
 
@@ -319,7 +319,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```googlesql
 `[PROJECT_ID].[LOCATION].[CONNECTION_ID]`
 ```
 
@@ -341,7 +341,7 @@ You must grant the [Agent Platform User role](https://docs.cloud.google.com/iam/
 
 **Example**
 
-```
+```googlesql
 `myproject.us.my_connection`
 ```
 
@@ -363,7 +363,7 @@ A `STRING` value that specifies the [shared public endpoint](https://docs.cloud.
 
 The following code shows an example endpoint:
 
-```
+```sql
 ENDPOINT = 'https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/endpoints/1234'
 ```
 

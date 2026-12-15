@@ -5802,7 +5802,7 @@ Several API methods will begin including a location field in their responses: `j
 
 For example, the `id` property will include a location in the following format: `"id": "[PROJECT_ID]:[LOCATION].[JOB_ID]"` . The `"id"` property should continue to be treated as opaque. Also, the `"jobReference"` property will begin including a location field in the following format:
 
-```
+```json
 "jobReference": {
   "jobId": "[JOB_ID]",
   "location": "[LOCATION]",

@@ -73,7 +73,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = { 'KMEANS' }
 ```
 
@@ -110,7 +110,7 @@ When running hyperparameter tuning, the valid range is `[2, 100]` , the default 
 
 **Syntax**
 
-```
+```sql
 KMEANS_INIT_METHOD = { 'RANDOM' | 'KMEANS++' | 'CUSTOM' }
 ```
 
@@ -154,7 +154,7 @@ A `STRING` value.
 
 **Syntax**
 
-```
+```sql
 DISTANCE_TYPE = { 'EUCLIDEAN' | 'COSINE' }
 ```
 
@@ -182,7 +182,7 @@ This option accepts the following values:
 
 **Syntax**
 
-```
+```sql
 STANDARDIZE_FEATURES = { TRUE | FALSE }
 ```
 
@@ -212,7 +212,7 @@ An `INT64` value. The default value is `20` .
 
 **Syntax**
 
-```
+```googlesql
 EARLY_STOP = { TRUE | FALSE }
 ```
 
@@ -242,7 +242,7 @@ A `FLOAT64` value. The default value is `0.01` .
 
 **Syntax**
 
-```
+```googlesql
 WARM_START = { TRUE | FALSE }
 ```
 
@@ -294,7 +294,7 @@ An `INT64` value between `1` and `5` , inclusive. The default value is `1` .
 
 **Syntax**
 
-```
+```googlesql
 HPARAM_TUNING_ALGORITHM = { 'VIZIER_DEFAULT' | 'RANDOM_SEARCH' | 'GRID_SEARCH' }
 ```
 
@@ -316,7 +316,7 @@ Specify one of the following values:
 
 **Syntax**
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'DAVIES_BOULDIN_INDEX' }
 ```
 
@@ -358,7 +358,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -386,7 +386,7 @@ The following examples create models named `mymodel` in `mydataset` in your defa
 
 This example creates a k-means model with four clusters using the default `distance_type` value of `euclidean_distance` .
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -404,7 +404,7 @@ FROM
 
 This example creates a k-means model with three clusters using the random cluster initialization method.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -421,7 +421,7 @@ FROM
 
 This example creates a k-means model with three clusters using the custom cluster initialization method. `init_col` identifies the column of type `BOOL` that contains the values which specify whether a given row is an initial centroid. This column should only contain three rows with the value `TRUE` .
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS
@@ -440,7 +440,7 @@ FROM
 
 This example creates a k-means model and uses hyperparameter tuning to improve model performance.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS

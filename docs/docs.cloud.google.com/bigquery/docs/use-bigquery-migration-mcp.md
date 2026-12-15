@@ -113,7 +113,7 @@ AI applications and agents, such as Claude or Antigravity, can instantiate an MC
 
 You can automatically register the BigQuery Migration Service MCP server into supported AI clients by using [`add-mcp`](https://github.com/neon-solutions/add-mcp) without manually locating configuration file paths. The tool detects your installed AI clients automatically. The following example shows how to use `add-mcp` to register the BigQuery Migration Service MCP server:
 
-```
+```bash
 npx add-mcp https://bigquerymigration.googleapis.com/mcp --name bqms --header "x-goog-user-project: PROJECT_ID" --scopes "https://www.googleapis.com/auth/bigquerymigration,https://www.googleapis.com/auth/devstorage.read_only" --timeout 30000
 ```
 
@@ -127,7 +127,7 @@ In your AI application, look for a way to add or connect to a remote MCP server.
 - **Authentication details** : depending on how you want to authenticate, you can enter your Google Cloud credentials, your OAuth Client ID and secret, or an agent identity and credentials. For more information about authentication, see [Authenticate to MCP servers](https://docs.cloud.google.com/mcp/authenticate-mcp) .
 - **OAuth scope** : the [OAuth 2.0 scope](https://developers.google.com/identity/protocols/oauth2/scopes) that you want to use when connecting to the BigQuery Migration Service MCP server.
 
-```
+```json
 {
   "name": "BQMS-MCP",
   "version": "1.0.0",
@@ -340,7 +340,7 @@ Before you begin, follow these steps using the Google Cloud CLI with the Model A
 
 2.  Run the following command to set the API endpoint for the Model Armor service.
 
-    ```
+    ```bash
     gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION.rep.googleapis.com/"
     ```
 
@@ -358,7 +358,7 @@ Set up a Model Armor floor setting with MCP sanitization enabled. For more infor
 
 See the following example command:
 
-```
+```bash
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --enable-floor-setting-enforcement=TRUE \
@@ -381,7 +381,7 @@ Note the following settings:
 
 To stop Model Armor from automatically scanning traffic to and from Google MCP servers based on the project's floor settings, run the following command:
 
-```
+```bash
 gcloud model-armor floorsettings update \
   --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
   --remove-integrated-services=GOOGLE_MCP_SERVER

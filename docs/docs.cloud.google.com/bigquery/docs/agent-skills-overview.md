@@ -18,7 +18,7 @@ The BigQuery basics skill, [`bigquery-basics`](https://github.com/google/skills/
 
 To install the `bigquery-basics` skill, run the following command in your agentic client or terminal:
 
-```
+```bash
 npx skills add google/skills --skill bigquery-basics
 ```
 
@@ -41,7 +41,7 @@ The BigQuery AI & ML skill, [`bigquery-ai-ml`](https://github.com/google/skills/
 
 To install the `bigquery-ai-ml` skill, run the following command in your agentic client or terminal:
 
-```
+```bash
 npx skills add google/skills --skill bigquery-ai-ml
 ```
 

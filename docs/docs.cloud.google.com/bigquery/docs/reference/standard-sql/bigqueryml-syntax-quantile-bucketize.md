@@ -42,7 +42,7 @@ ML.QUANTILE_BUCKETIZE(numerical_expression, num_buckets [, output_format]) OVER(
 
 The following example breaks a numerical expression of five elements into three buckets:
 
-```
+```sql
 SELECT
   f,
   ML.QUANTILE_BUCKETIZE(f, 3) OVER() AS bucket,

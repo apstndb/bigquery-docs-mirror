@@ -141,7 +141,7 @@ Enter the `bq mk` command and supply the transfer creation flag — `--transfer_
 - `--display_name`
 - `--params`
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=project_id \

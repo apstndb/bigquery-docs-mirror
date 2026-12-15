@@ -71,7 +71,7 @@ When you finish the tasks that are described in this document, you can avoid con
 
 1.  Grant roles to your user account. Run the following command once for each of the following IAM roles: `roles/storage.admin, roles/documentai.editor, roles/bigquery.admin, roles/resourcemanager.projectIamAdmin`
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE
     ```
 
@@ -124,7 +124,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -132,7 +132,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -156,7 +156,7 @@ Use the document processor with the `AI.CHUNK_DOCUMENT` function to parse the PD
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE or REPLACE TABLE bqml_tutorial.chunked_pdf AS (
       SELECT *
       FROM AI.CHUNK_DOCUMENT('gs://BUCKET_NAME/scf23.pdf', chunk_size => 250)
@@ -165,7 +165,7 @@ Use the document processor with the `AI.CHUNK_DOCUMENT` function to parse the PD
 
 3.  In the query editor, run the following query to view a subset of the parsed PDF content:
 
-    ```
+    ```googlesql
     SELECT
       chunk_id,
       start_page,
@@ -203,7 +203,7 @@ Generate embeddings for the parsed PDF content and then write them to a table:
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.embeddings` AS (
       SELECT *, AI.EMBED(content, endpoint => 'text-embedding-005').result AS embedding
       FROM bqml_tutorial.chunked_pdf
@@ -220,7 +220,7 @@ The following query takes text input, creates an embedding for that input using 
 
 2.  In the query editor, run the following SQL statement:
 
-    ```
+    ```googlesql
     SELECT
       distance,
       base.chunk_id AS chunk_id,
@@ -270,7 +270,7 @@ Perform a vector search on the embeddings to identify semantically similar PDF c
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT
       AI.GENERATE(
         CONCAT('Did the typical family net worth change? How does this compare the SCF survey a decade earlier? Be concise and use the following context:',

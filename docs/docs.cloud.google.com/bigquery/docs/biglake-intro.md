@@ -80,7 +80,7 @@ You incur data transfer costs for data in the referenced BigLake tables. However
 
 Consider the following query as an example:
 
-```
+```googlesql
 SELECT *
 FROM bigquery_dataset.bigquery_table AS clients
 WHERE clients.sales_rep IN (
@@ -115,7 +115,7 @@ This example has two transfers: one from an employees table (with a level filter
 
 The following query joins an `orders` table in a BigQuery region with a `lineitem` table in a BigQuery Omni region:
 
-```
+```googlesql
 SELECT
   l_shipmode,
   o_orderpriority,
@@ -135,7 +135,7 @@ ORDER BY l_shipmode, o_orderpriority;
 
 This query is broken into local and remote parts. The following query is sent to the BigQuery Omni region to execute first. The result is a temporary table in the BigQuery region. You can view this child CTAS job and its metadata in your job history.
 
-```
+```googlesql
 CREATE OR REPLACE TABLE temp_table
 AS (
   SELECT
@@ -154,7 +154,7 @@ AS (
 
 After the temporary table is created, the `JOIN` operation completes, and the following query is run:
 
-```
+```googlesql
 SELECT
   l_shipmode,
   o_orderpriority,
@@ -168,7 +168,7 @@ ORDER BY l_shipmode, o_orderpriority;
 
 As another example, consider the following BigQuery Omni join:
 
-```
+```googlesql
 SELECT c_mktsegment, c_name
 FROM bigquery_dataset.customer
 WHERE c_mktsegment = 'BUILDING'
@@ -312,7 +312,7 @@ You should consider how the staleness interval and metadata caching mode values 
 
 To find information about metadata refresh jobs, query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) , as shown in the following example:
 
-```
+```googlesql
 SELECT *
 FROM `region-us.INFORMATION_SCHEMA.JOBS_BY_PROJECT`
 WHERE job_id LIKE '%metadata_cache_refresh%'

@@ -79,7 +79,7 @@ You can use the Google Cloud console or the Google Cloud CLI to find the metric 
 
 Run the [`gcloud beta quotas info list`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/quotas/info/list) command:
 
-```
+```bash
 gcloud beta quotas info list --project=PROJECT_ID_OR_NUMBER \
     --service=SERVICE_NAME \
     --format="table(metric, name, quota_id, dimensions)"

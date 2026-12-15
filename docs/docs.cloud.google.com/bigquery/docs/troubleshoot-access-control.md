@@ -54,7 +54,7 @@ If the error message is generic, missing information, or if the action failed in
 
 3.  In the query window, enter the following query to get permission-related errors from the BigQuery data access logs:
 
-    ```
+    ```sql
     resource.type=("bigquery_resource" OR "bigquery_project" OR "bigquery_dataset") AND
     logName=("projects/PROJECT_ID/logs/cloudaudit.googleapis.com%2Fdata_access" OR
       "projects/PROJECT_ID/logs/cloudaudit.googleapis.com%2Factivity") AND
@@ -374,7 +374,7 @@ To troubleshoot this issue, confirm the following details:
 
 - Ensure that your queries aren't using [cached query results](https://docs.cloud.google.com/bigquery/docs/cached-results) . If you use the bq command-line tool to test your queries, then use the `--nouse_cache` flag to disable the query cache. For example:
 
-  ```
+  ```bash
   bq query --nouse_cache --use_legacy_sql=false "SELECT * EXCEPT (customer_pii) FROM my_table;"
   ```
 

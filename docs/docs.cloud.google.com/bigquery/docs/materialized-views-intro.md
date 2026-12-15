@@ -207,7 +207,7 @@ The way that BigQuery stores certain aggregate values affects how storage size i
 
 As an example, consider a materialized view that's created with the following command:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME` AS
 SELECT date, AVG(net_paid) AS avg_paid
 FROM `PROJECT_ID.DATASET_ID.BASE_TABLE_ID`

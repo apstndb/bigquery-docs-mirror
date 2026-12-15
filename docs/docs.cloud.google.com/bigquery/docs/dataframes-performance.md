@@ -28,7 +28,7 @@ With both partial and strict ordering modes, you pay for the BigQuery resources 
 
 To use partial ordering, set the `ordering_mode` property to `partial` before performing any other operation with BigQuery DataFrames, as shown in the following code sample:
 
-```
+```python
 import bigframes.pandas as bpd
 
 bpd.options.bigquery.ordering_mode = "partial"
@@ -38,7 +38,7 @@ Partial ordering mode prevents implicit joins of unrelated BigQuery DataFrames o
 
 The `Series.unique()` and `Series.drop_duplicates()` features don't work with partial ordering mode. Instead, use the `groupby` method to find unique values, as shown in the following example:
 
-```
+```python
 # Avoid order dependency by using groupby instead of drop_duplicates.
 unique_col = df.groupby(["column"], as_index=False).size().drop(columns="size")
 ```
@@ -75,7 +75,7 @@ BigQuery DataFrames stores operations locally and defers running queries until c
 
 To avoid repeating costly operations, save intermediate results with the `cache()` method, as shown in the following example:
 
-```
+```python
 # Assume you have 3 large dataframes "users", "group" and "transactions"
 
 # Expensive join operations
@@ -98,7 +98,7 @@ BigQuery DataFrames offers two API methods to preview data:
 
 Use the `head()` method only when the order of data is important, for example, when you want the five largest values in a column. In other cases, use the `peek()` method for more efficient data retrieval, as shown in the following code sample:
 
-```
+```python
 import bigframes.pandas as bpd
 
 # Read the "Penguins" table into a dataframe
@@ -116,7 +116,7 @@ You can call the `repr()` method in BigQuery DataFrames with [notebooks](https:/
 
 To prevent the `repr()` method from retrieving data, set the `repr_mode` attribute to `"deferred"` , as shown in the following example:
 
-```
+```python
 import bigframes.pandas as bpd
 
 bpd.options.display.repr_mode = "deferred"

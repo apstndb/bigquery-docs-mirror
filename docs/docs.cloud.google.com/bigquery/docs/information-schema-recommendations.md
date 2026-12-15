@@ -158,7 +158,7 @@ Replace the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.RECOMMENDATIONS
 ```
 
@@ -173,7 +173,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.RECOMMENDATIONS `` .
 
 The following example returns top 3 `COST` category recommendations on the basis of the projected `slot_hours_saved_monthly` :
 
-```
+```googlesql
 SELECT
    recommender,
    target_resources,

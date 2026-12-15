@@ -116,7 +116,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -152,7 +152,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -162,7 +162,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -192,7 +192,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -210,7 +210,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -218,7 +218,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -237,7 +237,7 @@ Before you begin, have the following information:
 
 1.  Save the following file as `constraint-assessment-tasks.yaml` :
 
-    ```
+    ```yaml
     name: organizations/ORGANIZATION_ID/customConstraints/custom.requireAssessmentTask
     resourceTypes:
     - bigquerymigration.googleapis.com/MigrationWorkflow
@@ -251,13 +251,13 @@ Before you begin, have the following information:
 
 2.  Apply the constraint:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint ~/constraint-assessment-tasks.yaml
     ```
 
 3.  Verify that the constraint exists:
 
-    ```
+    ```bash
     gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
     ```
 
@@ -273,7 +273,7 @@ Before you begin, have the following information:
 
 1.  Save the following file as `policy-assessment-tasks.yaml` :
 
-    ```
+    ```yaml
     name: projects/PROJECT_ID/policies/custom.requireAssessmentTask
     spec:
       rules:
@@ -284,13 +284,13 @@ Before you begin, have the following information:
 
 2.  Apply the policy:
 
-    ```
+    ```bash
     gcloud org-policies set-policy ~/policy-assessment-tasks.yaml
     ```
 
 3.  Verify that the policy exists:
 
-    ```
+    ```bash
     gcloud org-policies list --project=PROJECT_ID
     ```
 
@@ -307,7 +307,7 @@ After you apply the policy, wait about two minutes for Google Cloud to start enf
 
 To test the custom organization policy, you can try to create a non-assessment workflow. To do this, first create a `workflow.json` file\`, similar to the following example:
 
-```
+```json
 {
   "tasks": {
     "my_task": {
@@ -339,7 +339,7 @@ To test the custom organization policy, you can try to create a non-assessment w
 
 Once you have created a `workflow.json` file, try to create the workflow with the following command:
 
-```
+```bash
 bq mk --migration_workflow --location=us --config_file=workflow.json --project_id="PROJECT_ID"
 ```
 
@@ -367,7 +367,7 @@ The following examples use the CEL macro `exists` . For more information about C
 <tbody>
 <tr class="odd">
 <td>Disallow AI-generated SQL translation suggestions in migration workflows.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disableMigrationAiSuggestions
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disableMigrationAiSuggestions
 resourceTypes:
 - bigquerymigration.googleapis.com/MigrationWorkflow
 methodTypes:
@@ -382,7 +382,7 @@ description: Deny creating migration workflows that request AI-generated transla
 </tr>
 <tr class="even">
 <td>Disallow non-SQL translation output types in migration workflows.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.restrictTranslationTargetTypes
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.restrictTranslationTargetTypes
 resourceTypes:
 - bigquerymigration.googleapis.com/MigrationWorkflow
 methodTypes:

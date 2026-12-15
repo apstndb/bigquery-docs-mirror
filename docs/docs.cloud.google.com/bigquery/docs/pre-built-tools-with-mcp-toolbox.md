@@ -118,13 +118,13 @@ The toolbox acts as an open-source [Model Context Protocol (MCP)](https://modelc
 
 2.  Make the binary executable:
 
-    ```
+    ```bash
     chmod +x toolbox
     ```
 
 3.  Verify the installation:
 
-    ```
+    ```bash
     ./toolbox --version
     ```
 

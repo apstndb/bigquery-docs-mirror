@@ -106,7 +106,7 @@ Follow these steps to examine the training data:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     WITH
     hs AS (
       SELECT
@@ -273,7 +273,7 @@ Follow these steps to create a k-means model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.london_station_clusters`
     OPTIONS (
       model_type = 'kmeans',
@@ -401,7 +401,7 @@ Follow these steps to predict the cluster of every station that has the string `
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     WITH
     hs AS (
       SELECT

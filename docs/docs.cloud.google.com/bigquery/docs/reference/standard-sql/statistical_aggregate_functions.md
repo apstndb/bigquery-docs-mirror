@@ -24,7 +24,7 @@ GoogleSQL for BigQuery supports statistical aggregate functions. To learn about 
 
 ## `CORR`
 
-```
+```googlesql
 CORR(
   X1, X2
   [ WHERE where_expression ]
@@ -66,7 +66,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Examples**
 
-```
+```googlesql
 SELECT CORR(y, x) AS results
 FROM
   UNNEST(
@@ -82,7 +82,7 @@ FROM
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT
   y,
   x,
@@ -107,7 +107,7 @@ FROM
  +-----+-----+--------------------*/
 ```
 
-```
+```googlesql
 SELECT CORR(y, x) AS results
 FROM
   UNNEST(
@@ -123,7 +123,7 @@ FROM
  +---------*/
 ```
 
-```
+```googlesql
 SELECT CORR(y, x) AS results
 FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, 3.0)])
 
@@ -134,7 +134,7 @@ FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, 3.0)])
  +---------*/
 ```
 
-```
+```googlesql
 SELECT CORR(y, x) AS results
 FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, NULL)])
 
@@ -145,7 +145,7 @@ FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, NULL)])
  +---------*/
 ```
 
-```
+```googlesql
 SELECT CORR(y, x) AS results
 FROM
   UNNEST(
@@ -163,7 +163,7 @@ FROM
  +---------*/
 ```
 
-```
+```googlesql
 SELECT CORR(x, y) AS results
 FROM
   (
@@ -181,7 +181,7 @@ FROM
 
 ## `COVAR_POP`
 
-```
+```googlesql
 COVAR_POP(
   X1, X2
   [ WHERE where_expression ]
@@ -223,7 +223,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Examples**
 
-```
+```googlesql
 SELECT COVAR_POP(y, x) AS results
 FROM
   UNNEST(
@@ -241,7 +241,7 @@ FROM
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT
   item,
   y,
@@ -271,7 +271,7 @@ FROM
  +------+-----+-----+---------------------*/
 ```
 
-```
+```googlesql
 SELECT COVAR_POP(y, x) AS results
 FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, 3.0)])
 
@@ -282,7 +282,7 @@ FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, 3.0)])
  +---------*/
 ```
 
-```
+```googlesql
 SELECT COVAR_POP(y, x) AS results
 FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, NULL)])
 
@@ -293,7 +293,7 @@ FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, NULL)])
  +---------*/
 ```
 
-```
+```googlesql
 SELECT COVAR_POP(y, x) AS results
 FROM
   UNNEST(
@@ -311,7 +311,7 @@ FROM
  +---------*/
 ```
 
-```
+```googlesql
 SELECT COVAR_POP(y, x) AS results
 FROM
   UNNEST(
@@ -331,7 +331,7 @@ FROM
 
 ## `COVAR_SAMP`
 
-```
+```googlesql
 COVAR_SAMP(
   X1, X2
   [ WHERE where_expression ]
@@ -373,7 +373,7 @@ To learn more about the `OVER` clause and how to use it, see [Window function ca
 
 **Examples**
 
-```
+```googlesql
 SELECT COVAR_SAMP(y, x) AS results
 FROM
   UNNEST(
@@ -391,7 +391,7 @@ FROM
  +---------*/
 ```
 
-```
+```googlesql
 SELECT
   item,
   y,
@@ -421,7 +421,7 @@ FROM
  +------+-----+-----+---------------------*/
 ```
 
-```
+```googlesql
 SELECT COVAR_SAMP(y, x) AS results
 FROM
   UNNEST(
@@ -439,7 +439,7 @@ FROM
  +----------------------*/
 ```
 
-```
+```googlesql
 SELECT COVAR_SAMP(y, x) AS results
 FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, 3.0)])
 
@@ -450,7 +450,7 @@ FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, 3.0)])
  +---------*/
 ```
 
-```
+```googlesql
 SELECT COVAR_SAMP(y, x) AS results
 FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, NULL)])
 
@@ -461,7 +461,7 @@ FROM UNNEST([STRUCT(1.0 AS y, NULL AS x),(9.0, NULL)])
  +---------*/
 ```
 
-```
+```googlesql
 SELECT COVAR_SAMP(y, x) AS results
 FROM
   UNNEST(
@@ -481,7 +481,7 @@ FROM
 
 ## `STDDEV`
 
-```
+```googlesql
 STDDEV(
   [ DISTINCT ]
   expression
@@ -505,7 +505,7 @@ An alias of [STDDEV_SAMP](https://docs.cloud.google.com/bigquery/docs/reference/
 
 ## `STDDEV_POP`
 
-```
+```googlesql
 STDDEV_POP(
   [ DISTINCT ]
   expression
@@ -548,7 +548,7 @@ If this function is used with the `OVER` clause, it's part of a window function 
 
 **Examples**
 
-```
+```googlesql
 SELECT STDDEV_POP(x) AS results FROM UNNEST([10, 14, 18]) AS x
 
 /*-------------------+
@@ -558,7 +558,7 @@ SELECT STDDEV_POP(x) AS results FROM UNNEST([10, 14, 18]) AS x
  +-------------------*/
 ```
 
-```
+```googlesql
 SELECT
   x,
   STDDEV_POP(x)
@@ -577,7 +577,7 @@ FROM UNNEST([10, 14, 18]) AS x;
  +----+-------------------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_POP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
 
 /*---------+
@@ -587,7 +587,7 @@ SELECT STDDEV_POP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_POP(x) AS results FROM UNNEST([10, NULL]) AS x
 
 /*---------+
@@ -597,7 +597,7 @@ SELECT STDDEV_POP(x) AS results FROM UNNEST([10, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_POP(x) AS results FROM UNNEST([NULL]) AS x
 
 /*---------+
@@ -607,7 +607,7 @@ SELECT STDDEV_POP(x) AS results FROM UNNEST([NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_POP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)]) AS x
 
 /*---------+
@@ -619,7 +619,7 @@ SELECT STDDEV_POP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)
 
 ## `STDDEV_SAMP`
 
-```
+```googlesql
 STDDEV_SAMP(
   [ DISTINCT ]
   expression
@@ -662,7 +662,7 @@ If this function is used with the `OVER` clause, it's part of a window function 
 
 **Examples**
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, 18]) AS x
 
 /*---------+
@@ -672,7 +672,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, 18]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT
   x,
   STDDEV_SAMP(x)
@@ -691,7 +691,7 @@ FROM UNNEST([10, 14, 18]) AS x;
  +----+--------------------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
 
 /*--------------------+
@@ -701,7 +701,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, NULL]) AS x
 
 /*---------+
@@ -711,7 +711,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([NULL]) AS x
 
 /*---------+
@@ -721,7 +721,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)]) AS x
 
 /*---------+
@@ -733,7 +733,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64
 
 ## `VAR_POP`
 
-```
+```googlesql
 VAR_POP(
   [ DISTINCT ]
   expression
@@ -772,7 +772,7 @@ If this function is used with the `OVER` clause, it's part of a window function 
 
 **Examples**
 
-```
+```googlesql
 SELECT VAR_POP(x) AS results FROM UNNEST([10, 14, 18]) AS x
 
 /*--------------------+
@@ -782,7 +782,7 @@ SELECT VAR_POP(x) AS results FROM UNNEST([10, 14, 18]) AS x
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT
   x,
   VAR_POP(x)
@@ -801,7 +801,7 @@ FROM UNNEST([10, 14, 18]) AS x;
  +----+--------------------*/
 ```
 
-```
+```googlesql
 SELECT VAR_POP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
 
 /*----------+
@@ -811,7 +811,7 @@ SELECT VAR_POP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_POP(x) AS results FROM UNNEST([10, NULL]) AS x
 
 /*----------+
@@ -821,7 +821,7 @@ SELECT VAR_POP(x) AS results FROM UNNEST([10, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_POP(x) AS results FROM UNNEST([NULL]) AS x
 
 /*---------+
@@ -831,7 +831,7 @@ SELECT VAR_POP(x) AS results FROM UNNEST([NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_POP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)]) AS x
 
 /*---------+
@@ -843,7 +843,7 @@ SELECT VAR_POP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)]) 
 
 ## `VAR_SAMP`
 
-```
+```googlesql
 VAR_SAMP(
   [ DISTINCT ]
   expression
@@ -886,7 +886,7 @@ If this function is used with the `OVER` clause, it's part of a window function 
 
 **Examples**
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, 18]) AS x
 
 /*---------+
@@ -896,7 +896,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, 18]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT
   x,
   VAR_SAMP(x)
@@ -915,7 +915,7 @@ FROM UNNEST([10, 14, 18]) AS x;
  +----+---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
 
 /*---------+
@@ -925,7 +925,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([10, NULL]) AS x
 
 /*---------+
@@ -935,7 +935,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([10, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([NULL]) AS x
 
 /*---------+
@@ -945,7 +945,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)]) AS x
 
 /*---------+
@@ -957,7 +957,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)])
 
 ## `VARIANCE`
 
-```
+```googlesql
 VARIANCE(
   [ DISTINCT ]
   expression

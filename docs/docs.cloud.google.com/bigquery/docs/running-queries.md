@@ -78,7 +78,7 @@ To run an interactive query, select one of the following options:
 
     For example, query the [BigQuery public dataset `usa_names`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=usa_names&page=dataset) to determine the most common names in the United States between the years 1910 and 2013:
 
-    ```
+    ```googlesql
     SELECT
       name, gender,
       SUM(number) AS total
@@ -124,7 +124,7 @@ To run an interactive query, select one of the following options:
 
 2.  Use the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) . In the following example, the `--use_legacy_sql=false` flag lets you use GoogleSQL syntax.
 
-    ```
+    ```bash
     bq query \
         --use_legacy_sql=false \
         'QUERY'
@@ -132,7 +132,7 @@ To run an interactive query, select one of the following options:
 
     Replace ` QUERY ` with a valid GoogleSQL query. For example, query the [BigQuery public dataset `usa_names`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=usa_names&page=dataset) to determine the most common names in the United States between the years 1910 and 2013:
 
-    ```
+    ```bash
     bq query \
         --use_legacy_sql=false \
         'SELECT
@@ -152,7 +152,7 @@ To run an interactive query, select one of the following options:
 
     Optionally, you can specify the destination table and [location](https://docs.cloud.google.com/bigquery/docs/locations) for the query results. To write the results to an existing table, include the appropriate flag to append ( `--append_table=true` ) or overwrite ( `--replace=true` ) the table.
 
-    ```
+    ```bash
     bq query \
         --location=LOCATION \
         --destination_table=TABLE \
@@ -599,7 +599,7 @@ To perform a dry run, do the following:
 
 Enter a query like the following using the `--dry_run` flag.
 
-```
+```bash
 bq query \
 --use_legacy_sql=false \
 --dry_run \
@@ -842,7 +842,7 @@ To run a batch query, select one of the following options:
 
     For example, query the [BigQuery public dataset `usa_names`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=usa_names&page=dataset) to determine the most common names in the United States between the years 1910 and 2013:
 
-    ```
+    ```googlesql
     SELECT
       name, gender,
       SUM(number) AS total
@@ -876,7 +876,7 @@ To run a batch query, select one of the following options:
 
 2.  Use the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) and specify the `--batch` flag. In the following example, the `--use_legacy_sql=false` flag lets you use GoogleSQL syntax.
 
-    ```
+    ```bash
     bq query \
         --batch \
         --use_legacy_sql=false \
@@ -885,7 +885,7 @@ To run a batch query, select one of the following options:
 
     Replace ` QUERY ` with a valid GoogleSQL query. For example, query the [BigQuery public dataset `usa_names`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=usa_names&page=dataset) to determine the most common names in the United States between the years 1910 and 2013:
 
-    ```
+    ```bash
     bq query \
         --batch \
         --use_legacy_sql=false \
@@ -906,7 +906,7 @@ To run a batch query, select one of the following options:
 
     Optionally, you can specify the destination table and [location](https://docs.cloud.google.com/bigquery/docs/locations) for the query results. To write the results to an existing table, include the appropriate flag to append ( `--append_table=true` ) or overwrite ( `--replace=true` ) the table.
 
-    ```
+    ```bash
     bq query \
         --batch \
         --location=LOCATION \
@@ -1222,7 +1222,7 @@ To run a query using optional job creation mode, select one of the following opt
 
     For example, query the [BigQuery public dataset `usa_names`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=usa_names&page=dataset) to determine the most common names in the United States between the years 1910 and 2013:
 
-    ```
+    ```googlesql
     SELECT
       name, gender,
       SUM(number) AS total
@@ -1248,7 +1248,7 @@ To run a query using optional job creation mode, select one of the following opt
 
 2.  Use the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) and specify the `--job_creation_mode=JOB_CREATION_OPTIONAL` flag. In the following example, the `--use_legacy_sql=false` flag lets you use GoogleSQL syntax.
 
-    ```
+    ```bash
     bq query \
         --rpc=true \
         --use_legacy_sql=false \
@@ -1259,7 +1259,7 @@ To run a query using optional job creation mode, select one of the following opt
 
     Replace ` QUERY ` with a valid GoogleSQL query, and replace ` LOCATION ` with a valid region where the dataset is located. For example, query the [BigQuery public dataset `usa_names`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=usa_names&page=dataset) to determine the most common names in the United States between the years 1910 and 2013:
 
-    ```
+    ```bash
     bq query \
         --rpc=true \
         --use_legacy_sql=false \
@@ -1544,7 +1544,7 @@ Available version: JDBC v1.6.1 and up
 
 Requires setting `JobCreationMode=2` in the connection string.
 
-```
+```bash
 jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;JobCreationMode=2;Location=US;
 ```
 
@@ -1556,7 +1556,7 @@ Available version: ODBC v3.0.7.1016 and up
 
 Requires setting `JobCreationMode=2` in the `.ini` file.
 
-```
+```bash
 [ODBC Data Sources]
     Sample DSN=Simba Google BigQuery ODBC Connector 64-bit
     [Sample DSN]
@@ -1712,7 +1712,7 @@ Eligibility for short query optimizations is dynamic and influenced by the follo
 
 To estimate the impact of the advanced runtime, you can use the following SQL query to identify project queries with the greatest estimated improvement to execution time:
 
-```
+```googlesql
 WITH
   jobs AS (
     SELECT
@@ -1758,7 +1758,7 @@ Replace the following:
 
 If the advanced runtime was applied, the results of this query may be similar to the following:
 
-```
+```googlesql
 /*--------------+----------------------------+----------------+---------------------*
  |    job_id    | percent_elapsed_time_saved | new_elapsed_ms | original_elapsed_ms |
  +--------------+----------------------------+----------------+---------------------+

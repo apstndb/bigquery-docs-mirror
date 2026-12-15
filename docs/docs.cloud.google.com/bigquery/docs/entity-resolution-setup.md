@@ -160,7 +160,7 @@ To receive batch processing updates, create a job status table in your dataset. 
 
 The `TransUnion_get_identities` stored procedure packages your configuration metadata and invokes the TransUnion Cloud Run function endpoint. To create this stored procedure, run the following SQL statement:
 
-```
+```googlesql
 -- create service invocation procedure
 CREATE OR REPLACE PROCEDURE
   `PROJECT_ID.DATASET_ID.TransUnion_get_identities`(metadata_table STRING, config_id STRING)
@@ -192,7 +192,7 @@ Replace the following:
 
 The matching output table stores the entity resolution results from TransUnion, including match flags, linkage scores, persistent individual IDs, and household IDs. To create the matching output table, run the following SQL statement:
 
-```
+```googlesql
 -- create output table
 CREATE TABLE `PROJECT_ID.DATASET_ID.TransUnion_identity_output`(
   batchid STRING,
@@ -234,7 +234,7 @@ After you create the required tables and stored procedure, grant TransUnion acce
 
 After you configure your tables and grant dataset access, you can start an entity resolution batch run. To invoke the entity resolution service, call the `TransUnion_get_identities` stored procedure:
 
-```
+```googlesql
 CALL `PROJECT_ID.DATASET_ID.TransUnion_get_identities`(
   "PROJECT_ID.DATASET_ID.TransUnion_er_metadata",
   "CONFIG_ID");
@@ -303,7 +303,7 @@ To process entity resolution requests from end users, deploy an orchestrator end
 
 After you create the remote function and grant the required roles to your end users, share the following remote function signature with them. End users call this remote function to start an entity resolution job.
 
-```
+```googlesql
 `PARTNER_PROJECT_ID.DATASET_ID.match`(LIST_OF_PARAMETERS)
 ```
 

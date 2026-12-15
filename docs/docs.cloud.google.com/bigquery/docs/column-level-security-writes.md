@@ -49,7 +49,7 @@ For a copy operation, BigQuery checks whether the user has the Fine-Grained Read
 
 **Example:**
 
-```
+```googlesql
 INSERT INTO customers VALUES('alice', 85, '123-456-7890');
 ```
 
@@ -62,7 +62,7 @@ INSERT INTO customers VALUES('alice', 85, '123-456-7890');
 
 **Example:**
 
-```
+```googlesql
 UPDATE customers SET credit_score = 0
   WHERE user_id LIKE 'alice%' AND credit_score < 30
 ```
@@ -76,7 +76,7 @@ UPDATE customers SET credit_score = 0
 
 **Example:**
 
-```
+```googlesql
 DELETE customers WHERE credit_score = 0
 ```
 
@@ -91,7 +91,7 @@ DELETE customers WHERE credit_score = 0
 
 **Example:**
 
-```
+```bash
 load --source_format=CSV samples.customers \
   ./customers_data.csv \
   ./customers_schema.json
@@ -112,7 +112,7 @@ No policy tags are checked when streaming with the BigQuery Storage Write API (R
 
 **Example:**
 
-```
+```bash
 cp -a samples.customers samples.customers_dest
 ```
 
@@ -125,7 +125,7 @@ cp -a samples.customers samples.customers_dest
 
 **Example:**
 
-```
+```bash
 query --use_legacy_sql=false \
 --max_rows=0 \
 --destination_table samples.customers_dest \

@@ -204,7 +204,7 @@ Enter the `bq mk` command and supply the transfer creation flag — `--transfer_
 - `--display_name`
 - `--params`
 
-```
+```bash
 bq mk --transfer_config \
 --project_id=project_id \
 --target_dataset=dataset \
@@ -334,7 +334,7 @@ In each of the following queries, replace the variables like ` dataset ` with yo
 
 The following SQL sample query retrieves the latest campaigns.
 
-```
+```googlesql
 SELECT
   Campaign,
   Campaign_ID
@@ -348,7 +348,7 @@ WHERE
 
 The following SQL sample query analyzes the number of impressions and distinct users by campaign over the past 30 days.
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
   SELECT
@@ -370,7 +370,7 @@ The following SQL sample query analyzes the number of impressions and distinct u
 
 The following SQL sample query analyzes the latest campaigns in the past 30 days, ordered by campaign and date.
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
 SELECT
@@ -402,7 +402,7 @@ ORDER BY
 
 The following SQL sample query analyzes the number of impressions and distinct users by campaign between ` start_date ` and ` end_date ` .
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
 SELECT
@@ -457,7 +457,7 @@ ORDER BY
 
 The following SQL sample query analyzes the number of impressions, clicks, activities, and distinct users by campaign over the past 30 days. In this query, replace the variables like ` campaign_list ` with your values. For example, replace ` campaign_list ` with a comma-separated list of all the Campaign Manager campaigns of interest within the scope of the query.
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
 SELECT
@@ -552,7 +552,7 @@ ORDER BY
 
 The following SQL sample query analyzes campaign activity over the past 30 days. In this query, replace the variables like ` campaign_list ` with your values. For example, replace ` campaign_list ` with a comma-separated list of all the Campaign Manager campaigns of interest within the scope of the query.
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
 SELECT

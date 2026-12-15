@@ -24,13 +24,13 @@ EXAMPLES
 
 To trace the lineage of the query logs and metadata in a Cloud Storage folder in location `us-central1` , run:
 
-```
+```bash
 gcloud alpha bq migration lineage trace --location=us-central1 --source-gcs-uris=gs://my-bucket/extracted-logs/
 ```
 
 To upload extracted metadata and query log archives from a local directory and trace their lineage without waiting for the job to finish, run:
 
-```
+```bash
 gcloud alpha bq migration lineage trace --location=us-central1 --source-local-dirs=./extracted-logs=gs://my-bucket/extracted-logs/ --async
 ```
 

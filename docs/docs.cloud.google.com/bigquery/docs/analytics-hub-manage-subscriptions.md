@@ -81,13 +81,13 @@ To refresh a subscription, select one of the following options:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the left pane, click database **Data Explorer** :
+2.  In the left pane, click **Explorer** :
 
-    ![Highlighted button for the Data pane.](https://docs.cloud.google.com/static/bigquery/images/data-explorer-tab.png)
+    ![Highlighted button for the Explorer pane.](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Data** pane, click **Add data** .
+3.  In the **Explorer** pane, click **Add data** .
 
 4.  Select **Sharing (Analytics Hub)** . A discovery page opens.
 

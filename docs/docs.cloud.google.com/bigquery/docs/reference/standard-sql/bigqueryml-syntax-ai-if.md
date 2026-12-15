@@ -21,7 +21,7 @@ You can use the `AI.IF` function to filter and join data based on conditions des
 
 For example, you can use the `AI.IF` function to identify extremely negative product reviews:
 
-```
+```googlesql
 SELECT *
 FROM mydataset.product_reviews
 WHERE AI.IF(('This review is extremely negative', review));
@@ -46,7 +46,7 @@ This function passes your input to a Gemini model and incurs charges in Gemini E
 
 ## Syntax
 
-```
+```googlesql
 AI.IF(
   [ prompt => ] PROMPT
   [, examples => EXAMPLES ]
@@ -88,7 +88,7 @@ AI.IF(
 
 - `ENDPOINT` : a `STRING` value that specifies the Agent Platform endpoint to use for the model. You can specify any [generally available](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#generally_available_models) or [preview](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#preview_models) Gemini model. If you specify the model name, BigQuery ML automatically identifies and uses the full endpoint of the model. If you don't specify an `ENDPOINT` value, BigQuery ML dynamically chooses a model based on your query to have the best cost to quality tradeoff for the task. You can also specify the [global endpoint](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#use_the_global_endpoint) :
 
-  ```
+  ```bash
   https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/GEMINI_ENDPOINT
   ```
 
@@ -150,7 +150,7 @@ The following examples show how to use the `AI.IF` function to filter text and j
 
 The following query uses the `AI.IF` function to filter news stories to those that cover a natural disaster:
 
-```
+```googlesql
 SELECT
   title, body
 FROM
@@ -175,7 +175,7 @@ The result is similar to the following:
 
 The following query uses `AI.IF` to find news about technology companies using optimized mode (Preview):
 
-```
+```googlesql
 SELECT
   title,
   body
@@ -195,7 +195,7 @@ For this example, embeddings are generated on-the-fly. In practice, we recommend
 
 The following query provides examples to the `AI.IF` function to show what counts as an emotional review. Because "emotion" is a subjective quality, you might provide different expected results in different contexts.
 
-```
+```googlesql
 SELECT
   review,
   AI.IF(
@@ -224,7 +224,7 @@ The result is similar to the following:
 
 The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket. Then, it filters the results to images that contain a ball.
 
-```
+```googlesql
 -- Create a dataset
 CREATE SCHEMA IF NOT EXISTS cymbal_pets;
 
@@ -247,7 +247,7 @@ WHERE
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and uses the `AI.IF` function to return files that contain a ball:
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name
@@ -264,7 +264,7 @@ WHERE
 
 The following queries create a table of product data and a table of product images. The tables are joined based on whether the image is of the product.
 
-```
+```googlesql
 -- Create a dataset
 CREATE SCHEMA IF NOT EXISTS cymbal_pets;
 
@@ -305,7 +305,7 @@ WHERE
 
 The following queries create a table of audio data stored in a publicly available Cloud Storage bucket. The query filters the audio samples to those that contain speech discussing a large language model.
 
-```
+```googlesql
 -- Create a dataset
 CREATE SCHEMA IF NOT EXISTS audio_repo;
 
@@ -330,7 +330,7 @@ WHERE
 
 The following query filters news stories but sets `max_error_ratio` to `0.05` , meaning the query fails if more than 5% of rows return an error during inference:
 
-```
+```googlesql
 SELECT
   title, body
 FROM

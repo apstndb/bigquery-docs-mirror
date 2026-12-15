@@ -115,7 +115,7 @@ To use the SQL generation tool, follow these steps:
 
     The generated SQL query is similar to the following:
 
-    ```
+    ```googlesql
     SELECT
         subscriber_type,
         duration_sec
@@ -159,7 +159,7 @@ You can generate SQL in the query editor by describing the query that you want i
 
     The suggested SQL query is similar to the following:
 
-    ```
+    ```googlesql
     # Show me the duration and subscriber type for the ten longest trips
 
     SELECT
@@ -203,7 +203,7 @@ Before you can use Gemini Cloud Assist chat to generate SQL, you must enable Gem
 
 5.  Click **Send prompt** . The response includes a SQL query similar to the following:
 
-    ````
+    ```` googlesql
     SELECT
          subscriber_type,
          duration_sec
@@ -262,7 +262,7 @@ To use natural language SQL generation, follow these steps:
 
     For example, if you recently queried [`bigquery-public-data.austin_bikeshare.bikeshare_trips` table](https://console.cloud.google.com/bigquery?ws=!1m5!1m4!4m3!1sbigquery-public-data!2saustin_bikeshare!3sbikeshare_trips) , you might enter the following:
 
-    ```
+    ```googlesql
     SELECT
         subscriber_type,
         /* the name of the day of week of the trip start ordered longest to
@@ -280,7 +280,7 @@ To use natural language SQL generation, follow these steps:
 
 6.  Review the generated SQL. The **Transform SQL with Gemini** output shows the difference between the original text and the generated text. The generated SQL query should be similar to the following:
 
-    ```
+    ```googlesql
     SELECT
       subscriber_type,
       FORMAT_TIMESTAMP('%A', start_time) AS day_of_week,
@@ -313,7 +313,7 @@ To try SQL completion with Gemini in BigQuery, follow these steps:
 
 2.  In the query editor, copy the following:
 
-    ```
+    ```googlesql
     SELECT
       subscriber_type
       , EXTRACT(HOUR FROM start_time) AS hour_of_day
@@ -328,7 +328,7 @@ To try SQL completion with Gemini in BigQuery, follow these steps:
 
     The suggested refinements to the query might end in text that's similar to the following:
 
-    ```
+    ```googlesql
     GROUP BY
       subscriber_type, hour_of_day;
     ```
@@ -447,7 +447,7 @@ You can use [Gemini Cloud Assist](https://docs.cloud.google.com/cloud-assist/ove
 
 5.  Click **Send prompt** . Gemini returns Python code similar to the following:
 
-    ```
+    ```python
     %%bigquery
     SELECT *
     FROM `bigquery-public-data.ml_datasets.penguins`
@@ -499,7 +499,7 @@ In the following example, you generate code for a BigQuery public dataset, `bigq
 
     The suggested Python code is similar to the following:
 
-    ```
+    ```python
     import bigframes.pandas as bpd
 
     # Read the penguins table from the BigQuery public data using bigframes

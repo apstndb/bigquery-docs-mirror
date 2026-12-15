@@ -24,19 +24,19 @@ EXAMPLES
 
 To execute a simple query:
 
-```
+```bash
 gcloud alpha bq query 'SELECT 1'
 ```
 
 To execute a query passed through stdin:
 
-```
+```bash
 echo 'SELECT 1' | gcloud alpha bq query
 ```
 
 To run a query asynchronously with a custom job ID:
 
-```
+```bash
 gcloud alpha bq query 'SELECT 1' --async --job-id=my-job-id
 ```
 

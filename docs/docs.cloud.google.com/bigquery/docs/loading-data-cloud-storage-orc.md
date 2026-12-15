@@ -84,7 +84,7 @@ gs://mybucket/01/
 
 Running this command in the bq command-line tool loads all of the files (as a comma-separated list), and the schema is derived from `mybucket/01/b.orc` :
 
-```
+```bash
 bq load \
 --source_format=ORC \
 dataset.table \
@@ -161,7 +161,7 @@ Use the [`LOAD DATA` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA OVERWRITE mydataset.mytable
     FROM FILES (
       format = 'ORC',
@@ -206,7 +206,7 @@ Other optional flags include:
 
 To load ORC data into BigQuery, enter the following command:
 
-```
+```bash
 bq --location=location load \
 --source_format=format \
 dataset.table \
@@ -388,7 +388,7 @@ func importORC(projectID, datasetID, tableID string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -668,7 +668,7 @@ Use the [`LOAD DATA` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA INTO mydataset.mytable
     FROM FILES (
       format = 'ORC',
@@ -691,7 +691,7 @@ Other optional flags include:
 
 - `--destination_kms_key` : The Cloud KMS key for encryption of the table data.
 
-```
+```bash
 bq --location=location load \
 --[no]replace \
 --source_format=format \
@@ -841,7 +841,7 @@ func importORCTruncate(projectID, datasetID, tableID string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -1185,13 +1185,13 @@ If a table name (for example, `test` ) is the same as one of its column names (f
 
 - Assign the table a different alias. For example, the following query assigns a table alias `t` to the table `project1.dataset.test` :
 
-  ```
+  ```googlesql
   SELECT test FROM project1.dataset.test AS t;
   ```
 
 - Include the table name when referencing a column. For example:
 
-  ```
+  ```googlesql
   SELECT test.test FROM project1.dataset.test;
   ```
 
@@ -1246,7 +1246,7 @@ For additional guidelines, see [Column names](https://docs.cloud.google.com/bigq
 
 The expanded column characters are supported by both the BigQuery Storage Read API and the BigQuery Storage Write API (gRPC). To use the expanded list of Unicode characters with the BigQuery Storage Read API, you must set a flag. You can use the `displayName` attribute to retrieve the column name. The following example shows how to set a flag with the Python client:
 
-```
+```python
 from google.cloud.bigquery_storage import types
 requested_session = types.ReadSession()
 

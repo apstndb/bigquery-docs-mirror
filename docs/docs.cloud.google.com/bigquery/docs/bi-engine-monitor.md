@@ -106,7 +106,7 @@ WHERE
 
 Use the following format to specify [regionality](https://docs.cloud.google.com/bigquery/docs/information-schema-views#scope_and_syntax) for the `project-id` , `region` , and `views` in the `INFORMATION_SCHEMA` view:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.VIEW
 ```
 
@@ -120,7 +120,7 @@ The following examples show how to view reports and data sources:
 
 #### Find report and data source URL for each Data Studio BigQuery job
 
-```
+```googlesql
 -- Standard labels used by Data Studio.
 DECLARE requestor_key STRING DEFAULT 'requestor';
 DECLARE requestor_value STRING DEFAULT 'looker_studio';
@@ -155,7 +155,7 @@ LIMIT
 
 #### View jobs produced by using a report and data source
 
-```
+```googlesql
 -- Specify report and data source id, which can be found at the end of Data Studio URLs.
 DECLARE user_report_id STRING DEFAULT '*report id here*';
 DECLARE user_datasource_id STRING DEFAULT '*datasource id here*';

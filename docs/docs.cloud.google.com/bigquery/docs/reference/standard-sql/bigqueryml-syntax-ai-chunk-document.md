@@ -19,7 +19,7 @@ The `AI.CHUNK_DOCUMENT` function uses the [Document AI layout parser](https://do
 
 The following query shows how to chunk a document stored in a Cloud Storage bucket:
 
-```
+```googlesql
 SELECT *
 FROM AI.CHUNK_DOCUMENT('gs://cloud-samples-data/documentai/SampleDocuments/OCR_PROCESSOR/Winnie_the_Pooh_3_Pages.pdf');
 ```
@@ -39,7 +39,7 @@ The `AI.CHUNK_DOCUMENT` function supports the [file formats](https://docs.cloud.
 
 ## Syntax
 
-```
+```googlesql
 AI.CHUNK_DOCUMENT(
   { 'STORAGE_URI' | TABLE INPUT_TABLE | (QUERY_STATEMENT) }
   [, connection_id => 'CONNECTION_ID' ]
@@ -109,7 +109,7 @@ The following examples demonstrate how to use `AI.CHUNK_DOCUMENT` .
 
 The following query parses and chunks a PDF file directly from a Cloud Storage bucket:
 
-```
+```googlesql
 SELECT
   chunk_id,
   start_page,
@@ -143,7 +143,7 @@ The output is similar to the following:
 
 When documents require specific connection credentials to access Cloud Storage, use a subquery that calls the [`OBJ.LIST` table function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist) and specify the `connection_id` parameter. Make sure to use the same connection ID in both `OBJ.LIST` and `AI.CHUNK_DOCUMENT` . The following query shows how to parse each page of the Critter Cuisine user manual by using the `OBJ.LIST` function with `AI.CHUNK_DOCUMENT` :
 
-```
+```googlesql
 SELECT
   chunk_id,
   start_page,
@@ -182,7 +182,7 @@ You can pass an `ObjectRef` column into `AI.CHUNK_DOCUMENT` . You can create an 
 
 The following query shows how to parse a PDF file into chunks by using the `OBJ.MAKE_REF` function and Google Account user credentials:
 
-```
+```googlesql
 SELECT
   chunk_id,
   start_page,
@@ -197,7 +197,7 @@ FROM
 
 The following query shows how to parse multiple PDF files stored in an object table. The connection specified in `AI.CHUNK_DOCUMENT` is required and must match the connection used to create the object table.
 
-```
+```googlesql
 CREATE OR REPLACE EXTERNAL TABLE cymbal_pets.product_manual
 WITH CONNECTION us.example_connection
 OPTIONS (
@@ -213,7 +213,7 @@ FROM AI.CHUNK_DOCUMENT(TABLE cymbal_pets.product_manual, connection_id => 'us.ex
 
 The following query parses documents using the `raw-docai` schema and passes the result to `AI.CHUNK_DOCUMENT` to produce semantic chunks:
 
-```
+```googlesql
 SELECT
   uri,
   chunk_id,

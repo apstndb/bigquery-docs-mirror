@@ -130,7 +130,7 @@ The following examples show how to use `ML.DETECT_ANOMALIES` with different inpu
 
 The following example detects anomalies using an `ARIMA_PLUS` model that has the [`DECOMPOSE_TIME_SERIES`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series#decompose_time_series) training option set to its default value of `TRUE` , without specifying the `anomaly_prob_threshold` argument.
 
-```
+```sql
 SELECT
   *
 FROM
@@ -152,7 +152,7 @@ If the time series input column names are `ts_timestamp` and `ts_data` , then th
 
 The following example detects anomalies using an `ARIMA_PLUS` model that has the [`DECOMPOSE_TIME_SERIES`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series#decompose_time_series) training option set to its default value of `TRUE` , using a custom `anomaly_prob_threshold` value of `0.8` :
 
-```
+```sql
 SELECT
   *
 FROM
@@ -175,7 +175,7 @@ If the time series input column names are `ts_timestamp` and `ts_data` , then th
 
 The following example detects anomalies using an `ARIMA_PLUS` model, using a custom `anomaly_prob_threshold` value of `0.9` and passing an input data table into the query:
 
-```
+```sql
 SELECT
   *
 FROM
@@ -209,7 +209,7 @@ This example returns results similar to the following:
 
 The following example detects anomalies using an `ARIMA_PLUS` model, using a custom `anomaly_prob_threshold` value of `0.9` and passing an input data table into the query:
 
-```
+```sql
 SELECT
   *
 FROM
@@ -233,7 +233,7 @@ If the `TIME_SERIES_ID_COL` column names are `state` , `city` , and `TIME_SERIES
 
 The following example detects anomalies using an `ARIMA_PLUS_XREG` model that uses a custom `anomaly_prob_threshold` value of `0.6` :
 
-```
+```sql
 SELECT
   *
 FROM
@@ -261,7 +261,7 @@ If the time series input column names are `date` and `temperature` , then this q
 
 The following example detects anomalies using an autoencoder model and a `contamination` value of `0.1` .
 
-```
+```sql
 SELECT
   *
 FROM
@@ -285,7 +285,7 @@ If the feature column names are `f1` and `f2` , then this query returns results 
 
 The following example detects anomalies using a k-means model and a `contamination` value of `0.2` .
 
-```
+```sql
 SELECT
   *
 FROM
@@ -314,7 +314,7 @@ This query returns results similar to the following:
 
 The following example detects anomalies using a PCA model and a `contamination` value of `0.1` .
 
-```
+```sql
 SELECT
   *
 FROM

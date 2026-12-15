@@ -38,7 +38,7 @@ To generate a principals mapping file, you must first manually create a principa
 
 The following example shows a principals ruleset YAML file that maps Apache Ranger groups to service accounts in Google Cloud:
 
-```
+```yaml
 ranger:
     user_rules:
       - skip: true
@@ -68,7 +68,7 @@ ranger:
 
 The following example shows a principals ruleset YAML file that maps HDFS users to specific Google Cloud users:
 
-```
+```yaml
 ranger:
     user_rules:
       - skip: true
@@ -102,7 +102,7 @@ Once you've created a principals ruleset YAML file, upload it to a Cloud Storage
 
 The following example shows how you can run the permissions migration tool to migrate from both HDFS and Apache Ranger, resulting in a principals mapping file named `principals.yaml` .
 
-```
+```yaml
 ./dwh-permissions-migration expand \
     --principal-ruleset gs://MIGRATION_BUCKET/principals-ruleset.yaml \
     --hdfs-dumper-output gs://MIGRATION_BUCKET/hdfs-dumper-output.zip \
@@ -120,7 +120,7 @@ The target permissions file contains information about the mapping of source per
 
 The following example accepts all Ranger permissions to Cloud Storage:
 
-```
+```yaml
 gcs:
   ranger_hive_rules:
     - map: {}
@@ -129,7 +129,7 @@ gcs:
 
 The following example accepts all HDFS permissions except the `hadoop` principal:
 
-```
+```yaml
 gcs:
   hdfs_rules:
     - when:
@@ -140,7 +140,7 @@ gcs:
 
 The following example overrides the default role mapping for the table `tab0` , and uses defaults for all other permissions
 
-```
+```yaml
 gcs:
   ranger_hive_rules:
     ranger_hive_rules:
@@ -159,7 +159,7 @@ You can then run the permissions migration tool to generate the target permissio
 
 The following example shows how you can run the permissions migration tool to migrate from both HDFS and Apache Ranger, with the tables mapping configuration files and the principals mapping file named `principals.yaml` , resulting in a principals mapping file named `permissions.yaml` .
 
-```
+```yaml
 ./dwh-permissions-migration build \
     --permissions-ruleset gs://MIGRATION_BUCKET/permissions-config.yaml \
     --tables gs://MIGRATION_BUCKET/tables/ \
@@ -185,7 +185,7 @@ Before you run the permissions migration tool, verify that you have met the foll
 
 You can apply permissions by running the following command:
 
-```
+```yaml
 ./dwh-permissions-migration apply \
 --permissions gs://MIGRATION_BUCKET/permissions.yaml
 ```
@@ -202,13 +202,13 @@ To apply the migrated permissions, you can also convert the target permissions f
 
 3.  From the `permissions-migration/terraform` directory, install the dependencies from the `requirements.txt` file using the following command:
 
-    ```
+    ```python
     python -m pip install -r requirements.txt
     ```
 
 4.  Run the generator command:
 
-    ```
+    ```python
     python tf_generator PATH LOCATION OUTPUT
     ```
 
@@ -265,7 +265,7 @@ Any CEL expression used in the rules has access to variables which represent the
 
 The following example maps users from HDFS to users in the Google Cloud with their username, followed by `@google.com` as their email address:
 
-```
+```yaml
 hdfs:
   user_rules:
     # Skip user named 'example'
@@ -286,7 +286,7 @@ To use non-default principals, you can either skip or modify the default role ma
 
 The following example shows how you can skip a section of rules:
 
-```
+```yaml
 hdfs:
   user_rules:
     - skip: true
@@ -332,7 +332,7 @@ BigQuery:
 
 The following example shows how you can accept default mappings without any changes in the ruleset YAML file:
 
-```
+```yaml
 ranger_hdfs_rules:
   - map: {}
 ```
@@ -343,7 +343,7 @@ To use non-default roles, you can either skip or modify the default role mapping
 
 The following example shows how you can override a default role mapping using a map clause with the role field using a value clause:
 
-```
+```yaml
 ranger_hdfs_rules:
   - map:
     role:
@@ -358,6 +358,6 @@ If multiple permission mappings are generated for the same targeted resource, th
 
 Use quotation marks `""` to wrap the entire CEL expression in YAML. Within the CEL expression, use single quotes `''` for quoting strings. For example:
 
-```
+```yaml
 "'permissions-migration-' + group.name + '@google.com'"
 ```

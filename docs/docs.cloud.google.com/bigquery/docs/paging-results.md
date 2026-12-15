@@ -423,7 +423,7 @@ public class QueryPagination {
 
 To set the number of rows returned on each page, use a [`GetQueryResults` job](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.Job#com_google_cloud_bigquery_Job_getQueryResults_com_google_cloud_bigquery_BigQuery_QueryResultsOption____) and set the [`pageSize` option](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQuery.QueryResultsOption#com_google_cloud_bigquery_BigQuery_QueryResultsOption_pageSize_long_) of the [`QueryResultsOption` object](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQuery.QueryResultsOption) that you pass in, as shown in the following example:
 
-```
+```java
 TableResult result = job.getQueryResults();
 QueryResultsOption queryResultsOption = QueryResultsOption.pageSize(20);
 

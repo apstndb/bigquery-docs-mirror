@@ -93,7 +93,7 @@ The following code samples show you how to import a pretrained classification mo
 
 Use the following code sample to import a PyTorch pretrained [resnet18](https://pytorch.org/vision/main/models/generated/torchvision.models.resnet18.html) model that accepts decoded image data returned by the BigQuery ML [`ML.DECODE_IMAGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-decode-image) and [`ML.RESIZE_IMAGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-resize-image) functions.
 
-```
+```python
 import torch
 import torch.nn as nn
 
@@ -133,7 +133,7 @@ final_model = nn.Sequential(
 
 Use the following sample to export the PyTorch vision model using [torch.onnx](https://pytorch.org/docs/stable/onnx.html) . The exported ONNX file is named `resnet18.onnx` .
 
-```
+```python
 torch.onnx.export(final_model,            # model being run
                   dummy_input,            # model input
                   "resnet18.onnx",        # where to save the model
@@ -192,7 +192,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -200,7 +200,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -218,7 +218,7 @@ The following steps show you how to import the sample ONNX model from Cloud Stor
 
 2.  In the query editor, enter the following [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx) statement.
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.imported_onnx_model`
      OPTIONS (MODEL_TYPE='ONNX',
       MODEL_PATH='BUCKET_PATH')
@@ -236,7 +236,7 @@ The following steps show you how to import the sample ONNX model from Cloud Stor
 
 1.  Import the ONNX model from Cloud Storage by entering the following `CREATE MODEL` statement.
 
-    ```
+    ```googlesql
     bq query --use_legacy_sql=false \
     "CREATE OR REPLACE MODEL
       `bqml_tutorial.imported_onnx_model`
@@ -255,7 +255,7 @@ The following steps show you how to import the sample ONNX model from Cloud Stor
 
     The output is similar to the following:
 
-    ```
+    ```bash
     tableId               Type
     --------------------- -------
     imported_onnx_model  MODEL
@@ -378,13 +378,13 @@ Follow these steps to create your Cloud resource connection.
 
 1.  Go to the **BigQuery Studio** page.
 
-2.  In the left pane, click database **Data Explorer** :
+2.  In the left pane, click **Explorer** :
 
-    ![Highlighted button for the Data pane.](https://docs.cloud.google.com/static/bigquery/images/data-explorer-tab.png)
+    ![Highlighted button for the Explorer pane.](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Data** pane, click **Add data** .
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
@@ -412,7 +412,7 @@ Follow these steps to create your Cloud resource connection.
 
 1.  Create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=US --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE bqml_tutorial
     ```
@@ -429,7 +429,7 @@ Follow these steps to create your Cloud resource connection.
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.us.bqml_tutorial
     ```
 
@@ -468,7 +468,7 @@ Follow these steps to create an object table named `goldfish_image_table` using 
 
 2.  In the query editor, enter this query to create the object table.
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE `bqml_tutorial.goldfish_image_table`
     WITH CONNECTION `us.bqml_tutorial`
     OPTIONS(
@@ -486,7 +486,7 @@ Follow these steps to create an object table named `goldfish_image_table` using 
 
 1.  Create the object table by entering the following `CREATE EXTERNAL TABLE` statement.
 
-    ```
+    ```googlesql
     bq query --use_legacy_sql=false \
     "CREATE EXTERNAL TABLE `bqml_tutorial.goldfish_image_table`
     WITH CONNECTION `us.bqml_tutorial`
@@ -507,7 +507,7 @@ Follow these steps to create an object table named `goldfish_image_table` using 
 
     The output is similar to the following:
 
-    ```
+    ```bash
     tableId               Type
     --------------------- --------
     goldfish_image_table  EXTERNAL
@@ -535,7 +535,7 @@ To make predictions from your image data, do the following.
 
 2.  In the query editor, enter the following `ML.PREDICT` query.
 
-    ```
+    ```googlesql
     SELECT
        class_label
      FROM

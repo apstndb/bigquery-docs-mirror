@@ -68,7 +68,7 @@ Replace the following:
 
 The following example retrieves the `OPTION_NAME` , `OPTION_TYPE` , and `OPTION_VALUE` columns from the `INFORMATION_SCHEMA.ORGANIZATION_OPTIONS` .
 
-```
+```googlesql
 SELECT
   option_name, option_type, option_value
 FROM

@@ -39,7 +39,7 @@ ML.PRINCIPAL_COMPONENT_INFO(
 
 The following example retrieves the eigenvalue-related information of each principal component in the model `mydataset.mymodel` in your default project.
 
-```
+```sql
 SELECT
   *
 FROM

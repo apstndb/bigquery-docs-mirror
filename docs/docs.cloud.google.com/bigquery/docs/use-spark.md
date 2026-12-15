@@ -58,7 +58,7 @@ To create a Spark session in a new notebook, do the following:
 
 2.  Copy and run the following code in a notebook cell to configure and create a basic Spark session.
 
-```
+```python
 from google.cloud.dataproc_spark_connect import DataprocSparkSession
 from google.cloud.dataproc_v1 import Session
 
@@ -112,7 +112,7 @@ To get started quickly, use the `Query using Spark` template to pre-populate you
 
 4.  You can delete any additional sample code cells inserted in the notebook.
 
-```
+```python
 from google.cloud.dataproc_spark_connect import DataprocSparkSession
 from google.cloud.dataproc_v1 import Session
 session = Session()
@@ -187,7 +187,7 @@ This section provides BigQuery Studio Python notebook examples with PySpark code
 
 The following PySpark example creates a Spark session, then counts word occurrences in a public `bigquery-public-data.samples.shakespeare` dataset.
 
-```
+```python
 # Basic wordcount example
 from google.cloud.dataproc_spark_connect import DataprocSparkSession
 from google.cloud.dataproc_v1 import Session
@@ -253,7 +253,7 @@ only showing top 20 rows
 
 The following example code creates a `sample_iceberg_table` with table metadata stored in Lakehouse runtime catalog, and then queries the table.
 
-```
+```python
 from google.cloud.dataproc_spark_connect import DataprocSparkSession
 from google.cloud.dataproc_v1 import Session
 # Create the Dataproc Serverless session.
@@ -340,14 +340,14 @@ Perform the following steps to check Iceberg table details in BigQuery:
 
 Create a Spark `DataFrame` ( `sdf` ) from a Pandas DataFrame ( `df` ).
 
-```
+```python
 sdf = spark.createDataFrame(df)
 sdf.show()
 ```
 
 Run aggregations on Spark `DataFrames` .
 
-```
+```python
 from pyspark.sql import functions as f
 
 sdf.groupby("segment").agg(
@@ -358,7 +358,7 @@ sdf.groupby("segment").agg(
 
 Read from BigQuery using the [Spark-BigQuery](https://docs.cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example) connector.
 
-```
+```python
 spark.conf.set("viewsEnabled","true")
 spark.conf.set("materializationDataset","my-bigquery-dataset")
 

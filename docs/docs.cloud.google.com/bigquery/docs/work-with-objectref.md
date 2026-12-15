@@ -47,7 +47,7 @@ To create `ObjectRef` values for Cloud Storage objects, use one of the following
 
 Use an object table if you don't have URIs stored in a table and want to persist a list of all the objects from a Cloud Storage prefix. An object table stores the reference to an object in each row, and has a `ref` column that contains `ObjectRef` values. The following query uses the [`CREATE EXTERNAL TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) to create an object table:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE mydataset.images
 WITH CONNECTION `us.myconnection`
 OPTIONS (uris=["gs://mybucket/images/*"], object_metadata="SIMPLE");
@@ -61,7 +61,7 @@ SELECT ref AS image_ref FROM mydataset.images;
 
 Use the [`OBJ.MAKE_REF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) function if you already have URIs stored in a table and want to create `ObjectRef` values from those URIs. The following queries show how to create `ObjectRef` values in the `image_ref` column from the `uri` column that contains Cloud Storage URIs:
 
-```
+```googlesql
 -- Specify only the URI
 SELECT *, OBJ.MAKE_REF(uri) AS image_ref FROM mydataset.images;
 -- Specify the URI and the connection
@@ -70,7 +70,7 @@ SELECT *, OBJ.MAKE_REF(uri, "us.myconnection") AS image_ref FROM mydataset.image
 
 To modify the authorizers of an existing `ObjectRef` value, you can use the `OBJ.MAKE_REF` function:
 
-```
+```googlesql
 -- Remove the authorizer
 SELECT *, OBJ.MAKE_REF(ref, authorizer=>NULL) AS image_ref FROM mydataset.images;
 -- Change the authorizer
@@ -89,7 +89,7 @@ You can't mix Cloud Storage and Google Drive URIs in a single `OBJ.LIST` call. T
 
 The following example uses the wildcard character (\*) to discover specific file types in Cloud Storage, and it uses the `AI.IF` function to filter unstructured data. This query lists only the PNG files that contain an image of a dog.
 
-```
+```googlesql
 SELECT
   uri,
   content_type,
@@ -161,7 +161,7 @@ To analyze an individual Google Drive file without listing a folder or storing U
 
 The following example uses `OBJ.MAKE_REF` with `AI.GENERATE` to extract a summary and action items from a single Google Doc:
 
-```
+```googlesql
 SELECT
   result.summary,
   result.action_items
@@ -185,7 +185,7 @@ You can't mix Cloud Storage and Google Drive URIs in a single `OBJ.LIST` call. T
 
 The following example shows how to list all files in a Google Drive folder and filter them by MIME type:
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
@@ -201,7 +201,7 @@ ORDER BY
 
 The following example shows how to list all files in a Google Drive folder and filter them by filename:
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
@@ -219,7 +219,7 @@ Because folder listings return sub-folders and shortcuts in Google Drive, you mu
 
 The following example lists all files in a folder, filters out sub-folders ( `application/vnd.google-apps.folder` ) and shortcuts ( `application/vnd.google-apps.shortcut` ), and uses the `AI.GENERATE` function to extract structured properties from images:
 
-```
+```googlesql
 SELECT
   uri,
   result.animal_type,
@@ -257,7 +257,7 @@ For example, if you call the `AI.GENERATE` function on an `ObjectRef` value that
 
 The following example shows a Cloud Storage query that uses direct access:
 
-```
+```googlesql
 SELECT AI.GENERATE(
   ("Summarize this document:",
   OBJ.MAKE_REF("gs://cloud-samples-data/vision/demo-img.jpg")));
@@ -265,7 +265,7 @@ SELECT AI.GENERATE(
 
 The following example shows a Google Drive query that uses direct access:
 
-```
+```googlesql
 SELECT AI.GENERATE(
   ("Summarize this document:",
   OBJ.MAKE_REF("https://drive.google.com/file/d/1A2b3C4d5E6f7G8h9I0j")));
@@ -293,7 +293,7 @@ The following example shows a query that uses delegated access. It requires the 
 - The service account for `connection1` has the `storage.objects.get` permission on the object.
 - The service account for `connection2` has the Agent Platform User role.
 
-```
+```googlesql
 SELECT AI.GENERATE(
   ("Describe this image:",
     OBJ.MAKE_REF("gs://cloud-samples-data/vision/demo-img.jpg", "us.connection1")),
@@ -338,7 +338,7 @@ These are two common types of errors:
 
 The following query shows how to select `ObjectRef` values that contain errors from an [`Objectref` column](https://docs.cloud.google.com/bigquery/docs/objectref-columns) :
 
-```
+```googlesql
 SELECT ref
 FROM mydataset.images
 WHERE ref.details.errors IS NOT NULL;

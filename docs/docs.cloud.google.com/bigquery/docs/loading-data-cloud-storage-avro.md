@@ -109,7 +109,7 @@ gs://mybucket/01/
 
 Running this command in the bq command-line tool loads all of the files (as a comma-separated list), and the schema is derived from `mybucket/01/b.avro` :
 
-```
+```bash
 bq load \
 --source_format=AVRO \
 dataset.table \
@@ -197,7 +197,7 @@ Use the [`LOAD DATA` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA OVERWRITE mydataset.mytable
     FROM FILES (
       format = 'avro',
@@ -242,7 +242,7 @@ Other optional flags include:
 
 To load Avro data into BigQuery, enter the following command:
 
-```
+```bash
 bq --location=location load \
 --source_format=format \
 dataset.table \
@@ -521,7 +521,7 @@ There are two ways to ensure that Avro data is loaded into BigQuery as [`JSON` d
 
 1.  Annotate your Avro schema with `sqlType` set to `JSON` . For example, if you load data with the following Avro schema, then the `json_field` column is read as a `JSON` type:
 
-    ```
+    ```json
     {
         "type": {"type": "string", "sqlType": "JSON"},
         "name": "json_field"
@@ -606,7 +606,7 @@ Use the [`LOAD DATA` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA INTO mydataset.mytable
     FROM FILES (
       format = 'avro',
@@ -629,7 +629,7 @@ Other optional flags include:
 
 - `--destination_kms_key` : The Cloud KMS key for encryption of the table data.
 
-```
+```bash
 bq --location=location load \
 --[no]replace \
 --source_format=format \

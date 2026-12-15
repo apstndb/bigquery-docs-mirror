@@ -129,7 +129,7 @@ The `dbt-bigquery` adapter supports the following [materialization strategies](h
 
 If you're using [dbt Core](https://docs.getdbt.com/docs/core/installation-overview) , you need to use a `profiles.yml` file for usage with BigQuery DataFrames. The following example uses the `oauth` method:
 
-```
+```yaml
 your_project_name:
   outputs:
     dev:
@@ -151,7 +151,7 @@ If you're using [dbt Cloud](https://docs.getdbt.com/docs/cloud/about-cloud/dbt-c
 
 This is an example of a project-level configuration for the `dbt_project.yml` file:
 
-```
+```python
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models.
@@ -199,7 +199,7 @@ The following sections present example scenarios and Python models.
 
 To use data from an existing BigQuery table as a source in your Python model, you first define this source in a YAML file. The following example is defined in a `source.yml` file.
 
-```
+```python
 version: 2
 
 sources:
@@ -212,7 +212,7 @@ sources:
 
 Then, you build your Python model, which can use the data sources configured in this YAML file:
 
-```
+```python
 def model(dbt, session):
     # Configure the model to use BigFrames for submission
     dbt.config(submission_method="bigframes")
@@ -230,7 +230,7 @@ def model(dbt, session):
 
 You can build models that depend on the output of other dbt models, as shown in the following example. This is useful for creating modular data pipelines.
 
-```
+```python
 def model(dbt, session):
     # Configure the model to use BigFrames
     dbt.config(submission_method="bigframes")
@@ -249,7 +249,7 @@ def model(dbt, session):
 
 If your Python model requires specific third-party libraries like [MLflow](https://mlflow.org/) or [Boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html) , you can declare the package in the model's configuration, as shown in the following example. These packages are installed in the execution environment.
 
-```
+```python
 def model(dbt, session):
     # Configure the model for BigFrames and specify required packages
     dbt.config(
@@ -276,7 +276,7 @@ def model(dbt, session):
 
 For more control over the execution environment or to use pre-configured settings, you can specify a non-default notebook template for your BigQuery DataFrames model, as shown in the following example.
 
-```
+```python
 def model(dbt, session):
     dbt.config(
         submission_method="bigframes",
@@ -294,7 +294,7 @@ When dbt runs your Python models, it needs to know how to save the results in yo
 
 For standard table materialization, dbt creates or fully replaces a table in your warehouse with the output of your model each time it runs. This is done by default, or by explicitly setting the `materialized='table'` property, as shown in the following example.
 
-```
+```python
 def model(dbt, session):
     dbt.config(
         submission_method="bigframes",
@@ -316,7 +316,7 @@ This approach intelligently integrates changes by doing the following:
 
 To use the merge strategy, you need to specify a `unique_key` property that dbt can use to identify the matching rows between your model's output and the existing table, as shown in the following example.
 
-```
+```python
 def model(dbt, session):
     dbt.config(
         submission_method="bigframes",

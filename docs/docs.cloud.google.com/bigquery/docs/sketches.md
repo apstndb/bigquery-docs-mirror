@@ -25,7 +25,7 @@ A solution is to store sketches in the table instead. Each sketch is an approxim
 
 For example, the following query uses [HLL++](https://docs.cloud.google.com/bigquery/docs/sketches#sketches_hll) and [KLL](https://docs.cloud.google.com/bigquery/docs/sketches#sketches_kll) sketches to estimate distinct users and median visit duration for YouTube (Product A) and Google Maps (Product B):
 
-```
+```sql
 -- Build sketches for YouTube stats.
 CREATE TABLE user.YOUTUBE_ACCESS_STATS
 AS

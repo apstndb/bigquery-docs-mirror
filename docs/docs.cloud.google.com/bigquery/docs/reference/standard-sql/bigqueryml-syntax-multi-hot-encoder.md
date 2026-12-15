@@ -41,7 +41,7 @@ ML.MULTI_HOT_ENCODER(array_expression [, top_k] [, frequency_threshold]) OVER()
 
 The following example performs multi-hot encoding on a set of string array expressions. It limits the encoding vocabulary to the three categories that occur the most frequently in the data and that also occur one or more times.
 
-```
+```sql
 SELECT f[OFFSET(0)] AS f0, ML.MULTI_HOT_ENCODER(f, 3, 1) OVER () AS output
 FROM
   (

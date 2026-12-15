@@ -164,7 +164,7 @@ Enter the `bq mk` command and supply the transfer creation flag — `--transfer_
 
 You can also supply the `--project_id` flag to specify a particular project. If `--project_id` isn't specified, the default project is used.
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=project_id \

@@ -199,7 +199,7 @@ Enter the `bq mk` command and supply the transfer creation flag — `--transfer_
 - `--params`
 - `--data_source`
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=project_id \

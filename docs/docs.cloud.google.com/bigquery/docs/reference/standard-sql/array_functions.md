@@ -37,7 +37,7 @@ GoogleSQL for BigQuery supports the following array functions.
 
 ## `ARRAY`
 
-```
+```googlesql
 ARRAY(subquery)
 ```
 
@@ -62,7 +62,7 @@ If `subquery` produces a value table, then each element in the output `ARRAY` is
 
 **Examples**
 
-```
+```googlesql
 SELECT ARRAY
   (SELECT 1 UNION ALL
    SELECT 2 UNION ALL
@@ -77,7 +77,7 @@ SELECT ARRAY
 
 To construct an `ARRAY` from a subquery that contains multiple columns, change the subquery to use `SELECT AS STRUCT` . Now the `ARRAY` function will return an `ARRAY` of `STRUCT` s. The `ARRAY` will contain one `STRUCT` for each row in the subquery, and each of these `STRUCT` s will contain a field for each column in that row.
 
-```
+```googlesql
 SELECT
   ARRAY
     (SELECT AS STRUCT 1, 2, 3
@@ -92,7 +92,7 @@ SELECT
 
 Similarly, to construct an `ARRAY` from a subquery that contains one or more `ARRAY` s, change the subquery to use `SELECT AS STRUCT` .
 
-```
+```googlesql
 SELECT ARRAY
   (SELECT AS STRUCT [1, 2, 3] UNION ALL
    SELECT AS STRUCT [4, 5, 6]) AS new_array;
@@ -106,7 +106,7 @@ SELECT ARRAY
 
 ## `ARRAY_CONCAT`
 
-```
+```googlesql
 ARRAY_CONCAT(array_expression[, ...])
 ```
 
@@ -124,7 +124,7 @@ The function returns `NULL` if any input argument is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 SELECT ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) as count_to_six;
 
 /*--------------------------------------------------+
@@ -136,7 +136,7 @@ SELECT ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) as count_to_six;
 
 ## `ARRAY_FIRST`
 
-```
+```googlesql
 ARRAY_FIRST(array_expression)
 ```
 
@@ -156,7 +156,7 @@ Matches the data type of elements in `array_expression` .
 
 **Example**
 
-```
+```googlesql
 SELECT ARRAY_FIRST(['a','b','c','d']) as first_element
 
 /*---------------+
@@ -168,7 +168,7 @@ SELECT ARRAY_FIRST(['a','b','c','d']) as first_element
 
 ## `ARRAY_LAST`
 
-```
+```googlesql
 ARRAY_LAST(array_expression)
 ```
 
@@ -188,7 +188,7 @@ Matches the data type of elements in `array_expression` .
 
 **Example**
 
-```
+```googlesql
 SELECT ARRAY_LAST(['a','b','c','d']) as last_element
 
 /*---------------+
@@ -200,7 +200,7 @@ SELECT ARRAY_LAST(['a','b','c','d']) as last_element
 
 ## `ARRAY_LENGTH`
 
-```
+```googlesql
 ARRAY_LENGTH(array_expression)
 ```
 
@@ -214,7 +214,7 @@ Returns the size of the array. Returns 0 for an empty array. Returns `NULL` if t
 
 **Examples**
 
-```
+```googlesql
 SELECT
   ARRAY_LENGTH(["coffee", NULL, "milk" ]) AS size_a,
   ARRAY_LENGTH(["cake", "pie"]) AS size_b;
@@ -228,7 +228,7 @@ SELECT
 
 ## `ARRAY_REVERSE`
 
-```
+```googlesql
 ARRAY_REVERSE(value)
 ```
 
@@ -242,7 +242,7 @@ Returns the input `ARRAY` with elements in reverse order.
 
 **Examples**
 
-```
+```googlesql
 SELECT ARRAY_REVERSE([1, 2, 3]) AS reverse_arr
 
 /*-------------+
@@ -254,7 +254,7 @@ SELECT ARRAY_REVERSE([1, 2, 3]) AS reverse_arr
 
 ## `ARRAY_SLICE`
 
-```
+```googlesql
 ARRAY_SLICE(array_to_slice, start_offset, end_offset)
 ```
 
@@ -291,7 +291,7 @@ Additional details:
 
 **Examples**
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, 3) AS result
 
 /*-----------+
@@ -301,7 +301,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, 3) AS result
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -1, 3) AS result
 
 /*-----------+
@@ -311,7 +311,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -1, 3) AS result
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, -3) AS result
 
 /*--------+
@@ -321,7 +321,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, -3) AS result
  +--------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -1, -3) AS result
 
 /*-----------+
@@ -331,7 +331,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -1, -3) AS result
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -3, -1) AS result
 
 /*-----------+
@@ -341,7 +341,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -3, -1) AS result
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 3, 3) AS result
 
 /*--------+
@@ -351,7 +351,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 3, 3) AS result
  +--------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -3, -3) AS result
 
 /*--------+
@@ -361,7 +361,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -3, -3) AS result
  +--------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, 30) AS result
 
 /*--------------+
@@ -371,7 +371,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, 30) AS result
  +--------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, -30) AS result
 
 /*-----------+
@@ -381,7 +381,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, -30) AS result
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -30, 30) AS result
 
 /*-----------------+
@@ -391,7 +391,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -30, 30) AS result
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -30, -5) AS result
 
 /*--------+
@@ -401,7 +401,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], -30, -5) AS result
  +--------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 5, 30) AS result
 
 /*--------+
@@ -411,7 +411,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 5, 30) AS result
  +--------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, NULL) AS result
 
 /*-----------+
@@ -423,7 +423,7 @@ SELECT ARRAY_SLICE(['a', 'b', 'c', 'd', 'e'], 1, NULL) AS result
 
 ## `ARRAY_TO_STRING`
 
-```
+```googlesql
 ARRAY_TO_STRING(array_expression, delimiter[, null_text])
 ```
 
@@ -442,7 +442,7 @@ If the `null_text` parameter isn't used, the function omits the `NULL` value and
 
 **Examples**
 
-```
+```googlesql
 SELECT ARRAY_TO_STRING(['coffee', 'tea', 'milk', NULL], '--', 'MISSING') AS text
 
 /*--------------------------------+
@@ -452,7 +452,7 @@ SELECT ARRAY_TO_STRING(['coffee', 'tea', 'milk', NULL], '--', 'MISSING') AS text
  +--------------------------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_TO_STRING(['cake', 'pie', NULL], '--', 'MISSING') AS text
 
 /*--------------------------------+
@@ -462,7 +462,7 @@ SELECT ARRAY_TO_STRING(['cake', 'pie', NULL], '--', 'MISSING') AS text
  +--------------------------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_TO_STRING([b'prefix', b'middle', b'suffix', b'\x00'], b'--') AS data
 
 /*--------------------------------+
@@ -474,7 +474,7 @@ SELECT ARRAY_TO_STRING([b'prefix', b'middle', b'suffix', b'\x00'], b'--') AS dat
 
 ## `GENERATE_ARRAY`
 
-```
+```googlesql
 GENERATE_ARRAY(start_expression, end_expression[, step_expression])
 ```
 
@@ -507,7 +507,7 @@ If any argument is `NULL` , the function returns a `NULL` array.
 
 The following returns an array of integers, with a default step of 1.
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(1, 5) AS example_array;
 
 /*-----------------+
@@ -519,7 +519,7 @@ SELECT GENERATE_ARRAY(1, 5) AS example_array;
 
 The following returns an array using a user-specified step size.
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(0, 10, 3) AS example_array;
 
 /*---------------+
@@ -531,7 +531,7 @@ SELECT GENERATE_ARRAY(0, 10, 3) AS example_array;
 
 The following returns an array using a negative value, `-3` for its step size.
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(10, 0, -3) AS example_array;
 
 /*---------------+
@@ -543,7 +543,7 @@ SELECT GENERATE_ARRAY(10, 0, -3) AS example_array;
 
 The following returns an array using the same value for the `start_expression` and `end_expression` .
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(4, 4, 10) AS example_array;
 
 /*---------------+
@@ -555,7 +555,7 @@ SELECT GENERATE_ARRAY(4, 4, 10) AS example_array;
 
 The following returns an empty array, because the `start_expression` is greater than the `end_expression` , and the `step_expression` value is positive.
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(10, 0, 3) AS example_array;
 
 /*---------------+
@@ -567,7 +567,7 @@ SELECT GENERATE_ARRAY(10, 0, 3) AS example_array;
 
 The following returns a `NULL` array because `end_expression` is `NULL` .
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(5, NULL, 1) AS example_array;
 
 /*---------------+
@@ -579,7 +579,7 @@ SELECT GENERATE_ARRAY(5, NULL, 1) AS example_array;
 
 The following returns multiple arrays.
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(start, 5) AS example_array
 FROM UNNEST([3, 4, 5]) AS start;
 
@@ -594,7 +594,7 @@ FROM UNNEST([3, 4, 5]) AS start;
 
 ## `GENERATE_DATE_ARRAY`
 
-```
+```googlesql
 GENERATE_DATE_ARRAY(start_date, end_date[, INTERVAL step_size step_unit])
 ```
 
@@ -624,7 +624,7 @@ The `GENERATE_DATE_ARRAY` function returns an error if any of the following are 
 
 The following returns an array of dates, with a default step of 1.
 
-```
+```googlesql
 SELECT GENERATE_DATE_ARRAY('2016-10-05', '2016-10-08') AS example;
 
 /*--------------------------------------------------+
@@ -636,7 +636,7 @@ SELECT GENERATE_DATE_ARRAY('2016-10-05', '2016-10-08') AS example;
 
 The following returns an array using a user-specified step size.
 
-```
+```googlesql
 SELECT GENERATE_DATE_ARRAY(
  '2016-10-05', '2016-10-09', INTERVAL 2 DAY) AS example;
 
@@ -649,7 +649,7 @@ SELECT GENERATE_DATE_ARRAY(
 
 The following returns an array using a negative value, `-3` for its step size.
 
-```
+```googlesql
 SELECT GENERATE_DATE_ARRAY('2016-10-05',
   '2016-10-01', INTERVAL -3 DAY) AS example;
 
@@ -662,7 +662,7 @@ SELECT GENERATE_DATE_ARRAY('2016-10-05',
 
 The following returns an array using the same value for the `start_date` and `end_date` .
 
-```
+```googlesql
 SELECT GENERATE_DATE_ARRAY('2016-10-05',
   '2016-10-05', INTERVAL 8 DAY) AS example;
 
@@ -675,7 +675,7 @@ SELECT GENERATE_DATE_ARRAY('2016-10-05',
 
 The following returns an empty array, because the `start_date` is greater than the `end_date` , and the `step` value is positive.
 
-```
+```googlesql
 SELECT GENERATE_DATE_ARRAY('2016-10-05',
   '2016-10-01', INTERVAL 1 DAY) AS example;
 
@@ -688,7 +688,7 @@ SELECT GENERATE_DATE_ARRAY('2016-10-05',
 
 The following returns a `NULL` array, because one of its inputs is `NULL` .
 
-```
+```googlesql
 SELECT GENERATE_DATE_ARRAY('2016-10-05', NULL) AS example;
 
 /*---------+
@@ -700,7 +700,7 @@ SELECT GENERATE_DATE_ARRAY('2016-10-05', NULL) AS example;
 
 The following returns an array of dates, using MONTH as the `step_unit` interval:
 
-```
+```googlesql
 SELECT GENERATE_DATE_ARRAY('2016-01-01',
   '2016-12-31', INTERVAL 2 MONTH) AS example;
 
@@ -713,7 +713,7 @@ SELECT GENERATE_DATE_ARRAY('2016-01-01',
 
 The following uses non-constant dates to generate an array.
 
-```
+```googlesql
 SELECT GENERATE_DATE_ARRAY(date_start, date_end, INTERVAL 1 WEEK) AS date_range
 FROM (
   SELECT DATE '2016-01-01' AS date_start, DATE '2016-01-31' AS date_end
@@ -734,7 +734,7 @@ FROM (
 
 ## `GENERATE_TIMESTAMP_ARRAY`
 
-```
+```googlesql
 GENERATE_TIMESTAMP_ARRAY(start_timestamp, end_timestamp,
                          INTERVAL step_size step_unit)
 ```
@@ -765,7 +765,7 @@ An `ARRAY` containing 0 or more `TIMESTAMP` values.
 
 The following example returns an `ARRAY` of `TIMESTAMP` s at intervals of 1 day.
 
-```
+```googlesql
 SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', '2016-10-07 00:00:00',
                                 INTERVAL 1 DAY) AS timestamp_array;
 
@@ -778,7 +778,7 @@ SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', '2016-10-07 00:00:00',
 
 The following example returns an `ARRAY` of `TIMESTAMP` s at intervals of 1 second.
 
-```
+```googlesql
 SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', '2016-10-05 00:00:02',
                                 INTERVAL 1 SECOND) AS timestamp_array;
 
@@ -791,7 +791,7 @@ SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', '2016-10-05 00:00:02',
 
 The following example returns an `ARRAY` of `TIMESTAMPS` with a negative interval.
 
-```
+```googlesql
 SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-06 00:00:00', '2016-10-01 00:00:00',
                                 INTERVAL -2 DAY) AS timestamp_array;
 
@@ -804,7 +804,7 @@ SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-06 00:00:00', '2016-10-01 00:00:00',
 
 The following example returns an `ARRAY` with a single element, because `start_timestamp` and `end_timestamp` have the same value.
 
-```
+```googlesql
 SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', '2016-10-05 00:00:00',
                                 INTERVAL 1 HOUR) AS timestamp_array;
 
@@ -817,7 +817,7 @@ SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', '2016-10-05 00:00:00',
 
 The following example returns an empty `ARRAY` , because `start_timestamp` is later than `end_timestamp` .
 
-```
+```googlesql
 SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-06 00:00:00', '2016-10-05 00:00:00',
                                 INTERVAL 1 HOUR) AS timestamp_array;
 
@@ -830,7 +830,7 @@ SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-06 00:00:00', '2016-10-05 00:00:00',
 
 The following example returns a null `ARRAY` , because one of the inputs is `NULL` .
 
-```
+```googlesql
 SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', NULL, INTERVAL 1 HOUR)
   AS timestamp_array;
 
@@ -843,7 +843,7 @@ SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', NULL, INTERVAL 1 HOUR)
 
 The following example generates `ARRAY` s of `TIMESTAMP` s from columns containing values for `start_timestamp` and `end_timestamp` .
 
-```
+```googlesql
 SELECT GENERATE_TIMESTAMP_ARRAY(start_timestamp, end_timestamp, INTERVAL 1 HOUR)
   AS timestamp_array
 FROM

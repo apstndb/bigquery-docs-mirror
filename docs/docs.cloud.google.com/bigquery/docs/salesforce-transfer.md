@@ -254,7 +254,7 @@ Add Salesforce data into BigQuery by setting up a transfer configuration using o
 
 Enter the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) and supply the transfer creation flag `--transfer_config` :
 
-```
+```bash
 bq mk
     --transfer_config
     --project_id=PROJECT_ID
@@ -287,14 +287,14 @@ Where:
 
 When specifying multiple assets during an incremental transfer, the values of the `watermarkColumns` and `primaryKeys` fields correspond to the position of values in the `assets` field. In the following example, `Id` corresponds to the table `Account` , while `master_label` and `type` corresponds to the table `CaseHistory` .
 
-```
+```bash
 "primaryKeys":[['Id'], ['master_label','type']],
       "assets":["Account","CaseHistory"],
 ```
 
 The following command creates an incremental Salesforce data transfer in the default project, and uses the `APPEND` write mode.
 
-```
+```bash
 bq mk
     --transfer_config
     --target_dataset=mydataset

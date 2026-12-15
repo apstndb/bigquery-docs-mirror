@@ -86,7 +86,7 @@ The following table compares a Databricks SQL analytical query with the translat
 </thead>
 <tbody>
 <tr class="odd">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="sql"><code>SELECT
   c.customer_segment,
   date_format(o.order_ts, &#39;yyyy-MM&#39;) AS order_month,
   count(DISTINCT o.order_id) AS orders,
@@ -99,7 +99,7 @@ LATERAL VIEW explode(o.line_items) items AS item
 WHERE o.order_ts &gt;= date_sub(current_date(), 90)
 GROUP BY ALL
 ORDER BY gross_revenue DESC;</code></pre></td>
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   c.customer_segment,
   FORMAT_TIMESTAMP(&#39;%Y-%m&#39;, o.order_ts) AS order_month,
   COUNT(DISTINCT o.order_id) AS orders,
@@ -143,7 +143,7 @@ The following table shows how a Databricks Delta Lake table definition translate
 </thead>
 <tbody>
 <tr class="odd">
-<td><pre data-fenced=""><code>CREATE TABLE IF NOT EXISTS main.sales.orders (
+<td><pre class="sql"><code>CREATE TABLE IF NOT EXISTS main.sales.orders (
   order_id BIGINT NOT NULL,
   customer_id STRING,
   order_ts TIMESTAMP,
@@ -155,7 +155,7 @@ USING DELTA
 PARTITIONED BY (order_date)
 CLUSTER BY (customer_id)
 COMMENT &#39;Customer orders&#39;;</code></pre></td>
-<td><pre data-fenced=""><code>CREATE TABLE IF NOT EXISTS `main`.sales.orders (
+<td><pre class="googlesql"><code>CREATE TABLE IF NOT EXISTS `main`.sales.orders (
   order_id INT64 NOT NULL,
   customer_id STRING,
   order_ts TIMESTAMP,

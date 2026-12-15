@@ -107,7 +107,7 @@ The following example creates a persistent Python UDF named `multiplyInputs` and
 
 2.  In the query editor, enter the following `CREATE FUNCTION` statement:
 
-    ```
+    ```sql
     CREATE FUNCTION `PROJECT_ID.DATASET_ID`.multiplyInputs(x FLOAT64, y FLOAT64)
     RETURNS FLOAT64
     LANGUAGE python
@@ -151,7 +151,7 @@ The following example creates a persistent Python UDF named `multiplyInputs` and
 
 The following example uses BigQuery DataFrames to turn a custom function into a Python UDF:
 
-```
+```python
 import bigframes.pandas as bpd
 
 # Set BigQuery DataFrames options
@@ -291,7 +291,7 @@ To query the build status fields in the `INFORMATION_SCHEMA.ROUTINES` view, foll
 
 3.  Enter the following query to retrieve the `BUILD_STATUS` fields from the [`INFORMATION_SCHEMA.ROUTINES` view](https://docs.cloud.google.com/bigquery/docs/information-schema-routines) . The `BUILD_STATUS` column is a [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#struct_type) type in GoogleSQL:
 
-    ```
+    ```googlesql
     SELECT
       build_status.*
     FROM
@@ -332,7 +332,7 @@ The following example creates a vectorized Python UDF named `multiplyInputs` wit
 
 2.  In the query editor, enter the following `CREATE FUNCTION` statement:
 
-    ```
+    ```sql
     CREATE FUNCTION `PROJECT_ID.DATASET_ID`.multiplyVectorized(x FLOAT64, y FLOAT64)
     RETURNS FLOAT64
     LANGUAGE python
@@ -360,7 +360,7 @@ The following example uses the Apache Arrow [`RecordBatch` interface](https://ar
 
 2.  In the query editor, enter the following `CREATE FUNCTION` statement:
 
-    ```
+    ```sql
     CREATE FUNCTION `PROJECT_ID.DATASET_ID`.multiplyVectorizedArrow(x FLOAT64, y FLOAT64)
     RETURNS FLOAT64
     LANGUAGE python
@@ -403,7 +403,7 @@ If you have permission to invoke a Python UDF, then you can call it like any oth
 
 2.  In the query editor, enter the following example:
 
-    ```
+    ```sql
     SELECT
       `PROJECT_ID.DATASET_ID`.`cw_xml_extract`(xml, '//title/text()') AS `title`
     FROM UNNEST([
@@ -440,7 +440,7 @@ If you have permission to invoke a Python UDF, then you can call it like any oth
 
 The following example uses the [BigQuery DataFrames](https://dataframes.bigquery.dev/index.html) [`sql_scalar`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.sql_scalar.html) , [`read_gbq_function`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq_function.html) , and [`apply`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.Series.apply.html) methods to call a Python UDF:
 
-```
+```python
 import textwrap
 from typing import Tuple
 
@@ -562,7 +562,7 @@ The following example shows you how to create a Python UDF that installs the `sc
 
 2.  In the query editor, enter the following `CREATE FUNCTION` statement:
 
-    ```
+    ```sql
     CREATE FUNCTION `PROJECT_ID.DATASET_ID`.area(radius FLOAT64)
     RETURNS FLOAT64 LANGUAGE python
     OPTIONS (entry_point='area_handler', runtime_version='python-3.11', packages=['scipy==1.15.3'])
@@ -600,7 +600,7 @@ The following example shows you how to create a Python UDF that imports the `lib
 
 2.  In the query editor, enter the following `CREATE FUNCTION` statement:
 
-    ```
+    ```sql
     CREATE FUNCTION `PROJECT_ID.DATASET_ID`.myFunc(a FLOAT64, b STRING)
     RETURNS STRING LANGUAGE python
     OPTIONS (
@@ -644,7 +644,7 @@ The following example creates a Python UDF using the `CREATE FUNCTION` option li
 
 2.  In the query editor, enter the following `CREATE FUNCTION` statement:
 
-    ```
+    ```sql
     CREATE FUNCTION `PROJECT_ID.DATASET_ID`.square_area(length FLOAT64)
     RETURNS FLOAT64 LANGUAGE python
     OPTIONS (entry_point='square_area', runtime_version='python-3.11',
@@ -747,7 +747,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -770,7 +770,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -793,7 +793,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -1114,7 +1114,7 @@ Use the [`GRANT` statement](https://docs.cloud.google.com/bigquery/docs/referenc
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     GRANT `roles/serviceusage.serviceUsageConsumer`
       ON PROJECT `my_query_project`
       TO "connection:SERVICE_ACCOUNT_ID";
@@ -1132,7 +1132,7 @@ Use the [`GRANT` statement](https://docs.cloud.google.com/bigquery/docs/referenc
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     GRANT `roles/cloudtranslate.user`
       ON PROJECT `my_translate_project`
       TO "connection:SERVICE_ACCOUNT_ID";
@@ -1152,7 +1152,7 @@ In `my_query_project` , create a Python UDF that calls the Cloud Translation ser
 
 2.  Enter the following `CREATE FUNCTION` statement in the query editor:
 
-    ```
+    ```sql
     CREATE FUNCTION `PROJECT_ID.DATASET_ID`.translate_to_es(x STRING)
     RETURNS STRING LANGUAGE python
     WITH CONNECTION `PROJECT_ID.REGION.CONNECTION_ID`
@@ -1253,7 +1253,7 @@ Your administrator might also be able to give your connection service account th
 
 The following statement creates a Python UDF with volume mounts on the `gs://my-udf-deps-bucket` bucket:
 
-```
+```sql
 CREATE OR REPLACE FUNCTION `my-project.my-dataset`.my-udf-name(x STRING)
 RETURNS STRING
 LANGUAGE python
@@ -1341,7 +1341,7 @@ When you enable logging, you can view real-time logs generated by your Python UD
 
 To enable logging for your session, run the following statement before you run your query:
 
-```
+```googlesql
 SET @@udf.properties = JSON '{"enableDebugOutput": true}';
 ```
 
@@ -1364,7 +1364,7 @@ The following example shows how to use logging to debug errors in a Python UDF w
 
 The Python UDF `extract_user_email` extracts email addresses from JSON strings. Because an unhandled exception in a UDF can cause an entire query to fail, the function catches exceptions and returns `None` , which becomes a `NULL` value in BigQuery. To help you identify the invalid inputs that failed to parse, the function selectively logs the problematic payload to Cloud Logging:
 
-```
+```googlesql
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID`.extract_user_email(payload STRING)
 RETURNS STRING
 LANGUAGE python

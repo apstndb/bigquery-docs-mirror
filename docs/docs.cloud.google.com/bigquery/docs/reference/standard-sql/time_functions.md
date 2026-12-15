@@ -24,11 +24,11 @@ GoogleSQL for BigQuery supports the following time functions.
 
 ## `CURRENT_TIME`
 
-```
+```googlesql
 CURRENT_TIME([time_zone])
 ```
 
-```
+```googlesql
 CURRENT_TIME
 ```
 
@@ -46,7 +46,7 @@ The current time value is set at the start of the query statement that contains 
 
 **Example**
 
-```
+```googlesql
 SELECT CURRENT_TIME() as now;
 
 /*----------------------------+
@@ -58,7 +58,7 @@ SELECT CURRENT_TIME() as now;
 
 ## `EXTRACT`
 
-```
+```googlesql
 EXTRACT(part FROM time_expression)
 ```
 
@@ -84,7 +84,7 @@ Returned values truncate lower order time periods. For example, when extracting 
 
 In the following example, `EXTRACT` returns a value corresponding to the `HOUR` time part.
 
-```
+```googlesql
 SELECT EXTRACT(HOUR FROM TIME "15:30:00") as hour;
 
 /*------------------+
@@ -96,7 +96,7 @@ SELECT EXTRACT(HOUR FROM TIME "15:30:00") as hour;
 
 ## `FORMAT_TIME`
 
-```
+```googlesql
 FORMAT_TIME(format_string, time_expr)
 ```
 
@@ -115,7 +115,7 @@ Formats a `TIME` value according to the specified format string.
 
 **Example**
 
-```
+```googlesql
 SELECT FORMAT_TIME("%R", TIME "15:30:00") as formatted_time;
 
 /*----------------+
@@ -127,7 +127,7 @@ SELECT FORMAT_TIME("%R", TIME "15:30:00") as formatted_time;
 
 ## `PARSE_TIME`
 
-```
+```googlesql
 PARSE_TIME(format_string, time_string)
 ```
 
@@ -144,7 +144,7 @@ Converts a `STRING` value to a `TIME` value.
 
 Each element in `time_string` must have a corresponding element in `format_string` . The location of each element in `format_string` must match the location of each element in `time_string` .
 
-```
+```googlesql
 -- This works because elements on both sides match.
 SELECT PARSE_TIME("%I:%M:%S", "07:30:00");
 
@@ -173,7 +173,7 @@ The following additional considerations apply when using the `PARSE_TIME` functi
 
 **Example**
 
-```
+```googlesql
 SELECT PARSE_TIME("%H", "15") as parsed_time;
 
 /*-------------+
@@ -183,7 +183,7 @@ SELECT PARSE_TIME("%H", "15") as parsed_time;
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_TIME('%I:%M:%S %p', '2:23:38 pm') AS parsed_time;
 
 /*-------------+
@@ -195,7 +195,7 @@ SELECT PARSE_TIME('%I:%M:%S %p', '2:23:38 pm') AS parsed_time;
 
 ## `TIME`
 
-```
+```googlesql
 1. TIME(hour, minute, second)
 2. TIME(timestamp, [time_zone])
 3. TIME(datetime)
@@ -213,7 +213,7 @@ SELECT PARSE_TIME('%I:%M:%S %p', '2:23:38 pm') AS parsed_time;
 
 **Example**
 
-```
+```googlesql
 SELECT
   TIME(15, 30, 00) as time_hms,
   TIME(TIMESTAMP "2008-12-25 15:30:00+08", "America/Los_Angeles") as time_tstz;
@@ -225,7 +225,7 @@ SELECT
  +----------+-----------*/
 ```
 
-```
+```googlesql
 SELECT TIME(DATETIME "2008-12-25 15:30:00.000000") AS time_dt;
 
 /*----------+
@@ -237,7 +237,7 @@ SELECT TIME(DATETIME "2008-12-25 15:30:00.000000") AS time_dt;
 
 ## `TIME_ADD`
 
-```
+```googlesql
 TIME_ADD(time_expression, INTERVAL step_size step_unit)
 ```
 
@@ -261,7 +261,7 @@ This function automatically adjusts when values fall outside of the 00:00:00 to 
 
 **Example**
 
-```
+```googlesql
 SELECT
   TIME "15:30:00" as original_time,
   TIME_ADD(TIME "15:30:00", INTERVAL 10 MINUTE) as later;
@@ -275,7 +275,7 @@ SELECT
 
 ## `TIME_DIFF`
 
-```
+```googlesql
 TIME_DIFF(end_time, start_time, granularity)
 ```
 
@@ -311,7 +311,7 @@ Produces an error if the computation overflows, such as if the difference in mic
 
 **Examples**
 
-```
+```googlesql
 SELECT
   TIME "15:30:00" as first_time,
   TIME "14:35:00" as second_time,
@@ -326,7 +326,7 @@ SELECT
 
 In the following example, `TIME_DIFF` truncates the output rather than rounding it. Both 3 hours 54 minutes (3.9 hours) and 3 hours 6 minutes (3.1 hours) truncate to 3 hours, and their negative counterparts truncate to -3 hours:
 
-```
+```googlesql
 SELECT
   TIME_DIFF(TIME '04:54:00', TIME '01:00:00', HOUR) AS diff_3_9,
   TIME_DIFF(TIME '04:06:00', TIME '01:00:00', HOUR) AS diff_3_1,
@@ -342,7 +342,7 @@ SELECT
 
 ## `TIME_SUB`
 
-```
+```googlesql
 TIME_SUB(time_expression, INTERVAL step_size step_unit)
 ```
 
@@ -366,7 +366,7 @@ This function automatically adjusts when values fall outside of the 00:00:00 to 
 
 **Example**
 
-```
+```googlesql
 SELECT
   TIME "15:30:00" as original_date,
   TIME_SUB(TIME "15:30:00", INTERVAL 10 MINUTE) as earlier;
@@ -380,7 +380,7 @@ SELECT
 
 ## `TIME_TRUNC`
 
-```
+```googlesql
 TIME_TRUNC(time_value, time_granularity)
 ```
 
@@ -415,7 +415,7 @@ The resulting value is always rounded to the beginning of `granularity` .
 
 **Example**
 
-```
+```googlesql
 SELECT
   TIME "15:30:00" as original,
   TIME_TRUNC(TIME "15:30:00", HOUR) as truncated;

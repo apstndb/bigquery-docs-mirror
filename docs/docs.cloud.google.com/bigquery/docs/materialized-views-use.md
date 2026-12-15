@@ -66,7 +66,7 @@ You can query non-incremental materialized views as you would query any other ma
 
 For example:
 
-```
+```googlesql
 SELECT * FROM `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`;
 ```
 
@@ -88,7 +88,7 @@ You can query materialized views with the `max_staleness` option as you would qu
 
 For example:
 
-```
+```googlesql
 SELECT * FROM `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`;
 ```
 
@@ -119,7 +119,7 @@ Smart tuning isn't supported for the following:
 
 Consider a materialized view defined with the following query:
 
-```
+```googlesql
 SELECT
   store_id,
   CAST(sold_datetime AS DATE) AS sold_date,
@@ -148,7 +148,7 @@ The following table shows example queries against `DATASET_ID `` .store_sales` a
 </thead>
 <tbody>
 <tr class="odd">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   SUM(net_paid) AS sum_paid,
   SUM(net_profit) AS sum_profit
 FROM DATASET_ID.store_sales
@@ -159,7 +159,7 @@ WHERE
 <td>The view must include all columns being read. The view doesn't include <code>SUM(net_paid)</code> .</td>
 </tr>
 <tr class="even">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   SUM(net_profit) AS sum_profit
 FROM DATASET_ID.store_sales
 WHERE
@@ -169,7 +169,7 @@ WHERE
 <td>All required columns and rows are precomputed in the materialized view.</td>
 </tr>
 <tr class="odd">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   SUM(net_profit) AS sum_profit
 FROM DATASET_ID.store_sales
 WHERE
@@ -180,7 +180,7 @@ WHERE
 <td>The view must include all columns being read. The view doesn't include <code>customer_id</code> .</td>
 </tr>
 <tr class="even">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   SUM(net_profit) AS sum_profit
 FROM DATASET_ID.store_sales
 WHERE
@@ -190,7 +190,7 @@ WHERE
 <td>The view must include all columns being read. <code>sold_datetime</code> isn't an output column (only <code>CAST(sold_datetime AS DATE)</code> is).</td>
 </tr>
 <tr class="odd">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   SUM(net_profit) AS sum_profit
 FROM DATASET_ID.store_sales
 WHERE
@@ -201,7 +201,7 @@ WHERE
 <td><code>store_id</code> is a grouping column in the view, so the filter can be applied to the view.</td>
 </tr>
 <tr class="even">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   SUM(net_profit) AS sum_profit
 FROM DATASET_ID.store_sales
 WHERE
@@ -211,7 +211,7 @@ WHERE
 <td>The view must include all columns being filtered. <code>promo_id</code> isn't an output column, so the more restrictive filter can't be applied to the view.</td>
 </tr>
 <tr class="odd">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   SUM(net_profit) AS sum_profit
 FROM DATASET_ID.store_sales
 WHERE
@@ -220,7 +220,7 @@ WHERE
 <td>The view must include all rows being read. The view filters for dates in 2021 and after, but the query reads dates starting in 2020.</td>
 </tr>
 <tr class="even">
-<td><pre data-fenced=""><code>SELECT
+<td><pre class="googlesql"><code>SELECT
   SUM(net_profit) AS sum_profit
 FROM DATASET_ID.store_sales
 WHERE
@@ -285,7 +285,7 @@ In general, a query over a materialized view isn't always as fast as a query ove
 
 Consider the following scenario:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW `DATASET_ID.MATERIALIZED_VIEW_NAME` AS
 SELECT date, customer_id, region, SUM(net_paid) AS total_paid
 FROM `DATASET_ID`.sales
@@ -299,7 +299,7 @@ GROUP BY 1, 2, 3;
 
 For example, the following query:
 
-```
+```googlesql
 SELECT *
 FROM `DATASET_ID.MATERIALIZED_VIEW_NAME`
 LIMIT 10;
@@ -307,7 +307,7 @@ LIMIT 10;
 
 typically runs more slowly than the following query:
 
-```
+```googlesql
 SELECT *
 FROM `DATASET_ID.MATERIALIZED_TABLE_NAME`
 LIMIT 10;
@@ -317,7 +317,7 @@ To provide consistently up-to-date results, BigQuery must query new rows in the 
 
 On the other hand, aggregations over materialized views are typically as fast as queries against the materialized table. For example, the following query:
 
-```
+```googlesql
 SELECT SUM(total_paid)
 FROM `DATASET_ID.MATERIALIZED_VIEW_NAME`
 WHERE date > '2020-12-01';
@@ -325,7 +325,7 @@ WHERE date > '2020-12-01';
 
 runs as fast as the following query:
 
-```
+```googlesql
 SELECT SUM(total_paid)
 FROM `DATASET_ID.MATERIALIZED_TABLE_NAME`
 WHERE date > '2020-12-01';

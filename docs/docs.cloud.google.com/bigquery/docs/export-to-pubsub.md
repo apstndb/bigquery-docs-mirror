@@ -76,7 +76,7 @@ Use the [`EXPORT DATA` statement](https://docs.cloud.google.com/bigquery/docs/re
 
 6.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     EXPORT DATA
     OPTIONS (
     format = 'CLOUD_PUBSUB',
@@ -106,7 +106,7 @@ Use the [`EXPORT DATA` statement](https://docs.cloud.google.com/bigquery/docs/re
     - Set the `--continuous` flag to `true` to make the query continuous.
     - Use the `--connection_property` flag to specify a service account to use.
 
-    ```
+    ```bash
     bq query --project_id=PROJECT_ID --use_legacy_sql=false \
     --continuous=true --connection_property=service_account=SERVICE_ACCOUNT_EMAIL \
     'EXPORT DATA OPTIONS (format = "CLOUD_PUBSUB", uri = "https://pubsub.googleapis.com/projects/PROJECT_ID/topics/TOPIC_ID") AS (QUERY);'
@@ -125,7 +125,7 @@ Use the [`EXPORT DATA` statement](https://docs.cloud.google.com/bigquery/docs/re
     - Set the `continuous` field to `true` to make the query continuous.
     - Use the `connection_property` field to specify a service account to use.
 
-    ```
+    ```bash
     curl --request POST \
       'https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/jobs'
       --header 'Authorization: Bearer $(gcloud auth print-access-token) \
@@ -145,7 +145,7 @@ Use the [`EXPORT DATA` statement](https://docs.cloud.google.com/bigquery/docs/re
 
 If you want to include multiple columns in your output, you can create a struct column to contain the column values, and then convert the struct value to a JSON string by using the [`TO_JSON_STRING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#to_json_string) . The following example exports data from four columns, formatted as a JSON string:
 
-```
+```googlesql
 EXPORT DATA
   OPTIONS (
     format = 'CLOUD_PUBSUB',

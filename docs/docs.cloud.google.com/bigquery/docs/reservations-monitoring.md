@@ -123,7 +123,7 @@ To enable compute cost attribution across your query projects, run the [`ALTER P
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```sql
     ALTER PROJECT `ADMIN_PROJECT_ID`
     SET OPTIONS (
       `region-LOCATION.reservation_attribution_mode` = 'RESERVATION_ATTRIBUTION_MODE_PROJECT_LEVEL'
@@ -175,7 +175,7 @@ The following script aggregates autoscaling slots per edition.
 
 #### Expand to see the script to calculate autoscale slot seconds per edition.
 
-```
+```googlesql
 SELECT
   edition,
   SUM(s.autoscale_current_slots) AS autoscale_slot_seconds
@@ -196,7 +196,7 @@ The following script aggregates autoscaling slots per reservation.
 
 #### Expand to see the script to calculate autoscale slot seconds per reservation.
 
-```
+```googlesql
 select reservation_id, sum(s.autoscale_current_slots) as autoscale_slot_seconds
 from `region-us.INFORMATION_SCHEMA.RESERVATIONS_TIMELINE` m
 LEFT JOIN m.per_second_details s
@@ -209,7 +209,7 @@ The following script checks the slot usage covered by commitments for a particul
 
 #### Expand to see the script to calculate slot seconds from commitments.
 
-```
+```googlesql
 DECLARE start_time,end_time TIMESTAMP;
 
 DECLARE
@@ -478,7 +478,7 @@ The following script checks the slot usage not covered by commitments for a part
 
 #### Expand to see the script to calculate slot seconds not covered by commitments
 
-```
+```googlesql
 /*
 This script has several parts:
 1. Calculate the baseline and scaled slots for reservations

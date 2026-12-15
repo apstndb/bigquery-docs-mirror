@@ -18,7 +18,7 @@ GoogleSQL for BigQuery supports the following text analysis functions.
 
 ## `BAG_OF_WORDS`
 
-```
+```googlesql
 BAG_OF_WORDS(tokenized_document)
 ```
 
@@ -43,7 +43,7 @@ Definitions:
 
 The following query produces terms and their frequencies in two tokenized documents:
 
-```
+```googlesql
 WITH
   ExampleTable AS (
     SELECT 1 AS id, ['I', 'like', 'pie', 'pie', 'pie', NULL] AS f UNION ALL
@@ -63,7 +63,7 @@ ORDER BY id;
 
 ## `TEXT_ANALYZE`
 
-```
+```googlesql
 TEXT_ANALYZE(
   text
   [, analyzer => { 'LOG_ANALYZER' | 'NO_OP_ANALYZER' | 'PATTERN_ANALYZER' } ]
@@ -103,7 +103,7 @@ If no analyzer is specified, the `LOG_ANALYZER` analyzer is used by default.
 
 The following query uses the default text analyzer, [`LOG_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#log_analyzer) , with the input text:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE('I like pie, you like-pie, they like 2 PIEs.') AS results
 
 /*--------------------------------------------------------------------------+
@@ -115,7 +115,7 @@ SELECT TEXT_ANALYZE('I like pie, you like-pie, they like 2 PIEs.') AS results
 
 The following query uses the [`NO_OP_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#no_op_analyzer) text analyzer with the input text:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'NO_OP_ANALYZER'
@@ -130,7 +130,7 @@ SELECT TEXT_ANALYZE(
 
 The following query uses the [`PATTERN_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#pattern_analyzer) text analyzer with the input text:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'PATTERN_ANALYZER'
@@ -149,15 +149,15 @@ For helpful analyzer recipes that you can use to enhance analyzer-supported quer
 
 ## `TF_IDF`
 
-```
+```googlesql
 TF_IDF(tokenized_document) OVER()
 ```
 
-```
+```googlesql
 TF_IDF(tokenized_document, max_distinct_tokens) OVER()
 ```
 
-```
+```googlesql
 TF_IDF(tokenized_document, max_distinct_tokens, frequency_threshold) OVER()
 ```
 
@@ -185,19 +185,19 @@ This function uses a TF-IDF (term frequency-inverse document frequency) algorith
 
 - TDIF:
 
-  ```
+  ```googlesql
   term frequency * inverse document frequency
   ```
 
 - term frequency:
 
-  ```
+  ```googlesql
   (count of term in document) / (document size)
   ```
 
 - inverse document frequency:
 
-  ```
+  ```googlesql
   log(1 + document set size / (1 + count of documents containing term))
   ```
 
@@ -216,7 +216,7 @@ Definitions:
 
 The following query computes the relevance of up to 10 terms that appear at least twice in a set of tokenized documents. In this example, `10` represents `max_distinct_tokens` and `2` represents `frequency_threshold` :
 
-```
+```googlesql
 WITH ExampleTable AS (
   SELECT 1 AS id, ['I', 'like', 'pie', 'pie', 'pie', NULL] AS f UNION ALL
   SELECT 2 AS id, ['yum', 'yum', 'pie', NULL] AS f UNION ALL
@@ -252,7 +252,7 @@ ORDER BY id;
 
 The following query computes the relevance of up to three terms that appear at least once in a set of tokenized documents:
 
-```
+```googlesql
 WITH ExampleTable AS (
   SELECT 1 AS id, ['I', 'like', 'pie', 'pie', 'pie', NULL] AS f UNION ALL
   SELECT 2 AS id, ['yum', 'yum', 'pie', NULL] AS f UNION ALL

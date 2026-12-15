@@ -100,13 +100,13 @@ Replace the following:
 
 The following example shows how to return storage information for tables in a specified project:
 
-```
+```googlesql
 SELECT * FROM myProject.`region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE;
 ```
 
 The following example shows how to return storage information for tables in a specified region:
 
-```
+```googlesql
 SELECT * FROM `region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE;
 ```
 
@@ -118,7 +118,7 @@ SELECT * FROM `region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE;
 
 The following example sums the storage usage by day for projects in a specified region.
 
-```
+```googlesql
 SELECT
   usage_date,
   project_id,
@@ -157,7 +157,7 @@ The result is similar to the following:
 
 The following example shows the storage usage for a specified day for tables in a dataset that uses logical storage.
 
-```
+```googlesql
 SELECT
   usage_date,
   table_schema,
@@ -193,7 +193,7 @@ The result is similar to the following:
 
 The following example shows the storage usage for the most recent usage date for tables in a dataset that uses physical storage.
 
-```
+```googlesql
 SELECT
   usage_date,
   table_schema,
@@ -236,7 +236,7 @@ The result is similar to the following:
 
 The following example joins the `TABLE_OPTIONS` and `TABLE_STORAGE_USAGE_TIMELINE` views to get storage usage details based on tags.
 
-```
+```googlesql
 SELECT * FROM region-REGION.INFORMATION_SCHEMA.TABLE_OPTIONS
     INNER JOIN region-REGION.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE
     USING (TABLE_CATALOG, TABLE_SCHEMA, TABLE_NAME)

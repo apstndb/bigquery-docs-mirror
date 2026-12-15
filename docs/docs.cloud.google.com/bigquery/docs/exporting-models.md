@@ -175,7 +175,7 @@ To export a BigQuery ML model in the Google Cloud console by using the `EXPORT M
 
     The following query exports a model named `myproject.mydataset.mymodel` to a Cloud Storage bucket with [URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data#gcs-uri) `gs://bucket/path/to/saved_model/` .
 
-    ```
+    ```googlesql
     EXPORT MODEL `myproject.mydataset.mymodel`
      OPTIONS(URI = 'gs://bucket/path/to/saved_model/')
     ```
@@ -211,7 +211,7 @@ Examples:
 
 For example, the following command exports `mydataset.mymodel` in TensorFlow SavedModel format to a Cloud Storage bucket named `mymodel_folder` .
 
-```
+```bash
 bq extract --model \
 'mydataset.mymodel' \
 gs://example-bucket/mymodel_folder
@@ -221,7 +221,7 @@ The default value of ` destination_format ` is `ML_TF_SAVED_MODEL` .
 
 The following command exports `mydataset.mymodel` in XGBoost Booster format to a Cloud Storage bucket named `mymodel_folder` .
 
-```
+```bash
 bq extract --model \
 --destination_format ML_XGBOOST_BOOSTER \
 'mydataset.mytable' \
@@ -848,7 +848,7 @@ You can visualize the boosted trees using the [plot_tree](https://xgboost.readth
 
 4.  Run the following code in the notebook:
 
-    ```
+    ```python
     import xgboost as xgb
     import matplotlib.pyplot as plt
 

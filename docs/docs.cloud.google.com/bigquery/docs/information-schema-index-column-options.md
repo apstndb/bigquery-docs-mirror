@@ -57,7 +57,7 @@ Replace the following:
 
 **Example**
 
-```
+```sql
 -- Returns metadata for search index column options in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.SEARCH_INDEX_COLUMN_OPTIONS;
 ```
@@ -66,7 +66,7 @@ SELECT * FROM myDataset.INFORMATION_SCHEMA.SEARCH_INDEX_COLUMN_OPTIONS;
 
 The following example sets the default index column granularity to `COLUMN` , and individually sets the granularity for `col2` and `col3` to `GLOBAL` and `COLUMN` respectively. In this example, columns `col2` and `col3` appear in the results because their granularity is set explicitly. The granularity for column `col1` is not shown because it uses the default granularity.
 
-```
+```sql
 CREATE SEARCH INDEX index1 ON `mydataset.table1` (
   ALL COLUMNS WITH COLUMN OPTIONS (
     col2 OPTIONS(index_granularity = 'GLOBAL'),
@@ -98,7 +98,7 @@ The result is similar to the following:
 
 The following equivalent example, which doesn't use `ALL COLUMNS` , sets the default index column granularity to `COLUMN` and individually sets the granularity for two columns to `GLOBAL` and `COLUMN` respectively:
 
-```
+```sql
 CREATE SEARCH INDEX index1 ON `mydataset.table1` (
   col1,
   col2 OPTIONS(index_granularity = 'GLOBAL'),

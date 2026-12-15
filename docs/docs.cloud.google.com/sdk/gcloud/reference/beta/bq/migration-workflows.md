@@ -44,10 +44,10 @@ NOTES
 
 This command is currently in beta and might change without notice. These variants are also available:
 
-```
+```bash
 gcloud bq migration-workflows
 ```
 
-```
+```bash
 gcloud alpha bq migration-workflows
 ```

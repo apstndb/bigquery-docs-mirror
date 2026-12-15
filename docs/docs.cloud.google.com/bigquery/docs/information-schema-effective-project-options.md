@@ -121,7 +121,7 @@ Replace the following:
 
 The following example retrieves the `OPTION_NAME` , `OPTION_TYPE` , `OPTION_VALUE` , `OPTION_SET_LEVEL` , and `OPTION_SET_ON_ID` columns from the `INFORMATION_SCHEMA.EFFECTIVE_PROJECT_OPTIONS` view.
 
-```
+```googlesql
 SELECT
   option_name, option_type, option_value, option_set_level, option_set_on_id
 FROM

@@ -55,7 +55,7 @@ where_clause:
 
 A graph pattern consists of a list of path patterns. You can optionally include a `WHERE` clause. For example:
 
-```
+```googlesql
   (a:Account)-[e:Transfers]->(b:Account)          -- path pattern
   WHERE a != b                                    -- WHERE clause
 ```
@@ -64,14 +64,14 @@ A graph pattern consists of a list of path patterns. You can optionally include 
 
 - `path_pattern_list` : A list of path patterns. For example, the following list contains two path patterns:
 
-  ```
+  ```googlesql
   (a:Account)-[t:Transfers]->(b:Account),         -- path pattern 1
   (a)<-[o:Owns]-(p:Person)                        -- path pattern 2
   ```
 
 - `path_variable` : A variable for a path. For example, `p` is a path variable:
 
-  ```
+  ```googlesql
   p = (a:Account)-[e:Transfers]->(b:Account)
   ```
 
@@ -81,7 +81,7 @@ A graph pattern consists of a list of path patterns. You can optionally include 
 
 - `path_pattern` : A path pattern that matches paths in a property graph. For example:
 
-  ```
+  ```googlesql
   (a:Account)-[e:Transfers]->(b:Account)
   ```
 
@@ -95,7 +95,7 @@ A graph pattern consists of a list of path patterns. You can optionally include 
 
 - `where_clause` : A `WHERE` clause, which filters the matched results. For example:
 
-  ```
+  ```googlesql
   MATCH (a:Account)->(b:Account)
   WHERE a != b
   ```
@@ -108,7 +108,7 @@ A graph pattern consists of a list of path patterns. You can optionally include 
 
 The following query matches all nodes:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n)
 RETURN n.name, n.id
@@ -127,7 +127,7 @@ RETURN n.name, n.id
 
 The following query matches all directed edges:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ()-[e]->()
 RETURN COUNT(e.id) AS results
@@ -141,7 +141,7 @@ RETURN COUNT(e.id) AS results
 
 The following query matches all directed edges in either direction:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ()-[e]-()
 RETURN COUNT(e.id) AS results
@@ -155,7 +155,7 @@ RETURN COUNT(e.id) AS results
 
 The following query matches paths matching two path patterns:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account),
@@ -179,7 +179,7 @@ RETURN
 
 The following query converts a GQL path to JSON. Only unblocked accounts are included in the results and the results have been truncated for readability.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(account:Account {is_blocked: false})-[transfer:Transfers]-(dst:Account)
 RETURN TO_JSON(p) as results
@@ -268,29 +268,29 @@ An element pattern is either a node pattern or an edge pattern.
 
 - `node_pattern` : a pattern to match nodes in a property graph. For example:
 
-  ```
+  ```googlesql
   (n:Person)          -- Matches all Person nodes in a property graph.
   ```
 
-  ```
+  ```googlesql
   (a:Account)            -- Matches all Account nodes in a property graph.
   ```
 
-  ```
+  ```googlesql
   ()                  -- Matches all nodes in a property graph.
   ```
 
 - `edge_pattern` : a pattern to match edges in a property graph. For example:
 
-  ```
+  ```googlesql
   -[Transfers]->        -- Matches all Transfers edges in a property graph.
   ```
 
-  ```
+  ```googlesql
   -[]->               -- Matches all right directed edges in a property graph.
   ```
 
-  ```
+  ```googlesql
   (n:Person)-(a:Account) -- Matches edges between Person and Account nodes in any direction.
   ```
 
@@ -299,7 +299,7 @@ An element pattern is either a node pattern or an edge pattern.
   - `full_edge_any` : Any-direction edge with an optional pattern filler.
   - `abbreviated_edge_any` : Any-direction edge, no pattern filler.
 
-  ```
+  ```googlesql
   -[e:Transfers]-     -- Any-direction full edge with filler.
   -[]-                 -- Any-direction full edge, no filler.
   -                    -- Any-direction abbreviated edge.
@@ -308,7 +308,7 @@ An element pattern is either a node pattern or an edge pattern.
   - `full_edge_left` : Left-direction edge with an optional pattern filler.
   - `abbreviated_edge_left` : Left-direction edge, no pattern filler.
 
-  ```
+  ```googlesql
   <-[e:Transfers]-  -- Left full edge with filler.
   <-[]-              -- Left full edge, no filler.
   <-                 -- Left abbreviated edge.
@@ -317,7 +317,7 @@ An element pattern is either a node pattern or an edge pattern.
   - `full_edge_right` : Right-direction edge with an optional pattern filler.
   - `abbreviated_edge_right` : Right-direction edge, no pattern filler.
 
-  ```
+  ```googlesql
   -[e:Transfers]->  -- Right full edge with filler.
   -[]->              -- Right full edge, no filler.
   ->                 -- Right abbreviated edge.
@@ -327,7 +327,7 @@ An element pattern is either a node pattern or an edge pattern.
 
   `where_clause` or `property_filters` , and a cost expression . For example:
 
-  ```
+  ```googlesql
   (p:Person WHERE p.name = 'Alex')
   ```
 
@@ -337,26 +337,26 @@ An element pattern is either a node pattern or an edge pattern.
 
   `a` is the variable for the graph pattern element `a:Account` in the following example:
 
-  ```
+  ```googlesql
   (p:Person)-[:Owns]->(a:Account),
   (a)-[:Transfers]->(a2:Account WHERE a2.nick_name = 'Vacation Fund')
   ```
 
 - `is_label_condition` : A `label expression` that the matched nodes and edges must satisfy. This condition includes `label expression` . You can use either `IS` or `:` to begin a condition. For example, these are the same:
 
-  ```
+  ```googlesql
   (p IS Person)
   ```
 
-  ```
+  ```googlesql
   (p:Person)
   ```
 
-  ```
+  ```googlesql
   -[IS Transfers]->
   ```
 
-  ```
+  ```googlesql
   -[:Transfers]->
   ```
 
@@ -372,16 +372,16 @@ An element pattern is either a node pattern or an edge pattern.
 
   Examples:
 
-  ```
+  ```googlesql
   (p:Person WHERE p.name = 'Dana')
   ```
 
-  ```
+  ```googlesql
   (p:Person)->(a:Account)<-(p2)
   WHERE p.name != p2.name
   ```
 
-  ```
+  ```googlesql
   (p:Person)-[o:Owns]->
   (a:Account WHERE a.nick_name = 'Rainy Day Fund')
   ```
@@ -390,7 +390,7 @@ An element pattern is either a node pattern or an edge pattern.
 
   **Example**
 
-  ```
+  ```googlesql
   GRAPH graph_db.FinGraph
   MATCH ANY CHEAPEST (a)-[e:Transfer COST e.amount]->{1,3}(b)
   RETURN a.id, b.id
@@ -402,11 +402,11 @@ An element pattern is either a node pattern or an edge pattern.
 
   Examples:
 
-  ```
+  ```googlesql
   {name: 'Dana'}
   ```
 
-  ```
+  ```googlesql
   {nick_name: 'Vacation Fund', is_blocked: false}
   ```
 
@@ -418,51 +418,51 @@ An element pattern is either a node pattern or an edge pattern.
 
   Examples:
 
-  ```
+  ```googlesql
   (n:Person {name: 'Dana'})
   ```
 
-  ```
+  ```googlesql
   (t:Transfers {id: t.to_id})
   ```
 
-  ```
+  ```googlesql
   (n1:Person)-[e: Owns {account_id: 16}]->(n2:Account)
   ```
 
-  ```
+  ```googlesql
   (:Person {name: 'Alex'})-[o:owns]->(a:Account)
   ```
 
-  ```
+  ```googlesql
   (n:Person|Account {id: 16})
   ```
 
-  ```
+  ```googlesql
   (a:Account {is_blocked: false, nick_name: 'Vacation Fund'})
   ```
 
-  ```
+  ```googlesql
   (a {is_blocked: false, nick_name: 'Vacation Fund'})
   ```
 
-  ```
+  ```googlesql
   (a:Account {id: 7})-[t:Transfers {to_id: 9 + t.id}]->
   ```
 
   The following are equivalent:
 
-  ```
+  ```googlesql
   (a:Account WHERE a.id = 100 AND a.is_blocked = true)
   ```
 
-  ```
+  ```googlesql
   (a:Account {id: 100, is_blocked: true})
   ```
 
   Although a `NULL` literal can be used as property value in the property filter, the semantics is `= NULL` , not `IS NULL` . This distinction is important when you create an element pattern:
 
-  ```
+  ```googlesql
   (n:Person {id: NULL})          -- '= NULL'
   (n:Person WHERE n.id = NULL)   -- '= NULL'
   (n:Person WHERE n.id IS NULL)  -- 'IS NULL'
@@ -470,23 +470,23 @@ An element pattern is either a node pattern or an edge pattern.
 
   The following produce errors:
 
-  ```
+  ```googlesql
   -- Error: The property specification for a2 can't reference properties in
   -- t and a1.
   (a1:Account)-[t:transfers]->(a2:Account {id: a1.id})
   ```
 
-  ```
+  ```googlesql
   -- Error: Aggregate expressions aren't allowed.
   (n:Person {id: SUM(n.id)})
   ```
 
-  ```
+  ```googlesql
   -- Error: A property called unknown_property doesn't exist for Person.
   (n:Person {unknown_property: 100})
   ```
 
-  ```
+  ```googlesql
   -- Error: An element property filter list can't be empty
   (n:Person {})
   ```
@@ -503,7 +503,7 @@ Set operations support graph elements that have a common [supertype](https://doc
 
 The following query matches all nodes in the graph. `n` is a graph pattern variable that's bound to the matching nodes:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n)
 RETURN LABELS(n) AS label
@@ -522,7 +522,7 @@ RETURN LABELS(n) AS label
 
 The following query matches all edges in the graph. `e` is a graph pattern variable that's bound to the matching edges:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH -[e]->
 RETURN e.id
@@ -543,7 +543,7 @@ RETURN e.id
 
 The following queries matches all nodes with a given label in the graph. `n` is a graph pattern variable that's bound to the matching nodes:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person)
 RETURN n.name, n.id
@@ -557,7 +557,7 @@ RETURN n.name, n.id
  +-----------*/
 ```
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person|Account)
 RETURN n.id, n.name, n.nick_name
@@ -576,7 +576,7 @@ RETURN n.id, n.name, n.nick_name
 
 The following query matches all edges in the graph that have the `Owns` label. `e` is a graph pattern variable that's bound to the matching edges:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH -[e:Owns]->
 RETURN e.id
@@ -592,7 +592,7 @@ RETURN e.id
 
 In the following query, the `WHERE` clause is used to filter out nodes whose `birthday` property is no greater than `1990-01-10` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person WHERE n.birthday > '1990-01-10')
 RETURN n.name
@@ -606,7 +606,7 @@ RETURN n.name
 
 In the following query, the `WHERE` clause is used to only include edges whose `create_time` property is greater than `2020-01-14` and less than `2020-05-14` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH -[e:Owns WHERE e.create_time > '2020-01-14'
                  AND e.create_time < '2020-05-14']->
@@ -622,7 +622,7 @@ RETURN e.id
 
 You can filter graph elements with property filters. The following query uses a property filter, `{is_blocked: false}` , to only include elements that have the `is_blocked` property set as `false` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account {is_blocked: false})
 RETURN a.id
@@ -637,7 +637,7 @@ RETURN a.id
 
 You can use multiple property element filters to filter results. The following query uses the property element filter list, `{is_blocked: false, nick_name: 'Vacation Fund'}` to only include elements that have the `is_blocked` property set as `false` and the `nick_name` property set as `Vacation Fund` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account {is_blocked: false, nick_name: 'Vacation Fund'})
 RETURN a.id
@@ -651,7 +651,7 @@ RETURN a.id
 
 The following query matches right directed `Transfers` edges connecting two `Account` nodes.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src:Account)-[transfer:Transfers]->(dst:Account)
 RETURN src.id AS src_id, transfer.amount, dst.id AS dst_id
@@ -669,7 +669,7 @@ RETURN src.id AS src_id, transfer.amount, dst.id AS dst_id
 
 The following query matches any direction `Transfers` edges connecting two `Account` nodes.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src:Account)-[transfer:Transfers]-(dst:Account)
 RETURN src.id AS src_id, transfer.amount, dst.id AS dst_id
@@ -692,7 +692,7 @@ RETURN src.id AS src_id, transfer.amount, dst.id AS dst_id
 
 The following query matches left directed edges connecting `Person` nodes to `Account` nodes, using the left directed abbreviated edge pattern.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (account:Account)<-(person:Person)
 RETURN account.id, person.name
@@ -708,7 +708,7 @@ RETURN account.id, person.name
 
 You can reuse variable names in patterns. The same variable name binds to the same node or edge. The following query reuses a variable called `a` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(a:Account)
 RETURN a.id AS a_id
@@ -723,7 +723,7 @@ RETURN a.id AS a_id
 
 In the following query, `a` and `a2` are different variable names but can match the same node:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(a2)
 RETURN a.id AS a_id, a2.id AS a2_id
@@ -743,7 +743,7 @@ RETURN a.id AS a_id, a2.id AS a2_id
 
 You need to explicitly apply the `WHERE` filter if you only want to match a path if `a` and `a2` are different. For example:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(a2)
 WHERE a.id != a2.id
@@ -788,66 +788,66 @@ If this results in two node patterns that are next to each other or a node patte
 
 The following are examples of subpath patterns:
 
-```
+```googlesql
   -- Success: t and a are both declared within the same subpath pattern and
   -- can be referenced in that subpath pattern.
   (-[t:Transfers]->(a:Account)->(b:Account) WHERE t.id > a.id)
 ```
 
-```
+```googlesql
   -- Success: t and a are both declared within the same subpath pattern
   -- hierarchy and can be referenced inside of that subpath pattern hierarchy.
   (-[t:Transfers]->((a:Account)->(b:Account)) WHERE t.id > a.id)
 ```
 
-```
+```googlesql
   -- Error: t is declared outside of the inner subpath pattern and therefore
   -- can't be referenced inside of the inner subpath pattern.
   (-[t:Transfers]->((a:Account)->(b:Account) WHERE a.id = t.id))
 ```
 
-```
+```googlesql
   -- Success: t and a are declared in a subpath pattern and can be used outside
   -- of the subpath pattern.
   (-[t:Transfers]->(a:Account))->(b:Account) WHERE a.id = t.id
 ```
 
-```
+```googlesql
   -- No subpath patterns:
   (a:Account)-[t:Transfers]->(b:Account)-[u:Transfers]->(c:Account)
 ```
 
-```
+```googlesql
   -- One subpath pattern on the left:
   ((a:Account)-[t:Transfers]->(b:Account))-[u:Transfers]->(c:Account)
 ```
 
-```
+```googlesql
   -- One subpath pattern on the right:
   (a:Account)-[t:Transfers]->((b:Account)-[u:Transfers]->(c:Account))
 ```
 
-```
+```googlesql
   -- One subpath pattern around the entire path pattern:
   ((a:Account)-[t:Transfers]->(b:Account)-[u:Transfers]->(c:Account))
 ```
 
-```
+```googlesql
   -- One subpath pattern that contains only a node pattern:
   ((a:Account))-[t:Transfers]->(b:Account)-[u:Transfers]->(c:Account)
 ```
 
-```
+```googlesql
   -- One subpath pattern that contains only an edge pattern:
   (a:Account)(-[t:Transfers]->)(b:Account)-[u:Transfers]->(c:Account)
 ```
 
-```
+```googlesql
   -- Two subpath patterns, one inside the other:
   ((a:Account)(-[t:Transfers]->(b:Account)))-[u:Transfers]->(c:Account)
 ```
 
-```
+```googlesql
   -- Three consecutive subpath patterns:
   ((a:Account))(-[t:Transfers]->(b:Account))(-[u:Transfers]->(c:Account))
 ```
@@ -858,7 +858,7 @@ The following are examples of subpath patterns:
 
 In the following query, the subpath `(src:Account)-[t1:Transfers]->(mid:Account)` is evaluated first, then the rest of the path pattern:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   ((src:Account)-[t1:Transfers]->(mid:Account))-[t2:Transfers]->(dst:Account)
@@ -956,7 +956,7 @@ You can access a group variable as an array. Its graph elements are preserved in
 
   In the following `MATCH` statement, the variables `p` , `t` , and `f` are singleton variables, which bind exactly to one element each.
 
-  ```
+  ```googlesql
   MATCH (p)-[t]->(f)
   ```
 
@@ -964,7 +964,7 @@ You can access a group variable as an array. Its graph elements are preserved in
 
   In the following `MATCH` statement, the path pattern has the quantifier `{1, 3}` . The variables `p` , `t` , and `f` each bind to an array of elements in the `MATCH` statement result and are considered group variables:
 
-  ```
+  ```googlesql
   MATCH ((p)-[t]->(f)){1, 3}
   ```
 
@@ -972,7 +972,7 @@ You can access a group variable as an array. Its graph elements are preserved in
 
 The following are other syntax examples of a quantified path pattern:
 
-```
+```googlesql
 -- Quantified path pattern with a fixed quantifier:
 MATCH ((a:Account)-[t:Transfers]->(b:Account)){2}
 
@@ -980,7 +980,7 @@ MATCH ((a:Account)-[t:Transfers]->(b:Account)){2}
 MATCH ((a0:Account)-[t0:Transfers]->(b0:Account)(a1:Account)-[t1:Transfers]->(b1:Account))
 ```
 
-```
+```googlesql
 -- Quantified path pattern with a bounded quantifier:
 MATCH ((a:Account)-[t:Transfers]->(b:Account)){1,3}
 RETURN return_statement
@@ -996,14 +996,14 @@ MATCH ((a:Account)-[t:Transfers]->(b:Account)){3}
 RETURN return_statement
 ```
 
-```
+```googlesql
 -- Quantified subpath with default lower bound (0) and an upper bound.
 -- When subpath is repeated 0 times, the path pattern is semantically equivalent
 -- to (source_acct:Account)(dest_acct:Account).
 MATCH (source_acct:Account)((a:Account)-[t:Transfers]->(b:Account)){, 4}(dest_acct:Account)
 ```
 
-```
+```googlesql
 -- Edge quantification is canonicalized into subpath quantification:
 MATCH (a:Account)-[t:Transfers]->{1,2}(b:Account)
 
@@ -1011,34 +1011,34 @@ MATCH (a:Account)-[t:Transfers]->{1,2}(b:Account)
 MATCH (a:Account)(()-[t:Transfers]->()){1,2}(b:Account)
 ```
 
-```
+```googlesql
 -- ERROR: Minimum path length for the quantified path is 0.
 MATCH (a:Account){1, 3}
 ```
 
-```
+```googlesql
 -- ERROR: Minimum node count and minimum path length for the entire path is 0.
 MATCH ((a:Account)-[t:Transfers]->(b:Account)){0}
 ```
 
-```
+```googlesql
 -- ERROR: Minimum path length for the entire path is 0 when quantified portion
 -- is repeated 0 times.
 MATCH (:Person)((a:Account)-[t:Transfers]->(b:Account)){0, 3}
 ```
 
-```
+```googlesql
 -- ERROR: `a` is declared once as a group variable and once as a singleton
 -- variable.
 MATCH (c:Account) ((a:Account)-[t:Transfers]->(b:Account)){1, 3}->(a:Account)
 ```
 
-```
+```googlesql
 -- ERROR: `a` is declared twice as a group variable.
 MATCH ((a:Account)-[t:Transfers]->(b:Account)){1, 3}-[u:Transfers]->((a:Account)-[v:Transfers]-(c:Account)){2}
 ```
 
-```
+```googlesql
 -- Since both declarations of `a` are within the quantifier’s pattern,
 -- they are treated as singleton variables and can be multiply-declared.
 MATCH (b:Account)((a:Account)-[t:Transfers]->(a:Account)){1, 3}
@@ -1050,7 +1050,7 @@ MATCH (b:Account)((a:Account)-[t:Transfers]->(a:Account)){1, 3}
 
 The following query uses a quantified path pattern to match all of the destination accounts that are one to three transfers away from a source account with `id` equal to `7` :
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src:Account {id: 7})-[e:Transfers]->{1, 3}(dst:Account)
 WHERE src != dst
@@ -1070,7 +1070,7 @@ RETURN ARRAY_LENGTH(e) AS hops, dst.id AS dst_account_id
 
 The following query uses a quantified path pattern to match paths between accounts with one to two transfers through intermediate accounts that are blocked:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (src:Account)
@@ -1089,7 +1089,7 @@ RETURN src.id AS src_account_id, dst.id AS dst_account_id
 
 In the following query, `e` is declared in a quantified path pattern. When referenced outside of that pattern, `e` is a group variable bound to an array of `Transfers` . You can use the group variable in aggregate functions such as `SUM` and `ARRAY_LENGTH` inside of a `LET` , `WHERE` , or `FILTER` clause:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (src:Account {id: 7})-[e:Transfers WHERE e.amount > 100]->{0,2}
@@ -1128,53 +1128,53 @@ A label expression is formed by combining one or more labels with logical operat
 
 - `label_name` : The label to match. Use `%` to match any label in the graph. For example:
 
-  ```
+  ```googlesql
   (p:Person)
   ```
 
-  ```
+  ```googlesql
   (p:%)
   ```
 
 - `or_expression` : [GQL logical `OR` operation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#graph_logical_operators) for label expressions. For example:
 
-  ```
+  ```googlesql
   (p:(Person|Account))
   ```
 
-  ```
+  ```googlesql
   (p:(Person|(Account|Loan)))
   ```
 
-  ```
+  ```googlesql
   (p:(Person|(Account&Loan)))
   ```
 
 - `and_expression` : [GQL logical `AND` operation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#graph_logical_operators) for label expressions. For example:
 
-  ```
+  ```googlesql
   (p:(Person&Account))
   ```
 
-  ```
+  ```googlesql
   (p:(Person&(Account|Loan)))
   ```
 
-  ```
+  ```googlesql
   (p:(Person&(Account&Loan)))
   ```
 
 - `not_expression` : [GQL logical `NOT` operation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#graph_logical_operators) for label expressions. For example:
 
-  ```
+  ```googlesql
   (p:!Person)
   ```
 
-  ```
+  ```googlesql
   (p:(!Person&!Account))
   ```
 
-  ```
+  ```googlesql
   (p:(Person|(!Account&!Loan)))
   ```
 
@@ -1188,7 +1188,7 @@ If a label in defined in the schema, it exposes a set of properties with declare
 
 The following query matches all nodes with the label `Person` in the [`FinGraph`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#fin_graph) property graph.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person)
 RETURN n.name
@@ -1204,7 +1204,7 @@ RETURN n.name
 
 The following query matches all nodes that have either a `Person` or an `Account` label in the [`FinGraph`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#fin_graph) property graph.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person|Account)
 RETURN n.id
@@ -1271,7 +1271,7 @@ To use `ANY CHEAPEST` in a query:
 
 The following query matches a shortest path between each pair of `[a, b]` .
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ANY SHORTEST (a:Account {is_blocked:true})-[t:Transfers]->{1, 4} (b:Account)
 LET path_length = COUNT(t)
@@ -1288,7 +1288,7 @@ RETURN a.id AS a_id, path_length, b.id AS b_id
 
 The following query matches any path between each pair of `[a, b]` .
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ANY (a:Account {is_blocked: true})->(mid:Account)->(b:Account)
 RETURN a.id AS a_id, mid.id AS mid_id, b.id AS b_id
@@ -1303,7 +1303,7 @@ RETURN a.id AS a_id, mid.id AS mid_id, b.id AS b_id
 
 The following query matches all paths between each pair of `[a, b]` . The `ALL` prefix doesn't filter out any result.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ALL (a:Account {id: 20})-[t:Transfers]->(b:Account)
 RETURN a.id AS a_id, t.amount, b.id AS b_id
@@ -1323,7 +1323,7 @@ RETURN a.id AS a_id, t.amount, b.id AS b_id
 
 The following query finds the middle account of any two-hop loops that starts and ends with the same account with `id = 20` , and gets the middle account's owner.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ANY (a:Account {id: 20})->(mid:Account)->(a:Account)
 MATCH ALL (p:Person)->(mid)
@@ -1338,7 +1338,7 @@ RETURN p.name, mid.id
 
 The following query produces an error because `mid` , defined within a path pattern with the `ANY` prefix, can't be reused outside that pattern in the same `MATCH` statement. This isn't permitted because `mid` isn't an endpoint.
 
-```
+```googlesql
 -- Error
 GRAPH graph_db.FinGraph
 MATCH
@@ -1349,7 +1349,7 @@ RETURN p.name
 
 The following query succeeds because `a` , even though defined in a path pattern with the `ANY` path search prefix, can be reused outside of the path pattern within the same `MATCH` statement, since `a` is an endpoint.
 
-```
+```googlesql
 -- Succeeds
 GRAPH graph_db.FinGraph
 MATCH
@@ -1366,7 +1366,7 @@ RETURN p.name
 
 The following query succeeds because `mid` isn't reused outside of the path pattern with the `ANY` prefix in the same `MATCH` statement.
 
-```
+```googlesql
 -- Succeeds
 GRAPH graph_db.FinGraph
 MATCH ANY (a:Account {id: 20})->(mid:Account)->(a:Account)->(mid:Account)->(a:Account)
@@ -1382,7 +1382,7 @@ RETURN p.name
 
 All rules for [quantified path patterns](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-patterns#quantified_paths) apply. In the following examples, although `p` is on the boundary of the first path, it's a group variable and still not allowed be declared again outside its parent quantified path:
 
-```
+```googlesql
 -- Error
 GRAPH graph_db.FinGraph
 MATCH ANY ((p:Person)->(f:Person)){1, 3},
@@ -1390,7 +1390,7 @@ MATCH ANY ((p:Person)->(f:Person)){1, 3},
 RETURN p.name
 ```
 
-```
+```googlesql
 -- Error
 GRAPH graph_db.FinGraph
 MATCH ANY ((p:Person)->(f:Person)){1, 3},
@@ -1400,7 +1400,7 @@ RETURN p.name
 
 The following query matches one of the cheapest paths between each pair of `[a, b]` based on transfer amount:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ANY CHEAPEST (a:Account)-[t:Transfers COST t.amount]->{1,3}(b:Account)
 LET total_cost = sum(t.amount)
@@ -1459,7 +1459,7 @@ A path can have either a path mode or a [path search prefix](https://docs.cloud.
 
 The following query demonstrates the use of the `WALK` path mode on a non-quantified path pattern. The first path in the results uses the same edge for `t1` and `t3` .
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   WALK (a1:Account)-[t1:Transfers]->(a2:Account)-[t2:Transfers]->
@@ -1479,7 +1479,7 @@ RETURN
 
 The following queries demonstrate the use of the `ACYCLIC` path mode on a non-quantified path pattern. Notice that the path whose `a1` and `a3` nodes are equal has been filtered out.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   ACYCLIC (a1:Account)-[t1:Transfers]->(a2:Account)-[t2:Transfers]->
@@ -1501,7 +1501,7 @@ RETURN
 
 The following queries demonstrate the use of the `TRAIL` path mode on a non-quantified path pattern. Notice that the path whose `t1` and `t3` edges are equal has been filtered out.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   TRAIL (a1:Account)-[t1:Transfers]->(a2:Account)-[t2:Transfers]->
@@ -1521,7 +1521,7 @@ RETURN
 
 The following query demonstrates that path modes are applied on path patterns and not on graph patterns. Notice that, if `TRAIL` was applied on the graph pattern then there would be zero results returned since edge `t1` is explicitly duplicated. Instead, it's only applied on path pattern `(a1)-[t1]-(a2)` .
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH TRAIL (a1)-[t1]-(a2), (a2)-[t1]-(a3)
 RETURN COUNT(1) as num_paths
@@ -1545,7 +1545,7 @@ RETURN COUNT(1) as num_paths
 
 The following query demonstrates the use of the `TRAIL` path mode on a quantified path pattern. Notice that `TRAIL` is applied on a path pattern that is the concatenation of four subpath patterns of the form `()-[:Transfers]->()` .
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH TRAIL (a1:Account)-[t1:Transfers]->{4}(a5:Account)
 RETURN COUNT(1) as num_paths
@@ -1559,7 +1559,7 @@ RETURN COUNT(1) as num_paths
 
 The following query demonstrates that path modes are applied individually on the path or subpath pattern in which they are defined. In this example, the existence of `WALK` doesn't negate the semantics of the outer `TRAIL` . Notice that the result is the same with the previous example where `WALK` isn't present.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH TRAIL (WALK (a1:Account)-[t1:Transfers]->{4}(a5:Account))
 RETURN COUNT(1) as num_paths
@@ -1573,7 +1573,7 @@ RETURN COUNT(1) as num_paths
 
 The following query demonstrates the use of the `TRAIL` path mode on a subpath pattern. Notice that `TRAIL` is applied on a path pattern that's the concatenation of three subpath patterns of the form `()-[:Transfers]->()` . Since edge `t4` is outside this path pattern, it can be equal to any of the edges on it. Compare this result with the result of the previous query.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (TRAIL (a1:Account)-[t1:Transfers]->{3}(a4:Account))
@@ -1589,7 +1589,7 @@ RETURN COUNT(1) as num_paths
 
 The following query demonstrates the use of the `TRAIL` path mode within a quantified path pattern. Notice that the resulting path is the concatenation of two subpaths of the form `()-[:Transfers]->()-[:Transfers]->()-[:Transfers]->()` . Therefore each path includes six edges in total. `TRAIL` is applied separately on the edges of each of the two subpaths. Specifically, the three edges on the first supath must be distinct from each other. Similarly, the three edges on the second subpath must also be distinct from each other. However, there may be edges that are equal between the two subpaths.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (TRAIL -[t1:Transfers]->()-[t2:Transfers]->()-[t3:Transfers]->){2}
 RETURN COUNT(1) as num_paths
@@ -1603,7 +1603,7 @@ RETURN COUNT(1) as num_paths
 
 The following query demonstrates that there are no paths of length six with non-repeating edges.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH TRAIL -[:Transfers]->{6}
 RETURN COUNT(1) as num_paths
@@ -1617,7 +1617,7 @@ RETURN COUNT(1) as num_paths
 
 The following query demonstrates that a path can't have both a path mode and a [path search prefix](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-patterns#search_prefix) :
 
-```
+```googlesql
 -- Error
 GRAPH graph_db.FinGraph
 MATCH ANY SHORTEST TRAIL ->{1,4}
@@ -1626,7 +1626,7 @@ RETURN COUNT(1) as num_paths
 
 The following query demonstrates that path modes can coexist with [path search prefixes](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-patterns#search_prefix) when the path mode is placed on a subpath.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH ANY SHORTEST (TRAIL ->{1,4})
 RETURN COUNT(1) as num_paths

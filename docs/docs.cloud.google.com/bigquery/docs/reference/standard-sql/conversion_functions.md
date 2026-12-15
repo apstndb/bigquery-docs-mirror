@@ -54,7 +54,7 @@ GoogleSQL for BigQuery supports conversion functions. These data type conversion
 
 ## `CAST`
 
-```
+```googlesql
 CAST(expression AS typename [format_clause])
 ```
 
@@ -74,13 +74,13 @@ The structure of the format clause is unique to each type of cast and more infor
 
 The following query results in `"true"` if `x` is `1` , `"false"` for any other non- `NULL` value, and `NULL` if `x` is `NULL` .
 
-```
+```googlesql
 CAST(x=1 AS STRING)
 ```
 
 ### CAST AS ARRAY
 
-```
+```googlesql
 CAST(expression AS ARRAY<element_type>)
 ```
 
@@ -99,7 +99,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 ### CAST AS BIGNUMERIC
 
-```
+```googlesql
 CAST(expression AS BIGNUMERIC)
 ```
 
@@ -122,7 +122,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 ### CAST AS BOOL
 
-```
+```googlesql
 CAST(expression AS BOOL)
 ```
 
@@ -143,7 +143,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 ### CAST AS BYTES
 
-```
+```googlesql
 CAST(expression AS BYTES [format_clause])
 ```
 
@@ -168,7 +168,7 @@ When an expression of one type is cast to another type, you can use the [format 
 
 ### CAST AS DATE
 
-```
+```googlesql
 CAST(expression AS DATE [format_clause])
 ```
 
@@ -195,7 +195,7 @@ When an expression of one type is cast to another type, you can use the [format 
 
 ### CAST AS DATETIME
 
-```
+```googlesql
 CAST(expression AS DATETIME [format_clause])
 ```
 
@@ -222,7 +222,7 @@ When an expression of one type is cast to another type, you can use the [format 
 
 ### CAST AS FLOAT64
 
-```
+```googlesql
 CAST(expression AS FLOAT64)
 ```
 
@@ -247,7 +247,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 ### CAST AS INT64
 
-```
+```googlesql
 CAST(expression AS INT64)
 ```
 
@@ -274,7 +274,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 If you are working with hex strings ( `0x123` ), you can cast those strings as integers:
 
-```
+```googlesql
 SELECT '0x123' as hex_value, CAST('0x123' as INT64) as hex_to_int;
 
 /*-----------+------------+
@@ -284,7 +284,7 @@ SELECT '0x123' as hex_value, CAST('0x123' as INT64) as hex_to_int;
  +-----------+------------*/
 ```
 
-```
+```googlesql
 SELECT '-0x123' as hex_value, CAST('-0x123' as INT64) as hex_to_int;
 
 /*-----------+------------+
@@ -296,7 +296,7 @@ SELECT '-0x123' as hex_value, CAST('-0x123' as INT64) as hex_to_int;
 
 ### CAST AS INTERVAL
 
-```
+```googlesql
 CAST(expression AS INTERVAL)
 ```
 
@@ -314,7 +314,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 **Examples**
 
-```
+```googlesql
 SELECT input, CAST(input AS INTERVAL) AS output
 FROM UNNEST([
   '1-2 3 10:20:30.456',
@@ -337,7 +337,7 @@ FROM UNNEST([
 
 ### CAST AS NUMERIC
 
-```
+```googlesql
 CAST(expression AS NUMERIC)
 ```
 
@@ -360,7 +360,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 ### CAST AS RANGE
 
-```
+```googlesql
 CAST(expression AS RANGE)
 ```
 
@@ -378,7 +378,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST(
   '[2020-01-01, 2020-01-02)'
   AS RANGE<DATE>) AS string_to_range
@@ -390,7 +390,7 @@ SELECT CAST(
  +----------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(
   '[2014-09-27 12:30:00.45, 2016-10-17 11:15:00.33)'
   AS RANGE<DATETIME>) AS string_to_range
@@ -402,7 +402,7 @@ SELECT CAST(
  +------------------------------------------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(
   '[2014-09-27 12:30:00+08, 2016-10-17 11:15:00+08)'
   AS RANGE<TIMESTAMP>) AS string_to_range
@@ -415,7 +415,7 @@ SELECT CAST(
  +---------------------------------------------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(
   '[UNBOUNDED, 2020-01-02)'
   AS RANGE<DATE>) AS string_to_range
@@ -427,7 +427,7 @@ SELECT CAST(
  +--------------------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(
   '[2020-01-01, NULL)'
   AS RANGE<DATE>) AS string_to_range
@@ -441,7 +441,7 @@ SELECT CAST(
 
 ### CAST AS STRING
 
-```
+```googlesql
 CAST(expression AS STRING [format_clause [AT TIME ZONE timezone_expr]])
 ```
 
@@ -500,7 +500,7 @@ For more information, see the following topics:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST(CURRENT_DATE() AS STRING) AS current_date
 
 /*---------------+
@@ -510,7 +510,7 @@ SELECT CAST(CURRENT_DATE() AS STRING) AS current_date
  +---------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(CURRENT_DATE() AS STRING FORMAT 'DAY') AS current_day
 
 /*-------------+
@@ -520,7 +520,7 @@ SELECT CAST(CURRENT_DATE() AS STRING FORMAT 'DAY') AS current_day
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(
   TIMESTAMP '2008-12-25 00:00:00+00:00'
   AS STRING FORMAT 'YYYY-MM-DD HH24:MI:SS TZH:TZM') AS date_time_to_string
@@ -533,7 +533,7 @@ SELECT CAST(
  +------------------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(
   TIMESTAMP '2008-12-25 00:00:00+00:00'
   AS STRING FORMAT 'YYYY-MM-DD HH24:MI:SS TZH:TZM'
@@ -547,7 +547,7 @@ SELECT CAST(
  +------------------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(INTERVAL 3 DAY AS STRING) AS interval_to_string
 
 /*--------------------+
@@ -557,7 +557,7 @@ SELECT CAST(INTERVAL 3 DAY AS STRING) AS interval_to_string
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(
   INTERVAL "1-2 3 4:5:6.789" YEAR TO SECOND
   AS STRING) AS interval_to_string
@@ -571,7 +571,7 @@ SELECT CAST(
 
 ### CAST AS STRUCT
 
-```
+```googlesql
 CAST(expression AS STRUCT)
 ```
 
@@ -611,7 +611,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/bigquery/docs/referen
 
 ### CAST AS TIME
 
-```
+```googlesql
 CAST(expression AS TIME [format_clause])
 ```
 
@@ -638,7 +638,7 @@ When an expression of one type is cast to another type, you can use the [format 
 
 ### CAST AS TIMESTAMP
 
-```
+```googlesql
 CAST(expression AS TIMESTAMP [format_clause [AT TIME ZONE timezone_expr]])
 ```
 
@@ -671,7 +671,7 @@ The format clause for `TIMESTAMP` has an additional optional clause called `AT T
 
 The following example casts a string-formatted timestamp as a timestamp:
 
-```
+```googlesql
 SELECT CAST("2020-06-02 17:00:53.110+00:00" AS TIMESTAMP) AS as_timestamp
 
 -- Results depend upon where this query was executed.
@@ -684,21 +684,21 @@ SELECT CAST("2020-06-02 17:00:53.110+00:00" AS TIMESTAMP) AS as_timestamp
 
 The following examples cast a string-formatted date and time as a timestamp. These examples return the same output as the previous example.
 
-```
+```googlesql
 SELECT CAST('06/02/2020 17:00:53.110' AS TIMESTAMP FORMAT 'MM/DD/YYYY HH24:MI:SS.FF3' AT TIME ZONE 'UTC') AS as_timestamp
 ```
 
-```
+```googlesql
 SELECT CAST('06/02/2020 17:00:53.110' AS TIMESTAMP FORMAT 'MM/DD/YYYY HH24:MI:SS.FF3' AT TIME ZONE '+00') AS as_timestamp
 ```
 
-```
+```googlesql
 SELECT CAST('06/02/2020 17:00:53.110 +00' AS TIMESTAMP FORMAT 'MM/DD/YYYY HH24:MI:SS.FF3 TZH') AS as_timestamp
 ```
 
 ## `PARSE_BIGNUMERIC`
 
-```
+```googlesql
 PARSE_BIGNUMERIC(string_expression)
 ```
 
@@ -708,7 +708,7 @@ Converts a `STRING` to a `BIGNUMERIC` value.
 
 The numeric literal contained in the string must not exceed the [maximum precision or range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#decimal_types) of the `BIGNUMERIC` type, or an error occurs. If the number of digits after the decimal point exceeds 38, then the resulting `BIGNUMERIC` value rounds [half away from zero](https://en.wikipedia.org/wiki/Rounding#Round_half_away_from_zero) to have 38 digits after the decimal point.
 
-```
+```googlesql
 -- This example shows how a string with a decimal point is parsed.
 SELECT PARSE_BIGNUMERIC("123.45") AS parsed;
 
@@ -763,7 +763,7 @@ Rules for valid input strings:
 
 This example shows an input with spaces before, after, and between the sign and the number:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC("  -  12.34 ") as parsed;
 
 /*--------+
@@ -775,7 +775,7 @@ SELECT PARSE_BIGNUMERIC("  -  12.34 ") as parsed;
 
 This example shows an input with an exponent as well as the sign after the number:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC("12.34e-1-") as parsed;
 
 /*--------+
@@ -787,7 +787,7 @@ SELECT PARSE_BIGNUMERIC("12.34e-1-") as parsed;
 
 This example shows an input with multiple commas in the integer part of the number:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC("  1,2,,3,.45 + ") as parsed;
 
 /*--------+
@@ -799,7 +799,7 @@ SELECT PARSE_BIGNUMERIC("  1,2,,3,.45 + ") as parsed;
 
 This example shows an input with a decimal point and no digits in the whole number part:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC(".1234  ") as parsed;
 
 /*--------+
@@ -813,43 +813,43 @@ SELECT PARSE_BIGNUMERIC(".1234  ") as parsed;
 
 This example is invalid because the whole number part contains no digits:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC(",,,.1234  ") as parsed;
 ```
 
 This example is invalid because there are whitespaces between digits:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC("1  23.4 5  ") as parsed;
 ```
 
 This example is invalid because the number is empty except for an exponent:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC("  e1 ") as parsed;
 ```
 
 This example is invalid because the string contains multiple signs:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC("  - 12.3 - ") as parsed;
 ```
 
 This example is invalid because the value of the number falls outside the range of `BIGNUMERIC` :
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC("12.34E100 ") as parsed;
 ```
 
 This example is invalid because the string contains invalid characters:
 
-```
+```googlesql
 SELECT PARSE_BIGNUMERIC("$12.34") as parsed;
 ```
 
 ## `PARSE_NUMERIC`
 
-```
+```googlesql
 PARSE_NUMERIC(string_expression)
 ```
 
@@ -859,7 +859,7 @@ Converts a `STRING` to a `NUMERIC` value.
 
 The numeric literal contained in the string must not exceed the [maximum precision or range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#decimal_types) of the `NUMERIC` type, or an error occurs. If the number of digits after the decimal point exceeds nine, then the resulting `NUMERIC` value rounds [half away from zero](https://en.wikipedia.org/wiki/Rounding#Round_half_away_from_zero) to have nine digits after the decimal point.
 
-```
+```googlesql
 -- This example shows how a string with a decimal point is parsed.
 SELECT PARSE_NUMERIC("123.45") AS parsed;
 
@@ -914,7 +914,7 @@ Rules for valid input strings:
 
 This example shows an input with spaces before, after, and between the sign and the number:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC("  -  12.34 ") as parsed;
 
 /*--------+
@@ -926,7 +926,7 @@ SELECT PARSE_NUMERIC("  -  12.34 ") as parsed;
 
 This example shows an input with an exponent as well as the sign after the number:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC("12.34e-1-") as parsed;
 
 /*--------+
@@ -938,7 +938,7 @@ SELECT PARSE_NUMERIC("12.34e-1-") as parsed;
 
 This example shows an input with multiple commas in the integer part of the number:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC("  1,2,,3,.45 + ") as parsed;
 
 /*--------+
@@ -950,7 +950,7 @@ SELECT PARSE_NUMERIC("  1,2,,3,.45 + ") as parsed;
 
 This example shows an input with a decimal point and no digits in the whole number part:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC(".1234  ") as parsed;
 
 /*--------+
@@ -964,43 +964,43 @@ SELECT PARSE_NUMERIC(".1234  ") as parsed;
 
 This example is invalid because the whole number part contains no digits:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC(",,,.1234  ") as parsed;
 ```
 
 This example is invalid because there are whitespaces between digits:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC("1  23.4 5  ") as parsed;
 ```
 
 This example is invalid because the number is empty except for an exponent:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC("  e1 ") as parsed;
 ```
 
 This example is invalid because the string contains multiple signs:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC("  - 12.3 - ") as parsed;
 ```
 
 This example is invalid because the value of the number falls outside the range of `BIGNUMERIC` :
 
-```
+```googlesql
 SELECT PARSE_NUMERIC("12.34E100 ") as parsed;
 ```
 
 This example is invalid because the string contains invalid characters:
 
-```
+```googlesql
 SELECT PARSE_NUMERIC("$12.34") as parsed;
 ```
 
 ## `SAFE_CAST`
 
-```
+```sql
 SAFE_CAST(expression AS typename [format_clause])
 ```
 
@@ -1008,13 +1008,13 @@ SAFE_CAST(expression AS typename [format_clause])
 
 When using `CAST` , a query can fail if GoogleSQL is unable to perform the cast. For example, the following query generates an error:
 
-```
+```googlesql
 SELECT CAST("apple" AS INT64) AS not_a_number;
 ```
 
 If you want to protect your queries from these types of errors, you can use `SAFE_CAST` . `SAFE_CAST` replaces runtime errors with `NULL` s. However, during static analysis, impossible casts between two non-castable types still produce an error because the query is invalid.
 
-```
+```googlesql
 SELECT SAFE_CAST("apple" AS INT64) AS not_a_number;
 
 /*--------------+

@@ -74,7 +74,7 @@ You can define a privacy unit column in the `OPTIONS` clause of a differential p
 
 In the following examples, a privacy unit column is added to a differential privacy clause. `id` represents a column that originates from a table called `students` .
 
-```
+```googlesql
 SELECT WITH DIFFERENTIAL_PRIVACY
   OPTIONS (epsilon=10, delta=.01, privacy_unit_column=id)
   item,
@@ -82,7 +82,7 @@ SELECT WITH DIFFERENTIAL_PRIVACY
 FROM students;
 ```
 
-```
+```googlesql
 SELECT WITH DIFFERENTIAL_PRIVACY
   OPTIONS (epsilon=10, delta=.01, privacy_unit_column=members.id)
   item,
@@ -112,7 +112,7 @@ Differentially private queries execute more slowly than standard queries because
 
 The performance profiles of the following queries aren't similar:
 
-```
+```googlesql
 SELECT
   WITH DIFFERENTIAL_PRIVACY OPTIONS(epsilon=1, delta=1e-10, privacy_unit_column=id)
   column_a, COUNT(column_b)
@@ -120,7 +120,7 @@ FROM table_a
 GROUP BY column_a;
 ```
 
-```
+```googlesql
 SELECT column_a, COUNT(column_b)
 FROM table_a
 GROUP BY column_a;
@@ -130,7 +130,7 @@ The reason for the performance difference is that an additional finer-granularit
 
 The performance profiles of the following queries should be similar, although the differentially private query is slightly slower:
 
-```
+```googlesql
 SELECT
   WITH DIFFERENTIAL_PRIVACY OPTIONS(epsilon=1, delta=1e-10, privacy_unit_column=id)
   column_a, COUNT(column_b)
@@ -138,7 +138,7 @@ FROM table_a
 GROUP BY column_a;
 ```
 
-```
+```googlesql
 SELECT column_a, id, COUNT(column_b)
 FROM table_a
 GROUP BY column_a, id;

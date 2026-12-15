@@ -23,7 +23,7 @@ You can get information about partitioned tables in the following ways:
 
 When you query the `INFORMATION_SCHEMA.PARTITIONS` view, the query results contain one row for each partition. For example, the following query lists all of the partitions for a specific table within a dataset:
 
-```
+```googlesql
 #standardSQL
 SELECT
   partition_id
@@ -42,7 +42,7 @@ In legacy SQL, you can get metadata about table partitions by querying the `__PA
 
 Query the `__PARTITIONS_SUMMARY__` meta-table as follows:
 
-```
+```googlesql
 #legacySQL
 SELECT
   partition_id
@@ -103,7 +103,7 @@ Use the [`ALTER TABLE SET OPTIONS` statement](https://docs.cloud.google.com/bigq
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mytable
       SET OPTIONS (
         -- Sets partition expiration to 5 days
@@ -118,7 +118,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Issue the `bq update` command with the `--time_partitioning_expiration` flag. If you are updating a partitioned table in a project other than your default project, add the project ID to the dataset name in the following format: `project_id:dataset` .
 
-```
+```bash
 bq update \
 --time_partitioning_expiration integer_in_seconds \
 --time_partitioning_type unit_time \
@@ -181,7 +181,7 @@ Use the [`ALTER TABLE SET OPTIONS` statement](https://docs.cloud.google.com/bigq
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mypartitionedtable
       SET OPTIONS (
         require_partition_filter = true);
@@ -201,13 +201,13 @@ For example:
 
 To update `mypartitionedtable` in `mydataset` in your default project, enter:
 
-```
+```bash
 bq update --require_partition_filter mydataset.mytable
 ```
 
 To update `mypartitionedtable` in `mydataset` in `myotherproject` , enter:
 
-```
+```bash
 bq update --require_partition_filter myotherproject:mydataset.mytable
 ```
 
@@ -313,7 +313,7 @@ If the source or destination dataset is in a project other than your default pro
 
 (Optional) Supply the `--location` flag and set the value to your [location](https://docs.cloud.google.com/bigquery/docs/locations) .
 
-```
+```bash
 bq --location=location cp \
 -a -f -n \
 project_id:dataset.source_table$source_partition \
@@ -388,7 +388,7 @@ myotherproject:mydataset2.mytable2
 
 To copy multiple partitions, specify them as a comma-separated list:
 
-```
+```bash
 bq cp \
 'mydataset.mytable$20180130,mydataset.mytable$20180131' \
 myotherproject:mydataset.mytable2
@@ -430,7 +430,7 @@ If a [qualifying `DELETE` statement](https://docs.cloud.google.com/bigquery/docs
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DELETE mydataset.mytable
     WHERE _PARTITIONDATE IN ('2076-10-07', '2076-03-06');
     ```
@@ -443,7 +443,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the `bq rm` command with the `--table` flag (or `-t` shortcut) and specify the partition decorator to delete a specific partition.
 
-```
+```bash
 bq rm --table project_id:dataset.table$partition
 ```
 

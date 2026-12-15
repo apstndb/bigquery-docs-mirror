@@ -131,7 +131,7 @@ You can run the migration extractor tool in local mode or cloud mode by setting 
 
 - Cloud mode ( `--run-mode=cloud` ): runs the extraction on a temporary Compute Engine VM instance in your project and writes the output archive to Cloud Storage. Because the VM can't prompt for input, include connection credentials such as `--password` after `--` :
 
-  ```
+  ```bash
   gcloud alpha bq migration metadata extract \
     --connector=CONNECTOR \
     --output=gs://BUCKET/PATH \
@@ -626,7 +626,7 @@ The following table describes the commonly used flags for extracting Amazon Reds
 
 The following example shows how to extract metadata from an Amazon Redshift database on a specified host, using AWS IAM keys for authentication:
 
-```
+```bash
 gcloud alpha bq migration metadata extract \
   --connector=redshift \
   --output=gs://BUCKET/redshift-metadata.zip \
@@ -641,7 +641,7 @@ gcloud alpha bq migration metadata extract \
 
 The following example shows how to extract metadata from an Amazon Redshift database on the default host, using the username and password for authentication:
 
-```
+```bash
 gcloud alpha bq migration metadata extract \
   --connector=redshift \
   --output=gs://BUCKET/redshift-metadata.zip \
@@ -653,7 +653,7 @@ gcloud alpha bq migration metadata extract \
 
 The following example shows how to extract metadata from an Amazon Redshift database on a specified host, using an AWS IAM profile for authentication:
 
-```
+```bash
 gcloud alpha bq migration metadata extract \
   --connector=redshift \
   --output=gs://BUCKET/redshift-metadata.zip \
@@ -668,7 +668,7 @@ gcloud alpha bq migration metadata extract \
 
 The following example shows how to extract query logs for Assessment from an Amazon Redshift database on a specified host, using an AWS IAM profile for authentication:
 
-```
+```bash
 gcloud alpha bq migration query-logs extract \
   --connector=redshift-raw-logs \
   --output=gs://BUCKET/redshift-logs.zip \
@@ -956,7 +956,7 @@ The following table describes the commonly used flags for extracting Azure Synap
 
 The following example shows how to extract metadata from an Azure Synapse database on a specified host:
 
-```
+```bash
 gcloud alpha bq migration metadata extract \
   --connector=sqlserver \
   --output=gs://BUCKET/sqlserver-metadata.zip \
@@ -987,7 +987,7 @@ The following table describes the commonly used flags for extracting Greenplum m
 
 The following example shows how to extract metadata for a Greenplum database on a specified host:
 
-```
+```bash
 gcloud alpha bq migration metadata extract \
   --connector=greenplum \
   --output=gs://BUCKET/greenplum-metadata.zip \
@@ -1058,7 +1058,7 @@ The following table describes the commonly used flags for extracting PostgreSQL 
 
 The following example shows how to extract metadata for a PostgreSQL database on a specified host:
 
-```
+```bash
 gcloud alpha bq migration metadata extract \
   --connector=postgresql \
   --output=gs://BUCKET/postgresql-metadata.zip \
@@ -1092,7 +1092,7 @@ The following table describes the commonly used flags for extracting Oracle meta
 
 The following example shows how to extract metadata for an Oracle database on a specified host, using the Oracle service for the connection:
 
-```
+```bash
 gcloud alpha bq migration metadata extract \
   --connector=oracle \
   --output=gs://BUCKET/oracle-metadata.zip \
@@ -1331,13 +1331,13 @@ You can increase maximum memory by exporting the `JAVA_OPTS` environment variabl
 
 ### Linux
 
-```
+```bash
 export JAVA_OPTS="-Xmx4G"
 ```
 
 ### Windows
 
-```
+```bash
 set JAVA_OPTS="-Xmx4G"
 ```
 

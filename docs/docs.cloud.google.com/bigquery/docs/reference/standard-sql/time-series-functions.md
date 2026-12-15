@@ -21,7 +21,7 @@ GoogleSQL for BigQuery supports the following time series functions.
 
 ## `APPENDS`
 
-```
+```googlesql
 APPENDS(
   TABLE table,
   start_timestamp DEFAULT NULL,
@@ -80,14 +80,14 @@ The `APPENDS` function returns a table with the following columns:
 
 This example shows the change history returned by the `APPENDS` function as various changes are made to a table called `Produce` . First, create the table:
 
-```
+```googlesql
 CREATE TABLE mydataset.Produce (product STRING, inventory INT64) AS (
   SELECT 'apples' AS product, 10 AS inventory);
 ```
 
 Next, insert two rows into the table:
 
-```
+```googlesql
 INSERT INTO mydataset.Produce
 VALUES
   ('bananas', 20),
@@ -96,7 +96,7 @@ VALUES
 
 To view the full change history of appends, use `NULL` values to get the full history within the time travel window:
 
-```
+```googlesql
 SELECT
   product,
   inventory,
@@ -120,7 +120,7 @@ The output is similar to the following:
 
 Next, add a column, insert a new row of values, update the inventory, and delete the `bananas` row:
 
-```
+```googlesql
 ALTER TABLE mydataset.Produce ADD COLUMN color STRING;
 INSERT INTO mydataset.Produce VALUES ('grapes', 40, 'purple');
 UPDATE mydataset.Produce SET inventory = inventory + 5 WHERE TRUE;
@@ -129,7 +129,7 @@ DELETE mydataset.Produce WHERE product = 'bananas';
 
 View the new table:
 
-```
+```googlesql
 SELECT * FROM mydataset.Produce;
 ```
 
@@ -147,7 +147,7 @@ The output is similar to the following:
 
 View the full change history of appends:
 
-```
+```googlesql
 SELECT
   product,
   inventory,
@@ -175,7 +175,7 @@ The `inventory` column displays the values that were set when the rows were orig
 
 ## `CHANGES`
 
-```
+```googlesql
 CHANGES(
   TABLE table,
   start_timestamp DEFAULT NULL,
@@ -250,7 +250,7 @@ The `CHANGES` function returns a table with the following columns:
 
 This example shows the change history returned by the `CHANGES` function as various changes are made to a table called `Produce` . First, create the table:
 
-```
+```googlesql
 CREATE TABLE mydataset.Produce (
   product STRING,
   inventory INT64)
@@ -259,7 +259,7 @@ OPTIONS(enable_change_history=true);
 
 Insert two rows into the table:
 
-```
+```googlesql
 INSERT INTO mydataset.Produce
 VALUES
   ('bananas', 20),
@@ -268,14 +268,14 @@ VALUES
 
 Delete one row from the table:
 
-```
+```googlesql
 DELETE mydataset.Produce
 WHERE product = 'bananas';
 ```
 
 Update one row of the table:
 
-```
+```googlesql
 UPDATE mydataset.Produce
 SET inventory = inventory - 10
 WHERE product = 'carrots';
@@ -283,7 +283,7 @@ WHERE product = 'carrots';
 
 View the full change history of the changes made to the table:
 
-```
+```googlesql
 SELECT
   product,
   inventory,
@@ -313,18 +313,18 @@ The output is similar to the following:
 
 To set the [`enable_change_history` option](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#table_option_list) to `TRUE` for an existing table, use the [`ALTER TABLE SET OPTIONS` DDL statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) . The following example updates the change history option for `my_table` to `TRUE` :
 
-```
+```googlesql
 ALTER TABLE `my_dataset.my_table`
 SET OPTIONS (enable_change_history = TRUE);
 ```
 
 ## `DATE_BUCKET`
 
-```
+```googlesql
 DATE_BUCKET(date_in_bucket, bucket_width)
 ```
 
-```
+```googlesql
 DATE_BUCKET(date_in_bucket, bucket_width, bucket_origin_date)
 ```
 
@@ -346,7 +346,7 @@ Gets the lower bound of the date bucket that contains a date.
 
 In the following example, the origin is omitted and the default origin, `1950-01-01` is used. All buckets expand in both directions from the origin, and the size of each bucket is two days. The lower bound of the bucket in which `my_date` belongs is returned.
 
-```
+```googlesql
 WITH some_dates AS (
   SELECT DATE '1949-12-29' AS my_date UNION ALL
   SELECT DATE '1949-12-30' UNION ALL
@@ -381,7 +381,7 @@ FROM some_dates;
 
 In the following example, the origin has been changed to `2000-12-24` , and all buckets expand in both directions from this point. The size of each bucket is seven days. The lower bound of the bucket in which `my_date` belongs is returned:
 
-```
+```googlesql
 WITH some_dates AS (
   SELECT DATE '2000-12-20' AS my_date UNION ALL
   SELECT DATE '2000-12-21' UNION ALL
@@ -419,11 +419,11 @@ FROM some_dates;
 
 ## `DATETIME_BUCKET`
 
-```
+```googlesql
 DATETIME_BUCKET(datetime_in_bucket, bucket_width)
 ```
 
-```
+```googlesql
 DATETIME_BUCKET(datetime_in_bucket, bucket_width, bucket_origin_datetime)
 ```
 
@@ -445,7 +445,7 @@ Gets the lower bound of the datetime bucket that contains a datetime.
 
 In the following example, the origin is omitted and the default origin, `1950-01-01 00:00:00` is used. All buckets expand in both directions from the origin, and the size of each bucket is 12 hours. The lower bound of the bucket in which `my_datetime` belongs is returned:
 
-```
+```googlesql
 WITH some_datetimes AS (
   SELECT DATETIME '1949-12-30 13:00:00' AS my_datetime UNION ALL
   SELECT DATETIME '1949-12-31 00:00:00' UNION ALL
@@ -480,7 +480,7 @@ FROM some_datetimes;
 
 In the following example, the origin has been changed to `2000-12-24 12:00:00` , and all buckets expand in both directions from this point. The size of each bucket is seven days. The lower bound of the bucket in which `my_datetime` belongs is returned:
 
-```
+```googlesql
 WITH some_datetimes AS (
   SELECT DATETIME '2000-12-20 00:00:00' AS my_datetime UNION ALL
   SELECT DATETIME '2000-12-21 00:00:00' UNION ALL
@@ -518,7 +518,7 @@ FROM some_datetimes;
 
 ## `GAP_FILL`
 
-```
+```googlesql
 GAP_FILL (
   TABLE time_series_table,
   time_series_column,
@@ -530,7 +530,7 @@ GAP_FILL (
 )
 ```
 
-```
+```googlesql
 GAP_FILL (
   (time_series_subquery),
   time_series_column,
@@ -560,7 +560,7 @@ Finds and fills gaps in a time series.
 
 - `value_columns` : A named argument with an `ARRAY<STRUCT<STRING, STRING>>` value. Represents an array of column name and gap-filling method pairs in the following format:
 
-  ```
+  ```googlesql
   [(column_name, gap_filling_method), ...]
   ```
 
@@ -612,7 +612,7 @@ Sometimes the fixed time intervals produced by time bucket functions have gaps, 
 
 In the following query, the `locf` gap-filling method is applied to gaps:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -645,7 +645,7 @@ ORDER BY time;
 
 In the following query, the `linear` gap-filling method is applied to gaps:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -678,7 +678,7 @@ ORDER BY time;
 
 In the following query, the `null` gap-filling method is applied to gaps:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -711,7 +711,7 @@ ORDER BY time;
 
 In the following query, `NULL` values in the input data are ignored by default:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -744,7 +744,7 @@ ORDER BY time;
 
 In the following query, `NULL` values in the input data aren't ignored, using the `ignore_null_values` argument:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -778,7 +778,7 @@ ORDER BY time;
 
 In the following query, when the `value_columns` argument isn't passed in, the `null` gap-filling method is used on all columns:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -808,7 +808,7 @@ ORDER BY time;
 
 In the following query, rows (buckets) are added for gaps that are found:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -842,7 +842,7 @@ ORDER BY time;
 
 In the following query, data is condensed when it fits in the same bucket and has the same values:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -873,7 +873,7 @@ ORDER BY time;
 
 In the following query, gap filling is applied to partitions:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -919,7 +919,7 @@ ORDER BY device_id;
 
 In the following query, gap filling is applied to multiple columns, and each column uses a different gap-filling method:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -954,7 +954,7 @@ ORDER BY time;
 
 In the following query, the point of origin is changed in the gap-filling results to a custom origin, using the `origin` argument:
 
-```
+```googlesql
 CREATE TEMP TABLE device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[
@@ -990,7 +990,7 @@ ORDER BY time;
 
 In the following query, a subquery is passed into the function instead of a table:
 
-```
+```googlesql
 SELECT *
 FROM GAP_FILL(
   (
@@ -1022,11 +1022,11 @@ ORDER BY time;
 
 ## `TIMESTAMP_BUCKET`
 
-```
+```googlesql
 TIMESTAMP_BUCKET(timestamp_in_bucket, bucket_width)
 ```
 
-```
+```googlesql
 TIMESTAMP_BUCKET(timestamp_in_bucket, bucket_width, bucket_origin_timestamp)
 ```
 
@@ -1048,7 +1048,7 @@ Gets the lower bound of the timestamp bucket that contains a timestamp.
 
 In the following example, the origin is omitted and the default origin, `1950-01-01 00:00:00` is used. All buckets expand in both directions from the origin, and the size of each bucket is 12 hours. The default time zone, UTC, is included in the results. The lower bound of the bucket in which `my_timestamp` belongs is returned:
 
-```
+```googlesql
 WITH some_timestamps AS (
   SELECT TIMESTAMP '1949-12-30 13:00:00.00' AS my_timestamp UNION ALL
   SELECT TIMESTAMP '1949-12-31 00:00:00.00' UNION ALL
@@ -1085,7 +1085,7 @@ FROM some_timestamps;
 
 In the following example, the origin has been changed to `2000-12-24 12:00:00` , and all buckets expand in both directions from this point. The size of each bucket is seven days. The default time zone, UTC, is included in the results. The lower bound of the bucket in which `my_timestamp` belongs is returned:
 
-```
+```googlesql
 WITH some_timestamps AS (
   SELECT TIMESTAMP '2000-12-20 00:00:00.00' AS my_timestamp UNION ALL
   SELECT TIMESTAMP '2000-12-21 00:00:00.00' UNION ALL

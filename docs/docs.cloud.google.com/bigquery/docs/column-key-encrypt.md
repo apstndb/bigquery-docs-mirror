@@ -38,7 +38,7 @@ Use cases for encryption with Cloud KMS keys include the following:
 If a user has permission to access the KMS key and has access to the wrapped keyset, SQL functions can unwrap the keyset and decrypt the ciphertext. Users can also use the Cloud KMS [REST API](https://docs.cloud.google.com/kms/docs/reference/rest) or [CLI](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption) to unwrap the keyset.  
 The following query sample uses KMS SQL functions to decrypt non-deterministic ciphertext:
 
-```
+```googlesql
 SELECT
   AEAD.DECRYPT_STRING(
     KEYS.KEYSET_CHAIN(@kms_resource_name, @first_level_keyset),
@@ -68,21 +68,21 @@ The AEAD deterministic function can decrypt data when it is accessed by using th
 
 The supported syntax for using non-deterministic functions includes the following:
 
-```
+```googlesql
 AEAD.ENCRYPT(
   KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset),
   plaintext,
   additional_authenticated_data)
 ```
 
-```
+```googlesql
 AEAD.DECRYPT_STRING(
   KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset),
   ciphertext,
   additional_authenticated_data)
 ```
 
-```
+```googlesql
 AEAD.DECRYPT_BYTES(
   KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset),
   ciphertext,
@@ -95,21 +95,21 @@ See [`AEAD.DECRYPT_BYTES`](https://docs.cloud.google.com/bigquery/docs/reference
 
 The supported syntax for using deterministic functions includes the following:
 
-```
+```googlesql
 DETERMINISTIC_ENCRYPT(
   KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset),
   plaintext,
   additional_data)
 ```
 
-```
+```googlesql
 DETERMINISTIC_DECRYPT_STRING(
   KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset),
   ciphertext,
   additional_data)
 ```
 
-```
+```googlesql
 DETERMINISTIC_DECRYPT_BYTES(
   KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset),
   ciphertext,
@@ -170,7 +170,7 @@ Take note of the following concepts, as they are referenced in the next sections
 
 - `KMS_KEY` : Cloud KMS key (KEK) in this format:
 
-  ```
+  ```googlesql
   'gcp-kms://projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/KEY_ID'
   ```
 
@@ -182,7 +182,7 @@ Take note of the following concepts, as they are referenced in the next sections
 
 - `KMS_KEY_SHORT` : Similar to `KMS_KEY` but in this format:
 
-  ```
+  ```googlesql
   projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/KEY_ID
   ```
 
@@ -226,7 +226,7 @@ You can create wrapped keysets or raw keysets. To do this, complete the steps in
 
 Run the following query to create a keyset with a key of type `DETERMINISTIC_AEAD_AES_SIV_CMAC_256` .
 
-```
+```googlesql
 SELECT KEYS.NEW_KEYSET('DETERMINISTIC_AEAD_AES_SIV_CMAC_256') AS raw_keyset
 ```
 
@@ -234,7 +234,7 @@ SELECT KEYS.NEW_KEYSET('DETERMINISTIC_AEAD_AES_SIV_CMAC_256') AS raw_keyset
 
 Run the following query to create a Cloud KMS wrapped keyset with a key of type `DETERMINISTIC_AEAD_AES_SIV_CMAC_256` .
 
-```
+```googlesql
 SELECT KEYS.NEW_WRAPPED_KEYSET(
   KMS_KEY,
   'DETERMINISTIC_AEAD_AES_SIV_CMAC_256')
@@ -248,7 +248,7 @@ Although SQL functions that return keysets produce the keysets in `BYTES` format
 
 Run the following query to decode a Cloud KMS wrapped keyset.
 
-```
+```googlesql
 SELECT FORMAT('%T', FROM_BASE64(WRAPPED_KEYSET_ENCODED'))
 ```
 
@@ -256,7 +256,7 @@ SELECT FORMAT('%T', FROM_BASE64(WRAPPED_KEYSET_ENCODED'))
 
 Run the following query to decode a raw keyset.
 
-```
+```googlesql
 SELECT FORMAT('%T', FROM_BASE64(KEYSET_ENCODED'))
 ```
 
@@ -264,7 +264,7 @@ SELECT FORMAT('%T', FROM_BASE64(KEYSET_ENCODED'))
 
 Run the following query to rewrap a Cloud KMS wrapped keyset with a new Cloud KMS key. `KMS_KEY_CURRENT` represents the new `KMS_KEY` that is used to encrypt the keyset. `KMS_KEY_NEW` represents the new `KMS_KEY` that is used to encrypt the keyset.
 
-```
+```googlesql
 SELECT KEYS.REWRAP_KEYSET(
   KMS_KEY_CURRENT,
   KMS_KEY_NEW,
@@ -275,7 +275,7 @@ SELECT KEYS.REWRAP_KEYSET(
 
 Run the following query to rotate a Cloud KMS wrapped keyset with a key of type `DETERMINISTIC_AEAD_AES_SIV_CMAC_256` .
 
-```
+```googlesql
 SELECT KEYS.ROTATE_WRAPPED_KEYSET(
   KMS_KEY,
   WRAPPED_KEYSET_DECODED,
@@ -290,11 +290,11 @@ Some encryption functions require a raw keyset. To decrypt a Cloud KMS wrapped k
 
 2.  In the bq command-line tool enter the following commands to save a wrapped keyset in a file called `keyset_to_unwrap` , decrypt the wrapped keyset, and produce the output in the `KEYSET_DECODED` format:
 
-    ```
+    ```bash
     echo WRAPPED_KEYSET_ENCODED | base64 -d > /tmp/decoded_wrapped_key
     ```
 
-    ```
+    ```bash
     gcloud kms decrypt \
     --ciphertext-file=/tmp/decoded_wrapped_key \
     --key=KMS_KEY_SHORT \
@@ -302,7 +302,7 @@ Some encryption functions require a raw keyset. To decrypt a Cloud KMS wrapped k
     --project=PROJECT_ID
     ```
 
-    ```
+    ```bash
     od -An --format=o1 /tmp/keyset_to_unwrap.dec | tr ' ' '\'
     ```
 
@@ -314,11 +314,11 @@ Some encryption functions require a Cloud KMS wrapped keyset. To encrypt a raw k
 
 2.  In the bq command-line tool enter the following commands to save a raw keyset in a file called `keyset_to_wrap` , encrypt the raw keyset, and produce the output in the `WRAPPED_KEYSET_DECODED` format:
 
-    ```
+    ```bash
     echo KEYSET_ENCODED | base64 -d > /tmp/decoded_key
     ```
 
-    ```
+    ```bash
     gcloud kms encrypt \
     --plaintext-file=/tmp/decoded_key \
     --key=KMS_KEY_SHORT \
@@ -326,7 +326,7 @@ Some encryption functions require a Cloud KMS wrapped keyset. To encrypt a raw k
     --project=PROJECT_ID
     ```
 
-    ```
+    ```bash
     od -An --format=o1 /tmp/keyset_to_wrap.dec | tr ' ' '\'
     ```
 
@@ -384,7 +384,7 @@ Run the following query to get the number of keys in a raw keyset.
 
 2.  Run this query with the raw keyset:
 
-    ```
+    ```googlesql
     SELECT KEYS.KEYSET_LENGTH(KEYSET_DECODED) as key_count;
     ```
 
@@ -396,7 +396,7 @@ Run the following query to view a JSON representation of a raw keyset.
 
 2.  Run this query with the raw keyset:
 
-    ```
+    ```googlesql
     SELECT KEYS.KEYSET_TO_JSON(KEYSET_DECODED);
     ```
 
@@ -412,7 +412,7 @@ Run the following query to create a table and store a Cloud KMS wrapped keyset w
 
 2.  Encrypt a column with the wrapped keyset.
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE DATASET_NAME.TABLE_NAME AS
       SELECT DETERMINISTIC_ENCRYPT(
         KEYS.KEYSET_CHAIN(KMS_KEY, WRAPPED_KEYSET_DECODED),
@@ -424,7 +424,7 @@ Run the following query to create a table and store a Cloud KMS wrapped keyset w
 
 Run the following query to deterministically decrypt a column that contains encrypted content, using a Cloud KMS wrapped keyset. This query assumes you are referencing a table with a column called `encrypted_content` .
 
-```
+```googlesql
 SELECT DETERMINISTIC_DECRYPT_STRING(
   KEYS.KEYSET_CHAIN(KMS_KEY, WRAPPED_KEYSET_DECODED),
   encrypted_content,

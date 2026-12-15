@@ -59,7 +59,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for vector indexes in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.VECTOR_INDEX_OPTIONS;
 ```
@@ -68,7 +68,7 @@ SELECT * FROM myDataset.INFORMATION_SCHEMA.VECTOR_INDEX_OPTIONS;
 
 The following query extracts information on vector index options:
 
-```
+```googlesql
 SELECT table_name, index_name, option_name, option_type, option_value
 FROM my_project.dataset.INFORMATION_SCHEMA.VECTOR_INDEX_OPTIONS;
 ```

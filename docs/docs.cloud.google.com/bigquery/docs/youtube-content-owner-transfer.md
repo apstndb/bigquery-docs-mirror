@@ -206,7 +206,7 @@ Optional flags:
 
 - `--service_account_name` - Specifies a service account to use for Content Owner transfer authentication instead of your user account.
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=project_id \

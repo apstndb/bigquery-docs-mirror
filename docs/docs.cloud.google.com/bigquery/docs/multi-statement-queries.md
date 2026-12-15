@@ -18,7 +18,7 @@ A multi-statement query consists of one or more SQL statements separated by semi
 
 You can write a multi-statement query in BigQuery. The following multi-statement query declares a variable and uses the variable inside an [`IF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#if) statement:
 
-```
+```googlesql
 DECLARE day INT64;
 SET day = (SELECT EXTRACT(DAYOFWEEK from CURRENT_DATE));
 if day = 1 or day = 7 THEN
@@ -30,7 +30,7 @@ END IF
 
 BigQuery interprets any request with multiple statements as a multi-statement query, unless the statements consist entirely of `CREATE TEMP FUNCTION` statements followed by a single `SELECT` statement. For example, the following is not considered a multi-statement query:
 
-```
+```googlesql
 CREATE TEMP FUNCTION Add(x INT64, y INT64) AS (x + y);
 SELECT Add(3, 4);
 ```
@@ -81,7 +81,7 @@ You must declare user-created variables either at the start of the multi-stateme
 
 You can declare a variable with the [`DECLARE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#declare) procedural statement like this:
 
-```
+```googlesql
 DECLARE x INT64;
 
 BEGIN
@@ -96,7 +96,7 @@ END;
 
 After you declare a user-created variable, you can assign a value to it with the [`SET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#set) procedural statement like this:
 
-```
+```googlesql
 DECLARE x INT64 DEFAULT 0;
 SET x = 10;
 ```
@@ -105,13 +105,13 @@ SET x = 10;
 
 You don't create system variables, but you can override the default value for some of them like this:
 
-```
+```googlesql
 SET @@dataset_project_id = 'MyProject';
 ```
 
 You can also set and implicitly use a system variable in a multi-statement query. For example, in the following query you must include the project each time you want to create a new table:
 
-```
+```googlesql
 BEGIN
   CREATE TABLE MyProject.MyDataset.MyTempTableA (id STRING);
   CREATE TABLE MyProject.MyDataset.MyTempTableB (id STRING);
@@ -120,7 +120,7 @@ END;
 
 If you don't want to add the project to table paths multiple times, you can assign the dataset project ID `MyProject` to the `@@dataset_project_id` system variable in the multi-statement query. This assignment makes `MyProject` the default project for the rest of the query.
 
-```
+```googlesql
 SET @@dataset_project_id = 'MyProject';
 
 BEGIN
@@ -131,7 +131,7 @@ END;
 
 Similarly, you can set the `@@dataset_id` system variable to assign a default dataset for the query. For example:
 
-```
+```googlesql
 SET @@dataset_project_id = 'MyProject';
 SET @@dataset_id = 'MyDataset';
 
@@ -149,7 +149,7 @@ After you have declared and set a user-created variable, you can reference it in
 
 This returns `column x` + `column x` :
 
-```
+```googlesql
 DECLARE x INT64 DEFAULT 0;
 SET x = 10;
 
@@ -167,7 +167,7 @@ SELECT (x+x) AS result FROM Numbers;
 
 This returns `column y` + `variable x` :
 
-```
+```googlesql
 DECLARE x INT64 DEFAULT 0;
 SET x = 10;
 
@@ -193,7 +193,7 @@ You can create and reference a temporary table in a multi-statement query. When 
 
 You can create a temporary table for a multi-statement query with the [`CREATE TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement. The following example creates a temporary table to store the results of a query and uses the temporary table in a subquery:
 
-```
+```googlesql
 -- Find the top 100 names from the year 2017.
 CREATE TEMP TABLE top_names(name STRING)
 AS
@@ -224,7 +224,7 @@ You can refer to a temporary table by name for the duration of the current multi
 
 You can delete a temporary table explicitly before the multi-statement query completes by using the [`DROP TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_statement) statement:
 
-```
+```googlesql
 CREATE TEMP TABLE table1(x INT64);
 SELECT * FROM table1;  -- Succeeds
 DROP TABLE table1;
@@ -259,7 +259,7 @@ When temporary tables are used together with a default dataset, unqualified tabl
 
 For example, consider the following multi-statement query:
 
-```
+```googlesql
 -- Create table t1 in the default dataset
 CREATE TABLE t1 (x INT64);
 
@@ -279,7 +279,7 @@ SELECT * FROM t1;
 
 You can explicitly indicate that you are referring to a temporary table by qualifying the table name with `_SESSION` :
 
-```
+```googlesql
 -- Create a temp table
 CREATE TEMP TABLE t1 (x INT64);
 
@@ -294,7 +294,7 @@ If you use the `_SESSION` qualifier for a query of a temporary table that does n
 
 You cannot use `_SESSION` to create a non-temporary table:
 
-```
+```googlesql
 CREATE TABLE _SESSION.t4 (x INT64);  -- Fails
 ```
 
@@ -336,7 +336,7 @@ Permission to access a table, model, or other resource is checked at the time of
 
 Within a multi-statement query, the permissions for each expression or statement are validated separately. For example:
 
-```
+```googlesql
 SELECT * FROM dataset_with_access.table1;
 SELECT * FROM dataset_without_access.table2;
 ```
@@ -347,7 +347,7 @@ If the user executing the query has access to `table1` but does not have access 
 
 In multi-statement queries, you can use [dynamic SQL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#execute_immediate) to build SQL statements at runtime. This is convenient, but can offer new opportunities for misuse. For example, executing the following query poses a potential [SQL injection](https://en.wikipedia.org/wiki/SQL_injection) security threat since the table parameter could be improperly filtered, allow access to, and be executed on unintended tables.
 
-```
+```googlesql
 -- Risky query vulnerable to SQL injection attack.
 EXECUTE IMMEDIATE CONCAT('SELECT * FROM SensitiveTable WHERE id = ', @id);
 ```
@@ -403,7 +403,7 @@ If a multi-statement query fails, the cost of any statements up until the failur
 
 For example, the following sample code contains comments preceding every statement that explain what cost, if any, is incurred by each statement:
 
-```
+```googlesql
 -- No cost, since no tables are referenced.
 DECLARE x DATE DEFAULT CURRENT_DATE();
 -- Incurs the cost of scanning string_col from dataset.table.
@@ -456,7 +456,7 @@ For information about multi-statement query quotas, see [Quotas and limits](http
 
 You can view the number of active multi-statement queries using the [`INFORMATION_SCHEMA.JOBS_BY_PROJECT` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) . The following example uses the `INFORMATION_SCHEMA.JOBS_BY_PROJECT` view to show the number of multi-statement queries from the previous day:
 
-```
+```googlesql
 SELECT
   COUNT(*)
 FROM

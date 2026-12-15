@@ -108,7 +108,7 @@ Create a BigQuery dataset to contain your resources:
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -152,7 +152,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -175,7 +175,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -198,7 +198,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -507,7 +507,7 @@ To summarize news articles, call the `AI.GENERATE` function with the article tex
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     WITH
     bbc_news AS (
       SELECT body FROM `bigquery-public-data.bbc_news.fulltext` LIMIT 5
@@ -541,7 +541,7 @@ Follow these steps to generate text using the `AI.GENERATE` function, and use th
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     WITH bbc_news AS (
       SELECT
         body
@@ -583,7 +583,7 @@ You can process multimedia files stored in Cloud Storage by using external objec
 
 2.  In the query editor, run the following query to create the object table:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE `bqml_tutorial.video`
     WITH CONNECTION `us.test_connection`
     OPTIONS (
@@ -594,7 +594,7 @@ You can process multimedia files stored in Cloud Storage by using external objec
 
 3.  In the query editor, run the following query to transcribe and translate the `pixel8.mp4` file:
 
-    ```
+    ```googlesql
     SELECT
       AI.GENERATE(
         (OBJ.GET_ACCESS_URL(ref, 'r'), 'Transcribe the video in Japanese and then translate to English.'),
@@ -626,7 +626,7 @@ Follow these steps to create an object table over public audio content, and then
 
 2.  In the query editor, run the following query to create the object table:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE `bqml_tutorial.audio`
     WITH CONNECTION `us.test_connection`
     OPTIONS (
@@ -637,7 +637,7 @@ Follow these steps to create an object table over public audio content, and then
 
 3.  In the query editor, run the following query to analyze the audio files:
 
-    ```
+    ```googlesql
     SELECT
       AI.GENERATE(
         (OBJ.GET_ACCESS_URL(ref, 'r'), 'Summarize the content of this audio file.'),
@@ -726,13 +726,13 @@ If you want to reuse the project, then delete the resources that you created for
 
 1.  Delete the `bqml_tutorial` dataset and the remote model:
 
-    ```
+    ```bash
     bq rm --dataset --recursive bqml_tutorial
     ```
 
 2.  Delete the connection.
 
-    ```
+    ```bash
     bq rm --connection PROJECT_ID.LOCATION.CONNECTION_ID
     ```
 

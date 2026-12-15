@@ -79,7 +79,7 @@ To create an application in your Azure tenant, follow these steps:
 
 Add the following to your Terraform configuration file:
 
-```
+```terraform
 data "azuread_client_config" "current" {}
 
   resource "azuread_application" "example" {
@@ -102,21 +102,23 @@ For more information, see how to [register an application](https://docs.microsof
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
+
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
-3.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
+4.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
 
     Alternatively, in the **Search for data sources** field, you can enter `Azure` .
 
-4.  In the **Featured data sources** section, click **Azure Blob Storage** .
+5.  In the **Featured data sources** section, click **Azure Blob Storage** .
 
-5.  Click the **Azure Blob Storage Omni: BigQuery Federation** solution card.
+6.  Click the **Azure Blob Storage Omni: BigQuery Federation** solution card.
 
-6.  In the **Create table** dialog, in the **Connection ID** field, select **Create a new ABS connection** .
+7.  In the **Create table** dialog, in the **Connection ID** field, select **Create a new ABS connection** .
 
-7.  In the **External data source** pane, enter the following information:
+8.  In the **External data source** pane, enter the following information:
 
     - For **Connection type** , select **BigLake on Azure (via BigQuery Omni)** .
 
@@ -134,15 +136,15 @@ For more information, see how to [register an application](https://docs.microsof
 
       To learn how to get Azure IDs, see [Create an application in your Azure tenant](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-connection#create-azure-tenant) .
 
-8.  Click **Create connection** .
+9.  Click **Create connection** .
 
-9.  Click **Go to connection** .
+10. Click **Go to connection** .
 
-10. In the **Connection info** section, note the value of **BigQuery Google identity** , which is the service account ID. This ID is for the Google Cloud service account that [you authorize to access your application](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-connection#assigning-a-role) .
+11. In the **Connection info** section, note the value of **BigQuery Google identity** , which is the service account ID. This ID is for the Google Cloud service account that [you authorize to access your application](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-connection#assigning-a-role) .
 
 ### Terraform
 
-```
+```terraform
 resource "google_bigquery_connection" "connection" {
     connection_id = "omni-azure-connection"
     location      = "azure-eastus2"
@@ -161,7 +163,7 @@ Replace `TENANT_ID` with the tenant ID of the Azure directory that contains the 
 
 Use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) . To get the output in JSON format, use the `--format=json` parameter.
 
-```
+```bash
 bq mk --connection --connection_type='Azure' \
   --tenant_id=TENANT_ID \
   --location=AZURE_LOCATION \
@@ -179,7 +181,7 @@ Replace the following:
 
 The output is similar to the following:
 
-```
+```bash
 Connection CONNECTION_ID successfully created
 Please add the following identity to your Azure application APP_ID
 Identity: SUBJECT_ID
@@ -221,7 +223,7 @@ To create a federated credential, follow these steps:
 
 Add the following to your Terraform configuration file:
 
-```
+```terraform
 resource "azuread_application_federated_identity_credential" "example" {
     application_id = azuread_application.example.id
     display_name   = "omni-federated-credential"
@@ -266,7 +268,7 @@ For more information, see [Assign Azure roles using the Azure portal](https://do
 
 Add the following to your Terraform configuration file:
 
-```
+```terraform
 resource "azurerm_role_assignment" "data_role" {
     scope                = data.azurerm_storage_account.example.id
     # Read permission for Omni on the storage account
@@ -279,7 +281,7 @@ resource "azurerm_role_assignment" "data_role" {
 
 To add a role assignment for a service principal at a resource scope, you can use the [`New-AzRoleAssignment` command](https://docs.microsoft.com/en-us/powershell/module/az.resources/new-azroleassignment?view=azps-7.5.0) :
 
-```
+```bash
 New-AzRoleAssignment`
    -SignInName APP_NAME`
    -RoleDefinitionName ROLE_NAME`
@@ -306,7 +308,7 @@ To add a role assignment for a service principal at a resource scope, you can us
 
 To assign a role, such as the **Storage Blob Data Reader** role, to the service principal, run the [`az role assignment create` command](https://docs.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-latest#az-role-assignment-create) :
 
-```
+```bash
 az role assignment create --role "Storage Blob Data Reader" \
     --assignee-object-id ${SP_ID} \
     --assignee-principal-type ServicePrincipal \
@@ -330,7 +332,7 @@ To call the Microsoft Graph REST API, retrieve an OAuth token for an application
 
 To generate an OAuth token, run the following command:
 
-```
+```bash
 export TOKEN=$(curl -X POST \
     https://login.microsoftonline.com/TENANT_ID/oauth2/token \
     -H 'cache-control: no-cache' \
@@ -357,7 +359,7 @@ These are some common roles:
 
 To assign a role to the service principal, call the Microsoft Graph REST API to the Azure Resource Management REST API:
 
-```
+```bash
 export ROLE_ASSIGNMENT_ID=$(uuidgen)
   curl -X PUT \
 'https://management.azure.com/subscriptions/SUBSCRIPTION_ID/resourcegroups/RESOURCE_GROUP_NAME/providers/Microsoft.Storage/storageAccounts/STORAGE_ACCOUNT_NAME/providers/Microsoft.Authorization/roleAssignments/ROLE_ASSIGNMENT_ID?api-version=2018-01-01-preview' \

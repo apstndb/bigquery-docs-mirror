@@ -12,7 +12,7 @@ GoogleSQL in BigQuery supports reusable column aliases. A reusable column alias 
 
 For example, the following query shows you how to filter results based on a calculation, such as `gross_price` . You can reference the alias `gross_price` directly in the `WHERE` clause instead of repeating the calculation in the `WHERE` clause or using a subquery:
 
-```
+```sql
 SELECT
   net_price * 1.23 as gross_price
 FROM
@@ -44,7 +44,7 @@ To disable reusable column aliases, set `reusable_column_aliases_mode` to `off` 
 
 To enable reusable column aliases at the organization level, enter the following DDL statement:
 
-```
+```sql
 ALTER ORGANIZATION
 SET OPTIONS (
   `region-REGION.reusable_column_aliases_mode` = "on"
@@ -55,7 +55,7 @@ Replace ` REGION ` with your region.
 
 To enable reusable column aliases at the project level, enter the following DDL statement:
 
-```
+```sql
 ALTER PROJECT PROJECT_ID
 SET OPTIONS (
   `region-REGION.reusable_column_aliases_mode` = "on"
@@ -88,7 +88,7 @@ You can use an alias—an identifier assigned to an expression—in a `WHERE` cl
 
 This example shows you how to use reusable column aliases to calculate a value based on another calculation you defined earlier in the `SELECT` list. The query also shows you how to refer to the alias in the `WHERE` clause:
 
-```
+```sql
 SELECT
   net_price * 1.23 as gross_price,
   gross_price * 0.5 as discounted_gross_price
@@ -122,7 +122,7 @@ If you don't enable reusable column aliases, an alias defined in the `SELECT` cl
 
 In the following example, a nested query uses aliases and has access to the columns from the outer query:
 
-```
+```sql
 SELECT
   name,
   net_price,
@@ -144,7 +144,7 @@ If a query is running inside a User-Defined Function (UDF), an alias defined wit
 
 In the following example, the `calculate_metric` function has an input argument named `val` :
 
-```
+```sql
 CREATE TEMP FUNCTION calculate_metric(val INT64) AS ((
   SELECT AS STRUCT
     5 AS val,       -- Alias defined as constant 5
@@ -163,7 +163,7 @@ If you don't enable reusable column aliases, and you have an alias defined in th
 
 The following example declares a variable named `gross_price` that has a default value of `10.0` . The query also calculates a column and aliases it as `gross_price` :
 
-```
+```sql
 DECLARE gross_price NUMERIC DEFAULT 10.0;
 
 SELECT
@@ -208,7 +208,7 @@ Reusable column aliases are subject to the following limitations:
 
 - When a query includes grouping or aggregation, aliases to unaggregated expressions (grouping columns or projections of grouping columns) aren't allowed in the `WHERE` clause or as arguments to aggregate functions. In the following query, alias `b` improperly refers to an expression that includes `a` , which is a grouping column:
 
-  ```
+  ```googlesql
   SELECT a+1 as b, sum(b) -- sum(b) is invalid.
   FROM t
   WHERE b > 5         -- Referencing b under WHERE clause is not allowed.
@@ -217,7 +217,7 @@ Reusable column aliases are subject to the following limitations:
 
 - Aliases that reference an aggregate or window function directly or transitively, can't be used in the `WHERE` clause or as arguments to other aggregate functions. In the following query, alias `x` improperly refers to an aggregate function:
 
-  ```
+  ```googlesql
   SELECT sum(a) AS x, sum(x) -- sum(x) is invalid.
   FROM t
   WHERE x > 0          -- Referencing x under WHERE clause is not allowed.
@@ -225,7 +225,7 @@ Reusable column aliases are subject to the following limitations:
 
 - Applying a window function over an alias which refers to another window function directly or transitively, isn't allowed. In the following query, alias `x` refers to a window function which is invalid:
 
-  ```
+  ```googlesql
   SELECT count(*) over() AS x, sum(x) over() -- sum(x) over() is invalid.
   FROM t
   ```

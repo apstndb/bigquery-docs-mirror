@@ -26,7 +26,7 @@ When you investigate an issue with a materialized view, follow these diagnostic 
 
 1.  **Verify the table type and metadata** . Confirm that the target table is a materialized view and check its configuration options:
 
-    ```
+    ```googlesql
     SELECT
      table_name,
      table_type
@@ -44,7 +44,7 @@ When you investigate an issue with a materialized view, follow these diagnostic 
 
     To inspect configuration options such as `enable_refresh` , `refresh_interval_minutes` , and `max_staleness` , query the [`INFORMATION_SCHEMA.TABLE_OPTIONS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-table-options) :
 
-    ```
+    ```googlesql
     SELECT
      table_name,
      option_name,
@@ -57,7 +57,7 @@ When you investigate an issue with a materialized view, follow these diagnostic 
 
 2.  **Check the last refresh status** . Query the [`INFORMATION_SCHEMA.MATERIALIZED_VIEWS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-materialized-views) to check when the view was last refreshed and whether the last automatic refresh encountered errors:
 
-    ```
+    ```googlesql
     SELECT
      table_name,
      last_refresh_time,
@@ -73,7 +73,7 @@ When you investigate an issue with a materialized view, follow these diagnostic 
 
 3.  **Inspect refresh job history and errors** . Query the [`INFORMATION_SCHEMA.JOBS_BY_PROJECT` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) to inspect recent automatic refresh jobs:
 
-    ```
+    ```googlesql
     SELECT
      job_id,
      creation_time,
@@ -97,7 +97,7 @@ When you investigate an issue with a materialized view, follow these diagnostic 
 
 4.  **Examine query execution and smart tuning statistics** . If a query is running slower than expected, examine the `materialized_view_statistics` field in the job statistics to verify whether the query optimizer used the materialized view:
 
-    ```
+    ```googlesql
     SELECT
      job_id,
      total_slot_ms,
@@ -147,7 +147,7 @@ Incremental materialized views support a restricted subset of SQL syntax to enab
 
 - If your query requires broader SQL capabilities, consider creating a [non-incremental materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#non-incremental) by setting `allow_non_incremental_definition = true` and defining a `max_staleness` interval:
 
-  ```
+  ```googlesql
   CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`
   OPTIONS (
   enable_refresh = true,
@@ -334,7 +334,7 @@ BigQuery doesn't support altering the column schema of an existing materialized 
 
 1.  Re-create the materialized view using the [`CREATE OR REPLACE MATERIALIZED VIEW` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`
     OPTIONS (
      enable_refresh = true,
@@ -372,7 +372,7 @@ When these operations occur, the affected partitions (or the entire materialized
 
 1.  Manually trigger a refresh to restore the materialized view to a valid state:
 
-    ```
+    ```googlesql
     CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME');
     ```
 
@@ -437,7 +437,7 @@ When you query a base table, BigQuery uses smart tuning to automatically rewrite
 
 To check whether a query used a materialized view, inspect the `materialized_view_statistics` field in the query job details or query the [`INFORMATION_SCHEMA.JOBS_BY_PROJECT` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :
 
-```
+```googlesql
 SELECT
   job_id,
   total_slot_ms,
@@ -530,7 +530,7 @@ BigQuery doesn't support modifying the column schema of a materialized view dire
 
 - You can modify materialized view options (such as `enable_refresh` , `refresh_interval_minutes` , and `max_staleness` ) using the `ALTER MATERIALIZED VIEW SET OPTIONS` statement:
 
-  ```
+  ```googlesql
   ALTER MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`
   SET OPTIONS (
   enable_refresh = true,
@@ -546,7 +546,7 @@ BigQuery doesn't support modifying the column schema of a materialized view dire
 
 - To change the SQL query definition, add columns, or change column data types, re-create the view using `CREATE OR REPLACE MATERIALIZED VIEW` :
 
-  ```
+  ```googlesql
   CREATE OR REPLACE MATERIALIZED VIEW `PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME`
   AS SELECT
   ...

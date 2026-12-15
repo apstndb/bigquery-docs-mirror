@@ -64,7 +64,7 @@ For more information, see [BigQuery pricing](https://cloud.google.com/bigquery/p
 
 1.  Grant roles to your user account. Run the following command once for each of the following IAM roles: `roles/bigquery.admin, roles/resourcemanager.projectIamAdmin`
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE
     ```
 
@@ -117,7 +117,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -125,7 +125,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -173,7 +173,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -196,7 +196,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -219,7 +219,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -524,7 +524,7 @@ Use the [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/s
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.gemini_model`
       REMOTE WITH CONNECTION `LOCATION.CONNECTION_ID`
       OPTIONS (ENDPOINT = 'gemini-3.5-flash-lite');
@@ -548,7 +548,7 @@ Extract structured sentiment and keywords from movie reviews by using the [`AI.G
 
 2.  In the query editor, run the following statement to extract sentiment and keywords from five movie reviews:
 
-    ```
+    ```googlesql
     SELECT
       movie_id,
       sentiment,
@@ -636,13 +636,13 @@ If you want to reuse the project, then delete the resources that you created for
 
 1.  Delete the `bqml_tutorial` dataset and the remote model:
 
-    ```
+    ```bash
     bq rm --dataset --recursive bqml_tutorial
     ```
 
 2.  Delete the connection:
 
-    ```
+    ```bash
     bq rm --connection <var>PROJECT_ID</var>.<var>LOCATION</var>.<var>CONNECTION_ID</var>
     ```
 

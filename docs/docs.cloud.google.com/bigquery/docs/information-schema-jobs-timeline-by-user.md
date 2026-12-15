@@ -214,7 +214,7 @@ Replace the following:
 
 The following query displays the total slot milliseconds consumed per second by jobs submitted by the current user in the designated project:
 
-```
+```googlesql
 SELECT
   period_start,
   SUM(period_slot_ms) AS total_period_slot_ms

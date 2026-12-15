@@ -61,7 +61,7 @@ Create a table definition file for a Cloud Storage data source:
 
 1.  Use the [`bq mkdef` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) with the `--autodetect` flag to create a table definition file. The `mkdef` command generates a table definition file in JSON format. The following example creates a table definition and writes the output to a file: `/tmp/ `` file_name` .
 
-    ```
+    ```bash
     bq mkdef \
       --autodetect \
       --source_format=SOURCE_FORMAT \
@@ -80,7 +80,7 @@ Create a table definition file for a Cloud Storage data source:
 
 2.  (Optional) Open the table definition file in a text editor. For example, the command `nano /tmp/ `` file_name` opens the file in nano. The file should look like the following for a CSV external data source. Notice `"autodetect"` is set to `true` .
 
-    ```
+    ```json
     {
     "autodetect": true,
     "csvOptions": {
@@ -106,7 +106,7 @@ Create a table definition file for a Drive data source:
 
 1.  Use the [`bq mkdef` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) with the `--autodetect` flag to create a table definition. The `mkdef` command generates a table definition file in JSON format. The following example creates a table definition and writes the output to a file: `/tmp/ `` file_name` .
 
-    ```
+    ```bash
     bq mkdef \
        --autodetect \
        --source_format=SOURCE_FORMAT \
@@ -125,7 +125,7 @@ Create a table definition file for a Drive data source:
 
 2.  Open the table definition file in a text editor. For example, the command `nano /tmp/ `` file_name` opens the file in nano. The file should look like the following for a Google Sheets external data source. Notice `"autodetect"` is set to `true` .
 
-    ```
+    ```json
     {
     "autodetect": true,
     "sourceFormat": "GOOGLE_SHEETS",
@@ -149,7 +149,7 @@ Create a table definition for a Cloud Storage or Drive data source by using an i
 
 1.  Use the [`bq mkdef` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) with the `--noautodetect` flag to create a table definition. The `mkdef` command generates a table definition file in JSON format. The following example creates a table definition and writes the output to a file: `/tmp/ `` file_name` .
 
-    ```
+    ```bash
     bq mkdef \
       --noautodetect \
       --source_format=SOURCE_FORMAT \
@@ -173,7 +173,7 @@ Create a table definition for a Cloud Storage or Drive data source by using an i
 
 2.  (Optional) Open the table definition file in a text editor. For example, the command `nano /tmp/ `` file_name` opens the file in nano. The file should look like the following. Notice `"autodetect"` is not enabled, and the schema information is written to the table definition file.
 
-    ```
+    ```json
     {
     "schema": {
       "fields": [
@@ -207,7 +207,7 @@ Create a table definition for a Cloud Storage data source using a JSON schema fi
 
 1.  Use the [`bq mkdef` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) with the `--noautodetect` flag to create a table definition. The `mkdef` command generates a table definition file in JSON format. The following example creates a table definition and writes the output to a file: `/tmp/ `` file_name` .
 
-    ```
+    ```bash
     bq mkdef \
        --noautodetect \
        --source_format=SOURCE_FORMAT \
@@ -230,7 +230,7 @@ Create a table definition for a Cloud Storage data source using a JSON schema fi
 2.  (Optional) Open the table definition file in a text editor. For example, the command `nano /tmp/ `` file_name` opens the file in  
     nano. The file should look like the following. Notice `"autodetect"` is not enabled, and the schema information is written to the table definition file.
 
-    ```
+    ```json
     {
     "schema": {
       "fields": [
@@ -260,7 +260,7 @@ Create a table definition for a Drive data source using a JSON schema file:
 
 1.  Use the [`bq mkdef` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) with the `--noautodetect` flag to create a table definition. The `mkdef` command generates a table definition file in JSON format. The following example creates a table definition and writes the output to a file: `/tmp/ `` file_name` .
 
-    ```
+    ```bash
     bq mkdef \
        --noautodetect \
        --source_format=source_format \
@@ -282,7 +282,7 @@ Create a table definition for a Drive data source using a JSON schema file:
 
 2.  Open the table definition file in a text editor. For example, the command `nano /tmp/ `` file_name` opens the file in nano. The file should look like the following. Notice `"autodetect"` is not enabled, and the schema information is written to the table definition file.
 
-    ```
+    ```json
     {
     "schema": {
       "fields": [
@@ -316,7 +316,7 @@ You can create a table definition file for Avro, Parquet, or ORC data stored in 
 
 1.  Use the [`bq mkdef` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) to create a table definition.
 
-    ```
+    ```bash
     bq mkdef \
         --source_format=FORMAT \
         "URI" > FILE_NAME
@@ -334,7 +334,7 @@ You can create a table definition file for Avro, Parquet, or ORC data stored in 
 
 2.  Optional: Open the table definition file in a text editor. The file looks similar to the following:
 
-    ```
+    ```json
     {
        "sourceFormat": "AVRO",
        "sourceUris": [
@@ -357,7 +357,7 @@ You can create a table definition file for Datastore and Firestore export data s
 
 1.  Use the [`bq mkdef` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) to create a table definition. You don't need to use the `--noautodetect` flag with Datastore or Firestore backup files. Schema auto-detect is disabled for these file types. The `mkdef` command generates a table definition file in JSON format. The following example creates a table definition and writes the output to a file: `/tmp/ `` file_name` .
 
-    ```
+    ```bash
     bq mkdef \
     --source_format=DATASTORE_BACKUP \
     "URI" > /tmp/FILE_NAME
@@ -372,7 +372,7 @@ You can create a table definition file for Datastore and Firestore export data s
 
 2.  (Optional) Open the table definition file in a text editor. For example, the command `nano /tmp/ `` file_name` opens the file in nano. The file should look like the following. Notice there is no need for the `"autodetect"` setting.
 
-    ```
+    ```json
     {
     "sourceFormat": "DATASTORE_BACKUP",
     "sourceUris": [
@@ -389,7 +389,7 @@ When you create a table definition file for Bigtable, you manually generate the 
 
 A JSON table definition file for Bigtable looks like the following. Using this table definition file, BigQuery reads data from a single column family, interpreting the values as binary encoded integers.
 
-```
+```json
 {
     "sourceFormat": "BIGTABLE",
     "sourceUris": [

@@ -412,7 +412,7 @@ If you don't specify a filter on `creation_time` , partition pruning doesn't occ
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.JOBS
 ```
 
@@ -433,7 +433,7 @@ The following examples show how to estimate costs, track billed bytes, and ident
 
 The following example shows the total bytes billed for query jobs per user:
 
-```
+```googlesql
 SELECT
   user_email,
   SUM(total_bytes_billed) AS bytes_billed
@@ -464,7 +464,7 @@ The result is similar to the following:
 
 The following example shows total bytes billed for query jobs, in hourly intervals:
 
-```
+```googlesql
 SELECT
   TIMESTAMP_TRUNC(end_time, HOUR) AS time_window,
   SUM(total_bytes_billed) AS bytes_billed
@@ -495,7 +495,7 @@ The result is similar to the following:
 
 The following example lists the most expensive queries in `my_project` by slot usage time:
 
-```
+```googlesql
 SELECT
  job_id,
  query,
@@ -509,7 +509,7 @@ LIMIT 3
 
 You can also list the most expensive queries by data processed with the following example:
 
-```
+```googlesql
 SELECT
  job_id,
  query,
@@ -539,7 +539,7 @@ The following example computes the average slots and max slots for each job by u
 
 The `reservation_id` is `NULL` if you don't have any reservations.
 
-```
+```googlesql
 SELECT
   project_id,
   job_id,
@@ -604,7 +604,7 @@ For this example only, the following additional variables must be set. They can 
 - `END_DATE` : the latest date to aggregate over (inclusive).
 - `PRICE_PER_TIB` : the [on-demand price per TiB](https://cloud.google.com/bigquery/pricing#on_demand_pricing) used for bill estimates.
 
-```
+```googlesql
 CREATE TEMP FUNCTION isBillable(error_result ANY TYPE)
 AS (
   -- You aren't charged for queries that return an error.
@@ -700,7 +700,7 @@ The following examples show how to troubleshoot failed or slow jobs, inspect res
 
 The following example shows the last three failed jobs:
 
-```
+```googlesql
 SELECT
    job_id,
   creation_time,
@@ -730,7 +730,7 @@ The result is similar to the following:
 
 The following example shows the list of long-running jobs that are in the `RUNNING` or `PENDING` state for more than 30 minutes:
 
-```
+```googlesql
 SELECT
   job_id,
   job_type,
@@ -762,7 +762,7 @@ The result is similar to the following:
 
 If you get a `Resources exceeded` error message, you can inquire about the queries in a time window:
 
-```
+```googlesql
 SELECT
   query,
   query_info.resource_warning
@@ -779,7 +779,7 @@ LIMIT 3;
 
 If you get a `Resources exceeded` error message, you can monitor the total number of resource warnings grouped by date to know if there are any changes to workload:
 
-```
+```googlesql
 WITH resource_warnings AS (
   SELECT
     EXTRACT(DATE FROM creation_time) AS creation_date
@@ -802,7 +802,7 @@ ORDER BY creation_date DESC;
 
 The following query returns the job IDs with the same query hash as a specific job:
 
-```
+```googlesql
 SELECT
   j.job_id,
   j.creation_time,
@@ -842,7 +842,7 @@ The result is similar to the following:
 
 The following example returns the top 10 slowest jobs over the past 7 days that have run the same query:
 
-```
+```googlesql
 DECLARE querytext STRING DEFAULT(
   SELECT query
   FROM `region-REGION_NAME`.INFORMATION_SCHEMA.JOBS
@@ -874,7 +874,7 @@ Replace `JOB_ID` with any `job_id` value that ran the query you are analyzing.
 
 The following example returns all query jobs that have performance insights from your project in the last 30 days, along with a URL that links to the query execution graph in the Google Cloud console:
 
-```
+```googlesql
 SELECT
   `bigquery-public-data`.persistent_udfs.job_url(
     project_id || ':us.' || job_id) AS job_url,
@@ -915,7 +915,7 @@ This calculation helps determine if an increased number of concurrent jobs withi
 
 If there are far more concurrent queries running than expected, check if more jobs were started, queried data changed, or both.
 
-```
+```googlesql
 WITH job_metadata AS (
  SELECT creation_time, end_time, job_type
  FROM `region-REGION_NAME`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
@@ -969,7 +969,7 @@ The following example calculates average slot utilization for all queries over t
 
 To run the query:
 
-```
+```googlesql
 SELECT
   SUM(total_slot_ms) / (1000 * 60 * 60 * 24 * 7) AS avg_slots
 FROM
@@ -1005,7 +1005,7 @@ The following example shows how to calculate the average number of slots used by
 
 A higher average number of slots means more resources allocated to the job, which generally results in a faster execution.
 
-```
+```googlesql
 SELECT ROUND(SAFE_DIVIDE(total_slot_ms,TIMESTAMP_DIFF(end_time, start_time, MILLISECOND)), 1) as avg_slots_per_ms
 FROM `region-REGION_NAME`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
 WHERE job_id = 'JOB_ID'
@@ -1029,7 +1029,7 @@ The result is similar to the following:
 
 To view jobs with their slot contention insights, run the following query:
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,
@@ -1067,7 +1067,7 @@ The examples in the following sections show how to monitor job history and quota
 
 The following example lists all users or service accounts that submitted a batch load job for a given project. Because no time boundary is specified, this query scans all available history.
 
-```
+```googlesql
 SELECT
   user_email AS user,
   COUNT(*) num_jobs
@@ -1097,7 +1097,7 @@ The result is similar to the following:
 
 The following example computes the `total_bytes_processed` value for `EXTRACT` job types. For information about quotas for extract jobs, see [Quota policy for extract jobs](https://docs.cloud.google.com/bigquery/docs/exporting-data#quota_policy) . You can use the `total_bytes_processed` value to monitor the aggregate usage and verify that extract jobs stay below the 50 TiB per-day limit:
 
-```
+```googlesql
 SELECT
     DATE(creation_time) as day,
     project_id as source_project_id,
@@ -1118,7 +1118,7 @@ ORDER BY
 
 The following example returns the number of jobs by day, dataset, and table so that you can determine how much of the daily job quota is used:
 
-```
+```googlesql
 SELECT
     DATE(creation_time) as day,
     destination_table.project_id as project_id,
@@ -1157,7 +1157,7 @@ The result is similar to the following:
 
 For information about copy jobs, see [Copy a table](https://docs.cloud.google.com/bigquery/docs/managing-tables#copy-table) . The following example provides the usage of copy jobs:
 
-```
+```googlesql
 SELECT
     DATE(creation_time) as day,
     project_id as source_project_id,
@@ -1184,7 +1184,7 @@ The examples in the following sections show how to analyze query activity, table
 
 The following example displays the number of queries, grouped by priority (interactive or batch) that were started within the last 7 hours:
 
-```
+```googlesql
 SELECT
   priority,
   COUNT(*) active_jobs
@@ -1213,7 +1213,7 @@ The `priority` field indicates whether a query is `INTERACTIVE` or `BATCH` .
 
 The following example shows the number of partitions modified by queries with DML statements and load jobs, per table. Note that this query doesn't show the `total_modified_partitions` for copy jobs.
 
-```
+```googlesql
 SELECT
   destination_table.table_id,
   SUM(total_modified_partitions) AS total_modified_partitions
@@ -1231,7 +1231,7 @@ ORDER BY
 
 The following example shows how many times each table queried in `my_project` was referenced by a query job:
 
-```
+```googlesql
 SELECT
   t.project_id,
   t.dataset_id,
@@ -1263,7 +1263,7 @@ The result is similar to the following:
 
 The 'query_dialect' field in the INFORMATION_SCHEMA has been available since May 2025. The following example shows how many legacy SQL query jobs are executed by projects.
 
-```
+```googlesql
 SELECT
   project_id,
   -- Implicitly defaulted to Legacy SQL since the query dialect was not specified
@@ -1287,7 +1287,7 @@ ORDER BY
 
 The following example shows a list of queries that were executed in optional job creation mode for which BigQuery did not create jobs.
 
-```
+```googlesql
 SELECT
  job_id,
 FROM
@@ -1312,7 +1312,7 @@ The result is similar to the following:
 
 The following example shows information about a query that was executed in optional job creation mode for which BigQuery did not create a job.
 
-```
+```googlesql
 SELECT
  job_id,
  statement_type,
@@ -1345,7 +1345,7 @@ The result is similar to the following:
 
 The following example shows a list of queries that were executed in optional job creation mode for which BigQuery did create jobs.
 
-```
+```googlesql
 SELECT
  job_id,
  job_creation_reason.code AS job_creation_reason_code
@@ -1374,7 +1374,7 @@ The result is similar to the following:
 
 If you don't have organization-level permissions or only need to monitor a specific project, run the following query to identify the top Connected Sheets users within a project over the last 30 days. The query aggregates the total number of queries, total bytes billed, and total slot milliseconds for each user. This information is useful for understanding adoption and for identifying top consumers of resources.
 
-```
+```googlesql
 SELECT
   user_email,
   COUNT(*) AS total_queries,
@@ -1419,7 +1419,7 @@ The result looks similar to the following:
 
 If you don't have organization-level permissions or only need to monitor a specific project, run the following query to see a detailed log of all Connected Sheets queries for the current project:
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,
@@ -1463,7 +1463,7 @@ The following examples show how to monitor metadata cache refresh jobs, storage 
 
 The following example lists the metadata refresh jobs in last six hours:
 
-```
+```googlesql
 SELECT
  *
 FROM
@@ -1481,7 +1481,7 @@ Replace ` REGION_NAME ` with your region.
 
 The following example provides the usage of Iceberg managed table storage optimization.
 
-```
+```googlesql
 SELECT
     job_id, reservation_id, edition,
     total_slot_ms, total_bytes_processed, state
@@ -1495,7 +1495,7 @@ WHERE creation_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 6 HOUR)
 
 The following example provides the usage of Iceberg `EXPORT TABLE METADATA FROM` .
 
-```
+```googlesql
 SELECT
    job_id,
    user_email,

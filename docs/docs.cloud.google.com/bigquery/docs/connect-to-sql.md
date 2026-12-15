@@ -35,19 +35,21 @@ Select one of the following options to create a Cloud SQL connection:
 
 1.  Go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
+
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
-3.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
+4.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
 
     Alternatively, in the **Search for data sources** field, you can enter `mysql` .
 
-4.  In the **Featured data sources** section, click **MySQL** .
+5.  In the **Featured data sources** section, click **MySQL** .
 
-5.  Click the **CloudSQL (MySQL): BigQuery Federation** solution card.
+6.  Click the **CloudSQL (MySQL): BigQuery Federation** solution card.
 
-6.  In the **External data source** dialog, enter the following information:
+7.  In the **External data source** dialog, enter the following information:
 
     - For **Connection type** , select the type of source, for example **MySQL** or **PostgreSQL** .
 
@@ -73,11 +75,11 @@ Select one of the following options to create a Cloud SQL connection:
 
       > **Note:** If the same user credentials are valid for other databases in the external data source, that user can query those databases through the same connection resource.
 
-7.  Click **Create connection** .
+8.  Click **Create connection** .
 
-8.  Click **Go to connection** .
+9.  Click **Go to connection** .
 
-9.  In the **Connection info** pane, copy the service account ID for use in a following step.
+10. In the **Connection info** pane, copy the service account ID for use in a following step.
 
 ### bq
 
@@ -97,7 +99,7 @@ The following flags are optional:
 
 The `connection_id` is an optional parameter that can be added as the last argument of the command which is used for storage internally. If a connection ID is not provided a unique ID is automatically generated. The `connection_id` can contain letters, numbers, and underscores.
 
-```
+```sql
     bq mk --connection --display_name='friendly name' --connection_type=TYPE \
       --properties=PROPERTIES --connection_credential=CREDENTIALS \
       --project_id=PROJECT_ID --location=LOCATION \
@@ -115,7 +117,7 @@ Replace the following:
 
 For example, the following command creates a new connection resource named my_new_connection (friendly name: "My new connection") in a project with the ID `federation-test` .
 
-```
+```sql
 bq mk --connection --display_name='friendly name' --connection_type='CLOUD_SQL' \
   --properties='{"instanceId":"federation-test:us-central1:mytestsql","database":"mydatabase","type":"MYSQL"}' \
   --connection_credential='{"username":"myusername", "password":"mypassword"}' \

@@ -250,7 +250,7 @@ The following table describes the important fields from the insights API respons
 
 You can also view your recommendations and insights using `INFORMATION_SCHEMA` views. For example, you can use the `INFORMATION_SCHEMA.RECOMMENDATIONS` view to view your top three recommendations based on slots savings, as seen in the following example:
 
-```
+```googlesql
 SELECT
    recommender,
    target_resources,
@@ -318,7 +318,7 @@ Follow these steps to apply a new clustering specification to unpartitioned or p
 
 2.  To cluster all rows according to the new clustering specification, run the following `UPDATE` statement:
 
-    ```
+    ```googlesql
     UPDATE DATASET.ORIGINAL_TABLE SET CLUSTER_COLUMN=CLUSTER_COLUMN WHERE true
     ```
 
@@ -334,7 +334,7 @@ You can use this method to apply cluster recommendations to both unpartitioned a
 
 2.  In the query editor, create an empty table with the same metadata (including the clustering specifications) of the original table by using the `LIKE` operator:
 
-    ```
+    ```googlesql
     CREATE TABLE DATASET.COPIED_TABLE
     LIKE DATASET.ORIGINAL_TABLE
     ```
@@ -359,7 +359,7 @@ You can use this method to apply cluster recommendations to both unpartitioned a
 
 5.  In the query editor, retrieve the table schema with the partitioning and clustering configuration of the original table, if any partitioning or clustering exists. You can retrieve the schema by viewing the `INFORMATION_SCHEMA.TABLES` view of the original table:
 
-    ```
+    ```googlesql
     SELECT
       ddl
     FROM
@@ -385,7 +385,7 @@ You can use this method to apply cluster recommendations to both unpartitioned a
 
     - If the original table is non-partitioned or partitioned by a table column, ingest the data from the original table to the copied table:
 
-      ```
+      ```googlesql
       INSERT INTO DATASET.COPIED_TABLE
       SELECT * FROM DATASET.ORIGINAL_TABLE
       ```
@@ -394,7 +394,7 @@ You can use this method to apply cluster recommendations to both unpartitioned a
 
       1.  Retrieve the list of columns to form the data ingestion expression by using the `INFORMATION_SCHEMA.COLUMNS` view:
 
-          ```
+          ```googlesql
           SELECT
           ARRAY_TO_STRING((
           SELECT
@@ -411,7 +411,7 @@ You can use this method to apply cluster recommendations to both unpartitioned a
 
       2.  Ingest the data from the original table to the copied table:
 
-          ```
+          ```googlesql
           INSERT DATASET.COPIED_TABLE (COLUMN_NAMES, _PARTITIONTIME)
           SELECT *, _PARTITIONTIME FROM DATASET.ORIGINAL_TABLE
           ```
@@ -422,7 +422,7 @@ You can use this method to apply cluster recommendations to both unpartitioned a
 
 7.  Rename the original table to a backup table:
 
-    ```
+    ```googlesql
     ALTER TABLE DATASET.ORIGINAL_TABLE
     RENAME TO BACKUP_TABLE
     ```
@@ -431,7 +431,7 @@ You can use this method to apply cluster recommendations to both unpartitioned a
 
 8.  Rename the copied table to the original table:
 
-    ```
+    ```googlesql
     ALTER TABLE DATASET.COPIED_TABLE
     RENAME TO ORIGINAL_TABLE
     ```
@@ -450,7 +450,7 @@ If any issues arise, you must manually migrate the affected artifacts to the new
 
 After reviewing the clustered table, you can optionally delete the backup table with the following command:
 
-```
+```googlesql
 DROP TABLE DATASET.BACKUP_TABLE
 ```
 
@@ -472,7 +472,7 @@ The following procedure uses an example recommendation to partition a table by t
 
 1.  Create a copied table using the partition recommendations:
 
-    ```
+    ```googlesql
     CREATE TABLE DATASET.COPIED_TABLE
     PARTITION BY DATE_TRUNC(PARTITION_COLUMN, DAY)
     AS SELECT * FROM DATASET.ORIGINAL_TABLE
@@ -488,7 +488,7 @@ The following procedure uses an example recommendation to partition a table by t
 
 2.  Rename the original table to a backup table:
 
-    ```
+    ```googlesql
     ALTER TABLE DATASET.ORIGINAL_TABLE
     RENAME TO BACKUP_TABLE
     ```
@@ -497,7 +497,7 @@ The following procedure uses an example recommendation to partition a table by t
 
 3.  Rename the copied table to the original table:
 
-    ```
+    ```googlesql
     ALTER TABLE DATASET.COPIED_TABLE
     RENAME TO ORIGINAL_TABLE
     ```
@@ -517,7 +517,7 @@ If any issues arise, you must manually migrate the affected artifacts to the new
 
 After reviewing the partitioned table, you can optionally delete the backup table with the following command:
 
-```
+```googlesql
 DROP TABLE DATASET.BACKUP_TABLE
 ```
 
@@ -544,7 +544,7 @@ If you have a specific clustering recommendation that you want to verify, you ca
 
 This query searches your job history for instances where a single job scans the same table across more than 10 distinct execution stages.
 
-```
+```googlesql
 SELECT
   job_id,
   project_id,

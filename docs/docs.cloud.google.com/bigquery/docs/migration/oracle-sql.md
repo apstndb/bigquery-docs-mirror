@@ -682,7 +682,7 @@ The following table shows window functions in Oracle and their equivalents in Bi
 
 [Hierarchical](https://docs.oracle.com/cd/B19306_01/server.102/b14200/queries003.htm) or recursive queries are not used in BigQuery. If the depth of the hierarchy is known similar functionality can be achieved with joins, as illustrated in the following example. Another solution would be to utilize the [BigQueryStorage API](https://docs.cloud.google.com/bigquery/docs/reference/storage) and [Spark](http://sqlandhadoop.com/how-to-implement-recursive-queries-in-spark/) .
 
-```
+```sql
 select
   array(
     select e.update.element

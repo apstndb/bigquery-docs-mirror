@@ -47,7 +47,7 @@ GoogleSQL has several [functions](https://docs.cloud.google.com/bigquery/docs/re
 
 In the following example, the `'und:ci'` collation specification is propagated from the `character` column to the `ORDER BY` operation.
 
-```
+```googlesql
 -- With collation
 SELECT *
 FROM UNNEST([
@@ -66,7 +66,7 @@ ORDER BY character
  +-----------*/
 ```
 
-```
+```googlesql
 -- Without collation
 SELECT *
 FROM UNNEST([
@@ -189,21 +189,21 @@ In summary:
 
 You can define a default collation specification for a dataset. For example:
 
-```
+```googlesql
 CREATE SCHEMA (...)
 DEFAULT COLLATE 'und:ci'
 ```
 
 You can define a default collation specification for a table. For example:
 
-```
+```googlesql
 CREATE TABLE (...)
 DEFAULT COLLATE 'und:ci'
 ```
 
 You can define a collation specification for a collation-supported column. For example:
 
-```
+```googlesql
 CREATE TABLE (
   case_insensitive_column STRING COLLATE 'und:ci'
 )
@@ -211,7 +211,7 @@ CREATE TABLE (
 
 You can specify a collation specification for a collation-supported expression with the `COLLATE` function. For example:
 
-```
+```googlesql
 SELECT COLLATE('a', 'und:ci') AS character
 ```
 
@@ -290,7 +290,7 @@ The preceding collation-supported operations (functions, operators, and conditio
 
 For example:
 
-```
+```googlesql
 -- Assume there's a table with this column declaration:
 CREATE TABLE table_a
 (
@@ -347,7 +347,7 @@ In general, the following behavior occurs when an empty string is included in co
 
 ### Unicode collation specification
 
-```
+```googlesql
 collation_specification:
   'language_tag:collation_attribute'
 ```
@@ -370,7 +370,7 @@ In addition to the language tag, the unicode collation specification must have a
 
 This is what the `ci` collation attribute looks like when used with the `und` language tag in the `COLLATE` function:
 
-```
+```googlesql
 COLLATE('orange1', 'und:ci')
 ```
 
@@ -387,7 +387,7 @@ COLLATE('orange1', 'und:ci')
 
 - There are a wide range of unicode code points (punctuation, symbols, etc), that are treated as if they aren't there. So strings with and without them are sorted identically. For example, the format control code point `U+2060` is ignored when the following strings are sorted:
 
-  ```
+  ```googlesql
   SELECT *
   FROM UNNEST([
     COLLATE('oran\u2060ge1', 'und:ci'),
@@ -417,7 +417,7 @@ Limitations for supported features are captured in the previous sections, but he
 
 - You can't set non-empty collation on a clustering field.
 
-  ```
+  ```googlesql
   CREATE TABLE my_dataset.my_table
   (
     word STRING COLLATE 'und:ci',
@@ -432,7 +432,7 @@ Limitations for supported features are captured in the previous sections, but he
 
 - You can't create a materialized view with collated sort keys in an aggregate function.
 
-  ```
+  ```googlesql
   CREATE MATERIALIZED VIEW my_dataset.my_view
   AS SELECT
     -- Assume collated_table.col_ci is a string column with 'und:ci' collation.
@@ -446,7 +446,7 @@ Limitations for supported features are captured in the previous sections, but he
 
 - If a materialized view has joined on collated columns and not all of the collated columns were produced by the materialized view, it's possible that a query with the materialized view will use data from base tables rather than the materialized view.
 
-  ```
+  ```googlesql
   CREATE MATERIALIZED VIEW my_dataset.my_mv
   AS SELECT
     t1.col_ci AS t1_col_ci,
@@ -465,7 +465,7 @@ Limitations for supported features are captured in the previous sections, but he
 
 - Table functions can't take collated arguments.
 
-  ```
+  ```googlesql
   CREATE TABLE FUNCTION my_dataset.my_tvf(x STRING) AS (
     SELECT x
   );
@@ -478,7 +478,7 @@ Limitations for supported features are captured in the previous sections, but he
 
 - A table function with collated output columns isn't supported if an explicit result schema is present.
 
-  ```
+  ```googlesql
   CREATE TABLE FUNCTION my_dataset.my_tvf(x STRING)
   RETURNS TABLE<output_str STRING>
   AS (SELECT COLLATE(x, 'und:ci') AS output_str);
@@ -490,7 +490,7 @@ Limitations for supported features are captured in the previous sections, but he
 
 - User-defined functions (UDFs) can't take collated arguments.
 
-  ```
+  ```googlesql
   CREATE FUNCTION tmp_dataset.my_udf(x STRING) AS (x);
 
   SELECT tmp_dataset.my_udf(col_ci)
@@ -503,7 +503,7 @@ Limitations for supported features are captured in the previous sections, but he
 
 - Collation in the return type of a user-defined function body isn't allowed.
 
-  ```
+  ```googlesql
   CREATE FUNCTION my_dataset.my_udf(x STRING) AS (COLLATE(x, 'und:ci'));
 
   -- User error:

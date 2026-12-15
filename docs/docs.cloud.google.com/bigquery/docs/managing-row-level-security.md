@@ -86,7 +86,7 @@ The following examples show you how to create and update row access policies for
 
 Create a new row access policy. Access to the table is restricted to the user `abc@example.com` . Only the rows where `region = 'APAC'` are visible:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY apac_filter
 ON project.dataset.my_table
 GRANT TO ('user:abc@example.com')
@@ -97,7 +97,7 @@ FILTER USING (region = 'APAC');
 
 Create a new row access policy. Access to the table is restricted to a single identity in a workforce identity pool using this format: `principal://iam.googleapis.com/locations/global/workforcePools/ `` POOL_ID `` /subject/ `` IDENTITY` . Only the rows where `region = 'APAC'` are visible:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY apac_filter
 ON project.dataset.my_table
 GRANT TO ('principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/abc@example.com')
@@ -108,7 +108,7 @@ FILTER USING (region = 'APAC');
 
 Update the `apac_filter` access policy to apply to the service account `example@exampleproject.iam.gserviceaccount.com` :
 
-```
+```googlesql
 CREATE OR REPLACE ROW ACCESS POLICY apac_filter
 ON project.dataset.my_table
 GRANT TO ('serviceAccount:example@exampleproject.iam.gserviceaccount.com')
@@ -119,7 +119,7 @@ FILTER USING (region = 'APAC');
 
 Create a row access policy that grants access to a user and two groups:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY sales_us_filter
 ON project.dataset.my_table
 GRANT TO ('user:john@example.com',
@@ -132,7 +132,7 @@ FILTER USING (region = 'US');
 
 Create a row access policy that grants access to all workforce identities in groups using this format `principal://iam.googleapis.com/locations/global/workforcePools/ `` POOL_ID `` /subject/ `` IDENTITY` :
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY sales_us_filter
 ON project.dataset.my_table
 GRANT TO ('principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/sales-us@example.com',
@@ -144,7 +144,7 @@ FILTER USING (region = 'US');
 
 Create a row access policy with `allAuthenticatedUsers` as the grantees:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY us_filter
 ON project.dataset.my_table
 GRANT TO ('allAuthenticatedUsers')
@@ -155,7 +155,7 @@ FILTER USING (region = 'US');
 
 Create a row access policy with a filter based on the current user:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY my_row_filter
 ON dataset.my_table
 GRANT TO ('domain:example.com')
@@ -166,7 +166,7 @@ FILTER USING (email = SESSION_USER());
 
 Create a row access policy with a filter on a column with an `ARRAY` type:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY my_reports_filter
 ON project.dataset.my_table
 GRANT TO ('domain:example.com')
@@ -189,7 +189,7 @@ Consider the following table, `lookup_table` :
 +-----------------+--------------+
 ```
 
-```
+```googlesql
 CREATE OR REPLACE ROW ACCESS POLICY apac_filter
 ON project.dataset.my_table
 GRANT TO ('domain:example.com')
@@ -204,7 +204,7 @@ FILTER USING (region IN (
 
 Using the subquery on `lookup_table` lets you avoid creating multiple row access policies. For example, the preceding statement yields the same result as the following, with fewer queries:
 
-```
+```googlesql
 CREATE OR REPLACE ROW ACCESS POLICY us_filter
 ON project.dataset.my_table
 GRANT TO ('user:abc@example.com')
@@ -222,14 +222,14 @@ For more information on the syntax and available options, see the [`CREATE ROW A
 
 If two or more row-level access policies grant a user or group access to the same table, then the user or group has access to all of the data covered by any of the policies. For example, the following policies grant the user `abc@example.com` access to specified rows in the `my_table` table:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY shoes
 ON project.dataset.my_table
 GRANT TO ('user:abc@example.com')
 FILTER USING (product_category = 'shoes');
 ```
 
-```
+```googlesql
 CREATE OR REPLACE ROW ACCESS POLICY blue_products
 ON project.dataset.my_table
 GRANT TO ('user:abc@example.com')
@@ -240,7 +240,7 @@ In the preceding example, the user `abc@example.com` has access to the rows in t
 
 This access is equivalent to the access provided by the following single row-level access policy:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY shoes_and_blue_products
 ON project.dataset.my_table
 GRANT TO ('user:abc@example.com')
@@ -249,7 +249,7 @@ FILTER USING (product_category = 'shoes' OR color = 'blue');
 
 On the other hand, to specify access that is dependent on more than one condition being true, use a filter with an `AND` operator. For example, the following row-level access policy grants `abc@example.com` access only to rows that have both the `product_category` field set to `shoes` and the `color` field set to `blue` :
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY blue_shoes
 ON project.dataset.my_table
 GRANT TO ('user:abc@example.com')
@@ -355,13 +355,13 @@ To delete a row access policy from a table, use the following DDL statements:
 
 Delete a row-level access policy from a table:
 
-```
+```googlesql
 DROP ROW ACCESS POLICY my_row_filter ON project.dataset.my_table;
 ```
 
 Delete all the row-level access policies from a table:
 
-```
+```googlesql
 DROP ALL ROW ACCESS POLICIES ON project.dataset.my_table;
 ```
 

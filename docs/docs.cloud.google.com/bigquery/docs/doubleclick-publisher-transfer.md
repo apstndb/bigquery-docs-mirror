@@ -212,7 +212,7 @@ Optional flags:
 
 - `--service_account_name` - Specifies a service account to use for Google Ad Manager transfer authentication instead of your user account.
 
-```
+```bash
 bq mk --transfer_config \
 --project_id=project_id \
 --target_dataset=dataset \
@@ -341,7 +341,7 @@ In each of the following queries, replace variables like ` dataset ` with your v
 
 The following SQL sample query analyzes the number of impressions and unique users by city over the past 30 days.
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
 SELECT
@@ -359,7 +359,7 @@ GROUP BY City, Date
 
 The following SQL sample query analyzes the number of impressions and unique users by line item type over the past 30 days.
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
 SELECT
@@ -381,7 +381,7 @@ ORDER BY Date desc, imps desc
 
 The following SQL sample query analyzes the number of impressions by ad unit over the past 30 days.
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
 SELECT
@@ -402,7 +402,7 @@ ORDER BY Date desc, imps desc
 
 The following SQL sample query analyzes the number of impressions by line item over the past 30 days.
 
-```
+```googlesql
 # START_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY)
 # END_DATE = DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY)
 SELECT

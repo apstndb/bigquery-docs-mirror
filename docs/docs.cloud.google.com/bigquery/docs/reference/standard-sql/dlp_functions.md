@@ -18,11 +18,11 @@ GoogleSQL for BigQuery supports the following DLP functions that allow interoper
 
 ## `DLP_DETERMINISTIC_ENCRYPT`
 
-```
+```googlesql
 DLP_DETERMINISTIC_ENCRYPT(key, plaintext, surrogate)
 ```
 
-```
+```googlesql
 DLP_DETERMINISTIC_ENCRYPT(key, plaintext, surrogate, context)
 ```
 
@@ -45,7 +45,7 @@ This function derives a data encryption key from `key` and `context` , and then 
 
 In the following query, the wrapped key is presented in a `BYTES` literal format:
 
-```
+```googlesql
 SELECT
   DLP_DETERMINISTIC_ENCRYPT(
     DLP_KEY_CHAIN(
@@ -64,7 +64,7 @@ SELECT
 
 In the following query, the wrapped key is presented in the base64 format:
 
-```
+```googlesql
 DECLARE DLP_KEY_VALUE BYTES;
 
 SET DLP_KEY_VALUE =
@@ -89,11 +89,11 @@ SELECT
 
 ## `DLP_DETERMINISTIC_DECRYPT`
 
-```
+```googlesql
 DLP_DETERMINISTIC_DECRYPT(key, ciphertext, surrogate)
 ```
 
-```
+```googlesql
 DLP_DETERMINISTIC_DECRYPT(key, ciphertext, surrogate, context)
 ```
 
@@ -116,7 +116,7 @@ This function decrypts `ciphertext` using an encryption key derived from `key` a
 
 In the following query, the wrapped key is presented in a `BYTES` literal format:
 
-```
+```googlesql
 SELECT
   DLP_DETERMINISTIC_DECRYPT(
     DLP_KEY_CHAIN(
@@ -135,7 +135,7 @@ SELECT
 
 In the following query, the wrapped key is presented in the base64 format:
 
-```
+```googlesql
 DECLARE DLP_KEY_VALUE BYTES;
 
 SET DLP_KEY_VALUE =
@@ -160,7 +160,7 @@ SELECT
 
 ## `DLP_KEY_CHAIN`
 
-```
+```googlesql
 DLP_KEY_CHAIN(kms_resource_name, wrapped_key)
 ```
 
@@ -172,7 +172,7 @@ You can use this function instead of the `key` argument for DLP deterministic en
 
 - `kms_resource_name` : A `STRING` literal that contains the resource path to the Cloud KMS key. `kms_resource_name` can't be `NULL` and must reside in the same Cloud region where this function is executed. This argument is used to derive the data encryption key in the `DLP_DETERMINISTIC_DECRYPT` and `DLP_DETERMINISTIC_ENCRYPT` functions. A Cloud KMS key looks like this:
 
-  ```
+  ```googlesql
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
@@ -186,7 +186,7 @@ You can use this function instead of the `key` argument for DLP deterministic en
 
 In the following query, the wrapped key is presented in a `BYTES` literal format:
 
-```
+```googlesql
 SELECT
   DLP_DETERMINISTIC_ENCRYPT(
     DLP_KEY_CHAIN(
@@ -205,7 +205,7 @@ SELECT
 
 In the following query, the wrapped key is presented in the base64 format:
 
-```
+```googlesql
 DECLARE DLP_KEY_VALUE BYTES;
 
 SET DLP_KEY_VALUE =

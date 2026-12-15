@@ -71,7 +71,7 @@ Replace the following:
 
 The following example retrieves the `property_graph_name` , `property_graph_metadata_json` , and `ddl` columns from the `INFORMATION_SCHEMA.PROPERTY_GRAPHS` view:
 
-```
+```googlesql
 SELECT
   property_graph_name, property_graph_metadata_json, ddl
 FROM

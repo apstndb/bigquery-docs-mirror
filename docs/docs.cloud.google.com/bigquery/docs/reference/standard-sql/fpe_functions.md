@@ -20,7 +20,7 @@ GoogleSQL for BigQuery supports the following Format-Preserving Encryption (FPE)
 
 ## `FPE_DECRYPT`
 
-```
+```googlesql
 FPE_DECRYPT(keyset, data[, tweak])
 FPE_DECRYPT(KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset), data[, tweak])
 ```
@@ -57,7 +57,7 @@ Decrypts data using the [National Institute of Standards and Technology (NIST)](
 
 The following example creates a helper user-defined function ( `fpe_decrypt_string` ) that decrypts strings over any custom `alphabet` and is used by the format-specific examples that follow. Ensure `alphabet` contains `radix` unique characters and that every character in `ciphertext` exists in `alphabet` . Otherwise `STRPOS(alphabet, c) - 1` evaluates to `-1` and `FPE_DECRYPT` returns an `Input element out of bounds` error:
 
-```
+```sql
 -- Universal string decryption function (exact mathematical inverse)
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_decrypt_string`(
   keyset BYTES,
@@ -87,7 +87,7 @@ Replace the following:
 
 The following example creates a user-defined function that decrypts the middle six digits of a `XXXX-XXXX-XXXX-XXXX` credit card number using a keyset with `radix = 10` and `input_length = 6` , binding the visible BIN and last four digits into the tweak:
 
-```
+```sql
 -- Unmask function (decrypts middle 6 digits bound to visible BIN + last 4 digits)
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_unmask_card_preserve_bin`(
   keyset BYTES, masked_card STRING, tweak BYTES
@@ -120,7 +120,7 @@ Replace the following:
 
 The following example creates a user-defined function that decrypts US Social Security Numbers (SSNs) in `XXX-XX-XXXX` format using a radix of `10` , `input_length = 9` , and the 10-digit alphabet `'0123456789'` . It strips hyphens before decryption and restores `XXX-XX-XXXX` formatting afterward:
 
-```
+```sql
 -- Decrypt SSN (9 digits, restoring XXX-XX-XXXX format)
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_decrypt_ssn`(
   keyset BYTES, cipher_ssn STRING, tweak BYTES
@@ -142,7 +142,7 @@ Replace the following:
 
 The following example creates a user-defined function that decrypts alphanumeric customer IDs and tokens using a radix value of `62` (case-sensitive) and an alphabet value of `'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'` :
 
-```
+```sql
 -- Decrypt customer ID
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_decrypt_customer_id`(
   keyset BYTES, cipher_id STRING, tweak BYTES
@@ -161,7 +161,7 @@ Replace the following:
 
 The following example creates a user-defined function that decrypts Passenger Name Records (PNRs) and Vehicle Identification Numbers (VINs) for flight and car booking. The example uses a radix value of `36` (case-insensitive) and an alphabet value of `'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'` . The function returns decrypted values in uppercase:
 
-```
+```sql
 -- Decrypt booking code
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_decrypt_pnr`(
   keyset BYTES, cipher_pnr STRING, tweak BYTES
@@ -179,7 +179,7 @@ Replace the following:
 
 The following example creates a user-defined function that decrypts 12-character hexadecimal tokens and MAC addresses using a radix value of `16` , `input_length = 12` , and an alphabet value of `'0123456789abcdef'` . For `XX:XX:XX:XX:XX:XX` MAC addresses, it strips colons before decryption and restores them afterward. The function returns decrypted values in lowercase:
 
-```
+```sql
 -- Decrypt 12-character hexadecimal tokens and MAC addresses
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_decrypt_hex`(
   keyset BYTES, cipher_hex STRING, tweak BYTES
@@ -204,7 +204,7 @@ Replace the following:
 
 ## `FPE_ENCRYPT`
 
-```
+```googlesql
 FPE_ENCRYPT(keyset, data[, tweak])
 FPE_ENCRYPT(KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset), data[, tweak])
 ```
@@ -241,7 +241,7 @@ Encrypts data using the [National Institute of Standards and Technology (NIST)](
 
 The following example creates a helper user-defined function ( `fpe_encrypt_string` ) that encrypts strings over any custom `alphabet` and is used by the format-specific examples that follow. Ensure `alphabet` contains `radix` unique characters and that every character in `plaintext` exists in `alphabet` . Otherwise `STRPOS(alphabet, c) - 1` evaluates to `-1` and `FPE_ENCRYPT` returns an `Input element out of bounds` error:
 
-```
+```sql
 -- Universal string encryption function (alphabet length must equal keyset radix)
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_encrypt_string`(
   keyset BYTES,
@@ -271,7 +271,7 @@ Replace the following:
 
 The following example creates a user-defined function for `XXXX-XXXX-XXXX-XXXX` credit card numbers using a keyset with `radix = 10` and `input_length = 6` . It preserves the first six digits (the Bank Identification Number), the last four digits, and the hyphens while encrypting the middle six digits and binding the visible digits into the tweak:
 
-```
+```sql
 -- Mask function (encrypts middle 6 digits and binds visible BIN + last 4 digits into tweak)
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_mask_card_preserve_bin`(
   keyset BYTES, raw_card STRING, tweak BYTES
@@ -304,7 +304,7 @@ Replace the following:
 
 The following example creates a user-defined function that encrypts US Social Security Numbers (SSNs) in `XXX-XX-XXXX` format using a radix of `10` , `input_length = 9` , and the 10-digit alphabet `'0123456789'` . It strips hyphens before encryption and restores `XXX-XX-XXXX` formatting afterward:
 
-```
+```sql
 -- Encrypt SSN (9 digits, preserving XXX-XX-XXXX format)
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_encrypt_ssn`(
   keyset BYTES, ssn STRING, tweak BYTES
@@ -326,7 +326,7 @@ Replace the following:
 
 The following example creates a user-defined function that encrypts alphanumeric customer IDs and tokens using a radix value of `62` (case-sensitive) and an alphabet value of `'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'` :
 
-```
+```sql
 -- Encrypt alphanumeric customer ID
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_encrypt_customer_id`(
   keyset BYTES, id STRING, tweak BYTES
@@ -345,7 +345,7 @@ Replace the following:
 
 The following example creates a user-defined function that encrypts Passenger Name Records (PNRs) and Vehicle Identification Numbers (VINs) for flight and car booking. The example uses a radix value of `36` (case-insensitive) and an alphabet value of `'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'` . The function converts input to uppercase before encrypting, so lowercase and uppercase values produce the same ciphertext:
 
-```
+```sql
 -- Encrypt booking PNRs and VINs
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_encrypt_pnr`(
   keyset BYTES, pnr_vin STRING, tweak BYTES
@@ -364,7 +364,7 @@ Replace the following:
 
 The following example creates a user-defined function that encrypts 12-character hexadecimal tokens and MAC addresses using a radix value of `16` , `input_length = 12` , and an alphabet value of `'0123456789abcdef'` . For `XX:XX:XX:XX:XX:XX` MAC addresses, it strips colons before encryption and restores them afterward. The function converts input to lowercase before encrypting, so uppercase and lowercase values produce the same ciphertext:
 
-```
+```sql
 -- Encrypt 12-character hexadecimal tokens and MAC addresses
 CREATE OR REPLACE FUNCTION `PROJECT_ID.DATASET_ID.fpe_encrypt_hex`(
   keyset BYTES, hex_str STRING, tweak BYTES
@@ -389,7 +389,7 @@ Replace the following:
 
 ## `KEYS.KEYSET_CHAIN`
 
-```
+```googlesql
 KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset)
 ```
 
@@ -403,7 +403,7 @@ This function takes the following arguments:
 
 - `kms_resource_name` : A non- `NULL` `STRING` literal, query parameter, or script variable that contains the resource path to the Cloud KMS key used to decrypt `first_level_keyset` . This key must reside in the same Cloud region or multi-region where this function is executed ( `global` isn't supported), and the caller must hold `roles/cloudkms.cryptoKeyDecrypterViaDelegation` ( `cloudkms.cryptoKeyVersions.useToDecryptViaDelegation` ). A Cloud KMS key looks like this:
 
-  ```
+  ```googlesql
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
@@ -419,7 +419,7 @@ This example creates a table of example data, then shows how to encrypt that dat
 
 The following statement creates a table `RawCustomerData` containing a column of customer ids and a column of favorite animals.
 
-```
+```googlesql
 CREATE TABLE aead.RawCustomerData AS
 SELECT
   1 AS customer_id,
@@ -436,7 +436,7 @@ SELECT
 
 The following statement creates a table `EncryptedCustomerData` containing a column of unique IDs and a column of ciphertext. The statement encrypts the plaintext `favorite_animal` using the first_level_keyset provided.
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE first_level_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -456,7 +456,7 @@ FROM
 
 The following query uses the first_level_keyset to decrypt data in the `EncryptedCustomerData` table.
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE first_level_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -477,7 +477,7 @@ The previous two steps also work with the `DETERMINISTIC_ENCRYPT` and `DETERMINI
 
 The following statement creates a table `EncryptedCustomerData` containing a column of unique IDs and a column of ciphertext. The statement encrypts the plaintext `favorite_animal` using the first_level_keyset provided. You can see that the ciphertext for `favorite_animal` is the same for customers 2 and 3 since their plaintext `favorite_animal` is the same.
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE first_level_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -497,7 +497,7 @@ FROM
 
 The following query uses the first_level_keyset to decrypt data in the `EncryptedCustomerData` table.
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE first_level_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -515,7 +515,7 @@ FROM daead.EncryptedCustomerData;
 
 For `FPE_ENCRYPT` and `FPE_DECRYPT` , you must create the wrapped keyset using the `FPE_FF1` key type. The following script creates a wrapped `FPE_FF1` keyset, then encrypts and decrypts a nine-digit array. In production, persist `wrapped_keyset` in a table rather than regenerating it on every run:
 
-```
+```googlesql
 DECLARE kms_resource_name STRING DEFAULT 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
 DECLARE wrapped_keyset BYTES;
 
@@ -546,7 +546,7 @@ FROM EncryptedData;
 
 ## `KEYS.NEW_KEYSET`
 
-```
+```googlesql
 KEYS.NEW_KEYSET(key_type[, metadata => metadata_value])
 ```
 
@@ -574,7 +574,7 @@ This function takes the following arguments:
 
 The following query creates a keyset for each row in `CustomerIds` , which can subsequently be used to encrypt data. Each keyset contains a single encryption key with randomly-generated key data. Each row in the output contains a `customer_id` and an `'AEAD_AES_GCM_256'` key in `BYTES` .
 
-```
+```googlesql
 SELECT customer_id, KEYS.NEW_KEYSET('AEAD_AES_GCM_256') AS keyset
 FROM (
   SELECT 1 AS customer_id UNION ALL
@@ -585,7 +585,7 @@ FROM (
 
 The following query creates a raw test keyset for each row in `CustomerIds` using the `FPE_FF1` key type (use raw keysets for non-production testing only):
 
-```
+```googlesql
 SELECT customer_id, KEYS.NEW_KEYSET('FPE_FF1', metadata => '{"radix": 10, "input_length": 9}') AS keyset
 FROM (
   SELECT 1 AS customer_id UNION ALL
@@ -596,7 +596,7 @@ FROM (
 
 ## `KEYS.NEW_WRAPPED_KEYSET`
 
-```
+```googlesql
 KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, key_type[, metadata => metadata_value])
 ```
 
@@ -608,7 +608,7 @@ This function takes the following arguments:
 
 - `kms_resource_name` : A non- `NULL` constant `STRING` expression, query parameter, or script variable that contains the resource path to the Cloud KMS key. The Cloud KMS key must reside in the same Cloud region or multi-region where this function is executed ( `global` isn't supported), and the caller must hold `roles/cloudkms.cryptoKeyEncrypterViaDelegation` ( `cloudkms.cryptoKeyVersions.useToEncryptViaDelegation` ). A Cloud KMS key looks like this:
 
-  ```
+  ```googlesql
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
@@ -630,19 +630,19 @@ This function takes the following arguments:
 
 Put the following variables above each example query that you run:
 
-```
+```googlesql
 DECLARE kms_resource_name STRING DEFAULT 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
 ```
 
 The following query creates a wrapped keyset, which contains the ciphertext produced by encrypting a [Tink](https://github.com/google/tink/blob/master/proto/tink.proto) keyset with the specified Cloud KMS key. If you run the query multiple times, it generates multiple wrapped keysets, and each wrapped keyset is unique to each query that's run.
 
-```
+```googlesql
 SELECT KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, 'AEAD_AES_GCM_256');
 ```
 
 The following query creates a wrapped `FPE_FF1` keyset configured for 9 decimal digits ( `radix = 10` , `input_length = 9` ). When assigning the output to a script variable, wrap `KEYS.NEW_WRAPPED_KEYSET` in a scalar `SELECT` subquery:
 
-```
+```googlesql
 DECLARE wrapped_keyset BYTES;
 
 SET wrapped_keyset = (
@@ -656,7 +656,7 @@ SET wrapped_keyset = (
 
 Multiple calls to this function with the same arguments in one query return the same value. For example, the following query only creates one wrapped keyset and returns it for each row in a table called `my_table` (to create multiple distinct keysets with identical arguments, run separate SQL statements).
 
-```
+```googlesql
 SELECT
   *,
   KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, 'AEAD_AES_GCM_256')

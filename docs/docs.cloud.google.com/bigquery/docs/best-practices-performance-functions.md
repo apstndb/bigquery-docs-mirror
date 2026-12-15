@@ -18,7 +18,7 @@ In BigQuery, you can use the [`REGEXP_CONTAINS`](https://docs.cloud.google.com/b
 
 Consider the following use of the `REGEXP_CONTAINS` function:
 
-```
+```googlesql
 SELECT
   dim1
 FROM
@@ -29,7 +29,7 @@ WHERE
 
 You can optimize this query as follows:
 
-```
+```googlesql
 SELECT
   dim1
 FROM
@@ -48,7 +48,7 @@ You can also use `HyperLogLog++` functions to do approximations (including custo
 
 Consider the following use of the `COUNT` function:
 
-```
+```googlesql
 SELECT
   dim1,
   COUNT(DISTINCT dim2)
@@ -59,7 +59,7 @@ GROUP BY 1;
 
 You can optimize this query as follows:
 
-```
+```googlesql
 SELECT
   dim1,
   APPROX_COUNT_DISTINCT(dim2)
@@ -78,7 +78,7 @@ Try using [`APPROX_QUANTILES`](https://docs.cloud.google.com/bigquery/docs/refer
 
 Consider the following use of the `NTILE` function:
 
-```
+```googlesql
 SELECT
   individual_id,
   NTILE(nbuckets) OVER (ORDER BY sales desc) AS sales_third
@@ -88,7 +88,7 @@ FROM
 
 You can optimize this query as follows:
 
-```
+```googlesql
 WITH QuantInfo AS (
   SELECT
     o, qval
@@ -126,7 +126,7 @@ It is better to create persistent user-defined SQL and JavaScript functions in a
 
 The following example shows how a temporary UDF is invoked in a query:
 
-```
+```googlesql
 CREATE TEMP FUNCTION addFourAndDivide(x INT64, y INT64) AS ((x + 4) / y);
 
 WITH numbers AS
@@ -143,7 +143,7 @@ FROM numbers;
 
 You can optimize this query by replacing the temporary UDF with a persistent one:
 
-```
+```googlesql
 WITH numbers AS
   (SELECT 1 as val
   UNION ALL

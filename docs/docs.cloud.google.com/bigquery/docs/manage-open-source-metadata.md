@@ -79,7 +79,7 @@ To connect to BigLake metastore (classic) with a Managed Service for Apache Spar
 
 2.  In the [Spark SQL CLI](https://spark.apache.org/docs/latest/sql-distributed-sql-engine-spark-sql-cli.html) , use the following statement to install and configure the Apache Iceberg custom catalog to work with BigLake metastore (classic):
 
-    ```
+    ```sql
     spark-sql \
       --packages ICEBERG_SPARK_PACKAGE \
       --jars BIGLAKE_ICEBERG_CATALOG_JAR \
@@ -119,7 +119,7 @@ Alternatively, you can submit a Managed Service for Apache Spark job to a cluste
 
 To connect with a Managed Service for Apache Spark cluster, [submit a job](https://docs.cloud.google.com/managed-spark/docs/guides/submit-job) with the following specifications:
 
-```
+```sql
 CONFS="spark.sql.catalog.SPARK_CATALOG=org.apache.iceberg.spark.SparkCatalog,"
 CONFS+="spark.sql.catalog.SPARK_CATALOG.catalog-impl=org.apache.iceberg.gcp.biglake.BigLakeCatalog,"
 CONFS+="spark.sql.catalog.SPARK_CATALOG.gcp_project=PROJECT_ID,"
@@ -168,7 +168,7 @@ Use the [`projects.locations.catalogs.create`](https://docs.cloud.google.com/lak
 
 ### Spark SQL
 
-```
+```sql
 CREATE NAMESPACE SPARK_CATALOG;
 ```
 
@@ -176,7 +176,7 @@ CREATE NAMESPACE SPARK_CATALOG;
 
 This creates a BigLake database named 'my_database' of type 'HIVE' in the catalog specified by the 'google_biglake_catalog.default.id' variable. For more information, see the [Terraform BigLake documentation](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/biglake_catalog) .
 
-```
+```terraform
 resource "google_biglake_catalog" "default" {
 name     = "my_catalog"
 location = "US"
@@ -193,7 +193,7 @@ Use the [`projects.locations.catalogs.databases.create`](https://docs.cloud.goog
 
 ### Spark SQL
 
-```
+```sql
 CREATE NAMESPACE SPARK_CATALOG.BLMS_DB;
 ```
 
@@ -205,7 +205,7 @@ Replace the following:
 
 This creates a BigLake database named 'my_database' of type 'HIVE' in the catalog specified by the 'google_biglake_catalog.default.id' variable. For more information, see the [Terraform BigLake documentation](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/biglake_catalog) .
 
-```
+```terraform
 resource "google_biglake_database" "default" {
 name    = "my_database"
 catalog = google_biglake_catalog.default.id
@@ -229,7 +229,7 @@ Use the [`projects.locations.catalogs.databases.tables.create`](https://docs.clo
 
 ### Spark SQL
 
-```
+```sql
 CREATE TABLE SPARK_CATALOG.BLMS_DB.BLMS_TABLE
   (id bigint, data string) USING iceberg;
 ```
@@ -242,7 +242,7 @@ Replace the following:
 
 This registers a BigLake metastore (classic) table with the name "my_table" and type "Hive" in the database specified by the "google_biglake_database.default.id" variable. Note that the table must exist prior to registration in the catalog, which can be accomplished by initializing the table from an engine such as Apache Spark. Refer to the Terraform Provider Documentation for more information: [BigLake Table](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/biglake_table) .
 
-```
+```terraform
 resource "google_biglake_table" "default" {
 name     = "my-table"
 database = google_biglake_database.default.id
@@ -296,7 +296,7 @@ This [GitHub example](https://github.com/terraform-google-modules/terraform-docs
 
 To create an Iceberg table and copy a Hive Metastore table over to BigLake metastore (classic), use the following Spark SQL statement:
 
-```
+```sql
 CREATE TABLE SPARK_CATALOG.BLMS_DB.BLMS_TABLE
   (id bigint, data string) USING iceberg
   TBLPROPERTIES(hms_table='HMS_DB.HMS_TABLE');
@@ -310,7 +310,7 @@ When creating an Iceberg table in Spark, you can optionally create a linked Iceb
 
 To create an Iceberg table in Spark and automatically create an Iceberg external table at the same time, use the following Spark SQL statement:
 
-```
+```sql
 CREATE TABLE SPARK_CATALOG.BLMS_DB.BLMS_TABLE
     (id bigint, data string) USING iceberg
     TBLPROPERTIES(bq_table='BQ_TABLE_PATH',
@@ -329,7 +329,7 @@ Replace the following:
 
 To manually create Iceberg external table links with specified BigLake metastore (classic) table URIs ( `blms://…` ), use the following BigQuery SQL statement:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE 'BQ_TABLE_PATH'
   WITH CONNECTION `BQ_RESOURCE_CONNECTION`
   OPTIONS (
@@ -374,13 +374,13 @@ To see information about a database, use the [`projects.locations.catalogs.datab
 
 To see all databases in a catalog, use the following statement:
 
-```
+```sql
 SHOW { DATABASES | NAMESPACES } IN SPARK_CATALOG;
 ```
 
 To see information about a defined database, use the following statement:
 
-```
+```sql
 DESCRIBE { DATABASE | NAMESPACE } [EXTENDED] SPARK_CATALOG.BLMS_DB;
 ```
 
@@ -398,13 +398,13 @@ To see information about a table, use the [`projects.locations.catalogs.database
 
 To see all tables in a database, use the following statement:
 
-```
+```sql
 SHOW TABLES IN SPARK_CATALOG.BLMS_DB;
 ```
 
 To see information about a defined table, use the following statement:
 
-```
+```sql
 DESCRIBE TABLE [EXTENDED] SPARK_CATALOG.BLMS_DB.BLMS_TABLE;
 ```
 
@@ -436,7 +436,7 @@ Use the [`projects.locations.catalogs.databases.tables.rename`](https://docs.clo
 
 ### Spark SQL
 
-```
+```sql
 ALTER TABLE BLMS_TABLE RENAME TO NEW_BLMS_TABLE;
 ```
 
@@ -458,7 +458,7 @@ Use the [`projects.locations.catalogs.delete`](https://docs.cloud.google.com/lak
 
 ### Spark SQL
 
-```
+```sql
 DROP NAMESPACE SPARK_CATALOG;
 ```
 
@@ -472,7 +472,7 @@ Use the [`projects.locations.catalogs.databases.delete`](https://docs.cloud.goog
 
 ### Spark SQL
 
-```
+```sql
 DROP NAMESPACE SPARK_CATALOG.BLMS_DB;
 ```
 
@@ -488,12 +488,12 @@ Use the [`projects.locations.catalogs.databases.tables.delete`](https://docs.clo
 
 To only drop the table, use the following statement:
 
-```
+```sql
 DROP TABLE SPARK_CATALOG.BLMS_DB.BLMS_TABLE;
 ```
 
 To drop the table and delete the associated files on Google Cloud, use the following statement:
 
-```
+```sql
 DROP TABLE SPARK_CATALOG.BLMS_DB.BLMS_TABLE PURGE;
 ```

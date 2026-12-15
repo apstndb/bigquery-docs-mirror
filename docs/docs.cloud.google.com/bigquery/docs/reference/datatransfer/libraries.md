@@ -32,7 +32,7 @@ For more information, see [Setting Up a Go Development Environment](https://docs
 
 If you are using [Maven](https://maven.apache.org/) , add the following to your `pom.xml` file. For more information about BOMs, see [The Google Cloud Platform Libraries BOM](https://cloud.google.com/java/docs/bom) .
 
-```
+```java
 <dependencyManagement>
   <dependencies>
     <dependency>
@@ -55,7 +55,7 @@ If you are using [Maven](https://maven.apache.org/) , add the following to your 
 
 If you are using [Gradle](https://gradle.org/) , add the following to your dependencies:
 
-```
+```java
 implementation platform('com.google.cloud:libraries-bom:26.90.0')
 
 implementation 'com.google.cloud:google-cloud-bigquerydatatransfer'
@@ -63,8 +63,8 @@ implementation 'com.google.cloud:google-cloud-bigquerydatatransfer'
 
 If you are using [sbt](https://www.scala-sbt.org/) , add the following to your dependencies:
 
-```
-libraryDependencies += "com.google.cloud" % "google-cloud-bigquerydatatransfer" % "2.104.0"
+```java
+libraryDependencies += "com.google.cloud" % "google-cloud-bigquerydatatransfer" % "2.105.0"
 ```
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your project using the following IDE plugins:
@@ -128,7 +128,7 @@ For a local development environment, you can set up ADC with the credentials tha
 
 1.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -136,7 +136,7 @@ For a local development environment, you can set up ADC with the credentials tha
 
 2.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 

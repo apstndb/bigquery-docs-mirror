@@ -69,7 +69,7 @@ Use `field_type` to specify the data type of an input feature or a model output.
 
 **Example**
 
-```
+```sql
 INPUT(f1 INT64, f2 FLOAT64, f3 FLOAT64)
 OUTPUT(predicted_label FLOAT64)
 ```
@@ -78,7 +78,7 @@ OUTPUT(predicted_label FLOAT64)
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = 'XGBOOST'
 ```
 
@@ -90,7 +90,7 @@ Specifies the model type. This option is required.
 
 **Syntax**
 
-```
+```sql
 MODEL_PATH = string_value
 ```
 
@@ -106,7 +106,7 @@ BigQuery ML imports the model from Cloud Storage by using the credentials of the
 
 **Example**
 
-```
+```sql
 MODEL_PATH = 'gs://bucket/path/to/xgboost_model/*'
 ```
 
@@ -124,7 +124,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -160,7 +160,7 @@ The following example imports a XGBoost model into BigQuery as a BigQuery model.
 - The model file is in `BST` , `JSON` or `UBJ` format.
 - The model file doesn't contain information about input `feature_names` and `feature_types` .
 
-```
+```sql
 CREATE OR REPLACE
   MODEL
     `project_id.mydataset.mymodel`
@@ -179,7 +179,7 @@ The following example imports a XGBoost model into BigQuery as a BigQuery model.
 - The model file is in `BST` , `JSON` or `UBJ` format.
 - The model file contains information about input `feature_names` and `feature_types` .
 
-```
+```sql
 CREATE OR REPLACE
   MODEL
     `project_id.mydataset.mymodel`

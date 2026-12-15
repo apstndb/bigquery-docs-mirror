@@ -132,7 +132,7 @@ To convert the tokenizer, follow these steps on the command-line:
 
 3.  Copy and paste the following Python script into the `convert-tokenizer.py` file:
 
-    ```
+    ```python
     from onnxruntime_extensions import gen_processing_models
 
     # Load the Huggingface tokenizer
@@ -214,7 +214,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -222,7 +222,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -255,7 +255,7 @@ Select one of the following options:
 
 2.  In the query editor, run the following `CREATE MODEL` statement to create the `tokenizer` model:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.tokenizer`
       OPTIONS (MODEL_TYPE='ONNX',
        MODEL_PATH='TOKENIZER_BUCKET_PATH');
@@ -273,7 +273,7 @@ Select one of the following options:
 
 5.  To create the `all-MiniLM-L6-v2` model, in the query editor, run the following `CREATE MODEL` statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.all-MiniLM-L6-v2`
       OPTIONS (MODEL_TYPE='ONNX',
        MODEL_PATH='TRANSFORMER_BUCKET_PATH');
@@ -331,7 +331,7 @@ Run the `CREATE MODEL` statement by using the bq command-line tool [`query` comm
 
     The output is similar to the following:
 
-    ```
+    ```bash
     tableId            Type
     ------------------------
     tokenizer          MODEL
@@ -376,7 +376,7 @@ To authenticate to BigQuery, set up Application Default Credentials. For more in
 
 Import the tokenizer and sentence transformer models by using the `ONNXModel` object.
 
-```
+```python
 import bigframes
 from bigframes.ml.imported import ONNXModel
 
@@ -421,7 +421,7 @@ To generate the embeddings, follow these steps:
 
 2.  In the query editor, run the following query.
 
-    ```
+    ```googlesql
     SELECT
     sentence_embedding
     FROM
@@ -507,7 +507,7 @@ To authenticate to BigQuery, set up Application Default Credentials. For more in
 
 Use the [`predict` method](https://dataframes.bigquery.dev/reference/api/bigframes.ml.llm.TextEmbeddingGenerator.predict.html#bigframes.ml.llm.TextEmbeddingGenerator.predict) to generate embeddings using the ONNX models.
 
-```
+```python
 import bigframes.pandas as bpd
 
 df = bpd.read_gbq("bigquery-public-data.imdb.reviews", max_results=10)

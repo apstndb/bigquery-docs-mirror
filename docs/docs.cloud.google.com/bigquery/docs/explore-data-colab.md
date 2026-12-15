@@ -90,7 +90,7 @@ You can run a SQL query and then use a notebook to explore the data. This approa
 
 7.  Add an asterisk ( `*` ) for field selection to the generated query, so that it looks like the following example:
 
-    ```
+    ```googlesql
     SELECT * FROM `bigquery-public-data.ml_datasets.penguins` LIMIT 1000;
     ```
 
@@ -114,7 +114,7 @@ Prepare the notebook for use by connecting to a runtime and setting application 
 
 2.  Enter the following query in the SQL cell:
 
-    ```
+    ```googlesql
     SELECT * FROM `bigquery-public-data.ml_datasets.penguins` LIMIT 1000;
     ```
 
@@ -142,7 +142,7 @@ Prepare the notebook for use by connecting to a runtime and setting application 
 
 The following example uses [`bigframes.pandas`](https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes-introduction) to analyze data, and [`bigframes.ml`](https://docs.cloud.google.com/bigquery/docs/dataframes-ml-ai) to create a linear regression model from **penguins** data in a BigQuery DataFrame. This example calculates the model's R <sup>2</sup> score and returns it as a statistical metric table. It doesn't generate a chart.
 
-```
+```python
 import bigframes.pandas as bpd
 
 # Load data from BigQuery

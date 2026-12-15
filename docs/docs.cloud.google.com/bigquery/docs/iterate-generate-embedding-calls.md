@@ -101,7 +101,7 @@ Create a remote model that represents a hosted Agent Platform `text-embedding-00
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `target_dataset.embedding_model`
       REMOTE WITH CONNECTION DEFAULT
       OPTIONS (ENDPOINT = 'text-embedding-005');
@@ -117,7 +117,7 @@ Run the `bqutil.procedure.bqml_generate_embeddings` stored procedure, which iter
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CALL `bqutil.procedure.bqml_generate_embeddings`(
         "bigquery-public-data.bbc_news.fulltext",            -- source table
         "PROJECT_ID.target_dataset.news_body_embeddings",  -- destination table
@@ -134,7 +134,7 @@ Run the `bqutil.procedure.bqml_generate_embeddings` stored procedure, which iter
 
 3.  When the query is finished running, confirm that there are no rows in the `target_dataset.news_body_embeddings` table that contain a retryable error. In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT *
     FROM `target_dataset.news_body_embeddings`
     WHERE ml_generate_embedding_status LIKE '%A retryable error occurred%';

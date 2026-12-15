@@ -22,7 +22,7 @@ This tutorial uses billable components of Google Cloud, including BigQuery.
 You incur charges for:
 
 - [Querying data](https://cloud.google.com/bigquery/pricing#analysis_pricing_models) in the BigQuery public datasets.
-  - The first 1 TB is free each month.
+  - The first 1 TiB is at no charge each month.
   - If you are using [capacity-based pricing](https://cloud.google.com/bigquery/pricing#capacity_compute_analysis_pricing) , query costs are included in the capacity-based price.
 
 ## Before you begin
@@ -37,7 +37,7 @@ You incur charges for:
 
 ## Explore the sample data
 
-This tutorial uses a dataset available through the [Google Cloud Public Dataset Program](https://cloud.google.com/datasets) . A public dataset is any dataset that is stored in BigQuery and made available to the general public. The public datasets are datasets that BigQuery hosts for you to access and integrate into your applications. Google pays for the storage of these datasets and provides public access to the data by using a [project](https://docs.cloud.google.com/bigquery/docs/projects) . You pay only for the queries that you perform on the data (the first 1 TB per month is free, subject to [query pricing details](https://cloud.google.com/bigquery/pricing#analysis_pricing_models) .)
+This tutorial uses a dataset available through the [Google Cloud Public Dataset Program](https://cloud.google.com/datasets) . A public dataset is any dataset that is stored in BigQuery and made available to the general public. The public datasets are datasets that BigQuery hosts for you to access and integrate into your applications. Google pays for the storage of these datasets and provides public access to the data by using a [project](https://docs.cloud.google.com/bigquery/docs/projects) . You pay only for the queries that you perform on the data (the first 1 TiB per month is at no charge, subject to [query pricing details](https://cloud.google.com/bigquery/pricing#analysis_pricing_models) ).
 
 ### The NYC Citi Bike Trips dataset
 
@@ -61,7 +61,7 @@ In this section of the tutorial, you run a GoogleSQL query that finds all the Ci
 
 The following GoogleSQL query is used to find the Citi Bike stations with more than 30 bikes.
 
-```
+```googlesql
 SELECT
   ST_GeogPoint(longitude, latitude)  AS WKT,
   num_bikes_available
@@ -89,7 +89,7 @@ To run the query by using the Google Cloud console:
 
 2.  Enter the following GoogleSQL query in the **Query editor** text area.
 
-    ```
+    ```googlesql
     -- Finds Citi Bike stations with > 30 bikes
     SELECT
       ST_GeogPoint(longitude, latitude)  AS WKT,
@@ -161,7 +161,7 @@ To run the query:
 
 2.  In the query window, enter the following GoogleSQL query.
 
-    ```
+    ```googlesql
     -- Finds Citi Bike stations with > 30 bikes
     SELECT
       ST_GeogPoint(longitude, latitude)  AS WKT,

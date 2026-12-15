@@ -40,7 +40,7 @@ ML.HOLIDAY_INFO(
 
 The following example returns the results for a model that uses a [custom holiday](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series#custom_holidays) :
 
-```
+```sql
 SELECT * FROM
 ML.HOLIDAY_INFO(MODEL `mydataset.arima_model`);
 ```

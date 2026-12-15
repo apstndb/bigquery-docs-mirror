@@ -372,7 +372,7 @@ Replace the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.JOBS_BY_FOLDER
 ```
 
@@ -387,7 +387,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.JOBS_BY_FOLDER `` .
 
 The following query displays the job ID, creation time, and state ( `PENDING` , `RUNNING` , or `DONE` ) of all interactive jobs in the designated project's folder:
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,

@@ -26,11 +26,11 @@ GoogleSQL for BigQuery supports the following range functions.
 
 ## `GENERATE_RANGE_ARRAY`
 
-```
+```googlesql
 GENERATE_RANGE_ARRAY(range_to_split, step_interval)
 ```
 
-```
+```googlesql
 GENERATE_RANGE_ARRAY(range_to_split, step_interval, include_last_partial_range)
 ```
 
@@ -68,7 +68,7 @@ Returns `NULL` if any input is `NULL` .
 
 In the following example, a date range between `2020-01-01` and `2020-01-06` is split into an array of subranges that are one day long. There are no partial ranges.
 
-```
+```googlesql
 SELECT GENERATE_RANGE_ARRAY(
   RANGE(DATE '2020-01-01', DATE '2020-01-06'),
   INTERVAL 1 DAY) AS results;
@@ -88,7 +88,7 @@ SELECT GENERATE_RANGE_ARRAY(
 
 In the following examples, a date range between `2020-01-01` and `2020-01-06` is split into an array of subranges that are two days long. The final subrange is smaller than two days:
 
-```
+```googlesql
 SELECT GENERATE_RANGE_ARRAY(
   RANGE(DATE '2020-01-01', DATE '2020-01-06'),
   INTERVAL 2 DAY) AS results;
@@ -104,7 +104,7 @@ SELECT GENERATE_RANGE_ARRAY(
  +----------------------------*/
 ```
 
-```
+```googlesql
 SELECT GENERATE_RANGE_ARRAY(
   RANGE(DATE '2020-01-01', DATE '2020-01-06'),
   INTERVAL 2 DAY,
@@ -123,7 +123,7 @@ SELECT GENERATE_RANGE_ARRAY(
 
 In the following example, a date range between `2020-01-01` and `2020-01-06` is split into an array of subranges that are two days long, but the final subrange is excluded because it's smaller than two days:
 
-```
+```googlesql
 SELECT GENERATE_RANGE_ARRAY(
   RANGE(DATE '2020-01-01', DATE '2020-01-06'),
   INTERVAL 2 DAY,
@@ -141,7 +141,7 @@ SELECT GENERATE_RANGE_ARRAY(
 
 ## `RANGE`
 
-```
+```googlesql
 RANGE(lower_bound, upper_bound)
 ```
 
@@ -168,7 +168,7 @@ Produces an error if `lower_bound` is greater than or equal to `upper_bound` .
 
 The following query constructs a date range:
 
-```
+```googlesql
 SELECT RANGE(DATE '2022-12-01', DATE '2022-12-31') AS results;
 
 /*--------------------------+
@@ -180,7 +180,7 @@ SELECT RANGE(DATE '2022-12-01', DATE '2022-12-31') AS results;
 
 The following query constructs a datetime range:
 
-```
+```googlesql
 SELECT RANGE(DATETIME '2022-10-01 14:53:27',
              DATETIME '2022-10-01 16:00:00') AS results;
 
@@ -193,7 +193,7 @@ SELECT RANGE(DATETIME '2022-10-01 14:53:27',
 
 The following query constructs a timestamp range:
 
-```
+```googlesql
 SELECT RANGE(TIMESTAMP '2022-10-01 14:53:27 America/Los_Angeles',
              TIMESTAMP '2022-10-01 16:00:00 America/Los_Angeles') AS results;
 
@@ -207,7 +207,7 @@ SELECT RANGE(TIMESTAMP '2022-10-01 14:53:27 America/Los_Angeles',
 
 The following query constructs a date range with no lower bound:
 
-```
+```googlesql
 SELECT RANGE(NULL, DATE '2022-12-31') AS results;
 
 /*-------------------------+
@@ -219,7 +219,7 @@ SELECT RANGE(NULL, DATE '2022-12-31') AS results;
 
 The following query constructs a date range with no upper bound:
 
-```
+```googlesql
 SELECT RANGE(DATE '2022-10-01', NULL) AS results;
 
 /*--------------------------+
@@ -236,7 +236,7 @@ SELECT RANGE(DATE '2022-10-01', NULL) AS results;
 
 #### Signature 1
 
-```
+```googlesql
 RANGE_CONTAINS(outer_range, inner_range)
 ```
 
@@ -263,7 +263,7 @@ Returns `TRUE` if `inner_range` exists in `outer_range` . Otherwise, returns `FA
 
 In the following query, the inner range is in the outer range:
 
-```
+```googlesql
 SELECT RANGE_CONTAINS(
   RANGE<DATE> '[2022-01-01, 2023-01-01)',
   RANGE<DATE> '[2022-04-01, 2022-07-01)') AS results;
@@ -277,7 +277,7 @@ SELECT RANGE_CONTAINS(
 
 In the following query, the inner range isn't in the outer range:
 
-```
+```googlesql
 SELECT RANGE_CONTAINS(
   RANGE<DATE> '[2022-01-01, 2023-01-01)',
   RANGE<DATE> '[2023-01-01, 2023-04-01)') AS results;
@@ -291,7 +291,7 @@ SELECT RANGE_CONTAINS(
 
 #### Signature 2
 
-```
+```googlesql
 RANGE_CONTAINS(range_to_search, value_to_find)
 ```
 
@@ -318,7 +318,7 @@ The data type for `value_to_find` must be the same data type as `T` in `range_to
 
 In the following query, the value `2022-04-01` is found in the range `[2022-01-01, 2023-01-01)` :
 
-```
+```googlesql
 SELECT RANGE_CONTAINS(
   RANGE<DATE> '[2022-01-01, 2023-01-01)',
   DATE '2022-04-01') AS results;
@@ -332,7 +332,7 @@ SELECT RANGE_CONTAINS(
 
 In the following query, the value `2023-04-01` isn't found in the range `[2022-01-01, 2023-01-01)` :
 
-```
+```googlesql
 SELECT RANGE_CONTAINS(
   RANGE<DATE> '[2022-01-01, 2023-01-01)',
   DATE '2023-04-01') AS results;
@@ -346,7 +346,7 @@ SELECT RANGE_CONTAINS(
 
 ## `RANGE_END`
 
-```
+```googlesql
 RANGE_END(range_to_check)
 ```
 
@@ -372,7 +372,7 @@ Returns `NULL` if `range_to_check` is `NULL` .
 
 In the following query, the upper bound of the range is retrieved:
 
-```
+```googlesql
 SELECT RANGE_END(RANGE<DATE> '[2022-12-01, 2022-12-31)') AS results;
 
 /*------------+
@@ -384,7 +384,7 @@ SELECT RANGE_END(RANGE<DATE> '[2022-12-01, 2022-12-31)') AS results;
 
 In the following query, the upper bound of the range is unbounded, so `NULL` is returned:
 
-```
+```googlesql
 SELECT RANGE_END(RANGE<DATE> '[2022-12-01, UNBOUNDED)') AS results;
 
 /*------------+
@@ -396,7 +396,7 @@ SELECT RANGE_END(RANGE<DATE> '[2022-12-01, UNBOUNDED)') AS results;
 
 ## `RANGE_INTERSECT`
 
-```
+```googlesql
 RANGE_INTERSECT(range_a, range_b)
 ```
 
@@ -423,7 +423,7 @@ Produces an error if `range_a` and `range_b` don't overlap.
 
 **Examples**
 
-```
+```googlesql
 SELECT RANGE_INTERSECT(
   RANGE<DATE> '[2022-02-01, 2022-09-01)',
   RANGE<DATE> '[2021-06-15, 2022-04-15)') AS results;
@@ -435,7 +435,7 @@ SELECT RANGE_INTERSECT(
  +--------------------------*/
 ```
 
-```
+```googlesql
 SELECT RANGE_INTERSECT(
   RANGE<DATE> '[2022-02-01, UNBOUNDED)',
   RANGE<DATE> '[2021-06-15, 2022-04-15)') AS results;
@@ -447,7 +447,7 @@ SELECT RANGE_INTERSECT(
  +--------------------------*/
 ```
 
-```
+```googlesql
 SELECT RANGE_INTERSECT(
   RANGE<DATE> '[2022-02-01, UNBOUNDED)',
   RANGE<DATE> '[2021-06-15, UNBOUNDED)') AS results;
@@ -461,7 +461,7 @@ SELECT RANGE_INTERSECT(
 
 ## `RANGE_OVERLAPS`
 
-```
+```googlesql
 RANGE_OVERLAPS(range_a, range_b)
 ```
 
@@ -490,7 +490,7 @@ To get the part of the range that overlaps, use the [`RANGE_INTERSECT`](https://
 
 In the following query, the first and second ranges overlap between `2022-02-01` and `2022-04-15` :
 
-```
+```googlesql
 SELECT RANGE_OVERLAPS(
   RANGE<DATE> '[2022-02-01, 2022-09-01)',
   RANGE<DATE> '[2021-06-15, 2022-04-15)') AS results;
@@ -504,7 +504,7 @@ SELECT RANGE_OVERLAPS(
 
 In the following query, the first and second ranges don't overlap:
 
-```
+```googlesql
 SELECT RANGE_OVERLAPS(
   RANGE<DATE> '[2020-02-01, 2020-09-01)',
   RANGE<DATE> '[2021-06-15, 2022-04-15)') AS results;
@@ -518,7 +518,7 @@ SELECT RANGE_OVERLAPS(
 
 In the following query, the first and second ranges overlap between `2022-02-01` and `UNBOUNDED` :
 
-```
+```googlesql
 SELECT RANGE_OVERLAPS(
   RANGE<DATE> '[2022-02-01, UNBOUNDED)',
   RANGE<DATE> '[2021-06-15, UNBOUNDED)') AS results;
@@ -532,7 +532,7 @@ SELECT RANGE_OVERLAPS(
 
 ## `RANGE_SESSIONIZE`
 
-```
+```googlesql
 RANGE_SESSIONIZE(
   TABLE table_name,
   range_column,
@@ -540,7 +540,7 @@ RANGE_SESSIONIZE(
 )
 ```
 
-```
+```googlesql
 RANGE_SESSIONIZE(
   TABLE table_name,
   range_column,
@@ -581,7 +581,7 @@ This function produces a table that includes all columns in the input table and 
 
 The examples in this section reference the following table called `my_sessionized_range_table` in a dataset called `mydataset` :
 
-```
+```googlesql
 INSERT mydataset.my_sessionized_range_table (emp_id, dept_id, duration)
 VALUES(10, 1000, RANGE<DATE> '[2010-01-10, 2010-03-10)'),
       (10, 2000, RANGE<DATE> '[2010-03-10, 2010-07-15)'),
@@ -604,7 +604,7 @@ SELECT * FROM mydataset.my_sessionized_range_table ORDER BY emp_id;
 
 In the following query, a table of sessionized data is produced for `my_sessionized_range_table` , and only ranges that meet or overlap are sessionized:
 
-```
+```googlesql
 SELECT
   emp_id, duration, session_range
 FROM
@@ -627,7 +627,7 @@ ORDER BY emp_id;
 
 In the following query, a table of sessionized data is produced for `my_sessionized_range_table` , and only a range that's overlapped by another range is sessionized:
 
-```
+```googlesql
 SELECT
   emp_id, duration, session_range
 FROM
@@ -651,7 +651,7 @@ ORDER BY emp_id;
 
 If you need to normalize sessionized data, you can use a query similar to the following:
 
-```
+```googlesql
 SELECT emp_id, session_range AS normalized FROM (
   SELECT emp_id, session_range
   FROM RANGE_SESSIONIZE(
@@ -673,7 +673,7 @@ GROUP BY emp_id, normalized;
 
 ## `RANGE_START`
 
-```
+```googlesql
 RANGE_START(range_to_check)
 ```
 
@@ -699,7 +699,7 @@ Returns `NULL` if `range_to_check` is `NULL` .
 
 In the following query, the lower bound of the range is retrieved:
 
-```
+```googlesql
 SELECT RANGE_START(RANGE<DATE> '[2022-12-01, 2022-12-31)') AS results;
 
 /*------------+
@@ -711,7 +711,7 @@ SELECT RANGE_START(RANGE<DATE> '[2022-12-01, 2022-12-31)') AS results;
 
 In the following query, the lower bound of the range is unbounded, so `NULL` is returned:
 
-```
+```googlesql
 SELECT RANGE_START(RANGE<DATE> '[UNBOUNDED, 2022-12-31)') AS results;
 
 /*------------+

@@ -14,7 +14,7 @@ You can use the BigQuery DataFrames visualization library to plot various types 
 
 The following example reads data from the `bigquery-public-data.ml_datasets.penguins` table to plot a histogram on the distribution of penguin culmen depths:
 
-```
+```python
 import bigframes.pandas as bpd
 
 penguins = bpd.read_gbq("bigquery-public-data.ml_datasets.penguins")
@@ -27,7 +27,7 @@ penguins["culmen_depth_mm"].plot.hist(bins=40)
 
 The following example uses data from the `bigquery-public-data.noaa_gsod.gsod2021` table to plot a line chart of median temperature changes throughout the year:
 
-```
+```python
 import bigframes.pandas as bpd
 
 noaa_surface = bpd.read_gbq("bigquery-public-data.noaa_gsod.gsod2021")
@@ -44,7 +44,7 @@ noaa_surface_median_temps.plot.line()
 
 The following example uses the `bigquery-public-data.usa_names.usa_1910_2013` table to track name popularity in US history and focuses on the names `Mary` , `Emily` , and `Lisa` :
 
-```
+```python
 import bigframes.pandas as bpd
 
 usa_names = bpd.read_gbq("bigquery-public-data.usa_names.usa_1910_2013")
@@ -68,7 +68,7 @@ name_counts.plot.area(stacked=False, alpha=0.5)
 
 The following example uses the `bigquery-public-data.ml_datasets.penguins` table to visualize the distribution of penguin sexes:
 
-```
+```python
 import bigframes.pandas as bpd
 
 penguins = bpd.read_gbq("bigquery-public-data.ml_datasets.penguins")
@@ -87,7 +87,7 @@ penguin_count_by_sex.plot.bar()
 
 The following example uses the `bigquery-public-data.new_york_taxi_trips.tlc_yellow_trips_2021` table to explore the relationship between taxi fare amounts and trip distances:
 
-```
+```python
 import bigframes.pandas as bpd
 
 taxi_trips = bpd.read_gbq(
@@ -115,7 +115,7 @@ BigQuery DataFrames downloads data to your local machine for visualization. The 
 
 You can override this cap by setting the `sampling_n` parameter when plotting a graph, as shown in the following example:
 
-```
+```python
 import bigframes.pandas as bpd
 
 noaa_surface = bpd.read_gbq("bigquery-public-data.noaa_gsod.gsod2021")
@@ -138,7 +138,7 @@ You can pass in more parameters to fine tune your graph like you can with pandas
 
 Using the name history data from the [area chart example](https://docs.cloud.google.com/bigquery/docs/dataframes-visualizations#area-chart) , the following example creates individual graphs for each name by setting `subplots=True` in the `plot.area()` function call:
 
-```
+```python
 import bigframes.pandas as bpd
 
 usa_names = bpd.read_gbq("bigquery-public-data.usa_names.usa_1910_2013")
@@ -162,7 +162,7 @@ name_counts.plot.area(subplots=True, alpha=0.5)
 
 Using data from the [scatter plot example](https://docs.cloud.google.com/bigquery/docs/dataframes-visualizations#scatter-plot) , the following example renames the labels for the x-axis and y-axis, uses the `passenger_count` parameter for point sizes, uses color points with the `tip_amount` parameter, and resizes the figure:
 
-```
+```python
 import bigframes.pandas as bpd
 
 taxi_trips = bpd.read_gbq(

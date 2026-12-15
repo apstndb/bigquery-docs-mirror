@@ -52,7 +52,7 @@ Spark-BigQuery connector versions are listed in the GitHub [GoogleCloudDataproc/
 
 Create a single node cluster using the initialization action for the Spark-BigQuery connector:
 
-```
+```bash
 gcloud dataproc clusters create biglake-demo-cluster \
     --optional-components=ZEPPELIN \
     --region=REGION \
@@ -72,7 +72,7 @@ Hive-BigQuery connector versions are listed in the GitHub [GoogleCloudDataproc/h
 
 Create a single node cluster using the initialization action for the Hive-BigQuery connector:
 
-```
+```bash
 gcloud dataproc clusters create biglake-hive-demo-cluster \
     --region=REGION \
     --single-node \
@@ -112,7 +112,7 @@ Use the [`bq query`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cl
 
 To query a temporary table linked to your external data source using a table definition file, enter the following command.
 
-```
+```bash
 bq --location=LOCATION query \
 --external_table_definition=TABLE::DEFINITION_FILE \
 'QUERY'
@@ -139,7 +139,7 @@ FROM
 
 To query a temporary table linked to your external data source using an inline schema definition, enter the following command.
 
-```
+```bash
 bq --location=LOCATION query \
 --external_table_definition=TABLE::SCHEMA@SOURCE_FORMAT=BUCKET_PATH@projects/PROJECT_ID/locations/REGION/connections/CONNECTION_ID \
 'query'
@@ -193,7 +193,7 @@ FROM
 
 To query a temporary table linked to your external data source using a JSON schema file, enter the following command.
 
-```
+```bash
 bq --location=LOCATION query \
 --external_table_definition=SCHEMA_FILE@SOURCE_FORMAT=BUCKET_PATH@projects/PROJECT_ID/locations/REGION/connections/CONNECTION_ID \
 'QUERY'
@@ -233,7 +233,7 @@ Replace the following:
 
 For example, the following command creates and queries a temporary table named `sales` linked to a CSV file stored in Cloud Storage using the `/tmp/sales_schema.json` schema file.
 
-```
+```bash
 bq query \
   --external_table_definition=sales::/tmp/sales_schema.json@CSV=gs://mybucket/sales.csv@us.myconnection \
   'SELECT

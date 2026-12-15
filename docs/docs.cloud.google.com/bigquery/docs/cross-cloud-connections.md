@@ -69,7 +69,7 @@ To create an AWS cross-cloud connection, do the following:
 
     1.  To create a connection resource, use the [`bq mk --connection` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-connection) :
 
-        ```
+        ```bash
         bq mk --connection \
            --connection_type='AWS' \
            --location=LOCATION \
@@ -91,7 +91,7 @@ To create an AWS cross-cloud connection, do the following:
 
     2.  To note the service account information, use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) :
 
-        ```
+        ```bash
         bq show --connection \
            --location=LOCATION \
            PROJECT_ID.LOCATION.CONNECTION_ID
@@ -105,7 +105,7 @@ With your established AWS cross-cloud connection, you can now create tables and 
 
 The following example creates an external table to query Parquet files directly from an Amazon Simple Storage Service (Amazon S3) bucket with a cross-cloud connection:
 
-```
+```googlesql
 CREATE SCHEMA `my-project.aws_raw_data`
   OPTIONS (
     location = 'us-east4');
@@ -119,7 +119,7 @@ WITH CONNECTION `us-east4.my-aws-connection`
 
 The following example federates an entire database into BigQuery using AWS Glue with a cross-cloud connection:
 
-```
+```googlesql
 CREATE EXTERNAL SCHEMA `my-project.aws_glue_data`
 WITH CONNECTION `us-east4.my-aws-connection`
   OPTIONS (
@@ -164,7 +164,7 @@ To create an Azure cross-cloud connection, do the following:
 
     1.  To create a connection resource, use the [`bq mk --connection` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-connection) :
 
-        ```
+        ```bash
         bq mk --connection \
            --connection_type='Azure' \
            --tenant_id=TENANT_ID \
@@ -189,7 +189,7 @@ To create an Azure cross-cloud connection, do the following:
 
     2.  To note the service account information, use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) :
 
-        ```
+        ```bash
         bq show --connection \
            --location=LOCATION \
            PROJECT_ID.LOCATION.CONNECTION_ID
@@ -203,7 +203,7 @@ With your established Azure cross-cloud connection, you can now create tables an
 
 The following example creates an external table to query Parquet files directly from an Azure Blob Storage container with a cross-cloud connection:
 
-```
+```googlesql
 CREATE SCHEMA `my-project.azure_raw_data`
   OPTIONS (
     location = 'us-east4');
@@ -217,7 +217,7 @@ WITH CONNECTION `us-east4.my-azure-connection`
 
 The following example creates an external table to query raw CSV exports from a Blob Storage container with a cross-cloud connection:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `my-project.azure_raw_data.daily_logs_csv`
 WITH CONNECTION `us-east4.my-azure-connection`
   OPTIONS (

@@ -200,7 +200,7 @@ You can add a replica to any dataset that's located in a region or multi-region 
 
 The following example creates a dataset named `my_dataset` in the `us-central1` region and then adds a replica in the `us-east4` region:
 
-```
+```googlesql
 -- Create the primary replica in the us-central1 region.
 CREATE SCHEMA my_dataset OPTIONS(location='us-central1');
 
@@ -216,7 +216,7 @@ To replicate a dataset when you create it, call the [`datasets.insert` method](h
 
 The following example creates a dataset in the `us` multi-region and adds a replica in the `eu` multi-region in one operation:
 
-```
+```json
 POST https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/datasets
 
 {
@@ -242,7 +242,7 @@ To add a replica to an existing dataset, call the [`datasets.patch` method](http
 
 The following example adds a replica in the `eu` multi-region to an existing dataset in the `us` multi-region:
 
-```
+```json
 PATCH https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/datasets/DATASET_ID
 
 {
@@ -263,7 +263,7 @@ To make the dataset a disaster recovery (DR) dataset, you can associate a failov
 
 The following example updates a dataset to include a failover reservation:
 
-```
+```json
 PATCH https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/datasets/DATASET_ID
 
 {
@@ -310,7 +310,7 @@ Note the following:
 
 The following example promotes the `us-east4` replica to be the primary:
 
-```
+```googlesql
 ALTER SCHEMA my_dataset SET OPTIONS(primary_replica = 'us-east4');
 ```
 
@@ -340,7 +340,7 @@ To remove a replica and stop replicating the dataset, use the [`ALTER SCHEMA DRO
 
 The following example removes the `us` replica:
 
-```
+```googlesql
 ALTER SCHEMA my_dataset
 DROP REPLICA IF EXISTS `us`;
 ```
@@ -351,7 +351,7 @@ To remove a replica and stop replicating the dataset, call the [`datasets.patch`
 
 The following example drops the `eu` replica from a dataset by sending a request that includes only the primary `us` replica:
 
-```
+```json
 PATCH https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/datasets/DATASET_ID
 
 {
@@ -433,7 +433,7 @@ The `datasetView` parameter supports the following values:
 
 The following example retrieves dataset information including replica metadata:
 
-```
+```json
 GET https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT_ID/datasets/DATASET_ID?datasetView=BASIC_REPLICA_METADATA_VIEW
 ```
 
@@ -445,7 +445,7 @@ You can use cross-region dataset replication to migrate your datasets from one r
 
 To begin the migration process, first replicate the dataset in the region that you want to migrate the data to. In this scenario, you are migrating the `my_migration` dataset from the `US` multi-region to the `EU` multi-region using cross-region replication.
 
-```
+```googlesql
 -- Create a replica in the secondary region. 
 ALTER SCHEMA my_migration
 ADD REPLICA `eu`
@@ -458,7 +458,7 @@ This creates a secondary replica named `eu` in the `EU` multi-region. The primar
 
 To continue migrating the dataset to the `EU` multi-region, promote the secondary replica:
 
-```
+```googlesql
 ALTER SCHEMA my_migration SET OPTIONS(primary_replica = 'eu')
 ```
 
@@ -468,7 +468,7 @@ After the promotion is complete, `eu` is the primary replica. It is a writable r
 
 To complete the migration from the `US` multi-region to the `EU` multi-region, delete the `us` replica. This step is not required but is useful if you don't need a dataset replica beyond your migration needs.
 
-```
+```googlesql
 ALTER SCHEMA my_migration
 DROP REPLICA IF EXISTS us;
 ```
@@ -503,7 +503,7 @@ Replicating datasets with CMEK behaves as described in the following scenarios:
 
 The following example creates a replica in the `us-west1` region with a `replica_kms_key` value set. For CMEK key, grant the [BigQuery service account permission](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption#grant_permission) to encrypt and decrypt.
 
-```
+```googlesql
 -- Create a replica in the secondary region.
 ALTER SCHEMA my_dataset
 ADD REPLICA `us-west1`

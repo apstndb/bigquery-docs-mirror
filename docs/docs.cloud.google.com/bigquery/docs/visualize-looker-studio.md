@@ -40,7 +40,7 @@ You can construct an arbitrary SQL query and visualize the data in Data Studio. 
 
 7.  In the query editor, construct your query. For example:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -152,7 +152,7 @@ The following examples show how to view reports and data sources:
 
 To view the report and data source URL for each Data Studio BigQuery job by running the following query:
 
-```
+```googlesql
 -- Standard labels used by Data Studio.
 DECLARE requestor_key STRING DEFAULT 'requestor';
 DECLARE requestor_value STRING DEFAULT 'looker_studio';
@@ -189,7 +189,7 @@ LIMIT
 
 To view the jobs produced, you run the following query:
 
-```
+```googlesql
 -- Specify report and data source id, which can be found in the end of Data Studio URLs.
 DECLARE user_report_id STRING DEFAULT '*report id here*';
 DECLARE user_datasource_id STRING DEFAULT '*datasource id here*';

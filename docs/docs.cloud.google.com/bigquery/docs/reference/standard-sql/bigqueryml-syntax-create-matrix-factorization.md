@@ -80,7 +80,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = 'MATRIX_FACTORIZATION'
 ```
 
@@ -92,7 +92,7 @@ Specifies the model type. To create a matrix factorization model, specify `MATRI
 
 **Syntax**
 
-```
+```sql
 FEEDBACK_TYPE = { 'EXPLICIT' | 'IMPLICIT' }
 ```
 
@@ -237,7 +237,7 @@ An `INT64` value. The default value is `20` .
 
 **Syntax**
 
-```
+```googlesql
 EARLY_STOP = { TRUE | FALSE }
 ```
 
@@ -267,7 +267,7 @@ A `FLOAT64` value. The default value is `0.01` .
 
 **Syntax**
 
-```
+```googlesql
 DATA_SPLIT_METHOD = { 'AUTO_SPLIT' | 'RANDOM' | 'CUSTOM' | 'SEQ' | 'NO_SPLIT' }
 ```
 
@@ -428,7 +428,7 @@ An `INT64` value between `1` and `5` , inclusive. The default value is `1` .
 
 **Syntax**
 
-```
+```googlesql
 HPARAM_TUNING_ALGORITHM = { 'VIZIER_DEFAULT' | 'RANDOM_SEARCH' | 'GRID_SEARCH' }
 ```
 
@@ -452,13 +452,13 @@ Specify one of the following values:
 
 For explicit `MATRIX_FACTORIZATION` models:
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = 'MEAN_SQUARED_ERROR'
 ```
 
 For implicit `MATRIX_FACTORIZATION` models:
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'MEAN_AVERAGE_PRECISION' | 'MEAN_SQUARED_ERROR' | 'NORMALIZED_DISCOUNTED_CUMULATIVE_GAIN' | 'AVERAGE_RANK' }
 ```
 
@@ -502,7 +502,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -573,7 +573,7 @@ Matrix factorization models have the following limitations:
 
 - If you get the "Model is too large (\>100 MB)" error, check the input data. This error is caused by having too many ratings for a single user or a single item. Hashing the user or item columns into an `INT64` value or reducing the data size can help. You can use the following formula to determine whether this error might occur:
 
-  ```
+  ```googlesql
   max(num_rated_user, num_rated_item) < 100 million
   ```
 
@@ -591,7 +591,7 @@ The following example creates models named `mymodel` in dataset `mydataset` in y
 
 This example creates an explicit feedback matrix factorization model.
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
  OPTIONS(MODEL_TYPE='MATRIX_FACTORIZATION') AS
 SELECT
@@ -606,7 +606,7 @@ FROM
 
 This example creates an implicit feedback matrix factorization model.
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
  OPTIONS(MODEL_TYPE='MATRIX_FACTORIZATION',
          FEEDBACK_TYPE='IMPLICIT') AS

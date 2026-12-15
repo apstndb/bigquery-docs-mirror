@@ -26,7 +26,7 @@ To prune partitions when you query a [time-unit column-partitioned table](https:
 
 In the following example, assume that `dataset.table` is partitioned on the `transaction_date` column. The example query prunes dates before `2016-01-01` .
 
-```
+```googlesql
 SELECT * FROM dataset.table
 WHERE transaction_date >= '2016-01-01'
 ```
@@ -48,7 +48,7 @@ Both of these pseudocolumn names are reserved. You can't create a column with ei
 
 To prune partitions, filter on either of these columns. For example, the following query scans only the partitions between the dates January 1, 2016 and January 2, 2016:
 
-```
+```googlesql
 SELECT
   column
 FROM
@@ -61,7 +61,7 @@ Filtering strictly on `_PARTITIONTIME` or `_PARTITIONDATE` prunes the `__UNPARTI
 
 To select the `_PARTITIONTIME` pseudocolumn, you must use an alias. For example, the following query selects `_PARTITIONTIME` by assigning the alias `pt` to the pseudocolumn:
 
-```
+```googlesql
 SELECT
   _PARTITIONTIME AS pt, column
 FROM
@@ -70,7 +70,7 @@ FROM
 
 For daily partitioned tables, you can select the `_PARTITIONDATE` pseudocolumn in the same way:
 
-```
+```googlesql
 SELECT
   _PARTITIONDATE AS pd, column
 FROM
@@ -79,7 +79,7 @@ FROM
 
 The `_PARTITIONTIME` and `_PARTITIONDATE` pseudocolumns are not returned by a `SELECT *` statement. You must select them explicitly:
 
-```
+```googlesql
 SELECT
   _PARTITIONTIME AS pt, *
 FROM
@@ -99,7 +99,7 @@ To improve query performance, use the `_PARTITIONTIME` pseudocolumn by itself on
 
 For example, the following two queries are equivalent. Depending on the table size, the second query might perform better, because it places `_PARTITIONTIME` by itself on the left side of the `>` operator. Both queries process the same amount of data.
 
-```
+```googlesql
 -- Might be slower.
 SELECT
   field1
@@ -119,7 +119,7 @@ WHERE
 
 To limit the partitions that are scanned in a query, use a constant expression in your filter. The following query limits which partitions are pruned based on the first filter condition in the `WHERE` clause. However, the second filter condition doesn't limit the scanned partitions, because it uses table values, which are dynamic.
 
-```
+```googlesql
 SELECT
   column
 FROM
@@ -133,7 +133,7 @@ WHERE
 
 To limit the partitions scanned, don't include any other columns in a `_PARTITIONTIME` filter. For example, the following query does not limit the scanned partitions, because `field1` is a column in the table.
 
-```
+```googlesql
 -- Scans all partitions of table2. No pruning.
 SELECT
   field1
@@ -145,7 +145,7 @@ WHERE
 
 If you often query a particular range of times, consider creating a view that filters on the `_PARTITIONTIME` pseudocolumn. For example, the following statement creates a view that includes only the most recent seven days of data from a table named `dataset.partitioned_table` :
 
-```
+```googlesql
 -- This view provides pruning.
 CREATE VIEW dataset.past_week AS
   SELECT *
@@ -164,7 +164,7 @@ To prune partitions when you query an [integer-range partitioned table](https://
 
 In the following example, assume that `dataset.table` is an integer-range partitioned table with a partitioning specification of `customer_id:0:100:10` The example query scans the three partitions that start with 30, 40, and 50.
 
-```
+```googlesql
 SELECT * FROM dataset.table
 WHERE customer_id BETWEEN 30 AND 50
 
@@ -181,7 +181,7 @@ WHERE customer_id BETWEEN 30 AND 50
 
 Partition pruning is not supported for functions over an integer range partitioned column. For example, the following query scans the entire table.
 
-```
+```googlesql
 SELECT * FROM dataset.table
 WHERE customer_id + 1 BETWEEN 30 AND 50
 ```
@@ -196,7 +196,7 @@ Because data in the write-optimized storage has `NULL` partition values, filteri
 
 To query only data in the `__UNPARTITIONED__` partition, filter for the `NULL` value:
 
-```
+```googlesql
 SELECT
   column
 FROM
@@ -207,7 +207,7 @@ WHERE
 
 To query a specific partition and include unpartitioned rows in the streaming buffer, combine the partition filter with an `OR _PARTITIONTIME IS NULL` condition:
 
-```
+```googlesql
 SELECT
   column
 FROM
@@ -219,7 +219,7 @@ WHERE
 
 If you use daily partitioning with `_PARTITIONDATE` , use `_PARTITIONDATE IS NULL` :
 
-```
+```googlesql
 SELECT
   column
 FROM
@@ -241,7 +241,7 @@ To limit the partitions that are scanned in a query, filter the partitioning col
 
 The following query prunes partitions:
 
-```
+```googlesql
 SELECT
   t1.name, t1.quantity
 FROM
@@ -252,7 +252,7 @@ WHERE
 
 In comparison, the following query doesn't prune partitions, because the predicate, `WHERE t1.ts = (SELECT timestamp FROM table3 WHERE key = 2)` , is not a constant expression. This query compares the partitioning column to a dynamic value, what prevents partition pruning.
 
-```
+```googlesql
 SELECT
   t1.name, t1.quantity
 FROM
@@ -263,7 +263,7 @@ WHERE
 
 Additionally, a query with the following predicates don't prune partitions because they require a computation based on a second, non-constant table column `ts2` or `duration` :
 
-```
+```googlesql
 WHERE ts >= ts2
 
 WHERE ts < CURRENT_TIMESTAMP() - duration
@@ -286,68 +286,68 @@ Other functions and complex mathematical operations will require a full table sc
 
 The following queries show example predicates that support partition pruning.
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE datehour = '2025-03-30 12:00:00';
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE datehour >= '2025-03-30'
   AND datehour < TIMESTAMP_ADD('2025-03-30', INTERVAL 1 DAY);
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE DATE(datehour) = '2025-03-30';
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE EXTRACT(DATE FROM datehour) = '2025-03-30';
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE CAST(datehour AS DATE) = '2025-03-30';
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE datehour >= '2025-01-01' AND datehour < '2025-02-01';
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE TIMESTAMP_TRUNC(datehour, MONTH) >= '2025-04-01'
   AND TIMESTAMP_TRUNC(datehour, MONTH) < '2025-07-01';
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE TIMESTAMP_DIFF(datehour, '2025-01-01', DAY) < 1;
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE TIMESTAMP_ADD(datehour, INTERVAL 1 DAY) < '2025-01-03';
 ```
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE TIMESTAMP_SUB(datehour, INTERVAL 1 DAY) < '2025-01-01';
 ```
 
 The following query skips all partitions because the predicate doesn't match any row.
 
-```
+```googlesql
 SELECT COUNT(*) FROM `bigquery-public-data.wikipedia.pageviews_2025`
 WHERE EXTRACT(YEAR FROM datehour) = 1900;
 ```
 
 The following query select the first day of each month in the table, and it supports partition pruning.
 
-```
+```googlesql
 SELECT COUNT(*) FROM bigquery-public-data.wikipedia.pageviews_2025
 WHERE DATE(datehour) IN UNNEST(GENERATE_DATE_ARRAY(
   DATE_TRUNC(CURRENT_DATE(), YEAR),
@@ -358,7 +358,7 @@ WHERE DATE(datehour) IN UNNEST(GENERATE_DATE_ARRAY(
 
 Queries with the following predicates don't prune partitions because they manipulate the partitioning column with unsupported functions:
 
-```
+```googlesql
 WHERE FORMAT_DATE('%Y-%m-%d %H', ts) = '2025-03-28 20';
 
 WHERE EXTRACT(MONTH FROM ts) = 3 AND EXTRACT(HOUR FROM ts) = 20
@@ -366,7 +366,7 @@ WHERE EXTRACT(MONTH FROM ts) = 3 AND EXTRACT(HOUR FROM ts) = 20
 
 Similarly, a query with the following predicate doesn't prune partitions because it manipulates the partitioning column with an arithmetic operation:
 
-```
+```googlesql
 WHERE ts + INTERVAL 1 DAY > CURRENT_TIMESTAMP()
 ```
 
@@ -374,13 +374,13 @@ To enable partition pruning, you must rewrite the expression by isolating the pa
 
 The following query allows for partition pruning by isolating the partitioning column `ts` for a time range:
 
-```
+```googlesql
 WHERE ts >= '2025-03-28 20:00:00' AND ts < '2025-03-28 21:00:00'
 ```
 
 The following query allows for partition pruning by isolating the partitioning column from the arithmetic operation:
 
-```
+```googlesql
 WHERE ts > CURRENT_TIMESTAMP() - INTERVAL 1 DAY
 ```
 
@@ -390,7 +390,7 @@ A predicate on the partitioning column in a query doesn't restrict what else you
 
 Note that the predicates don't need to be written in a specific order. In the following sample query, assuming partitioning on the `ts` column, partition pruning still occurs regardless of predicate placement.
 
-```
+```googlesql
 WHERE meter_id = 1234
   AND ts >= '2025-03-28 20:00:00' AND ts < '2025-03-28 21:00:00'
 ```
@@ -405,7 +405,7 @@ This requirement also applies to queries on views and materialized views that re
 
 There must be at least one predicate that only references a partitioning column for the filter to be considered eligible for partition elimination. For a table partitioned on column `partition_id` with an additional column `f` in its schema, both of the following `WHERE` clauses satisfy the requirement:
 
-```
+```googlesql
 WHERE partition_id = "20221231"
 
 WHERE partition_id = "20221231" AND f = "20221130"
@@ -413,7 +413,7 @@ WHERE partition_id = "20221231" AND f = "20221130"
 
 However, the following is not sufficient, and will result in an error:
 
-```
+```googlesql
 WHERE partition_id = "20221231" OR f = "20221130"
 ```
 

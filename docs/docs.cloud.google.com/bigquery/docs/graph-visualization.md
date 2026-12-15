@@ -24,7 +24,7 @@ You can use the Google Cloud console to visualize BigQuery Graph query results i
 
 The following sample query returns the paths of account transfers, which you can visualize:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   p = (person:Person {name: "Dana"})-[own:Owns]->
@@ -129,7 +129,7 @@ To visualize query results in a notebook, follow these steps:
 
 The following sample query finds a person, their accounts, and transfers between accounts, and then returns the results in a notebook:
 
-```
+```sql
 %%bigquery --graph
 GRAPH graph_db.FinGraph
 MATCH
@@ -170,7 +170,7 @@ The following information can help you troubleshoot and understand BigQuery Grap
 
 For example, the following query can't be visualized because it returns property values instead of graph elements in JSON format:
 
-```
+```sql
 GRAPH graph_db.FinGraph
 MATCH (person:Person {name: "Dana"})-[owns:Owns]->(account:Account)
 RETURN owns.create_time, account.nick_name;

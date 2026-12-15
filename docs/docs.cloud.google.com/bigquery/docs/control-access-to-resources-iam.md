@@ -100,7 +100,7 @@ To grant principals access to datasets, use the [`GRANT` DCL statement](https://
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     GRANT `ROLE_LIST`
     ON SCHEMA RESOURCE_NAME
     TO "USER_LIST"
@@ -122,7 +122,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following example grants the BigQuery Data Viewer role to `myDataset` :
 
-```
+```googlesql
 GRANT `roles/bigquery.dataViewer`
 ON SCHEMA `myProject`.myDataset
 TO "user:user@example.com", "user:user2@example.com"
@@ -136,7 +136,7 @@ TO "user:user@example.com", "user:user2@example.com"
 
 2.  To write the existing dataset information (including access controls) to a JSON file, use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) :
 
-    ```
+    ```bash
     bq show \
         --format=prettyjson \
         PROJECT_ID:DATASET > PATH_TO_FILE
@@ -152,7 +152,7 @@ TO "user:user@example.com", "user:user2@example.com"
 
     For example, the `access` section of a dataset's JSON file would look like the following:
 
-    ```
+    ```json
     {
      "access": [
       {
@@ -192,7 +192,7 @@ TO "user:user@example.com", "user:user2@example.com"
 
     > **Caution:** When you apply the JSON file that contains the access controls, the existing access controls are overwritten.
 
-    ```
+    ```bash
     bq update 
 
       --source PATH_TO_FILE 
@@ -202,7 +202,7 @@ TO "user:user@example.com", "user:user2@example.com"
 
 5.  To verify your access control changes, use the `bq show` command again without writing the information to a file:
 
-    ```
+    ```bash
     bq show --format=prettyjson PROJECT_ID:DATASET
     ```
 
@@ -216,7 +216,7 @@ Use the [`google_bigquery_dataset_iam`](https://registry.terraform.io/providers/
 
 The following example shows how to use the [`google_bigquery_dataset_iam_policy` resource](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam#google_bigquery_dataset_iam_policy) to set the IAM policy for the `mydataset` dataset. This replaces any existing policy already attached to the dataset:
 
-```
+```bash
 # This file sets the IAM policy for the dataset created by
 # https://github.com/terraform-google-modules/terraform-docs-samples/blob/main/bigquery/bigquery_create_dataset/main.tf.
 # You must place it in the same local directory as that main.tf file,
@@ -254,7 +254,7 @@ resource "google_bigquery_dataset_iam_policy" "dataset_iam_policy" {
 
 The following example shows how to use the [`google_bigquery_dataset_iam_binding` resource](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam#google_bigquery_dataset_iam_binding) to set membership in a given role for the `mydataset` dataset. This replaces any existing membership in that role. Other roles within the IAM policy for the dataset are preserved:
 
-```
+```bash
 # This file sets membership in an IAM role for the dataset created by
 # https://github.com/terraform-google-modules/terraform-docs-samples/blob/main/bigquery/bigquery_create_dataset/main.tf.
 # You must place it in the same local directory as that main.tf file,
@@ -276,7 +276,7 @@ resource "google_bigquery_dataset_iam_binding" "dataset_iam_binding" {
 
 The following example shows how to use the [`google_bigquery_dataset_iam_member` resource](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam#google_bigquery_dataset_iam_member) to update the IAM policy for the `mydataset` dataset to grant a role to one principal. Updating this IAM policy does not affect access for any other principals that have been granted that role for the dataset.
 
-```
+```bash
 # This file adds a member to an IAM role for the dataset created by
 # https://github.com/terraform-google-modules/terraform-docs-samples/blob/main/bigquery/bigquery_create_dataset/main.tf.
 # You must place it in the same local directory as that main.tf file,
@@ -786,7 +786,7 @@ You can view the explicitly set access controls for a dataset by choosing one of
 
 2.  To get an existing policy and output it to a local file in JSON, use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) in Cloud Shell:
 
-    ```
+    ```bash
     bq show \
        --format=prettyjson \
        PROJECT_ID:DATASET > PATH_TO_FILE
@@ -810,7 +810,7 @@ Query the [`INFORMATION_SCHEMA.OBJECT_PRIVILEGES` view](https://docs.cloud.googl
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
     COLUMN_LIST
     FROM
@@ -834,7 +834,7 @@ Example:
 
 This query gets access controls for `mydataset` .
 
-```
+```googlesql
 SELECT
 object_name, privilege_type, grantee
 FROM
@@ -1077,7 +1077,7 @@ To remove a principal's access to a dataset, use the [`REVOKE` DCL statement](ht
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     REVOKE `ROLE_LIST`
     ON SCHEMA RESOURCE_NAME
     FROM "USER_LIST"
@@ -1099,7 +1099,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following example revokes the BigQuery Data Owner role from `myDataset` :
 
-```
+```googlesql
 REVOKE `roles/bigquery.dataOwner`
 ON SCHEMA `myProject`.myDataset
 FROM "group:group@example.com", "serviceAccount:user@test-project.iam.gserviceaccount.com"
@@ -1113,7 +1113,7 @@ FROM "group:group@example.com", "serviceAccount:user@test-project.iam.gserviceac
 
 2.  To write the existing dataset information (including access controls) to a JSON file, use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) :
 
-    ```
+    ```bash
     bq show \
         --format=prettyjson \
         PROJECT_ID:DATASET > PATH_TO_FILE
@@ -1129,7 +1129,7 @@ FROM "group:group@example.com", "serviceAccount:user@test-project.iam.gserviceac
 
     For example, the `access` section of a dataset's JSON file would look like the following:
 
-    ```
+    ```json
     {
      "access": [
       {
@@ -1169,7 +1169,7 @@ FROM "group:group@example.com", "serviceAccount:user@test-project.iam.gserviceac
 
     > **Caution:** When you apply the JSON file that contains the access controls, the existing access controls are overwritten.
 
-    ```
+    ```bash
     bq update 
 
           --source PATH_TO_FILE 
@@ -1179,7 +1179,7 @@ FROM "group:group@example.com", "serviceAccount:user@test-project.iam.gserviceac
 
 5.  To verify your access control changes, use the `show` command without writing the information to a file:
 
-    ```
+    ```bash
     bq show --format=prettyjson PROJECT_ID:DATASET
     ```
 
@@ -1492,7 +1492,7 @@ To grant principals access to tables or views, use the [`GRANT` DCL statement](h
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     GRANT `ROLE_LIST`
     ON RESOURCE_TYPE RESOURCE_NAME
     TO "USER_LIST"
@@ -1518,7 +1518,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following example grants the BigQuery Data Viewer role on `myTable` :
 
-```
+```googlesql
 GRANT `roles/bigquery.dataViewer`
 ON TABLE `myProject`.myDataset.myTable
 TO "user:user@example.com", "user:user2@example.com"
@@ -1532,7 +1532,7 @@ TO "user:user@example.com", "user:user2@example.com"
 
 2.  To grant access to a table or view, use the [`bq add-iam-policy-binding` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_add-iam-policy-binding) :
 
-    ```
+    ```bash
     bq add-iam-policy-binding --member=MEMBER_TYPE:MEMBER --role=ROLE
       --table=true RESOURCE
     ```
@@ -1554,7 +1554,7 @@ Use the [`google_bigquery_table_iam`](https://registry.terraform.io/providers/ha
 
 The following example shows how to use the [`google_bigquery_table_iam_policy` resource](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_table_iam#google_bigquery_table_iam_policy) to set the IAM policy for the `mytable` table. This replaces any existing policy already attached to the table:
 
-```
+```bash
 # This file sets the IAM policy for the table created by
 # https://github.com/terraform-google-modules/terraform-docs-samples/blob/main/bigquery/bigquery_create_table/main.tf.
 # You must place it in the same local directory as that main.tf file,
@@ -1581,7 +1581,7 @@ resource "google_bigquery_table_iam_policy" "table_iam_policy" {
 
 The following example shows how to use the [`google_bigquery_table_iam_binding` resource](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_table_iam#google_bigquery_table_iam_binding) to set membership in a given role for the `mytable` table. This replaces any existing membership in that role. Other roles within the IAM policy for the table are preserved.
 
-```
+```bash
 # This file sets membership in an IAM role for the table created by
 # https://github.com/terraform-google-modules/terraform-docs-samples/blob/main/bigquery/bigquery_create_table/main.tf.
 # You must place it in the same local directory as that main.tf file,
@@ -1603,7 +1603,7 @@ resource "google_bigquery_table_iam_binding" "table_iam_binding" {
 
 The following example shows how to use the [`google_bigquery_table_iam_member` resource](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_table_iam#google_bigquery_table_iam_member) to update the IAM policy for the `mytable` table to grant a role to one principal. Updating this IAM policy does not affect access for any other principals that have been granted that role for the dataset.
 
-```
+```bash
 # This file adds a member to an IAM role for the table created by
 # https://github.com/terraform-google-modules/terraform-docs-samples/blob/main/bigquery/bigquery_create_table/main.tf.
 # You must place it in the same local directory as that main.tf file,
@@ -2089,7 +2089,7 @@ To view the access controls for a table or view, choose one of the following opt
 
 2.  To get an existing access policy and output it to a local file in JSON, use the [`bq get-iam-policy` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_get-iam-policy) in Cloud Shell:
 
-    ```
+    ```bash
     bq get-iam-policy \
         --table=true \
         PROJECT_ID:DATASET.RESOURCE > PATH_TO_FILE
@@ -2114,7 +2114,7 @@ Query the [`INFORMATION_SCHEMA.OBJECT_PRIVILEGES` view](https://docs.cloud.googl
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
     COLUMN_LIST
     FROM
@@ -2137,7 +2137,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Example:
 
-```
+```googlesql
 SELECT
 object_name, privilege_type, grantee
 FROM
@@ -2346,7 +2346,7 @@ To remove access to tables or views from principals, use the [`REVOKE` DCL state
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     REVOKE `ROLE_LIST`
     ON RESOURCE_TYPE RESOURCE_NAME
     FROM "USER_LIST"
@@ -2372,7 +2372,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following example revokes the BigQuery Data Owner role on `myTable` :
 
-```
+```googlesql
 REVOKE `roles/bigquery.dataOwner`
 ON TABLE `myProject`.myDataset.myTable
 FROM "group:group@example.com", "serviceAccount:user@myproject.iam.gserviceaccount.com"
@@ -2386,7 +2386,7 @@ FROM "group:group@example.com", "serviceAccount:user@myproject.iam.gserviceaccou
 
 2.  To revoke access to a table or view, use the [`bq remove-iam-policy-binding` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_remove-iam-policy-binding) :
 
-    ```
+    ```bash
     bq remove-iam-policy-binding --member=MEMBER_TYPE:MEMBER --role=ROLE
     --table=true RESOURCE
     ```
@@ -2718,7 +2718,7 @@ Select one of the following options:
 
 2.  To write the existing routine information (including access controls) to a JSON file, use the [`bq get-iam-policy` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_get-iam-policy) :
 
-    ```
+    ```bash
     bq get-iam-policy \
         PROJECT_ID:DATASET.ROUTINE \
         > PATH_TO_FILE
@@ -2737,7 +2737,7 @@ Select one of the following options:
 
 3.  Make changes to the `bindings` section of the JSON file. A binding binds one or more principals to a single `role` . Principals can be user accounts, service accounts, Google groups, and domains. For example, the `bindings` section of a routine's JSON file would look like the following:
 
-    ```
+    ```json
     {
       "bindings": [
         {
@@ -2758,13 +2758,13 @@ Select one of the following options:
 
 4.  To update the access policy, use the `bq set-iam-policy` command:
 
-    ```
+    ```bash
     bq set-iam-policy PROJECT_ID:DATASET.ROUTINE PATH_TO_FILE
     ```
 
 5.  To verify your access control changes, use the [`bq get-iam-policy` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_get-iam-policy) again without writing the information to a file:
 
-    ```
+    ```bash
     bq get-iam-policy --format=prettyjson \\
         PROJECT_ID:DATASET.ROUTINE
     ```
@@ -2934,7 +2934,7 @@ To revoke access to a routine, select one of the following options:
 
 2.  To write the existing routine information (including access controls) to a JSON file, use the [`bq get-iam-policy` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_get-iam-policy) :
 
-    ```
+    ```bash
     bq get-iam-policy --routine PROJECT_ID:DATASET.ROUTINE > PATH_TO_FILE
     ```
 
@@ -2953,7 +2953,7 @@ To revoke access to a routine, select one of the following options:
 
     For example, the `access` section of a routine's JSON file would look like the following:
 
-    ```
+    ```json
     {
      "bindings": [
        {
@@ -2974,13 +2974,13 @@ To revoke access to a routine, select one of the following options:
 
 4.  To update the access policy, use the `bq set-iam-policy` command:
 
-    ```
+    ```bash
     bq set-iam-policy --routine PROJECT_ID:DATASET.ROUTINE PATH_TO_FILE
     ```
 
 5.  To verify your access control changes, use the `get-iam-policy` command again without writing the information to a file:
 
-    ```
+    ```bash
     bq get-iam-policy --routine --format=prettyjson PROJECT_ID:DATASET.ROUTINE
     ```
 

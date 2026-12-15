@@ -57,7 +57,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```googlesql
 `[PROJECT_ID].[LOCATION].[CONNECTION_ID]`
 ```
 
@@ -81,7 +81,7 @@ If you are using the remote model to analyze unstructured data from an [object t
 
 **Example**
 
-```
+```googlesql
 `myproject.us.my_connection`
 ```
 
@@ -109,7 +109,7 @@ All of the [generally available](https://docs.cloud.google.com/vertex-ai/generat
 
 For [supported Gemini models](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#supported_models) , you can specify the [global endpoint](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#use_the_global_endpoint) , as shown in the following example:
 
-```
+```bash
   https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/google/models/gemini-3.5-flash
 ```
 

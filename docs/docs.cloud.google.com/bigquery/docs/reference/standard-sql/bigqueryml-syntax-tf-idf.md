@@ -76,7 +76,7 @@ See [Cloud AI service functions quotas and limits](https://docs.cloud.google.com
 
 The following example creates a table `ExampleTable` and applies the `ML.TF_IDF` function:
 
-```
+```sql
 WITH
   ExampleTable AS (
     SELECT 1 AS id, ['I', 'like', 'pie', 'pie', 'pie', NULL] AS f

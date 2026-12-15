@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Use organization policies to apply custom constraints to BigQuery resources
 
-> **Preview — Constraints on tables, models, data access policies, row access policies, routines, reservations, assignments, capacity commitments, and BI reservations**
+> **Preview — Constraints on tables, reservations, assignments, capacity commitments, and BI reservations**
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
@@ -29,6 +29,8 @@ By default, organization policies are inherited by the descendants of the resour
 ## Limitations
 
 - [`PolicyViolationInfo`](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.Audit/latest/Google.Cloud.Audit.PolicyViolationInfo) isn't published in the [BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) when access is denied due to custom constraints on resources other than datasets. The error message provides the `constraintId` that denied the operation.
+
+- Custom constraints for BigQuery Data Policy ( `bigquerydatapolicy.googleapis.com/DataPolicy` ) are supported only in the v1 API.
 
 ## Before you begin
 
@@ -145,7 +147,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -181,7 +183,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -191,7 +193,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -221,7 +223,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -239,7 +241,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -247,7 +249,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -268,7 +270,7 @@ To create a custom constraint, follow these steps:
 
 1.  Create the following YAML file and save it as `constraint-enforce-datasetId.yaml` :
 
-    ```
+    ```yaml
     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceDatasetId
     resourceTypes:
     - bigquery.googleapis.com/Dataset
@@ -286,13 +288,13 @@ To create a custom constraint, follow these steps:
 
 2.  Apply the constraint:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint ~/constraint-enforce-datasetId
     ```
 
 3.  Verify that the constraint exists:
 
-    ```
+    ```bash
     gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
     ```
 
@@ -310,7 +312,7 @@ Now create a policy and apply it to the custom constraint that you created.
 
 1.  Save the following file as `policy-enforce-datasetId.yaml` :
 
-    ```
+    ```yaml
     name: projects/PROJECT_ID/policies/custom.enforceDatasetId
     spec:
       rules:
@@ -321,13 +323,13 @@ Now create a policy and apply it to the custom constraint that you created.
 
 2.  Apply the policy:
 
-    ```
+    ```bash
     gcloud org-policies set-policy ~/policy-enforce-datasetId.yaml
     ```
 
 3.  Verify that the policy exists:
 
-    ```
+    ```bash
     gcloud org-policies list --project=PROJECT_ID
     ```
 
@@ -344,7 +346,7 @@ After you apply the policy, it can take up to two minutes for Google Cloud to st
 
 Try to create a BigQuery dataset in the project:
 
-```
+```bash
 bq --location=US mk -d \
     --default_table_expiration 3600 \
     --description "This is my dataset." \
@@ -375,7 +377,7 @@ This table provides syntax examples for some common custom constraints.
 <tbody>
 <tr class="odd">
 <td>Deny new models with names that contain 'model'.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceModelId
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceModelId
     resourceTypes:
     - bigquery.googleapis.com/Model
     methodTypes:
@@ -388,7 +390,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Deny new tables with names that begin with 'test'.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceTableId
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceTableId
     resourceTypes:
     - bigquery.googleapis.com/Table
     methodTypes:
@@ -400,9 +402,9 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="odd">
 <td>Deny new row access policies with names that begin with 'test'.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceRowAccessPolicyId
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceRowAccessPolicyId
     resourceTypes:
-    - bigquery.googleapis.com/RowAccessPolicies
+    - bigquery.googleapis.com/RowAccessPolicy
     methodTypes:
     - CREATE
     condition: &quot;resource.rowAccessPolicyReference.policyId.startsWith(&#39;test&#39;)&quot;
@@ -412,7 +414,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Deny new data access policies with predefined expressions that begin with 'SHA256' (Secure Hash Algorithm 256-bit).</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforcePredefinedExpression
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforcePredefinedExpression
     resourceTypes:
     - bigquerydatapolicy.googleapis.com/DataPolicy
     methodTypes:
@@ -421,12 +423,11 @@ This table provides syntax examples for some common custom constraints.
     actionType: DENY
     displayName: Reject SHA256 data policies.
     description: Deny new data access policies with predefined expressions that
-    begin with &#39;SHA256&#39;.
-    expression.</code></pre></td>
+    begin with &#39;SHA256&#39;.</code></pre></td>
 </tr>
 <tr class="odd">
 <td>Deny new routines with names that begin with 'test'.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceRoutineId
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceRoutineId
     resourceTypes:
     - bigquery.googleapis.com/Routine
     methodTypes:
@@ -438,7 +439,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Deny BigQuery reservations with more than 200 slots</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.bqReservationLimitSlots
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.bqReservationLimitSlots
     resourceTypes:
     - bigquery.googleapis.com/Reservation
     methodTypes:
@@ -453,7 +454,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="odd">
 <td>Disallow pipeline jobs from using reservations</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.bqAssignmentDenyPipelineJobs
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.bqAssignmentDenyPipelineJobs
     resourceTypes:
     - bigquery.googleapis.com/ReservationAssignment
     methodTypes:
@@ -467,7 +468,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Only allow annual term capacity commitments</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.bqCapacityCommitmentAnnualOnly
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.bqCapacityCommitmentAnnualOnly
     resourceTypes:
     - bigquery.googleapis.com/CapacityCommitment
     methodTypes:
@@ -482,7 +483,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="odd">
 <td>Limit BI reservations to 5 GB or less</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.bqBiReservationUnder5GB
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.bqBiReservationUnder5GB
     resourceTypes:
     - bigquery.googleapis.com/BiReservation
     methodTypes:

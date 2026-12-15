@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 This document describes the `AI.GENERATE_EMBEDDING` function, a table-valued function that lets you create embeddings that describe an entity—for example, a piece of text or an image.
 
-```
+```googlesql
 SELECT *
 FROM AI.GENERATE_EMBEDDING(MODEL mydataset.embedding_model, (SELECT 'Text to embed' AS content));
 ```
@@ -54,7 +54,7 @@ Depending on the task, the `AI.GENERATE_EMBEDDING` function works in one of the 
 
 ### Text embedding
 
-```
+```googlesql
 AI.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) },
@@ -92,7 +92,7 @@ The model and input table must be in the same region.
 
 ### Open models
 
-```
+```googlesql
 AI.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) }
@@ -121,7 +121,7 @@ The model and input table must be in the same region.
 
 ### Multimodal embedding
 
-```
+```googlesql
 # Syntax for standard tables
 AI.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
@@ -131,7 +131,7 @@ AI.GENERATE_EMBEDDING(
 )
 ```
 
-```
+```googlesql
 # Syntax for object tables
 AI.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
@@ -192,7 +192,7 @@ The model and input table must be in the same region.
 
 ### PCA
 
-```
+```googlesql
 AI.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) }
@@ -221,7 +221,7 @@ The model and input table must be in the same region.
 
 ### Autoencoder
 
-```
+```googlesql
 AI.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) },
@@ -253,7 +253,7 @@ The model and input table must be in the same region.
 
 ### Matrix factorization
 
-```
+```googlesql
 AI.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   STRUCT([TRIAL_ID AS trial_id])
@@ -335,7 +335,7 @@ This example shows how to generate an embedding of a single piece of sample text
 
 Create the remote model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.text_embedding`
   REMOTE WITH CONNECTION `us.test_connection`
   OPTIONS(ENDPOINT = 'text-embedding-005')
@@ -343,7 +343,7 @@ CREATE OR REPLACE MODEL `mydataset.text_embedding`
 
 Generate the embedding:
 
-```
+```sql
 SELECT *
 FROM
   AI.GENERATE_EMBEDDING(
@@ -370,7 +370,7 @@ This example shows how to generate embeddings from visual content by using a rem
 
 Create the remote model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.multimodalembedding`
   REMOTE WITH CONNECTION `us.test_connection`
   OPTIONS(ENDPOINT = 'gemini-embedding-2')
@@ -380,7 +380,7 @@ CREATE OR REPLACE MODEL `mydataset.multimodalembedding`
 
 Generate embeddings from visual content in an `ObjectRef` value:
 
-```
+```sql
 SELECT *
 FROM AI.GENERATE_EMBEDDING(
   MODEL `mydataset.multimodalembedding`,
@@ -396,7 +396,7 @@ FROM AI.GENERATE_EMBEDDING(
 
 Generate embeddings from visual content in an object table:
 
-```
+```sql
 SELECT *
 FROM AI.GENERATE_EMBEDDING(
   MODEL `mydataset.multimodalembedding`,
@@ -407,7 +407,7 @@ FROM AI.GENERATE_EMBEDDING(
 
 Generate embeddings from files in a Google Drive folder after filtering out sub-folders and shortcuts:
 
-```
+```sql
 SELECT *
 FROM AI.GENERATE_EMBEDDING(
   MODEL `mydataset.multimodalembedding`,
@@ -426,7 +426,7 @@ FROM AI.GENERATE_EMBEDDING(
 
 The following example creates a remote model using the `gemini-embedding-2` endpoint and then embeds the combination of a text description and an image:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.gemini-embedding-2`
 REMOTE WITH CONNECTION `us.example_connection`
 OPTIONS(ENDPOINT = 'gemini-embedding-2');
@@ -449,7 +449,7 @@ This example shows how to generate embeddings that represent the principal compo
 
 Create the PCA model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.pca_nyc_trees`
   OPTIONS (
     MODEL_TYPE = 'PCA',
@@ -471,7 +471,7 @@ AS (
 
 Generate embeddings that represent principal components:
 
-```
+```sql
 SELECT *
 FROM
   AI.GENERATE_EMBEDDING(
@@ -497,7 +497,7 @@ This example shows how to generate embeddings that represent the latent space di
 
 Create the autoencoder model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.my_autoencoder_model`
   OPTIONS (
     model_type = 'autoencoder',
@@ -525,7 +525,7 @@ FROM
 
 Generate embeddings that represent latent space dimensions:
 
-```
+```sql
 SELECT
   *
 FROM
@@ -540,7 +540,7 @@ This example shows how to generate embeddings that represent the underlying weig
 
 Create the matrix factorization model:
 
-```
+```sql
 CREATE OR REPLACE MODEL
   `mydataset.my_mf_model`
 OPTIONS (
@@ -560,7 +560,7 @@ GROUP BY user_id, item_id;
 
 Generate embeddings that represent model weights and intercepts:
 
-```
+```sql
 SELECT
   *
 FROM
@@ -595,7 +595,7 @@ There is no limitation on the length of the video files you can use with this fu
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 

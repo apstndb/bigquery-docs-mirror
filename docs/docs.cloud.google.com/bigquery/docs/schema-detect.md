@@ -88,7 +88,7 @@ Issue the `bq load` command with the `--autodetect` parameter.
 
 The following command loads a file using schema auto-detect:
 
-```
+```bash
 bq --location=LOCATION load \
 --autodetect \
 --source_format=FORMAT \
@@ -235,7 +235,7 @@ public class LoadJsonFromGCSAutodetect {
 }
 ```
 
-```
+```java
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -552,7 +552,7 @@ BigQuery infers nested and repeated fields in JSON files. If a field value is a 
 
 If you enable schema auto-detection, then BigQuery converts strings into Boolean, numeric, or date/time types when possible. For example, using the following JSON data, schema auto-detection converts the `id` field to an `INTEGER` column:
 
-```
+```json
 { "name":"Alice","id":"12"}
 { "name":"Bob","id":"34"}
 { "name":"Charles","id":"45"}

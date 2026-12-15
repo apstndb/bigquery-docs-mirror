@@ -163,7 +163,7 @@ To create an Amazon S3 data transfer:
 
 Enter the `bq mk` command and supply the transfer creation flag — `--transfer_config` .
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=project_id \

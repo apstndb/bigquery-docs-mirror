@@ -119,7 +119,7 @@ To do so:
 
 2.  From the VM, use `curl` to test connectivity to the load balancer's IP address and port:
 
-    ```
+    ```bash
     curl -v --resolve HOSTNAME:PORT:LOAD_BALANCER_IP https://HOSTNAME
     ```
 
@@ -180,7 +180,7 @@ For Google Cloud-hosted Snowflake accounts, create a Cloud Storage bucket to sta
 
 3.  To allow access to staging bucket, Grant [DTS service agent](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service#service_agent) the `roles/storage.objectViewer` role with the following command:
 
-    ```
+    ```bash
     gcloud storage buckets add-iam-policy-binding gs://STAGING_BUCKET_NAME \
       --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-bigquerydatatransfer.iam.gserviceaccount.com \
       --role=roles/storage.objectViewer

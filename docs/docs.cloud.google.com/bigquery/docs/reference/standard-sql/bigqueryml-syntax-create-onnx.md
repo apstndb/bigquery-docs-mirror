@@ -53,7 +53,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = 'ONNX'
 ```
 
@@ -65,7 +65,7 @@ Specifies the model type. This option is required.
 
 **Syntax**
 
-```
+```sql
 MODEL_PATH = string_value
 ```
 
@@ -81,11 +81,11 @@ BigQuery ML imports the model from Cloud Storage by using the credentials of the
 
 **Examples**
 
-```
+```sql
 MODEL_PATH = 'gs://bucket/path/to/onnx_model/*'
 ```
 
-```
+```sql
 MODEL_PATH = 'gs://bucket/path/to/onnx_model/model.onnx'
 ```
 
@@ -103,7 +103,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -146,7 +146,7 @@ Imported ONNX models have the following limitations:
 
 The following example imports an ONNX model into BigQuery as a BigQuery model. The example assumes that there is an existing ONNX model located at `gs://bucket/path/to/onnx_model/*` .
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
  OPTIONS(MODEL_TYPE='ONNX',
          MODEL_PATH="gs://bucket/path/to/onnx_model/*")

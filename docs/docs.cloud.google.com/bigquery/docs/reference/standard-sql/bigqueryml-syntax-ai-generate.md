@@ -12,7 +12,7 @@ This document describes the `AI.GENERATE` function, which lets you analyze any c
 
 For example, the following query generates summaries of BBC news articles:
 
-```
+```googlesql
 SELECT
   title,
   AI.GENERATE(CONCAT("Summarize in one sentence: ", body)).result AS article_summary
@@ -22,7 +22,7 @@ LIMIT 3;
 
 You can also use the `AI.GENERATE` function to extract structured output. For example, you can use a query similar to the following to extract a patient's name, age, and phone number from an unstructured description:
 
-```
+```googlesql
 SELECT
   AI.GENERATE(patient_description,
     output_schema => 'name STRING, age INT64, phone_number STRING')
@@ -52,7 +52,7 @@ Prompt design can strongly affect the responses returned by the model. For more 
 
 ## Syntax
 
-```
+```googlesql
 AI.GENERATE(
   [ prompt => ] 'PROMPT',
   [, endpoint => 'ENDPOINT']
@@ -85,7 +85,7 @@ AI.GENERATE(
 
 - `ENDPOINT` : a `STRING` value that specifies the Agent Platform endpoint to use for the model. You can specify any [generally available](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#generally_available_models) or [preview](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#preview_models) Gemini model. If you specify the model name, BigQuery ML automatically identifies and uses the full endpoint of the model. If you don't specify an `ENDPOINT` value, BigQuery ML selects a recent stable version of Gemini to use. The default endpoint is `gemini-3.5-flash-lite` . You can also specify the [global endpoint](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#use_the_global_endpoint) . For example, specify the following endpoint:
 
-  ```
+  ```bash
   https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/GEMINI_ENDPOINT
   ```
 
@@ -179,7 +179,7 @@ The following examples assume that you have granted the [Agent Platform User rol
 
 The following query translates publicly available BBC news technology articles into French:
 
-```
+```googlesql
 SELECT
   body,
   AI.GENERATE(
@@ -199,7 +199,7 @@ The result is similar to the following:
 
 The following query extracts information about a person from an unstructured description. The query uses the `output_schema` argument to set custom fields in the output:
 
-```
+```googlesql
 SELECT
   AI.GENERATE(
     input,
@@ -230,7 +230,7 @@ The result is similar to the following:
 
 The following query extracts information about customer complaints. The query uses the `output_schema` argument to set custom fields in the output:
 
-```
+```googlesql
 SELECT
   complaint_id,
   AI.GENERATE(
@@ -264,7 +264,7 @@ The result is similar to the following:
 
 The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket:
 
-```
+```googlesql
 CREATE SCHEMA IF NOT EXISTS bqml_tutorial;
 
 CREATE OR REPLACE EXTERNAL TABLE bqml_tutorial.product_images
@@ -275,7 +275,7 @@ CREATE OR REPLACE EXTERNAL TABLE bqml_tutorial.product_images
 
 You can use `AI.GENERATE` to describe images and what's in them. To do that, construct your prompt from a natural language instruction and an `ObjectRef` of the image. The following query asks Gemini what each image is. It specifies an `output_schema` to structure the results with one column to name the items in the image and another column to provide a description of the image.
 
-```
+```googlesql
 SELECT
   uri,
   OBJ.GET_READ_URL(ref).url AS signed_url,
@@ -295,7 +295,7 @@ This result is similar to the following:
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and uses the `AI.GENERATE` function to describe each file:
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
@@ -317,7 +317,7 @@ The following queries shows how to set the `model_params` argument to use Google
 
 Set Google Search grounding:
 
-```
+```googlesql
 SELECT
   name,
   AI.GENERATE(
@@ -329,7 +329,7 @@ FROM UNNEST(['Seattle', 'NYC', 'Austin']) AS name;
 
 Set Google Maps grounding:
 
-```
+```googlesql
 SELECT
   name,
   AI.GENERATE(
@@ -345,7 +345,7 @@ Disabling the thinking budget is useful for tasks that don't require complex rea
 
 The following query shows how to use the `model_params` argument to set the model's thinking budget to `0` for the request:
 
-```
+```googlesql
 SELECT
   AI.GENERATE(
     ('What is the capital of Monaco?'),
@@ -358,7 +358,7 @@ For Gemini 3.0 and later models, the `thinking_level` parameter replaces the `th
 
 The following query shows how to use the `model_params` argument to specify a [context cache](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview) and use a low thinking level:
 
-```
+```googlesql
 SELECT
   AI.GENERATE(
     "Give me a summary of the document in context.",

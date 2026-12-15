@@ -37,7 +37,7 @@ Before you begin this tutorial, use the Google Cloud console to create or select
 
 ## Explore the sample data
 
-This tutorial uses a dataset available through the [Google Cloud Public Dataset Program](https://cloud.google.com/datasets) . A public dataset is any dataset that is stored in BigQuery and made available to the general public. The public datasets are datasets that BigQuery hosts for you to access and integrate into your applications. Google pays for the storage of these datasets and provides public access to the data by using a [project](https://docs.cloud.google.com/bigquery/docs/projects) . You pay only for the queries that you perform on the data (the first 1 TB per month is free, subject to [query pricing details](https://cloud.google.com/bigquery/pricing#analysis_pricing_models) ).
+This tutorial uses a dataset available through the [Google Cloud Public Dataset Program](https://cloud.google.com/datasets) . A public dataset is any dataset that is stored in BigQuery and made available to the general public. The public datasets are datasets that BigQuery hosts for you to access and integrate into your applications. Google pays for the storage of these datasets and provides public access to the data by using a project. You pay only for the queries that you perform on the data (the first 1 TiB per month is at no charge, subject to [query pricing details](https://cloud.google.com/bigquery/pricing#analysis_pricing_models) ).
 
 ### The Global Hurricane Tracks (IBTrACS) dataset
 
@@ -57,7 +57,7 @@ In this section of the tutorial, you run a GoogleSQL query that finds the path o
 
 The following GoogleSQL query is used to find the path of hurricane Maria.
 
-```
+```googlesql
 SELECT
   ST_GeogPoint(longitude, latitude) AS point,
   name,
@@ -101,7 +101,7 @@ To run the query by using the Google Cloud console:
 
 2.  Enter the following GoogleSQL query in the **Query editor** text area.
 
-    ```
+    ```googlesql
     SELECT
       ST_GeogPoint(longitude, latitude) AS point,
       name,
@@ -177,7 +177,7 @@ To run the query:
 
 2.  In the query window, enter the following GoogleSQL query.
 
-    ```
+    ```googlesql
     SELECT
       ST_GeogPoint(longitude, latitude) AS point,
       name,

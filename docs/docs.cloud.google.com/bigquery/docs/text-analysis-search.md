@@ -355,7 +355,7 @@ The following examples demonstrates the use of text analysis with customization 
 
 The following example configures `LOG_ANALYZER` options with [NFKC ICU](https://en.wikipedia.org/wiki/Unicode_equivalence) normalization and stop words. The example assumes the following data table with data already populated:
 
-```
+```googlesql
 CREATE TABLE dataset.data_table(
   text_data STRING
 );
@@ -363,7 +363,7 @@ CREATE TABLE dataset.data_table(
 
 To create a search index with NFKC ICU normalization and a list of stop words, create a JSON-formatted string in the `analyzer_options` option of the [`CREATE SEARCH INDEX` DDL statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) . For a complete list of options available in when creating a search index with the `LOG_ANALYZER` , see [`LOG_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#log_analyzer) . For this example, our stop words are `"the", "of", "and", "for"` .
 
-```
+```googlesql
 CREATE OR REPLACE SEARCH INDEX `my_index` ON `dataset.data_table`(ALL COLUMNS) OPTIONS(
   analyzer='PATTERN_ANALYZER',
   analyzer_options= '''{
@@ -390,7 +390,7 @@ Given the previous example, the following table describes the token extraction f
 
 Now that the search index has been created, you can use the [`SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions) to search the table using the same analyzer configurations specified in the search index. Note that if the analyzer configurations in the `SEARCH` function don't match those of the search index, the search index won't be used. Use the following query:
 
-```
+```googlesql
 SELECT
   SEARCH(
   analyzer => 'LOG_ANALYZER',
@@ -430,7 +430,7 @@ The following example configures the `PATTERN_ANALYZER` text analyzer to search 
 
 This example assumes that the following table is populated with data:
 
-```
+```googlesql
 CREATE TABLE dataset.data_table(
   text_data STRING
 );
@@ -438,7 +438,7 @@ CREATE TABLE dataset.data_table(
 
 To create a search index the `pattern` option and a list of stop words, create a JSON-formatted string in the `analyzer_options` option of the [`CREATE SEARCH INDEX` DDL statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) . For a complete list of options available in when creating a search index with the `PATTERN_ANALYZER` , see [`PATTERN_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#pattern_analyzer) . For this example, our stop words are the localhost address, `127.0.0.1` .
 
-```
+```googlesql
 CREATE SEARCH INDEX my_index
 ON dataset.data_table(text_data)
 OPTIONS (analyzer = 'PATTERN_ANALYZER', analyzer_options = '''{
@@ -467,7 +467,7 @@ The following table describes the tokenization options for various values of `te
 
 Now that the search index has been created, you can use the [`SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions) to search the table based on the tokenization specified in `analyzer_options` . Use the following query:
 
-```
+```googlesql
 SELECT
   SEARCH(dataset.data_table.text_data
   "search_data",

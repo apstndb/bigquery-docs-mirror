@@ -35,10 +35,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha bq
 ```
 
-```
+```bash
 gcloud beta bq
 ```

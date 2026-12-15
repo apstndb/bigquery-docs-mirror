@@ -92,7 +92,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
 You can use the `spanner_options` option to specify a destination Spanner database and table. The configuration is expressed in the form of a JSON string, as the following example shows:
 
-```
+```googlesql
 EXPORT DATA OPTIONS(
    uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
   format='CLOUD_SPANNER',
@@ -141,7 +141,7 @@ You can use the [`EXPORT DATA` statement](https://docs.cloud.google.com/bigquery
 
 The following example exports selected fields from a table that's named `mydataset.table1` :
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
   format='CLOUD_SPANNER',
@@ -207,7 +207,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -230,7 +230,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -253,7 +253,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -560,7 +560,7 @@ To grant access to database-level roles for the service account, do the followin
 
 With the connection created and the appropriate access granted to it, you can run the export using the `CLOUD_RESOURCE` connection. The following example shows an `EXPORT` command that exports with a `CLOUD_RESOURCE` connection.
 
-```
+```googlesql
 EXPORT DATA WITH CONNECTION `PROJECT_ID.LOCATION.CONNECTION_NAME` OPTIONS (
   uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
   format='CLOUD_SPANNER',
@@ -594,7 +594,7 @@ To optimize the export of records from BigQuery to Spanner, you can try the foll
 
   The following example shows a Spanner export command set to `HIGH` priority:
 
-  ```
+  ```googlesql
   EXPORT DATA OPTIONS (
     uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
     format='CLOUD_SPANNER',
@@ -608,7 +608,7 @@ To optimize the export of records from BigQuery to Spanner, you can try the foll
 
   For example, in the following Spanner schema, `SaleYear` and `SaleMonth` are generated columns that make up the beginning of the Spanner primary key:
 
-  ```
+  ```sql
   CREATE TABLE Sales (
     SaleId STRING(36) NOT NULL,
     ProductId INT64 NOT NULL,
@@ -624,7 +624,7 @@ To optimize the export of records from BigQuery to Spanner, you can try the foll
 
   The following example exports data to a Spanner `Sales` table whose primary key uses generated columns. To optimize write performance, the query includes `EXTRACT` expressions that match the generated `SaleYear` and `SaleMonth` columns, letting BigQuery pre-sort the data before export:
 
-  ```
+  ```googlesql
   EXPORT DATA OPTIONS (
     uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
     format='CLOUD_SPANNER',
@@ -643,7 +643,7 @@ To optimize the export of records from BigQuery to Spanner, you can try the foll
 
 - To prevent long-running jobs, export data by partition. Shard your BigQuery data using a partition key, such as a timestamp in your query:
 
-  ```
+  ```googlesql
   EXPORT DATA OPTIONS (
     uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
     format='CLOUD_SPANNER',

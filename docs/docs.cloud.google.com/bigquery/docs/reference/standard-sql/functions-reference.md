@@ -17,7 +17,7 @@ The following rules apply to all built-in GoogleSQL functions unless explicitly 
 
 ## Named arguments
 
-```
+```googlesql
 named_argument => value
 ```
 
@@ -33,7 +33,7 @@ You can provide parameter arguments by name when calling some functions and proc
 
 These examples reference a function called `CountTokensInText` , which counts the number of tokens in a paragraph. The function signature looks like this:
 
-```
+```googlesql
 CountTokensInText(paragraph STRING, tokens ARRAY<STRING>, delimiters STRING)
 ```
 
@@ -41,7 +41,7 @@ CountTokensInText(paragraph STRING, tokens ARRAY<STRING>, delimiters STRING)
 
 This is a query that includes `CountTokensInText` without named arguments:
 
-```
+```googlesql
 SELECT token, count
 FROM CountTokensInText(
   'Would you prefer softball, baseball, or tennis? There is also swimming.',
@@ -51,7 +51,7 @@ FROM CountTokensInText(
 
 This is the query with named arguments:
 
-```
+```googlesql
 SELECT token, count
 FROM CountTokensInText(
   paragraph => 'Would you prefer softball, baseball, or tennis? There is also swimming.',
@@ -61,7 +61,7 @@ FROM CountTokensInText(
 
 If named arguments are used, the order of the arguments doesn't matter. This works:
 
-```
+```googlesql
 SELECT token, count
 FROM CountTokensInText(
   tokens => ['baseball', 'football', 'tennis'],
@@ -71,7 +71,7 @@ FROM CountTokensInText(
 
 You can mix positional arguments and named arguments, as long as the positional arguments in the function signature come first:
 
-```
+```googlesql
 SELECT token, count
 FROM CountTokensInText(
   'Would you prefer softball, baseball, or tennis? There is also swimming.',
@@ -81,7 +81,7 @@ FROM CountTokensInText(
 
 This doesn't work because a positional argument appears after a named argument:
 
-```
+```googlesql
 SELECT token, count
 FROM CountTokensInText(
   paragraph => 'Would you prefer softball, baseball, or tennis? There is also swimming.',
@@ -91,7 +91,7 @@ FROM CountTokensInText(
 
 If you want to use `tokens` as a positional argument, any arguments that appear before it in the function signature must also be positional arguments. If you try to use a named argument for `paragraph` and a positional argument for `tokens` , this will not work.
 
-```
+```googlesql
 -- This doesn't work.
 SELECT token, count
 FROM CountTokensInText(
@@ -113,7 +113,7 @@ Writing nested expressions in GoogleSQL is common, particularly when you're clea
 
 Here's an example of an expression with deep nesting. The nesting makes it difficult to read:
 
-```
+```googlesql
 SELECT
   REPLACE(
     REPLACE(
@@ -128,7 +128,7 @@ SELECT
 
 Here is the same example rewritten using chained function syntax:
 
-```
+```googlesql
 SELECT
   ('one two three four five')
   .REPLACE('one', '1')
@@ -172,7 +172,7 @@ Chained function calls aren't allowed for these functions:
 
 The following examples show the chained function call equivalent of some standard syntax calls:
 
-```
+```googlesql
 UPPER(x)
 (x).UPPER()  # Chained function call equivalent; the x must be within ()
 
@@ -194,7 +194,7 @@ SELECT (x).(SAFE.LEFT)(count) AS result;   # Chained function call equivalent
 
 Here are chained function call examples with multiple function calls:
 
-```
+```googlesql
 SELECT "Two birds and one mouse"
   .REPLACE("bird", "dog")
   .REPLACE("mouse", "cat") AS result;
@@ -208,7 +208,7 @@ SELECT "Two birds and one mouse"
 
 The following examples result in errors because the function being called doesn't meet the necessary requirements.
 
-```
+```googlesql
 FUNC(named_argument=>x).  # Some function
 (x).FUNC()  # Error: The first argument can't be a named argument.
 
@@ -223,7 +223,7 @@ GROUPING(x)
 
 **Syntax:**
 
-```
+```googlesql
 SAFE.function_name()
 ```
 
@@ -241,7 +241,7 @@ If you begin a function with the `SAFE.` prefix, it will return `NULL` instead o
 
 In the following example, the first use of the `SUBSTR` function would normally return an error, because the function doesn't support length arguments with negative values. However, the `SAFE.` prefix causes the function to return `NULL` instead. The second use of the `SUBSTR` function provides the expected output: the `SAFE.` prefix has no effect.
 
-```
+```googlesql
 SELECT SAFE.SUBSTR('foo', 0, -2) AS safe_output UNION ALL
 SELECT SAFE.SUBSTR('bar', 0, 2) AS safe_output;
 
@@ -263,7 +263,7 @@ After [creating a persistent UDF](https://docs.cloud.google.com/bigquery/docs/da
 
 **Syntax**
 
-```
+```googlesql
 [`project_name`].dataset_name.function_name([parameter_value[, ...]])
 ```
 
@@ -273,7 +273,7 @@ To call a UDF in a project other than the project that you are using to run the 
 
 The following example creates a UDF named `multiply_by_three` and calls it from the same project.
 
-```
+```googlesql
 CREATE FUNCTION my_dataset.multiply_by_three(x INT64) AS (x * 3);
 
 SELECT my_dataset.multiply_by_three(5) AS result; -- returns 15
@@ -281,7 +281,7 @@ SELECT my_dataset.multiply_by_three(5) AS result; -- returns 15
 
 The following example calls a persistent UDF from a different project.
 
-```
+```googlesql
 CREATE `other_project`.other_dataset.other_function(x INT64, y INT64)
   AS (x * y * 2);
 

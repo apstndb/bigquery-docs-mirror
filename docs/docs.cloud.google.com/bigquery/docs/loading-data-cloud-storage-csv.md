@@ -115,7 +115,7 @@ To follow step-by-step guidance for this task directly in the Cloud Shell Editor
     3.  In the **Schema** section, enter the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition. To enable the [auto-detection](https://docs.cloud.google.com/bigquery/docs/schema-detect) of a schema, select **Auto detect** . You can enter schema information manually by using one of the following methods:
         - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
-          ```
+          ```bash
           bq show --format=prettyjson dataset.table
           ```
 
@@ -154,7 +154,7 @@ Use the [`LOAD DATA` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA OVERWRITE mydataset.mytable
     (x INT64,y STRING)
     FROM FILES (
@@ -238,7 +238,7 @@ Other optional flags include:
 
 To load CSV data into BigQuery, enter the following command:
 
-```
+```bash
 bq --location=location load \
 --source_format=format \
 dataset.table \
@@ -1014,7 +1014,7 @@ If you load data into an existing table, the load job can append the data or ove
 
     - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
-      ```
+      ```bash
       bq show --format=prettyjson dataset.table
       ```
 
@@ -1054,7 +1054,7 @@ Use the [`LOAD DATA` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA INTO mydataset.mytable
     FROM FILES (
       format = 'CSV',
@@ -1097,7 +1097,7 @@ Other optional flags include:
 - `--autodetect` : When specified, enable schema auto-detection for CSV and JSON data.
 - `--destination_kms_key` : The Cloud KMS key for encryption of the table data.
 
-```
+```bash
 bq --location=location load \
 --[no]replace \
 --source_format=format \

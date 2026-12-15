@@ -71,14 +71,14 @@ For more information about each type of user in the table, see [Concepts related
 
 The following example grants the `bigquery.dataViewer` role to the users `raha@example-pet-store.com` and `sasha@example-pet-store.com` on a dataset named `myDataset` :
 
-```
+```sql
 GRANT `roles/bigquery.dataViewer` ON SCHEMA `myProject`.myDataset
 TO "user:raha@example-pet-store.com", "user:sasha@example-pet-store.com"
 ```
 
 The following example grants the `aiplatform.user` and `run.invoker` roles to the `my-connection` and `other-connection` connections on the `my-vertex-project` project:
 
-```
+```sql
 GRANT `roles/aiplatform.user`, `roles/run.invoker`
 ON PROJECT `my-vertex-project`
 TO "connection:my-bq-project.us.my-connection", "connection:another-bq-project.eu.other-connection";
@@ -110,14 +110,14 @@ REVOKE role_list
 
 The following example removes the `bigquery.admin` role on the `myDataset` dataset from the `example-team@example-pet-store.com` group and a service account:
 
-```
+```sql
 REVOKE `roles/bigquery.admin` ON SCHEMA `myProject`.myDataset
 FROM "group:example-team@example-pet-store.com", "serviceAccount:user@test-project.iam.gserviceaccount.com"
 ```
 
 The following example revokes the `run.invoker` role on the `my-vertex-project` project from the `my-connection` connection:
 
-```
+```sql
 REVOKE `roles/run.invoker`
 ON PROJECT `my-vertex-project`
 FROM "connection:my-bq-project.us.my-connection";

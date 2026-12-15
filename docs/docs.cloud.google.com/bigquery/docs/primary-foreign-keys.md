@@ -47,7 +47,7 @@ In a production environment, you might create views that join many fact and dime
 
 The examples in the following sections reference the `store_sales` and `customer` tables with constraints:
 
-```
+```googlesql
 CREATE TABLE mydataset.customer (customer_name STRING PRIMARY KEY NOT ENFORCED);
 
 CREATE TABLE mydataset.store_sales (
@@ -60,7 +60,7 @@ CREATE TABLE mydataset.store_sales (
 
 Consider the following query that contains an `INNER JOIN` :
 
-```
+```googlesql
 SELECT ss.*
 FROM mydataset.store_sales AS ss
     INNER JOIN mydataset.customer AS c
@@ -69,7 +69,7 @@ FROM mydataset.store_sales AS ss
 
 The `customer_name` column is a primary key on the `customer` table, so each row from the `store_sales` table has either a single match, or no match if `sales_customer` is `NULL` . Since the query only selects columns from the `store_sales` table, the query optimizer can eliminate the join and rewrite the query as the following:
 
-```
+```googlesql
 SELECT *
 FROM mydataset.store_sales
 WHERE sales_customer IS NOT NULL;
@@ -79,7 +79,7 @@ WHERE sales_customer IS NOT NULL;
 
 To remove a `LEFT OUTER JOIN` , the join keys on the right side must be unique and only columns from the left side are selected. Consider the following query:
 
-```
+```googlesql
 SELECT ss.*
 FROM mydataset.store_sales ss
     LEFT OUTER JOIN mydataset.customer c
@@ -88,7 +88,7 @@ FROM mydataset.store_sales ss
 
 In this example, there is no relationship between `category` and `customer_name` . The selected columns only come from the `store_sales` table and the join key `customer_name` is a primary key on the `customer` table, so each value is unique. This means that there is exactly one (possibly `NULL` ) match in the `customer` table for each row in the `store_sales` table and the `LEFT OUTER JOIN` can be eliminated:
 
-```
+```googlesql
 SELECT ss.*
 FROM mydataset.store_sales;
 ```

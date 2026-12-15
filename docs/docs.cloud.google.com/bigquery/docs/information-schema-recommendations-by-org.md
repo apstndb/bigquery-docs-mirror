@@ -158,7 +158,7 @@ Replace the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.RECOMMENDATIONS_BY_ORGANIZATION
 ```
 
@@ -173,7 +173,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.RECOMMENDATIONS_BY_OR
 
 The following example returns materialized view recommendations in the organization:
 
-```
+```googlesql
 SELECT
   project_id,
   LAX_INT64(additional_details.overview.bytesSavedMonthly) / POW(1024, 3) as est_gb_saved_monthly,

@@ -26,19 +26,21 @@ Select one of the following options:
 
 1.  Go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
+
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
-3.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
+4.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
 
     Alternatively, in the **Search for data sources** field, you can enter `Spanner` .
 
-4.  In the **Featured data sources** section, click **Google Cloud Spanner** .
+5.  In the **Featured data sources** section, click **Google Cloud Spanner** .
 
-5.  Click the **Google Cloud Spanner: BigQuery Federation** solution card.
+6.  Click the **Google Cloud Spanner: BigQuery Federation** solution card.
 
-6.  In the **External data source** pane, enter the following information:
+7.  In the **External data source** pane, enter the following information:
 
     - For **Connection type** , select **Cloud Spanner** .
     - For **Connection ID** , enter an identifier for the connection resource. Letters, numbers, and underscores are allowed.
@@ -50,13 +52,13 @@ Select one of the following options:
     - Optional: For **Database role** , enter the name of a Spanner database role. If not empty, this connection queries Spanner using this database role by default. Spanner fine-grained access control users who submit queries through this connection must have been granted access to this role by their administrator, and the database role must have the `SELECT` privilege on all schema objects specified in external queries. For information about fine-grained access control, see [About fine-grained access control](https://docs.cloud.google.com/spanner/docs/fgac-about) .
     - Optional: To enable Data Boost, select **Use Spanner Data Boost** . [Data Boost](https://docs.cloud.google.com/bigquery/docs/spanner-federated-queries#data_boost) lets you execute analytics queries and data exports with near-zero impact to existing workloads on the provisioned BigQuery instance. To enable Data Boost, select **Data Boost** and **Read data in parallel.**
 
-7.  Click **Create connection** .
+8.  Click **Create connection** .
 
 ### bq
 
 To create the connection, use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-connection) command with the `--connection` flag.
 
-```
+```bash
 bq mk --connection \
     --connection_type=CLOUD_SPANNER \
     --properties='PROPERTIES' \
@@ -96,7 +98,7 @@ Replace the following:
 
   The following example creates a new connection resource named `my_connection_id` .
 
-  ```
+  ```bash
   bq mk --connection \
     --connection_type='CLOUD_SPANNER' \
     --properties='{"database":"projects/my_project/instances/my_instance/databases/database1"}' \

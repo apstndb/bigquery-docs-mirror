@@ -43,7 +43,7 @@ ML.IMPUTER(expression, strategy) OVER()
 
 The following example imputes numerical expressions:
 
-```
+```sql
 SELECT f, ML.IMPUTER(f, 'mean') OVER () AS output
 FROM
   UNNEST([NULL, -3, -3, -3, 1, 2, 3, 4, 5]) AS f
@@ -72,7 +72,7 @@ The output looks similar to the following:
 
 The following example imputes string expressions:
 
-```
+```sql
 SELECT f, ML.IMPUTER(f, 'most_frequent') OVER () AS output
 FROM
   UNNEST([NULL, NULL, NULL, NULL, 'a', 'a', 'b', 'b', 'c', 'c', 'c']) AS f

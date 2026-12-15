@@ -63,7 +63,7 @@ To follow step-by-step guidance for this task directly in the Google Cloud conso
 
 3.  Grant roles to your user account. Run the following command once for each of the following IAM roles: `roles/serviceusage.serviceUsageAdmin, roles/bigquery.jobUser`
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE
     ```
 
@@ -79,7 +79,7 @@ To follow step-by-step guidance for this task directly in the Google Cloud conso
 
     To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-    ```
+    ```bash
     gcloud services enable bigquery
     ```
 
@@ -89,7 +89,7 @@ To follow step-by-step guidance for this task directly in the Google Cloud conso
 
 6.  Activate your Google Cloud project in Cloud Shell:
 
-    ```
+    ```bash
     gcloud config set project PROJECT_ID
     ```
 
@@ -109,7 +109,7 @@ Select one of the following languages:
 
 1.  In Cloud Shell, create a new C# project and file:
 
-    ```
+    ```bash
     dotnet new console -n BigQueryCsharpDemo
     ```
 
@@ -128,7 +128,7 @@ Select one of the following languages:
 
 2.  Open the Cloud Shell Editor:
 
-    ```
+    ```bash
     cloudshell workspace BigQueryCsharpDemo
     ```
 
@@ -136,13 +136,13 @@ Select one of the following languages:
 
 4.  Open your project directory:
 
-    ```
+    ```bash
     cd BigQueryCsharpDemo
     ```
 
 5.  Install the BigQuery client library for C#:
 
-    ```
+    ```bash
     dotnet add package Google.Cloud.BigQuery.V2
     ```
 
@@ -158,7 +158,7 @@ Select one of the following languages:
 
 6.  Set the variable `GOOGLE_PROJECT_ID` to the value `GOOGLE_CLOUD_PROJECT` and export the variable:
 
-    ```
+    ```bash
     export GOOGLE_PROJECT_ID=$GOOGLE_CLOUD_PROJECT
     ```
 
@@ -205,7 +205,7 @@ Select one of the following languages:
 
 12. In the terminal, run the `Program.cs` script. If you are prompted to authorize Cloud Shell and agree to the terms, click **Authorize** .
 
-    ```
+    ```bash
     dotnet run
     ```
 
@@ -232,7 +232,7 @@ You have successfully queried a public dataset with the BigQuery C# client libra
 
 1.  In Cloud Shell, create a new Go project and file:
 
-    ```
+    ```bash
     mkdir bigquery-go-quickstart \
         && touch \
         bigquery-go-quickstart/app.go
@@ -242,7 +242,7 @@ You have successfully queried a public dataset with the BigQuery C# client libra
 
 2.  Open the Cloud Shell Editor:
 
-    ```
+    ```bash
     cloudshell workspace bigquery-go-quickstart
     ```
 
@@ -250,13 +250,13 @@ You have successfully queried a public dataset with the BigQuery C# client libra
 
 4.  Open your project directory:
 
-    ```
+    ```bash
     cd bigquery-go-quickstart
     ```
 
 5.  Create a `go.mod` file:
 
-    ```
+    ```bash
     go mod init quickstart
     ```
 
@@ -270,7 +270,7 @@ You have successfully queried a public dataset with the BigQuery C# client libra
 
 6.  Install the BigQuery client library for Go:
 
-    ```
+    ```bash
     go get cloud.google.com/go/bigquery
     ```
 
@@ -374,7 +374,7 @@ You have successfully queried a public dataset with the BigQuery C# client libra
 
 12. In the terminal, run the `app.go` script. If you are prompted to authorize Cloud Shell and agree to the terms, click **Authorize** .
 
-    ```
+    ```bash
     go run app.go
     ```
 
@@ -399,7 +399,7 @@ You have successfully queried a public dataset with the BigQuery Go client libra
 
 1.  In Cloud Shell, create a new Java project using Apache Maven:
 
-    ```
+    ```bash
     mvn archetype:generate \
         -DgroupId=com.google.app \
         -DartifactId=bigquery-java-quickstart \
@@ -423,7 +423,7 @@ You have successfully queried a public dataset with the BigQuery Go client libra
 
 2.  Rename the `App.java` file that Maven creates by default:
 
-    ```
+    ```bash
     mv \
         bigquery-java-quickstart/src/main/java/com/google/app/App.java \
         bigquery-java-quickstart/src/main/java/com/google/app/SimpleApp.java
@@ -431,7 +431,7 @@ You have successfully queried a public dataset with the BigQuery Go client libra
 
 3.  Open the Cloud Shell Editor:
 
-    ```
+    ```bash
     cloudshell workspace bigquery-java-quickstart
     ```
 
@@ -449,7 +449,7 @@ You have successfully queried a public dataset with the BigQuery Go client libra
 
 7.  Inside the `<dependencies>` tag, add the following dependency after any existing ones. Do not replace any existing dependencies.
 
-    ```
+    ```xml
     <dependency>
       <groupId>com.google.cloud</groupId>
       <artifactId>google-cloud-bigquery</artifactId>
@@ -458,7 +458,7 @@ You have successfully queried a public dataset with the BigQuery Go client libra
 
 8.  On the line following the closing tag ( `</dependencies>` ), add the following:
 
-    ```
+    ```xml
     <dependencyManagement>
       <dependencies>
         <dependency>
@@ -571,7 +571,7 @@ You have successfully queried a public dataset with the BigQuery Java client lib
 
 1.  In Cloud Shell, create a new Node.js project and file:
 
-    ```
+    ```bash
     mkdir bigquery-node-quickstart \
         && touch \
         bigquery-node-quickstart/app.js
@@ -581,7 +581,7 @@ You have successfully queried a public dataset with the BigQuery Java client lib
 
 2.  Open the Cloud Shell Editor:
 
-    ```
+    ```bash
     cloudshell workspace bigquery-node-quickstart
     ```
 
@@ -589,13 +589,13 @@ You have successfully queried a public dataset with the BigQuery Java client lib
 
 4.  Open your project directory:
 
-    ```
+    ```bash
     cd bigquery-node-quickstart
     ```
 
 5.  Install the BigQuery client library for Node.js:
 
-    ```
+    ```bash
     npm install @google-cloud/bigquery
     ```
 
@@ -657,7 +657,7 @@ You have successfully queried a public dataset with the BigQuery Java client lib
 
 11. In the terminal, run the `app.js` script. If you are prompted to authorize Cloud Shell and agree to the terms, click **Authorize** .
 
-    ```
+    ```bash
     node app.js
     ```
 
@@ -683,7 +683,7 @@ You have successfully queried a public dataset with the BigQuery Node.js client 
 
 1.  In Cloud Shell, create a new PHP project and file:
 
-    ```
+    ```bash
     mkdir bigquery-php-quickstart \
         && touch \
         bigquery-php-quickstart/app.php
@@ -693,7 +693,7 @@ You have successfully queried a public dataset with the BigQuery Node.js client 
 
 2.  Open the Cloud Shell Editor:
 
-    ```
+    ```bash
     cloudshell workspace bigquery-php-quickstart
     ```
 
@@ -701,13 +701,13 @@ You have successfully queried a public dataset with the BigQuery Node.js client 
 
 4.  Open your project directory:
 
-    ```
+    ```bash
     cd bigquery-php-quickstart
     ```
 
 5.  Install the BigQuery client library for PHP:
 
-    ```
+    ```bash
     composer require google/cloud-bigquery
     ```
 
@@ -771,7 +771,7 @@ You have successfully queried a public dataset with the BigQuery Node.js client 
 
 11. In the terminal, run the `app.php` script. If you are prompted to authorize Cloud Shell and agree to the terms, click **Authorize** .
 
-    ```
+    ```bash
     php app.php
     ```
 
@@ -807,7 +807,7 @@ You have successfully queried a public dataset with the BigQuery PHP client libr
 
 1.  In Cloud Shell, create a new Python project and file:
 
-    ```
+    ```bash
     mkdir bigquery-python-quickstart \
         && touch \
         bigquery-python-quickstart/app.py
@@ -817,7 +817,7 @@ You have successfully queried a public dataset with the BigQuery PHP client libr
 
 2.  Open the Cloud Shell Editor:
 
-    ```
+    ```bash
     cloudshell workspace bigquery-python-quickstart
     ```
 
@@ -825,13 +825,13 @@ You have successfully queried a public dataset with the BigQuery PHP client libr
 
 4.  Open your project directory:
 
-    ```
+    ```bash
     cd bigquery-python-quickstart
     ```
 
 5.  Install the BigQuery client library for Python:
 
-    ```
+    ```bash
     pip install --upgrade google-cloud-bigquery
     ```
 
@@ -884,7 +884,7 @@ You have successfully queried a public dataset with the BigQuery PHP client libr
 
 11. In the terminal, run the `app.py` script. If you are prompted to authorize Cloud Shell and agree to the terms, click **Authorize** .
 
-    ```
+    ```bash
     python app.py
     ```
 
@@ -909,7 +909,7 @@ You have successfully queried a public dataset with the BigQuery Python client l
 
 1.  In Cloud Shell, create a new Ruby project and file:
 
-    ```
+    ```bash
     mkdir bigquery-ruby-quickstart \
         && touch \
         bigquery-ruby-quickstart/app.rb
@@ -919,7 +919,7 @@ You have successfully queried a public dataset with the BigQuery Python client l
 
 2.  Open the Cloud Shell Editor:
 
-    ```
+    ```bash
     cloudshell workspace bigquery-ruby-quickstart
     ```
 
@@ -927,13 +927,13 @@ You have successfully queried a public dataset with the BigQuery Python client l
 
 4.  Open your project directory:
 
-    ```
+    ```bash
     cd bigquery-ruby-quickstart
     ```
 
 5.  Install the BigQuery client library for Ruby:
 
-    ```
+    ```bash
     gem install google-cloud-bigquery
     ```
 
@@ -974,7 +974,7 @@ You have successfully queried a public dataset with the BigQuery Python client l
 
 11. In the terminal, run the `app.rb` script. If you are prompted to authorize Cloud Shell and agree to the terms, click **Authorize** .
 
-    ```
+    ```bash
     ruby app.rb
     ```
 
@@ -999,7 +999,7 @@ You have successfully queried a public dataset with the BigQuery Ruby client lib
 
 1.  In Cloud Shell, create a new Rust project:
 
-    ```
+    ```bash
     cargo new bigquery-rust-quickstart --bin
     ```
 
@@ -1007,7 +1007,7 @@ You have successfully queried a public dataset with the BigQuery Ruby client lib
 
 2.  Open the Cloud Shell Editor:
 
-    ```
+    ```bash
     cloudshell workspace bigquery-rust-quickstart
     ```
 
@@ -1015,13 +1015,13 @@ You have successfully queried a public dataset with the BigQuery Ruby client lib
 
 4.  Open your project directory:
 
-    ```
+    ```bash
     cd bigquery-rust-quickstart
     ```
 
 5.  Install the BigQuery client library and Tokio runtime for Rust:
 
-    ```
+    ```bash
     cargo add google-cloud-bigquery
     cargo add tokio --features macros
     ```
@@ -1076,7 +1076,7 @@ You have successfully queried a public dataset with the BigQuery Ruby client lib
 
 11. In the terminal, run the program. If you are prompted to authorize Cloud Shell and agree to the terms, click **Authorize** .
 
-    ```
+    ```bash
     cargo run
     ```
 
@@ -1128,13 +1128,13 @@ If you used an existing project, delete the resources that you created:
 
 1.  In Cloud Shell, move up a directory:
 
-    ```
+    ```bash
     cd ..
     ```
 
 2.  Delete the `BigQueryCsharpDemo` folder that you created:
 
-    ```
+    ```bash
     rm -R BigQueryCsharpDemo
     ```
 
@@ -1144,13 +1144,13 @@ If you used an existing project, delete the resources that you created:
 
 1.  In Cloud Shell, move up a directory:
 
-    ```
+    ```bash
     cd ..
     ```
 
 2.  Delete the `bigquery-go-quickstart` folder that you created:
 
-    ```
+    ```bash
     rm -R bigquery-go-quickstart
     ```
 
@@ -1160,13 +1160,13 @@ If you used an existing project, delete the resources that you created:
 
 1.  In Cloud Shell, move up a directory:
 
-    ```
+    ```bash
     cd ..
     ```
 
 2.  Delete the `bigquery-java-quickstart` folder that you created:
 
-    ```
+    ```bash
     rm -R bigquery-java-quickstart
     ```
 
@@ -1176,13 +1176,13 @@ If you used an existing project, delete the resources that you created:
 
 1.  In Cloud Shell, move up a directory:
 
-    ```
+    ```bash
     cd ..
     ```
 
 2.  Delete the `bigquery-node-quickstart` folder that you created:
 
-    ```
+    ```bash
     rm -R bigquery-node-quickstart
     ```
 
@@ -1192,13 +1192,13 @@ If you used an existing project, delete the resources that you created:
 
 1.  In Cloud Shell, move up a directory:
 
-    ```
+    ```bash
     cd ..
     ```
 
 2.  Delete the `bigquery-php-quickstart` folder that you created:
 
-    ```
+    ```bash
     rm -R bigquery-php-quickstart
     ```
 
@@ -1208,13 +1208,13 @@ If you used an existing project, delete the resources that you created:
 
 1.  In Cloud Shell, move up a directory:
 
-    ```
+    ```bash
     cd ..
     ```
 
 2.  Delete the `bigquery-python-quickstart` folder that you created:
 
-    ```
+    ```bash
     rm -R bigquery-python-quickstart
     ```
 
@@ -1224,13 +1224,13 @@ If you used an existing project, delete the resources that you created:
 
 1.  In Cloud Shell, move up a directory:
 
-    ```
+    ```bash
     cd ..
     ```
 
 2.  Delete the `bigquery-ruby-quickstart` folder that you created:
 
-    ```
+    ```bash
     rm -R bigquery-ruby-quickstart
     ```
 
@@ -1240,13 +1240,13 @@ If you used an existing project, delete the resources that you created:
 
 1.  In Cloud Shell, move up a directory:
 
-    ```
+    ```bash
     cd ..
     ```
 
 2.  Delete the `bigquery-rust-quickstart` folder that you created:
 
-    ```
+    ```bash
     rm -R bigquery-rust-quickstart
     ```
 

@@ -50,7 +50,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns current state of BI Engine capacity.
 SELECT * FROM myproject.`region-us`.INFORMATION_SCHEMA.BI_CAPACITIES;
 ```
@@ -63,7 +63,7 @@ To run the query against a project other than the project that the query is runn
 
 The following example shows the current state of BI Engine in the project with id 'my-project-id':
 
-```
+```googlesql
 SELECT *
 FROM `my-project-id.region-us`.INFORMATION_SCHEMA.BI_CAPACITIES
 ```
@@ -81,7 +81,7 @@ The result looks similar to the following:
 
 The following example returns size of BI Engine capacity in gigabytes for the query project:
 
-```
+```googlesql
 SELECT
   project_id,
   size/1024.0/1024.0/1024.0 AS size_gb

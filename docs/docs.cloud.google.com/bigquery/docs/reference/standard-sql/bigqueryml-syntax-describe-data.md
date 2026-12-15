@@ -12,7 +12,7 @@ This document describes the `ML.DESCRIBE_DATA` function, which you can use to ge
 
 ## Syntax
 
-```
+```sql
 ML.DESCRIBE_DATA(
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) },
   STRUCT(
@@ -113,7 +113,7 @@ ML.DESCRIBE_DATA(
 
 The following example returns statistics for a table with five quantiles calculated for numeric columns and three top values returned for non-numeric columns:
 
-```
+```sql
 SELECT *
 FROM ML.DESCRIBE_DATA(
   TABLE `myproject.mydataset.mytable`,

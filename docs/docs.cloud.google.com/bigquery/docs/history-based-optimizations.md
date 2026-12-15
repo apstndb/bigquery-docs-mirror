@@ -37,7 +37,7 @@ You can use a query to get the history-based optimizations for a job. The query 
 
 In the following example, the optimization details are returned for a job called `sample_job` . If no history-based optimizations were applied, `NULL` is produced for `optimization_details` :
 
-```
+```googlesql
 SELECT
   job_id,
   query_info.optimization_details
@@ -48,7 +48,7 @@ LIMIT 1;
 
 The results look similar to the following:
 
-```
+```googlesql
 -- The JSON in optimization_details has been formatted for readability.
 /*------------+-----------------------------------------------------------------*
  | job_id     | optimization_details                                            |
@@ -81,7 +81,7 @@ To get the optimization details for a job, you can call the [`jobs.get` method](
 
 In the following example, the `jobs.get` method returns the optimization details ( [`optimizationDetails`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#queryinfo) ) in the full response:
 
-```
+```googlesql
 {
   "jobReference": {
     "projectId": "myProject",
@@ -92,7 +92,7 @@ In the following example, the `jobs.get` method returns the optimization details
 
 The results look similar to the following:
 
-```
+```googlesql
 -- The unrelated parts in the full response have been removed.
 {
   "jobReference": {
@@ -132,7 +132,7 @@ The results look similar to the following:
 
 To estimate the impact of history-based optimizations, you can use the following sample SQL query to identify project queries with the greatest estimated improvement to execution time.
 
-```
+```googlesql
   WITH
     jobs AS (
       SELECT
@@ -171,7 +171,7 @@ To estimate the impact of history-based optimizations, you can use the following
 
 The result of the preceding query is similar to the following if history-based optimizations were applied:
 
-```
+```googlesql
   /*--------------+------------------------------+------------------+-----------------------*
    |    job_id    | percent_execution_time_saved | new_execution_ms | original_execution_ms |
    +--------------+------------------------------+------------------+-----------------------+

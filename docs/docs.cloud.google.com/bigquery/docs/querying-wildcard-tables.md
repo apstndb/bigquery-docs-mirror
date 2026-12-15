@@ -60,7 +60,7 @@ Wildcard tables are useful when a dataset contains multiple, similarly named tab
 
 A query that scans all the table IDs from 1929 through 1940 would be very long if you have to name all 12 tables in the `FROM` clause (most of the tables are omitted in this sample):
 
-```
+```googlesql
 #standardSQL
 SELECT
   max,
@@ -96,7 +96,7 @@ ORDER BY
 
 The same query using a wildcard table is much more concise:
 
-```
+```googlesql
 #standardSQL
 SELECT
   max,
@@ -159,7 +159,7 @@ For more information about the `_TABLE_SUFFIX` pseudocolumn, see [Filtering sele
 
 The wildcard table name contains the special character (\*), which means that you must enclose the wildcard table name in backtick (\`) characters. For example, the following query is valid because it uses backticks:
 
-```
+```googlesql
 #standardSQL
 /* Valid SQL query */
 SELECT
@@ -175,7 +175,7 @@ ORDER BY
 
 The following query is NOT valid because it isn't properly quoted with backticks:
 
-```
+```googlesql
 #standardSQL
 /* Syntax error: Expected end of statement but got "-" at [4:11] */
 SELECT
@@ -192,7 +192,7 @@ ORDER BY
 
 Quotation marks don't work:
 
-```
+```googlesql
 #standardSQL
 /* Syntax error: Unexpected string literal: 'bigquery-public-data.noaa_gsod.gsod*' at [4:3] */
 SELECT
@@ -403,7 +403,7 @@ If the schema is inconsistent across the tables matched by the wildcard query, t
 
 - Longer prefixes generally perform better than shorter prefixes. For example, the following query uses a long prefix ( `gsod200` ):
 
-  ```
+  ```googlesql
   #standardSQL
   SELECT
   max
@@ -418,7 +418,7 @@ If the schema is inconsistent across the tables matched by the wildcard query, t
 
   The following query generally performs worse because it uses an empty prefix:
 
-  ```
+  ```googlesql
   #standardSQL
   SELECT
   max

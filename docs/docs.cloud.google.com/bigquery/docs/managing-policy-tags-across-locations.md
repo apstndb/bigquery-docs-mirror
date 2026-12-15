@@ -114,7 +114,7 @@ Now, test that the job is configured correctly.
 
 Syntax:
 
-```
+```bash
 gcloud scheduler jobs create http "JOB_ID" --schedule="FREQUENCY" --uri="URI" --oauth-service-account-email="CLIENT_SERVICE_ACCOUNT_EMAIL" --time-zone="TIME_ZONE" --message-body-from-file="MESSAGE_BODY"
 ```
 
@@ -131,7 +131,7 @@ Other option parameters are available, which are described in the [Google Cloud 
 
 Example:
 
-```
+```bash
 gcloud scheduler jobs create http cross_regional_copy_to_eu_scheduler --schedule="0 0 1 * *" --uri="https://datacatalog.googleapis.com/v1/projects/my-project/locations/eu/taxonomies:import" --oauth-service-account-email="policytag-manager-service-acou@my-project.iam.gserviceaccount.com" --time-zone="America/Los_Angeles" --message-body-from-file=request_body.json
 ```
 

@@ -73,7 +73,7 @@ The following examples assume your model and input table are in your default pro
 
 The following query returns all of the output columns for `ML.ROC_CURVE` . You can graph the `recall` and `false_positive_rate` values for an ROC curve. The threshold values returned are chosen based on the percentile values of the prediction output.
 
-```
+```sql
 SELECT
   *
 FROM
@@ -85,7 +85,7 @@ FROM
 
 The following query returns all of the output columns for `ML.ROC_CURVE` . The threshold values returned are chosen based on the output of the `GENERATE_ARRAY` function.
 
-```
+```sql
 SELECT
   *
 FROM
@@ -98,7 +98,7 @@ FROM
 
 Instead of getting an ROC curve (the recall versus false positive rate), the following query calculates a precision-recall curve by using the precision from the true and false positive counts:
 
-```
+```sql
 SELECT
   recall,
   true_positives / (true_positives + false_positives) AS precision

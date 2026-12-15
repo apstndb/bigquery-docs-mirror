@@ -28,7 +28,7 @@ The recommender generates recommendations daily for each project that executes q
 
 Consider the following query example:
 
-```
+```googlesql
 WITH revenue   AS
 (SELECT l_suppkey as supplier_no,
         sum(l_extendedprice * (1 - l_discount)) as total_revenue
@@ -56,7 +56,7 @@ This query example shows information about the top supplier. The query contains 
 
 The whole query itself is too complicated to be put into an incremental materialized view. However, the `supplier` CTE is an aggregation over a single table — a query pattern which is supported by incremental materialized views. The `supplier` CTE is also the most computationally expensive part of the query. Therefore, if the example query was run repeatedly over constantly changing source tables, then the materialized view recommender might suggest putting the `supplier` CTE into a materialized view. The materialized view recommendation for the preceding sample query might look similar to the following:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW mv AS
 SELECT l_suppkey as supplier_no,
          sum(l_extendedprice * (1 - l_discount)) as total_revenue
@@ -227,7 +227,7 @@ The following table describes the important fields from the insights API respons
 
 You can also view your recommendations and insights using `INFORMATION_SCHEMA` views. For example, you can use the `INFORMATION_SCHEMA.RECOMMENDATIONS` view to view your top three recommendations based on slots savings, as seen in the following example:
 
-```
+```googlesql
 SELECT
    recommender,
    target_resources,

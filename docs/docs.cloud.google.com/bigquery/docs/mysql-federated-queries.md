@@ -42,7 +42,7 @@ MySQL federated queries are subject to the following limitations:
 
 - `CREATE TABLE ... AS SELECT` (CTAS) statements fail with `Unsupported type INT32` or `Unsupported type FLOAT` errors if the query selects 32-bit integer columns ( `TINYINT` , `SMALLINT` , and `BOOLEAN` / `TINYINT(1)` ) or single-precision float columns ( `FLOAT` ). To save query results into a new BigQuery table, explicitly cast integer columns to `INT64` and float columns to `FLOAT64` in your query:
 
-  ```
+  ```googlesql
   CREATE TABLE mydataset.mytable AS
   SELECT
   CAST(tiny_col AS INT64) AS tiny_col,
@@ -85,7 +85,7 @@ To send a federated query to MySQL from a GoogleSQL query, use the [`EXTERNAL_QU
 
 The following example is a federated query that joins customer records in BigQuery named `mydataset.customers` with transactional sales orders in MySQL:
 
-```
+```googlesql
 SELECT
   c.customer_id,
   c.name,
@@ -110,7 +110,7 @@ You can query the MySQL `INFORMATION_SCHEMA` views through `EXTERNAL_QUERY` to i
 
 ### List all databases
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'projects/PROJECT_ID/locations/LOCATION/connections/CONNECTION_ID',
@@ -120,7 +120,7 @@ FROM EXTERNAL_QUERY(
 
 ### List tables in a database
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'projects/PROJECT_ID/locations/LOCATION/connections/CONNECTION_ID',
@@ -131,7 +131,7 @@ FROM EXTERNAL_QUERY(
 
 ### View columns and data types in a table
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'projects/PROJECT_ID/locations/LOCATION/connections/CONNECTION_ID',

@@ -22,7 +22,7 @@ This topic includes functions that produce columns of a table. You can only use 
 
 ## `EXTERNAL_OBJECT_TRANSFORM`
 
-```
+```googlesql
 EXTERNAL_OBJECT_TRANSFORM(TABLE object_table_name, transform_types_array)
 ```
 
@@ -44,7 +44,7 @@ TABLE
 
 Run the following query to return URIs and signed URLs for the objects in the `mydataset.myobjecttable` object table.
 
-```
+```googlesql
 SELECT uri, signed_url
 FROM EXTERNAL_OBJECT_TRANSFORM(TABLE mydataset.myobjecttable, ['SIGNED_URL']);
 

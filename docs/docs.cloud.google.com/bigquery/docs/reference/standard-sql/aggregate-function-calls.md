@@ -10,7 +10,7 @@ An aggregate function summarizes the rows of a group into a single value. When a
 
 ## Aggregate function call syntax
 
-```
+```googlesql
 function_name(
   [ DISTINCT ]
   function_arguments
@@ -85,7 +85,7 @@ Some aggregate functions support two optional clauses that are called `HAVING MA
 
 ### HAVING MAX clause
 
-```
+```googlesql
 HAVING MAX having_expression
 ```
 
@@ -97,7 +97,7 @@ This clause supports all [orderable data types](https://docs.cloud.google.com/bi
 
 In the following query, rows with the most inches of precipitation, `4` , are added to a group, and then the `year` for one of these rows is produced. Which row is produced is nondeterministic, not random.
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2009 AS year, 'spring' AS season, 3 AS inches
@@ -121,7 +121,7 @@ SELECT ANY_VALUE(year HAVING MAX inches) AS any_year_with_max_inches FROM Precip
 
 ### HAVING MIN clause
 
-```
+```googlesql
 HAVING MIN having_expression
 ```
 
@@ -133,7 +133,7 @@ This clause supports all [orderable data types](https://docs.cloud.google.com/bi
 
 In the following query, rows with the fewest inches of precipitation, `1` , are added to a group, and then the `year` for one of these rows is produced. Which row is produced is nondeterministic, not random.
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2009 AS year, 'spring' AS season, 3 AS inches
@@ -161,7 +161,7 @@ Most aggregate functions, such as `AVG` , `SUM` , `MIN` , `MAX` , and `COUNT(exp
 
 For example, the following query aggregates a set of values that includes `NULL` :
 
-```
+```googlesql
 SELECT
   COUNT(*) AS row_count,
   COUNT(x) AS non_null_rows,
@@ -183,7 +183,7 @@ You can also exclude or replace `NULL` values in one of the following ways:
 
 For example, to filter out `NULL` values for an individual aggregate function call without removing rows from the rest of the query, use a `WHERE` clause inside the function call:
 
-```
+```googlesql
 SELECT
   COUNT(*) AS total_rows,
   COUNT(* WHERE x IS NOT NULL) AS filtered_rows,
@@ -201,7 +201,7 @@ FROM UNNEST([1, 2, 3, 4, 5, NULL]) AS x;
 
 A simple aggregate function call for `COUNT` , `MIN` , and `MAX` looks like this:
 
-```
+```googlesql
 SELECT
   COUNT(*) AS total_count,
   COUNT(fruit) AS non_null_count,
@@ -227,7 +227,7 @@ FROM
 
 In the following example, the average of `x` over a specified window is returned for each row. To learn more about windows and how to use them, see [Window function calls](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls) .
 
-```
+```googlesql
 SELECT
   x,
   AVG(x) OVER (ORDER BY x ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS avg
@@ -246,7 +246,7 @@ FROM UNNEST([0, 2, 4, 4, 5]) AS x;
 
 The following example uses a `WHERE` clause to filter the `AVG` aggregate input for average inches of precipitation in wet seasons compared to dry seasons.
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2001 AS year, 'spring' AS season, 9 AS inches
@@ -275,7 +275,7 @@ FROM Precipitation;
 
 The following example uses the `GROUP BY` clause to group input rows to the aggregate function ( [multi-level aggregation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-function-calls#multi_level_aggregation) ) and filters the grouped output using the additional `HAVING` clause. The query averages inches of precipitation in wet seasons compared to dry seasons, and totals the averages for expected precipitation
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2001 AS year, 'spring' AS season, 9 AS inches
@@ -304,7 +304,7 @@ FROM Precipitation;
 
 The following example extends the previous example by further defining wet seasons as having averages of more than three inches of precipitation and dry seasons as three inches or less.
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2001 AS year, 'spring' AS season, 9 AS inches
@@ -344,7 +344,7 @@ Standard SQL doesn't allow an aggregate function to have other aggregate functio
 
 For example, say you have a table of sales data and want to calculate the average daily sales by averaging the sums of the rows. You can do this with a subquery:
 
-```
+```googlesql
 WITH Sales AS (
   SELECT 'Apples' AS Product, 100 AS revenue, TIMESTAMP '2026-01-01 10:00:00' AS time UNION ALL
   SELECT 'Apples', 150, TIMESTAMP '2026-01-01 12:00:00' UNION ALL
@@ -377,7 +377,7 @@ ORDER BY Product;
 
 *Multi-level aggregate* syntax removes this restriction by allowing you to add an aggregate function as an argument to another aggregate function, when the outer aggregate function has its own `GROUP BY` clause. Using multi-level aggregation, the previous query can be simplified to the following:
 
-```
+```googlesql
 WITH Sales AS (
   SELECT 'Apples' AS Product, 100 AS revenue, TIMESTAMP '2026-01-01 10:00:00' AS time UNION ALL
   SELECT 'Apples', 150, TIMESTAMP '2026-01-01 12:00:00' UNION ALL
@@ -425,7 +425,7 @@ The following rules and constraints apply to multi-level aggregation:
 
 - You can't use a `GROUPING` function within a multi-level aggregate body, or with `GROUP BY` modifiers. For example, the following expressions result in an error:
 
-  ```
+  ```googlesql
     SUM(GROUPING(...) GROUP BY Y)   -- Error
     GROUPING(... GROUP BY Y)        -- Error
   ```
@@ -442,7 +442,7 @@ The following rules and constraints apply to multi-level aggregation:
 
 - You can't use more than two nested aggregate functions in a multi-level aggregation:
 
-  ```
+  ```googlesql
   SUM(AVG(MIN(X) GROUP BY Y) GROUP BY Z) -- Error; 3 nested aggregate functions.
   ```
 
@@ -450,7 +450,7 @@ The following rules and constraints apply to multi-level aggregation:
 
 Aggregating over the result of a `JOIN` operation can result in *overcounting* of the aggregated result. Consider the following query which attempts to calculate the average salary of employees with at least one dependent child:
 
-```
+```googlesql
 WITH Employees AS (
   SELECT 1 AS empno, 150000 AS salary UNION ALL
   SELECT 2, 100000 UNION ALL
@@ -488,7 +488,7 @@ The issue is that the `INNER JOIN` operation results in a table where the salary
 
 Overcounting like in the previous example can be avoided with multi-level aggregation. The following revised version of the previous query uses multi-level aggregation with an `ANY_VALUE` function to get the correct average without overcounting:
 
-```
+```googlesql
 WITH Employees AS (
   SELECT 1 AS empno, 150000 AS salary UNION ALL
   SELECT 2, 100000 UNION ALL

@@ -176,7 +176,7 @@ Replace the following:
 
 The following example gets the history of changes for a given reservation. Use this information to see the list of changes made to a specific reservation, such as creating or deleting the reservation.
 
-```
+```googlesql
 SELECT
   *
 FROM

@@ -42,13 +42,13 @@ If a table name (for example, `test` ) is the same as one of its column names (f
 
 - Assign the table a different alias. For example, the following query assigns a table alias `t` to the table `project1.dataset.test` :
 
-  ```
+  ```googlesql
   SELECT test FROM project1.dataset.test AS t;
   ```
 
 - Include the table name when referencing a column. For example:
 
-  ```
+  ```googlesql
   SELECT test.test FROM project1.dataset.test;
   ```
 
@@ -103,7 +103,7 @@ For additional guidelines, see [Column names](https://docs.cloud.google.com/bigq
 
 The expanded column characters are supported by both the BigQuery Storage Read API and the BigQuery Storage Write API (gRPC). To use the expanded list of Unicode characters with the BigQuery Storage Read API, you must set a flag. You can use the `displayName` attribute to retrieve the column name. The following example shows how to set a flag with the Python client:
 
-```
+```python
 from google.cloud.bigquery_storage import types
 requested_session = types.ReadSession()
 
@@ -204,7 +204,7 @@ You cannot set the `rounding_mode` option for a column that is not a `NUMERIC` o
 
 The following example creates a table and inserts values that are rounded based on the rounding mode of the column:
 
-```
+```googlesql
 CREATE TABLE mydataset.mytable (
   x NUMERIC(5,2) OPTIONS (rounding_mode='ROUND_HALF_EVEN'),
   y NUMERIC(5,2) OPTIONS (rounding_mode='ROUND_HALF_AWAY_FROM_ZERO')
@@ -289,7 +289,7 @@ Use the [`CREATE TABLE` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE IF NOT EXISTS mydataset.newtable (x INT64, y STRING, z BOOL)
       OPTIONS(
         description = 'My example table');
@@ -312,7 +312,7 @@ To load data into a table using an inline schema definition, enter the `load` co
 
 (Optional) Supply the `--location` flag and set the value to your [location](https://docs.cloud.google.com/bigquery/docs/locations) .
 
-```
+```bash
 bq --location=location load \
 --source_format=format \
 project_id:dataset.table_name \
@@ -346,7 +346,7 @@ For more information about loading data into BigQuery, see [Introduction to load
 
 To specify an inline schema definition when you create an empty table, enter the `bq mk` command with the `--table` or `-t` flag. If you are creating a table in a project other than your default project, add the project ID to the command in the following format: `project_id `` : `` dataset `` . `` table` .
 
-```
+```bash
 bq mk --table project_id:dataset.table schema
 ```
 
@@ -414,7 +414,7 @@ public class BigQueryLoadTableGcsJson
 
 To specify a schema when you create an empty table:
 
-```
+```c#
 using Google.Cloud.BigQuery.V2;
 
 public class BigQueryCreateTable
@@ -494,7 +494,7 @@ func importJSONExplicitSchema(projectID, datasetID, tableID string) error {
 
 To specify a schema when you create an empty table:
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -603,7 +603,7 @@ public class LoadJsonFromGCS {
 
 To specify a schema when you create an empty table:
 
-```
+```java
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -688,7 +688,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 To specify a schema when you create an empty table, configure the [Table.schema](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.table.Table#google_cloud_bigquery_table_Table_schema) property.
 
-```
+```python
 from google.cloud import bigquery
 
 # Construct a BigQuery client object.
@@ -731,7 +731,7 @@ If you prefer, you can specify the schema using a JSON schema file instead of us
 
 To create a JSON schema file, enter a [`TableFieldSchema`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#TableFieldSchema) for each column. The `name` and `type` fields are required. All other fields are optional.
 
-```
+```json
 [
   {
     "name": string,
@@ -765,7 +765,7 @@ To create a JSON schema file, enter a [`TableFieldSchema`](https://docs.cloud.go
 
 If the column is a `RANGE<T>` type, use the `rangeElementType` field to describe `T` , where `T` must be one of `DATE` , `DATETIME` , or `TIMESTAMP` .
 
-```
+```json
 [
   {
     "name": "duration",
@@ -784,7 +784,7 @@ To write an existing table schema to a local file, do the following:
 
 ### bq
 
-```
+```bash
 bq show \
 --schema \
 --format=prettyjson \
@@ -835,7 +835,7 @@ You can use the output file as a starting point for your own JSON schema file. I
 
 For example, the following JSON array represents a basic table schema. This schema has three columns: `qtr` ( `REQUIRED` `STRING` ), `rep` ( `NULLABLE` `STRING` ), and `sales` ( `NULLABLE` `FLOAT` ).
 
-```
+```json
 [
   {
     "name": "qtr",
@@ -875,7 +875,7 @@ To load data into a table using a JSON schema definition, do the following:
 
 ### bq
 
-```
+```bash
 bq --location=location load \
 --source_format=format \
 project_id:dataset.table \
@@ -897,7 +897,7 @@ Example:
 
 Enter the following command to load data from a local CSV file named `myfile.csv` into `mydataset.mytable` in your default project. The schema is specified in `myschema.json` in the current directory.
 
-```
+```bash
 bq load --source_format=CSV mydataset.mytable ./myfile.csv ./myschema.json
 ```
 
@@ -949,7 +949,7 @@ To create an empty table in an existing dataset using a JSON schema file, do the
 
 ### bq
 
-```
+```bash
 bq mk --table project_id:dataset.table path_to_schema_file
 ```
 
@@ -962,7 +962,7 @@ Replace the following:
 
 For example, the following command creates a table named `mytable` in `mydataset` in your default project. The schema is specified in `myschema.json` in the current directory:
 
-```
+```bash
 bq mk --table mydataset.mytable ./myschema.json
 ```
 

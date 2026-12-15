@@ -202,7 +202,7 @@ The `holiday_effect_ `` holiday_name` value is a subcomponent . The `holiday_eff
 
 The following example forecasts 30 time points with a confidence level of `0.8` :
 
-```
+```sql
 SELECT
   *
 FROM
@@ -214,7 +214,7 @@ FROM
 
 The following example forecasts 30 time points with a confidence level of `0.8` with future features:
 
-```
+```sql
 SELECT
   *
 FROM

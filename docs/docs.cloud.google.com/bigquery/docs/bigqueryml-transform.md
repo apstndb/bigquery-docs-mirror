@@ -76,7 +76,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -84,7 +84,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -117,7 +117,7 @@ Follow these steps to create the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.penguin_transform`
       TRANSFORM(
         body_mass_g,
@@ -153,7 +153,7 @@ Follow these steps to evaluate the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -199,7 +199,7 @@ Follow these steps to get predictions from the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       predicted_body_mass_g
     FROM

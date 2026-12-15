@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command cancels a job named `my-query-job` and returns the final state of the job:
 
-```
+```bash
 gcloud alpha bq jobs cancel my-query-job
 ```
 

@@ -24,7 +24,7 @@ Each expression can be given an alias by adding a space followed by an identifie
 
 - If you use an [aggregate function](https://docs.cloud.google.com/bigquery/docs/reference/legacy-sql#aggfunctions) in your `SELECT` clause, you must either use an aggregate function in all expressions or your query must have a `GROUP BY` clause which includes all non-aggregated fields in your `SELECT` clause as grouping keys. For example:
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     word,
@@ -39,7 +39,7 @@ Each expression can be given an alias by adding a space followed by an identifie
     corpus; /* Succeeds because all non-aggregated fields are group keys. */
   ```
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     word,
@@ -55,7 +55,7 @@ Each expression can be given an alias by adding a space followed by an identifie
 
 - You can use square brackets to escape [reserved words](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#reserved_keywords) so that you can use them as field name and aliases. For example, if you have a column named "partition", which is a reserved word in BigQuery syntax, the queries referencing that field fail with obscure error messages unless you escape it with square brackets:
 
-  ```
+  ```sql
   SELECT [partition] FROM ...
   ```
 
@@ -63,7 +63,7 @@ Each expression can be given an alias by adding a space followed by an identifie
 
 This example defines aliases in the `SELECT` clause and then references one of them in the `ORDER BY` clause. Notice that the *word* column can not be referenced using the *word_alias* in the `WHERE` clause; it must be referenced by name. The *len* alias also is not visible in the `WHERE` clause. It would be visible to a `HAVING` clause.
 
-```
+```sql
 #legacySQL
 SELECT
   word AS word_alias,
@@ -90,7 +90,7 @@ Most commonly you will use the `RECORD` scope when using scoped aggregation. If 
 
 This example performs a scoped `COUNT` aggregation and then filters and sorts the records by the aggregated value.
 
-```
+```sql
 #legacySQL
 SELECT
   repository.url,
@@ -134,7 +134,7 @@ When referencing columns from a table, you can use the simple column name or you
 
 This example references a column with no table prefix.
 
-```
+```sql
 #legacySQL
 SELECT
   word
@@ -144,7 +144,7 @@ FROM
 
 This example prefixes the column name with the *datasetId* and *tableId* . Notice that the *project_name* cannot be included in this example. This method will only work if the dataset is in your current default project.
 
-```
+```sql
 #legacySQL
 SELECT
   samples.shakespeare.word
@@ -154,7 +154,7 @@ FROM
 
 This example prefixes the column name with a table alias.
 
-```
+```sql
 #legacySQL
 SELECT
   t.word
@@ -168,7 +168,7 @@ Legacy SQL supports using table decorators to address a specific partition in an
 
 The following example queries the range partition that starts with 30:
 
-```
+```sql
 #legacySQL
 SELECT
   *
@@ -190,7 +190,7 @@ Subqueries can be used to compute aggregations and other expressions. The full r
 
 Unlike GoogleSQL, legacy SQL uses the comma as a `UNION ALL` operator rather than a `CROSS JOIN` operator. This is a legacy behavior that evolved because historically BigQuery did not support `CROSS JOIN` and BigQuery users regularly needed to write `UNION ALL` queries. In GoogleSQL, queries that perform unions are particularly verbose. Using the comma as the union operator allows such queries to be written much more efficiently. For example, this query can be used to run a single query over logs from multiple days.
 
-```
+```sql
 #legacySQL
 SELECT
   FORMAT_UTC_USEC(event.timestamp_in_usec) AS time,
@@ -247,7 +247,7 @@ In addition to supporting `JOIN` in the `FROM` clause, BigQuery also supports tw
 
 The following query uses a semi-join to find ngrams where the first word in the ngram is also the second word in another ngram that has "AND" as the third word in the ngram.
 
-```
+```sql
 #legacySQL
 SELECT
   ngram
@@ -265,7 +265,7 @@ LIMIT 10;
 
 The following query uses a semi-join to return the number of women over age 50 who gave birth in the 10 states with the most births.
 
-```
+```sql
 #legacySQL
 SELECT
   mother_age,
@@ -295,7 +295,7 @@ ORDER BY
 
 To see the numbers for the other 40 states, you can use an anti-join. The following query is nearly identical to the previous example, but uses `NOT IN` instead of `IN` to return the number of women over age 50 who gave birth in the 40 states with the least births.
 
-```
+```sql
 #legacySQL
 SELECT
   mother_age,
@@ -339,7 +339,7 @@ The `WHERE` clause, sometimes called the predicate, filters records produced by 
 
 The following example uses a disjunction of boolean expressions in the `WHERE` clause—the two expressions joined by an `OR` operator. An input record will pass through the `WHERE` filter if either of the expressions returns `true` .
 
-```
+```sql
 #legacySQL
 SELECT
   word
@@ -362,7 +362,7 @@ If you use [`OMIT...IF`](https://docs.cloud.google.com/bigquery/docs/reference/l
 
 Referring back to the example used for the `WITHIN` modifier, `OMIT RECORD IF` can be used to accomplish the same thing `WITHIN` and `HAVING` were used to do in that example.
 
-```
+```sql
 #legacySQL
 SELECT
   repository.url
@@ -380,7 +380,7 @@ The `GROUP BY` clause lets you group rows that have the same values for a given 
 
 This query finds the top ten most common *first words* in the trigrams sample dataset. In addition to demonstrating the use of the `GROUP BY` clause, it demonstrates how positional indexes can be used instead of field names in the `GROUP BY` and `ORDER BY` clauses.
 
-```
+```sql
 #legacySQL
 SELECT
   first,
@@ -410,7 +410,7 @@ When the `ROLLUP` function is used, BigQuery adds extra rows to the query result
 
 This query generates per-year counts of male and female births from the sample natality dataset.
 
-```
+```sql
 #legacySQL
 SELECT
   year,
@@ -453,7 +453,7 @@ When using the `ROLLUP` function, you can use the `GROUPING` function to disting
 
 This query adds the `GROUPING` function to the previous example to better identify the rows added because of the `ROLLUP` function.
 
-```
+```sql
 #legacySQL
 SELECT
   year,
@@ -496,7 +496,7 @@ These are the result the new query returns.
 
 - Non-aggregated fields in the `SELECT` clause *must* be listed in the `GROUP BY` clause.
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     word,
@@ -511,7 +511,7 @@ These are the result the new query returns.
     corpus; /* Succeeds because all non-aggregated fields are group keys. */
   ```
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     word,
@@ -527,7 +527,7 @@ These are the result the new query returns.
 
 - Expressions computed in the `SELECT` clause cannot be used in the corresponding `GROUP BY` clause.
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     word,
@@ -555,7 +555,7 @@ The `HAVING` clause behaves exactly like the [`WHERE`](https://docs.cloud.google
 
 This query computes the most common *first* words in the ngram sample dataset that contain the letter a and occur at most 10,000 times.
 
-```
+```sql
 #legacySQL
 SELECT
   first,
@@ -593,7 +593,7 @@ The `LIMIT` clause limits the number of rows in the returned result set. Since B
 
 The individual clauses of BigQuery `SELECT` statements are described in detail [above](https://docs.cloud.google.com/bigquery/docs/reference/legacy-sql#select-syntax) . Here we present the full grammar of `SELECT` statements in a compact form with links back to the individual sections.
 
-```
+```sql
 query:
     SELECT { * | field_path.* | expression } [ [ AS ] alias ] [ , ... ]
     [ FROM from_body
@@ -650,7 +650,7 @@ bool_expression:
 
 Most `SELECT` statement clauses support functions. Fields referenced in a function don't need to be listed in any `SELECT` clause. Therefore, the following query is valid, even though the `clicks` field is not displayed directly:
 
-```
+```sql
 #legacySQL
 SELECT country, SUM(clicks) FROM table GROUP BY country;
 ```
@@ -917,7 +917,7 @@ You can apply a restriction to an aggregate function using one of the following 
 
 - An alias in a subselect query. The restriction is specified in the outer `WHERE` clause.
 
-  ```
+  ```sql
   #legacySQL
   SELECT corpus, count_corpus_words
   FROM
@@ -929,7 +929,7 @@ You can apply a restriction to an aggregate function using one of the following 
 
 - An alias in a [HAVING clause](https://docs.cloud.google.com/bigquery/query-reference#having) .
 
-  ```
+  ```sql
   #legacySQL
   SELECT corpus, count(word) AS count_corpus_words
   FROM [bigquery-public-data:samples.shakespeare]
@@ -1020,7 +1020,7 @@ If a string in the source data contains a double quote character, `GROUP_CONCAT`
 
 **Example:**
 
-```
+```sql
 #legacySQL
 SELECT
   GROUP_CONCAT(x)
@@ -1039,7 +1039,7 @@ Unlike `GROUP_CONCAT` , this function will not add double quotes to returned val
 
 **Example:**
 
-```
+```sql
 #legacySQL
 SELECT
   GROUP_CONCAT_UNQUOTED(x)
@@ -1142,7 +1142,7 @@ A positive integer that increases the value(s) returned by `COUNT(*)` by the mul
 
   **Example 1:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     TOP(word, 10) as word, COUNT(*) as cnt
@@ -1154,7 +1154,7 @@ A positive integer that increases the value(s) returned by `COUNT(*)` by the mul
 
   **Example 2:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     word, left(word, 3)
@@ -1170,7 +1170,7 @@ A positive integer that increases the value(s) returned by `COUNT(*)` by the mul
 
   **Example without `TOP()` :**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     word, COUNT(*) AS cnt
@@ -1186,7 +1186,7 @@ A positive integer that increases the value(s) returned by `COUNT(*)` by the mul
 
   **Example with `TOP()` :**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     TOP(word, 10), COUNT(*)
@@ -1202,7 +1202,7 @@ A positive integer that increases the value(s) returned by `COUNT(*)` by the mul
 
   **Example without the `multiplier` parameter:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     TOP(month,3) as month, COUNT(*) as cnt
@@ -1226,7 +1226,7 @@ A positive integer that increases the value(s) returned by `COUNT(*)` by the mul
 
   **Example with the `multiplier` parameter:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     TOP(month,3,100) as month, COUNT(*) as cnt
@@ -1258,7 +1258,7 @@ A positive integer that increases the value(s) returned by `COUNT(*)` by the mul
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     cigarette_use,
@@ -1282,7 +1282,7 @@ A positive integer that increases the value(s) returned by `COUNT(*)` by the mul
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     state,
@@ -1463,7 +1463,7 @@ Returns the largest *`numeric_expr`* parameter. All parameters must be numeric, 
 
 To ignore `NULL` values, use the `IFNULL` function to change `NULL` values to a value that doesn't affect the comparison. In the following code example, the `IFNULL` function is used to change `NULL` values to `-1` , which doesn't affect the comparison between positive numbers.
 
-```
+```sql
 SELECT GREATEST(IFNULL(a,-1), IFNULL(b,-1)) FROM (SELECT 1 as a, NULL as b);
 ```
 
@@ -1909,7 +1909,7 @@ Returns: **2012**
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     /* Multiply timestamp by 1000000 and convert */
@@ -1941,7 +1941,7 @@ Returns: **2012**
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     contributor_username,
@@ -2195,7 +2195,7 @@ Returns the hyperbolic tangent of the argument.
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     year, month,
@@ -2225,7 +2225,7 @@ Returns the hyperbolic tangent of the argument.
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     distance, lat, long, temp
@@ -2271,7 +2271,7 @@ Returns true if *str* matches the regular expression. For string matching withou
 
 **Example:**
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -2302,7 +2302,7 @@ Returns the portion of *str* that matches the capturing group within the regular
 
 **Example:**
 
-```
+```sql
 #legacySQL
 SELECT
    REGEXP_EXTRACT(word,r'(\w\w\'\w\w)') AS fragment
@@ -2330,7 +2330,7 @@ Returns a string where any substring of *orig_str* that matches *reg_exp* is rep
 
 **Example:**
 
-```
+```sql
 #legacySQL
 SELECT
   REGEXP_REPLACE(word, r'ne\'er', 'never') AS expanded_word
@@ -2364,7 +2364,7 @@ LIMIT 5;
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     /* Replace white spaces in the title with underscores. */
@@ -2392,7 +2392,7 @@ LIMIT 5;
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     corpus_date,
@@ -2548,7 +2548,7 @@ This example assumes the following tables exist:
 - mydata.people20140326
 - mydata.people20140327
 
-```
+```sql
 #legacySQL
 SELECT
   name
@@ -2574,7 +2574,7 @@ This example assumes the following tables exist in a project named `myproject-12
 - mydata.people20140324
 - mydata.people20140325
 
-```
+```sql
 #legacySQL
 SELECT
   name
@@ -2602,7 +2602,7 @@ This example assumes the following tables exist:
 - people20140325
 - people20140327
 
-```
+```sql
 #legacySQL
 SELECT
   name
@@ -2627,7 +2627,7 @@ This example assumes the following tables exist:
 - mydata.ooze
 - mydata.spoon
 
-```
+```sql
 #legacySQL
 SELECT
   speed
@@ -2650,7 +2650,7 @@ This example assumes the following tables exist in a project named `myproject-12
 - mydata.boom123456789
 - mydata.taboo999
 
-```
+```sql
 #legacySQL
 SELECT
   speed
@@ -2696,7 +2696,7 @@ This query uses the [`DOMAIN()`](https://developers.google.com/bigquery/docs/que
 
 **Examples:**
 
-```
+```sql
 #legacySQL
 SELECT
   DOMAIN(repository_homepage) AS user_domain,
@@ -2728,7 +2728,7 @@ LIMIT 5;
 
 To look specifically at TLD information, use the `TLD()` function. This example displays the top TLDs that are not in a list of common examples.
 
-```
+```sql
 #legacySQL
 SELECT
   TLD(repository_homepage) AS user_tld,
@@ -2767,7 +2767,7 @@ Window functions, also known as analytic functions, enable calculations on a spe
 
 Each window function requires an `OVER` clause that specifies the window top and bottom. The three components of the `OVER` clause (partitioning, ordering, and framing) provide additional control over the window. Partitioning enables you to divide the input data into logical groups that have a common characteristic. Ordering enables you to order the results within a partition. Framing enables you to create a sliding window frame within a partition that moves relative to the current row. You can configure the size of the moving window frame based on a number of rows or a range of values, such as a time interval.
 
-```
+```sql
 #legacySQL
 SELECT <window_function>
   OVER (
@@ -2822,7 +2822,7 @@ A subset of the partition over which to operate. This can be the same size as th
 
 Unlike aggregation functions, which collapse many input rows into one output row, window functions return one row of output for each row of input. This feature makes it easier to create queries that calculate running totals and moving averages. For example, the following query returns a running total for a small dataset of five rows defined by `SELECT` statements:
 
-```
+```sql
 #legacySQL
 SELECT name, value, SUM(value) OVER (ORDER BY value) AS RunningTotal
 FROM
@@ -2849,7 +2849,7 @@ Return value:
 
 The following example calculates a moving average of the values in the current row and the row preceding it. The window frame comprises two rows that move with the current row.
 
-```
+```sql
 #legacySQL
 SELECT
   name,
@@ -2913,7 +2913,7 @@ Another significant difference is that the `COUNT([DISTINCT] `*`field`*` )` func
 
 In the example query, the `ORDER BY` clause causes the window to be computed from the start of the partition to the current row, which generates a cumulative sum for that year.
 
-```
+```sql
 #legacySQL
 SELECT
    corpus_date,
@@ -2945,7 +2945,7 @@ Returns a double that indicates the cumulative distribution of a value in a grou
 
 This window function requires `ORDER BY` in the `OVER` clause.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -2975,7 +2975,7 @@ Tied values display as the same rank. The rank of the next value is incremented 
 
 This window function requires `ORDER BY` in the `OVER` clause.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3001,7 +3001,7 @@ LIMIT 5
 `FIRST_VALUE( `*`<field_name>`*` )`  
 Returns the first value of *`<field_name>`* in the window.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3023,7 +3023,7 @@ LIMIT 1
 `LAG( `*`<expr>`*` [, `*`<offset>`*` [, `*`<default_value>`*` ]])`  
 Enables you to read data from a previous row within a window. Specifically, `LAG()` returns the value of *`<expr>`* for the row located *`<offset>`* rows before the current row. If the row doesn't exist, *`<default_value>`* returns.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3049,7 +3049,7 @@ LIMIT 5
 `LAST_VALUE( `*`<field_name>`*` )`  
 Returns the last value of *`<field_name>`* in the window.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3071,7 +3071,7 @@ LIMIT 1
 `LEAD( `*`<expr>`*` [, `*`<offset>`*` [, `*`<default_value>`*` ]])`  
 Enables you to read data from a following row within a window. Specifically, `LEAD()` returns the value of *`<expr>`* for the row located *`<offset>`* rows after the current row. If the row doesn't exist, *`<default_value>`* returns.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3100,7 +3100,7 @@ Returns the value of *`<expr>`* at position *`<n>`* of the window frame, where *
 `NTILE( `*`<num_buckets>`*` )`  
 Divides a sequence of rows into *`<num_buckets>`* buckets and assigns a corresponding bucket number, as an integer, with each row. The `ntile()` function assigns the bucket numbers as equally as possible and returns a value from 1 to *`<num_buckets>`* for each row.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3128,7 +3128,7 @@ Returns the rank of the current row, relative to the other rows in the partition
 
 This window function requires `ORDER BY` in the `OVER` clause.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3158,7 +3158,7 @@ Returns an interpolated value that would map to the percentile argument with res
 
 This window function requires `ORDER BY` in the `OVER` clause.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3188,7 +3188,7 @@ Returns the value nearest the percentile of the argument over the window.
 
 This window function requires `ORDER BY` in the `OVER` clause.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3218,7 +3218,7 @@ Tied values display as the same rank. The rank of the next value is incremented 
 
 This window function requires `ORDER BY` in the `OVER` clause.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3244,7 +3244,7 @@ LIMIT 5
 `RATIO_TO_REPORT( `*`<column>`*` )`  
 Returns the ratio of each value to the sum of the values, as a double between 0 and 1.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3270,7 +3270,7 @@ LIMIT 5
 `ROW_NUMBER()`  
 Returns the current row number of the query result over the window, starting with 1.
 
-```
+```sql
 #legacySQL
 SELECT
    word,
@@ -3338,7 +3338,7 @@ Returns the one-based, sequential position of *field* within a set of repeated f
 `SHA1( `*`<str>`*` )`  
 Returns a [SHA1](https://www.w3.org/PICS/DSig/SHA1_1_0.html) hash, in BYTES format, of the input string *`str`* . You can convert the result to base64 using TO_BASE64(). For example:
 
-```
+```sql
 #legacySQL
 SELECT
   TO_BASE64(SHA1(corpus))
@@ -3354,7 +3354,7 @@ Returns *`true`* if *`condition`* is true for at least one of its inputs. When u
 `TO_BASE64( `*`<bin_data>`*` )`  
 Converts the [BYTES](https://docs.cloud.google.com/bigquery/data-types#bytes-type) input *`bin_data`* to a base64-encoded string. For example:
 
-```
+```sql
 #legacySQL
 SELECT
   TO_BASE64(SHA1(title))
@@ -3374,7 +3374,7 @@ To convert a base64-encoded string to BYTES, use [FROM_BASE64()](https://docs.cl
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     CASE
@@ -3434,7 +3434,7 @@ To convert a base64-encoded string to BYTES, use [FROM_BASE64()](https://docs.cl
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     page_title,
@@ -3483,7 +3483,7 @@ To convert a base64-encoded string to BYTES, use [FROM_BASE64()](https://docs.cl
 
   **Example:**
 
-  ```
+  ```sql
   #legacySQL
   SELECT
     title,

@@ -153,7 +153,7 @@ While migrating to BigQuery, the user wants to configure the schema with the fol
 
 The following example is a custom schema to configure these settings:
 
-```
+```json
 {
   "databases": [
     {
@@ -301,7 +301,7 @@ The following are example schema files for incremental transfers.
 
 Schema with only `COMMIT_TIMESTAMP`
 
-```
+```json
 {
   "databases": [
     {
@@ -344,7 +344,7 @@ Schema with only `COMMIT_TIMESTAMP`
 
 Schema with `COMMIT_TIMESTAMP` and one column (Id) as `PRIMARY_KEY`
 
-```
+```json
 {
   "databases": [
     {
@@ -387,7 +387,7 @@ Schema with `COMMIT_TIMESTAMP` and one column (Id) as `PRIMARY_KEY`
 
 Schema with `COMMIT_TIMESTAMP` and Composite key (Id + Name) as `PRIMARY_KEY`
 
-```
+```json
 {
   "databases": [
     {

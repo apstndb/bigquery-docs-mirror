@@ -34,7 +34,7 @@ ML.TRANSLATE(
 
 - `TABLE` : the name of the BigQuery table that contains text data. The text analysis is applied on the column named `text_content` in this table. If your table does not have a `text_content` column, use a `SELECT` statement for this argument to provide an alias for an existing table column, as shown in the following example:
 
-  ```
+  ```sql
   SELECT * from ML.TRANSLATE(
     MODEL `mydataset.mymodel`,
     (SELECT comment AS text_content from mydataset.mytable),
@@ -69,7 +69,7 @@ See [Cloud AI service functions quotas and limits](https://docs.cloud.google.com
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 
@@ -87,7 +87,7 @@ To iterate through inference calls until all rows are successfully processed, yo
 
 The following example applies text translation on the column name `text_content` on the bq table `mybqtable` in `mydataset` to Chinese.
 
-```
+```sql
 # Create model
 CREATE OR REPLACE MODEL
 `myproject.mydataset.mytranslatemodel`
@@ -95,7 +95,7 @@ REMOTE WITH CONNECTION `myproject.myregion.myconnection`
 OPTIONS (remote_service_type = 'cloud_ai_translate_v3')
 ```
 
-```
+```sql
 # Translate text
 SELECT * FROM ML.TRANSLATE(
   MODEL `mydataset.mytranslatemodel`,
@@ -105,7 +105,7 @@ SELECT * FROM ML.TRANSLATE(
 
 The output is similar to the following:
 
-```
+```bash
 ml_translate_result  | ml_translate_status | text_content |
 ------- | -------- | --------
 {"glossary_translations":[],"translation_memory_translations":[],"translations":[{"detected_language_code":"en","translated_text":"苹果"}]} | | apple
@@ -115,7 +115,7 @@ ml_translate_result  | ml_translate_status | text_content |
 
 The following example translates the text in the column `text_content` in the table `mybqtable` to Chinese, and parses the JSON results into separate columns.
 
-```
+```sql
 # Translate text and parse the json
 CREATE TABLE
   `mydataset.translate_result` AS (
@@ -135,7 +135,7 @@ SELECT * FROM `mydataset.translate_result`;
 
 The output is similar to the following:
 
-```
+```bash
 Original Language  | Original Text | Destination Language | Translation  |  Status  |
 ------- | -------- | -------- | -------- | --------
 en  |  apple  |  zh-cn. |  苹果   | |
@@ -143,7 +143,7 @@ en  |  apple  |  zh-cn. |  苹果   | |
 
 If you get an error like `query limit exceeded` , you might have exceeded the [quota](https://docs.cloud.google.com/bigquery/quotas#cloud_ai_service_functions) for this function, which can leave you with unprocessed rows. Use the following query to complete processing the unprocessed rows:
 
-```
+```sql
 CREATE TABLE
   `mydataset.translate_result_next` AS (
   SELECT

@@ -23,7 +23,7 @@ Graph Query Language (GQL) supports all GoogleSQL [data types](https://docs.clou
 
 A variable with a `GRAPH_ELEMENT` type is produced by a graph query. The generated type has this format:
 
-```
+```googlesql
 GRAPH_ELEMENT<T>
 ```
 
@@ -33,7 +33,7 @@ A graph element is either a node or an edge, representing data from a matching n
 
 In the following example, `n` represents a graph element in the [`FinGraph`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#fin_graph) property graph:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person)
 RETURN n.name
@@ -41,7 +41,7 @@ RETURN n.name
 
 In the following example, the [`TYPEOF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/utility-functions#typeof) function is used to inspect the set of properties defined in the graph element type.
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person)
 RETURN TYPEOF(n) AS t
@@ -62,6 +62,6 @@ LIMIT 1
 
 The graph path data type represents a sequence of nodes interleaved with edges and has this format:
 
-```
+```googlesql
 GRAPH_PATH<NODE_TYPE, EDGE_TYPE>
 ```

@@ -115,7 +115,7 @@ Create a BigQuery dataset to contain your resources:
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -161,7 +161,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -184,7 +184,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -207,7 +207,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -616,7 +616,7 @@ Create a remote model:
 
 2.  Using the SQL editor, create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL
     `PROJECT_ID.DATASET_ID.MODEL_NAME`
     REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
@@ -653,7 +653,7 @@ Create a remote model:
 
 2.  Using the SQL editor, create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL
     `PROJECT_ID.DATASET_ID.MODEL_NAME`
     REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
@@ -754,7 +754,7 @@ Create a remote model:
 
 2.  Using the SQL editor, create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL
     `PROJECT_ID.DATASET_ID.MODEL_NAME`
     REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
@@ -789,7 +789,7 @@ Generate text by using the [`AI.GENERATE_TEXT` function](https://docs.cloud.goog
 
 ### Gemini
 
-```
+```googlesql
 SELECT *
 FROM AI.GENERATE_TEXT(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -874,7 +874,7 @@ The following example shows a request with these characteristics:
 
 - Prompts for a summary of the text in the `body` column of the `articles` table.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -892,7 +892,7 @@ The following example shows a request with these characteristics:
 - Uses a query to create the prompt data by concatenating strings that provide prompt [prefixes](https://docs.cloud.google.com/vertex-ai/docs/generative-ai/text/text-prompts#prompt_structure) with table columns.
 - Returns a short response.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -911,7 +911,7 @@ The following example shows a request with these characteristics:
 
 - Uses the `prompt` column of the `prompts` table for the prompt.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -928,7 +928,7 @@ The following example shows a request with these characteristics:
 - Retrieves and returns public web data for response grounding.
 - Filters out unsafe responses by using two safety settings.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -950,7 +950,7 @@ The following example shows a request with these characteristics:
 - Uses the `prompt` column of the `prompts` table for the prompt.
 - Returns a longer response.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -968,7 +968,7 @@ The following example shows a request with these characteristics:
 - Retrieves and returns public web data for response grounding.
 - Filters out unsafe responses by using two safety settings.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -988,7 +988,7 @@ FROM
 
 ### Claude
 
-```
+```googlesql
 SELECT *
 FROM AI.GENERATE_TEXT(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -1036,7 +1036,7 @@ The following example shows a request with these characteristics:
 
 - Prompts for a summary of the text in the `body` column of the `articles` table.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1054,7 +1054,7 @@ The following example shows a request with these characteristics:
 - Uses a query to create the prompt data by concatenating strings that provide prompt [prefixes](https://docs.cloud.google.com/vertex-ai/docs/generative-ai/text/text-prompts#prompt_structure) with table columns.
 - Returns a short response.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1073,7 +1073,7 @@ The following example shows a request with these characteristics:
 
 - Uses the `prompt` column of the `prompts` table for the prompt.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1083,7 +1083,7 @@ FROM
 
 ### Llama
 
-```
+```googlesql
 SELECT *
 FROM AI.GENERATE_TEXT(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -1136,7 +1136,7 @@ The following example shows a request with these characteristics:
 
 - Prompts for a summary of the text in the `body` column of the `articles` table.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1154,7 +1154,7 @@ The following example shows a request with these characteristics:
 - Uses a query to create the prompt data by concatenating strings that provide prompt [prefixes](https://docs.cloud.google.com/vertex-ai/docs/generative-ai/text/text-prompts#prompt_structure) with table columns.
 - Returns a short response.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1173,7 +1173,7 @@ The following example shows a request with these characteristics:
 
 - Uses the `prompt` column of the `prompts` table for the prompt.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1183,7 +1183,7 @@ FROM
 
 ### Mistral AI
 
-```
+```googlesql
 SELECT *
 FROM AI.GENERATE_TEXT(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -1236,7 +1236,7 @@ The following example shows a request with these characteristics:
 
 - Prompts for a summary of the text in the `body` column of the `articles` table.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1254,7 +1254,7 @@ The following example shows a request with these characteristics:
 - Uses a query to create the prompt data by concatenating strings that provide prompt [prefixes](https://docs.cloud.google.com/vertex-ai/docs/generative-ai/text/text-prompts#prompt_structure) with table columns.
 - Returns a short response.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1273,7 +1273,7 @@ The following example shows a request with these characteristics:
 
 - Uses the `prompt` column of the `prompts` table for the prompt.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1285,7 +1285,7 @@ FROM
 
 > **Note:** You must deploy open models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Deploy open models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open#deploy_open_models) .
 
-```
+```sql
 SELECT *
 FROM AI.GENERATE_TEXT(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -1338,7 +1338,7 @@ The following example shows a request with these characteristics:
 
 - Prompts for a summary of the text in the `body` column of the `articles` table.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1356,7 +1356,7 @@ The following example shows a request with these characteristics:
 - Uses a query to create the prompt data by concatenating strings that provide prompt [prefixes](https://docs.cloud.google.com/vertex-ai/docs/generative-ai/text/text-prompts#prompt_structure) with table columns.
 - Returns a short response.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1375,7 +1375,7 @@ The following example shows a request with these characteristics:
 
 - Uses the `prompt` column of the `prompts` table for the prompt.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -1387,7 +1387,7 @@ FROM
 
 Generate text by using the [`AI.GENERATE_TEXT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text) with a Gemini model to analyze unstructured data from an object table. You provide the prompt data in the `prompt` parameter.
 
-```
+```googlesql
 SELECT *
 FROM AI.GENERATE_TEXT(
 MODEL `PROJECT_ID.DATASET.MODEL`,
@@ -1465,7 +1465,7 @@ For more information, refer to the definition of [safety category](https://docs.
 
 This example translates and transcribes audio content from an object table that's named `feedback` :
 
-```
+```googlesql
 SELECT * FROM
   AI.GENERATE_TEXT(
     MODEL `mydataset.audio_model`,
@@ -1475,7 +1475,7 @@ SELECT * FROM
 
 This example classifies PDF content from an object table that's named `invoices` :
 
-```
+```googlesql
 SELECT * FROM
   AI.GENERATE_TEXT(
     MODEL `mydataset.classify_model`,

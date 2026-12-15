@@ -76,7 +76,7 @@ If the source or destination dataset is in a project other than your default pro
 
 Supply the `--location` flag and set the value to your [location](https://docs.cloud.google.com/bigquery/docs/locations) .
 
-```
+```bash
 bq --location=LOCATION cp -f -n PROJECT_ID:DATASET.SOURCE_MODEL PROJECT_ID:DATASET.DESTINATION_MODEL
 ```
 

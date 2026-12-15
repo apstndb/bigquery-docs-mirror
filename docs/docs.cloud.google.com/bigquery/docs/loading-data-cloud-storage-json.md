@@ -115,7 +115,7 @@ To load JSON data from Cloud Storage into a new BigQuery table:
     3.  In the **Schema** section, enter the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition. To enable the [auto-detection](https://docs.cloud.google.com/bigquery/docs/schema-detect) of a schema, select **Auto detect** . You can enter schema information manually by using one of the following methods:
         - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
-          ```
+          ```bash
           bq show --format=prettyjson dataset.table
           ```
 
@@ -145,7 +145,7 @@ Use the [`LOAD DATA` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA OVERWRITE mydataset.mytable
     (x INT64,y STRING)
     FROM FILES (
@@ -207,7 +207,7 @@ Other optional flags include:
 
 To load JSON data into BigQuery, enter the following command:
 
-```
+```bash
 bq --location=LOCATION load \
 --source_format=FORMAT \
 DATASET.TABLE \
@@ -431,7 +431,7 @@ To authenticate to BigQuery, set up Application Default Credentials. For more in
 
 Use the [LoadJobConfiguration.builder(tableId, sourceUri)](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.LoadJobConfiguration#com_google_cloud_bigquery_LoadJobConfiguration_builder_com_google_cloud_bigquery_TableId_java_lang_String_) method to start a load job from Cloud Storage. To use newline-delimited JSON, use the [LoadJobConfiguration.setFormatOptions(FormatOptions.json())](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.LoadConfiguration.Builder#com_google_cloud_bigquery_LoadConfiguration_Builder_setFormatOptions_com_google_cloud_bigquery_FormatOptions_) .
 
-```
+```java
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -701,7 +701,7 @@ The JSON data file would look like the following. Notice that the address field 
 
 The schema for this table would look like the following:
 
-```
+```json
 [
     {
         "name": "id",
@@ -779,7 +779,7 @@ BigQuery supports loading semi-structured data, in which a field can take values
 
 You can load this data into BigQuery by using the following schema:
 
-```
+```json
 [
     {
         "name": "id",
@@ -862,7 +862,7 @@ You can append or overwrite a table by using one of the following:
 
     - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
-      ```
+      ```bash
       bq show --format=prettyjson dataset.table
       ```
 
@@ -893,7 +893,7 @@ Use the [`LOAD DATA` DDL statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA INTO mydataset.mytable
     FROM FILES (
       format = 'JSON',
@@ -928,7 +928,7 @@ Other optional flags include:
 - `--autodetect` : When specified, enable schema auto-detection for CSV and JSON data.
 - `--destination_kms_key` : The Cloud KMS key for encryption of the table data.
 
-```
+```bash
 bq --location=LOCATION load \
 --[no]replace \
 --source_format=FORMAT \
@@ -1034,7 +1034,7 @@ func importJSONTruncate(projectID, datasetID, tableID string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -1383,7 +1383,7 @@ BigQuery infers nested and repeated fields in JSON files. If a field value is a 
 
 If you enable schema auto-detection, then BigQuery converts strings into Boolean, numeric, or date/time types when possible. For example, using the following JSON data, schema auto-detection converts the `id` field to an `INTEGER` column:
 
-```
+```json
 { "name":"Alice","id":"12"}
 { "name":"Bob","id":"34"}
 { "name":"Charles","id":"45"}

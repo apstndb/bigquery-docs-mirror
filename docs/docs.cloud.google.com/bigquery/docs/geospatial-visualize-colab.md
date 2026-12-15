@@ -102,7 +102,7 @@ This tutorial queries BigQuery datasets and uses the Google Maps JavaScript API.
 
 2.  To authenticate with your project, enter the following code:
 
-    ```
+    ```python
     # REQUIRED: Authenticate with your project.
     GCP_PROJECT_ID = "PROJECT_ID"  #@param {type:"string"}
 
@@ -151,7 +151,7 @@ This step is necessary only if you're using the Maps API. If you don't authentic
 
 8.  To authenticate with the Maps API, enter the following code:
 
-    ```
+    ```python
     # Authenticate with the Google Maps JavaScript API.
     GMP_API_SECRET_KEY_NAME = "GMP_API_KEY" #@param {type:"string"}
 
@@ -203,7 +203,7 @@ After importing the libraries, you enable interactive tables for [`pandas` DataF
 
 2.  To import the Python libraries, enter the following code:
 
-    ```
+    ```python
     # Import data science libraries.
     import branca
     import geemap.deck as gmdk
@@ -223,7 +223,7 @@ After importing the libraries, you enable interactive tables for [`pandas` DataF
 
 2.  To enable `pandas` DataFrames, enter the following code:
 
-    ```
+    ```python
     # Enable displaying pandas data frames as interactive tables by default.
     from google.colab import data_table
     data_table.enable_dataframe_formatter()
@@ -241,7 +241,7 @@ In this section, you create a shared routine that renders layers on a base map.
 
 2.  To create a shared routine for rendering layers on a map, enter the following code:
 
-    ```
+    ```python
     # Set Google Maps as the base map provider.
     MAP_PROVIDER_GOOGLE = pdk.bindings.base_map_provider.BaseMapProvider.GOOGLE_MAPS.value
 
@@ -280,7 +280,7 @@ The following example demonstrates how to use a layer and a scatterplot layer to
 
 2.  To query the San Francisco Ford GoBike Share public dataset, enter the following code. This code uses the [`%%bigquery` magic function](https://googleapis.dev/python/bigquery-magics/latest/) to run the query and return the results in a DataFrame:
 
-    ```
+    ```python
     # Query the station ID, station name, station short name, and station
     # geometry from the bike share dataset.
     # NOTE: In this tutorial, the denormalized 'lat' and 'lon' columns are
@@ -306,7 +306,7 @@ The following example demonstrates how to use a layer and a scatterplot layer to
 
 5.  To get a summary of the DataFrame, including columns and data types, enter the following code:
 
-    ```
+    ```python
     # Get a summary of the DataFrame
     gdf_sf_bikestations.info()
     ```
@@ -333,7 +333,7 @@ The following example demonstrates how to use a layer and a scatterplot layer to
 
 8.  To preview the first five rows of the DataFrame, enter the following code:
 
-    ```
+    ```python
     # Preview the first five rows
     gdf_sf_bikestations.head()
     ```
@@ -352,7 +352,7 @@ Since `gdf_sf_bikestations` is a `geopandas.GeoDataFrame` , coordinates are acce
 
 2.  To extract the longitude and latitude values from the `station_geom` column, enter the following code:
 
-    ```
+    ```python
     # Extract the longitude (x) and latitude (y) from station_geom.
     gdf_sf_bikestations["longitude"] = gdf_sf_bikestations["station_geom"].x
     gdf_sf_bikestations["latitude"] = gdf_sf_bikestations["station_geom"].y
@@ -366,7 +366,7 @@ Since `gdf_sf_bikestations` is a `geopandas.GeoDataFrame` , coordinates are acce
 
 5.  To render the scatter plot of bike share stations based on the longitude and latitude values you extracted previously, enter the following code:
 
-    ```
+    ```python
     # Render a scatter plot using pydeck with the extracted longitude and
     # latitude columns in the gdf_sf_bikestations geopandas.GeoDataFrame.
     scatterplot_layer = pdk.Layer(
@@ -410,7 +410,7 @@ In this section, you query geographic data in the San Francisco Neighborhoods da
 
 2.  To query the geographic data from the `bigquery-public-data.san_francisco_neighborhoods.boundaries` table in the San Francisco Neighborhoods dataset, enter the following code. This code uses the [`%%bigquery` magic function](https://googleapis.dev/python/bigquery-magics/latest/) to run the query and return the results in a DataFrame:
 
-    ```
+    ```python
     # Query the neighborhood name and geometry from the San Francisco
     # neighborhoods dataset.
     %%bigquery gdf_sanfrancisco_neighborhoods --project {GCP_PROJECT_ID} --use_geodataframe geometry
@@ -432,7 +432,7 @@ In this section, you query geographic data in the San Francisco Neighborhoods da
 
 5.  To get a summary of the DataFrame, enter the following code:
 
-    ```
+    ```python
     # Get a summary of the DataFrame
     gdf_sanfrancisco_neighborhoods.info()
     ```
@@ -455,7 +455,7 @@ In this section, you query geographic data in the San Francisco Neighborhoods da
 
 7.  To preview the first row of the DataFrame, enter the following code:
 
-    ```
+    ```python
     # Preview the first row
     gdf_sanfrancisco_neighborhoods.head(1)
     ```
@@ -472,7 +472,7 @@ In this section, you query geographic data in the San Francisco Neighborhoods da
 
 10. To visualize the polygons, enter the following code. `pydeck` is used to convert each `shapely` object instance in the geometry column into `GeoJSON` format:
 
-    ```
+    ```python
     # Visualize the polygons.
     geojson_layer = pdk.Layer(
         'GeoJsonLayer',
@@ -505,7 +505,7 @@ In this section, you use a polygon layer to render an array of points and use th
 
 2.  To aggregate and count the number of stations per neighborhood and to create a `polygon` column that contains an array of points, enter the following code:
 
-    ```
+    ```python
     # Aggregate and count the number of stations per neighborhood.
     gdf_count_stations = gdf_sanfrancisco_neighborhoods.sjoin(gdf_sf_bikestations, how='left', predicate='contains')
     gdf_count_stations = gdf_count_stations.groupby(by='neighborhood')['station_id'].count().rename('num_stations')
@@ -524,7 +524,7 @@ In this section, you use a polygon layer to render an array of points and use th
 
 5.  To add a `fill_color` column for each of the polygons, enter the following code:
 
-    ```
+    ```python
     # Create a color map gradient using the branch library, and add a fill_color
     # column for each of the polygons.
     colormap = branca.colormap.LinearColormap(
@@ -544,7 +544,7 @@ In this section, you use a polygon layer to render an array of points and use th
 
 8.  To render the polygon layer, enter the following code:
 
-    ```
+    ```python
     # Render the polygon layer.
     polygon_layer = pdk.Layer(
       'PolygonLayer',
@@ -584,7 +584,7 @@ In this example, quantizing is done using the `h3` Python library to aggregate t
 
 2.  To query the data in the San Francisco Police Department (SFPD) Reports dataset, enter the following code. This code uses the [`%%bigquery` magic function](https://googleapis.dev/python/bigquery-magics/latest/) to run the query and return the results in a DataFrame:
 
-    ```
+    ```python
     # Query the incident key and location  data from the SFPD reports dataset.
     %%bigquery gdf_incidents --project {GCP_PROJECT_ID} --use_geodataframe location_geography
 
@@ -611,7 +611,7 @@ In this example, quantizing is done using the `h3` Python library to aggregate t
 
 5.  To compute the cell for each incident's latitude and longitude, aggregate the incidents for each cell, construct a `geopandas` DataFrame, and add the center of each hexagon for the heatmap layer, enter the following code:
 
-    ```
+    ```python
     # Compute the cell for each incident's latitude and longitude.
     H3_RESOLUTION = 9
     gdf_incidents['h3_cell'] = gdf_incidents.geometry.apply(
@@ -649,7 +649,7 @@ In this example, quantizing is done using the `h3` Python library to aggregate t
 
 8.  To preview the first five rows of the DataFrame, enter the following code:
 
-    ```
+    ```python
     # Preview the first five rows.
     gdf_incidents_x_cell.head()
     ```
@@ -664,7 +664,7 @@ In this example, quantizing is done using the `h3` Python library to aggregate t
 
 11. To convert the data into a JSON format that can be used by `HeatmapLayer` , enter the following code:
 
-    ```
+    ```python
     # Convert to a JSON format recognized by the HeatmapLayer.
     def _make_heatmap_datum(row) -> dict:
       return {
@@ -684,7 +684,7 @@ In this example, quantizing is done using the `h3` Python library to aggregate t
 
 14. To render the heatmap, enter the following code:
 
-    ```
+    ```python
     # Render the heatmap.
     heatmap_layer = pdk.Layer(
       "HeatmapLayer",

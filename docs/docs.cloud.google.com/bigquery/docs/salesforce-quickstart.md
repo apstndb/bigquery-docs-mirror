@@ -83,7 +83,7 @@ The following datasets store additional objects:
 
 Using BigQuery Omni, you can run ad hoc queries to analyze the Data 360 data through the subscribed dataset. The following example shows a simple query that queries the customers table from Data 360.
 
-```
+```googlesql
 SELECT name__c, age__c
   FROM `listing_nto_john.nto_customers__dll`
   WHERE age > 40
@@ -94,7 +94,7 @@ SELECT name__c, age__c
 
 BigQuery Omni queries let you join any of the tables in the BigQuery Omni region and tables in the BigQuery regions. For more information about BigQuery Omni queries, see this [blog post](https://cloud.google.com/blog/products/data-analytics/announcing-bigquery-omni-cross-cloud-joins) . In this example, we retrieve total sales for a customer named `john` .
 
-```
+```googlesql
 -- Get combined sales for a customer from both offline and online sales
 USING (
   SELECT total_price FROM `listing_nto_john.nto_orders__dll`
@@ -109,7 +109,7 @@ USING (
 
 You can use Create Table As Select (CTAS) to move data from Data 360 tables in the BigQuery Omni region to the `US` region.
 
-```
+```googlesql
 -- Move all the orders for March to the US region
 CREATE OR REPLACE TABLE us_data.online_orders_march
   AS SELECT * FROM listing_nto_john.nto_orders__dll
@@ -130,7 +130,7 @@ You can access CCMVs from Ads Data Hub and join it with other Ads Data Hub data.
 
 To create a local materialized view:
 
-```
+```googlesql
 -- Create a local materialized view that keeps track of total sales by day
 
 CREATE MATERIALIZED VIEW `aws_data.total_sales`
@@ -156,7 +156,7 @@ You must authorize materialized views to create a CCMV. You can either authorize
 
 Create a new replica materialized view in the `US` region. The materialized view periodically replicates whenever there is a source data change to keep the replica up to date.
 
-```
+```googlesql
 -- Create a replica MV in the us region.
 CREATE MATERIALIZED VIEW `us_data.total_sales_replica`
   AS REPLICA OF `aws_data.total_sales`;
@@ -166,7 +166,7 @@ CREATE MATERIALIZED VIEW `us_data.total_sales_replica`
 
 The following example runs a query on a replica materialized view:
 
-```
+```googlesql
 -- Find total sales for the current month for the dashboard
 
 SELECT EXTRACT(MONTH FROM CURRENT_DATE()) as month, SUM(sales)

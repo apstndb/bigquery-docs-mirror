@@ -60,7 +60,7 @@ The following examples show different ways you can use the `ML.DECODE_IMAGE` fun
 
 The following example uses the `ML.DECODE_IMAGE` function directly in the `ML.PREDICT` function. It returns the inference results for all images in the object table, for a model with an input field of `input` and an output field of `feature` :
 
-```
+```googlesql
 SELECT * FROM
 ML.PREDICT(
   MODEL `my_dataset.vision_model`,
@@ -73,7 +73,7 @@ ML.PREDICT(
 
 The following example uses the `ML.DECODE_IMAGE` function directly in the `ML.PREDICT` function, and uses the `ML.CONVERT_COLOR_SPACE` function in the `ML.PREDICT` function to convert the image color space from `RBG` to `YIQ` . It also shows how to use object table fields to filter the objects included in inference. It returns the inference results for all JPG images in the object table, for a model with an input field of `input` and an output field of `feature` :
 
-```
+```googlesql
 SELECT * FROM
   ML.PREDICT(
     MODEL `my_dataset.vision_model`,
@@ -89,7 +89,7 @@ The following example uses results from `ML.DECODE_IMAGE` that have been written
 
 Create the decoded images table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE `my_dataset.decoded_images`
   AS (SELECT ML.DECODE_IMAGE(data) AS decoded_image
   FROM `my_dataset.object_table`);
@@ -97,7 +97,7 @@ CREATE OR REPLACE TABLE `my_dataset.decoded_images`
 
 Run inference on the decoded images table:
 
-```
+```googlesql
 SELECT * FROM
 ML.PREDICT(
   MODEL`my_dataset.vision_model`,
@@ -112,7 +112,7 @@ The following example uses results from `ML.DECODE_IMAGE` that have been written
 
 Create the table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE `my_dataset.decoded_images`
   AS (SELECT ML.RESIZE_IMAGE(ML.DECODE_IMAGE(data) 480, 480, FALSE) AS decoded_image
   FROM `my_dataset.object_table`);
@@ -120,7 +120,7 @@ CREATE OR REPLACE TABLE `my_dataset.decoded_images`
 
 Run inference on the decoded images table:
 
-```
+```googlesql
 SELECT * FROM
 ML.PREDICT(
   MODEL `my_dataset.vision_model`,
@@ -133,7 +133,7 @@ ML.PREDICT(
 
 The following example uses the `ML.DECODE_IMAGE` function directly in the `ML.PREDICT` function. In this example, the model has an output field of `embeddings` and two input fields: one that expects an image, `f_img` , and one that expects a string, `f_txt` . The image input comes from the object table and the string input comes from a standard BigQuery table that is joined with the object table by using the `uri` column.
 
-```
+```googlesql
 SELECT * FROM
   ML.PREDICT(
     MODEL `my_dataset.mixed_model`,

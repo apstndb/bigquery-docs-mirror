@@ -111,7 +111,7 @@ Assume a linear regression model stored in `mydataset.mymodel` was trained with 
 - `column4`
 - `column5`
 
-```
+```sql
 SELECT
   *
 FROM
@@ -141,7 +141,7 @@ Assume a boosted tree or a random forest binary classification model stored in `
 - `column4`
 - `column5`
 
-```
+```sql
 SELECT
   *
 FROM

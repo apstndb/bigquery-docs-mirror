@@ -53,7 +53,7 @@ The following example shows how to use wildcards with your `bq load` command or 
 
 The following example shows a [`bq load` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_load) to load CSV data from Cloud Storage into a BigQuery table named `my_target_table` . To select more than one source filename, use a wildcard with the command. The `AUTODETECT` flag automatically determines your table schema from the source data in Cloud Storage, and can support a wildcard ( `*` ) to load multiple files that fit a specific naming pattern into the BigQuery table.
 
-```
+```bash
 bq load \
   --source_format=CSV \
   --autodetect \
@@ -79,7 +79,7 @@ For more information, see the following:
 
 The following example shows how to use the SQL [`LOAD DATA` query](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/load-statements) to load CSV data from a Cloud Storage bucket into BigQuery table. To select more than one source filename, use a wildcard with the command.
 
-```
+```sql
 LOAD DATA INTO
 DATASET_NAME.TABLE_NAME
 FROM FILES (

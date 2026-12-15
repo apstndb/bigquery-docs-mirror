@@ -127,7 +127,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = 'ARIMA_PLUS_XREG'
 ```
 
@@ -209,7 +209,7 @@ An `INT64` value. The default value is `1,000` . The maximum value is `10,000` .
 
 **Syntax**
 
-```
+```googlesql
 AUTO_ARIMA = { TRUE | FALSE }
 ```
 
@@ -283,7 +283,7 @@ A tuple of three `INT64` values. For example, `(1, 2, 1)` .
 
 **Syntax**
 
-```
+```googlesql
 DATA_FREQUENCY = { 'AUTO_FREQUENCY' | 'PER_MINUTE' | 'HOURLY' | 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | 'YEARLY' }
 ```
 
@@ -308,7 +308,7 @@ This option accepts the following values:
 
 **Syntax**
 
-```
+```googlesql
 INCLUDE_DRIFT = { TRUE | FALSE }
 ```
 
@@ -343,13 +343,13 @@ A `STRING` or `ARRAY<STRING>` value.
 
 Use a single string value to identify one region. For example:
 
-```
+```googlesql
 HOLIDAY_REGION = 'GLOBAL'
 ```
 
 Use an array of string values to identify multiple regions. For example:
 
-```
+```googlesql
 HOLIDAY_REGION = ['US', 'GB']
 ```
 
@@ -435,7 +435,7 @@ This option accepts the following values:
 
 **Syntax**
 
-```
+```googlesql
 CLEAN_SPIKES_AND_DIPS = { TRUE | FALSE }
 ```
 
@@ -451,7 +451,7 @@ A `BOOL` value. The default value is `TRUE` .
 
 **Syntax**
 
-```
+```googlesql
 ADJUST_STEP_CHANGES = { TRUE | FALSE }
 ```
 
@@ -571,7 +571,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -622,7 +622,7 @@ The `preholiday_days` and `postholiday_days` arguments together describe the hol
 
 To achieve the best holiday modeling result, provide as much historical and forecast information about the occurrences of each included holiday as possible. For example, if you have time series data from 2018 to 2022 and would like to forecast for 2023, you get the best result by providing the custom holiday information for all of those years, similar to the following:
 
-```
+```googlesql
 CREATE OR REPLACE MODEL mydataset.arima_model
   OPTIONS (
     model_type = 'ARIMA_PLUS_XREG',
@@ -743,7 +743,7 @@ To model one or more custom holidays in addition to a region's built-in holidays
 
 The following example models all built-in holidays for the `US` holiday region, and additionally models the custom holiday `members_day` :
 
-```
+```googlesql
 CREATE OR REPLACE MODEL mydataset.arima_model
   OPTIONS (
     model_type = 'ARIMA_PLUS_XREG',
@@ -773,7 +773,7 @@ To model only custom holidays, don't specify a value for the `HOLIDAY_REGION` op
 
 The following example models only the custom holiday `members_day` for the `US` holiday region:
 
-```
+```googlesql
 CREATE OR REPLACE MODEL mydataset.arima_model
   OPTIONS (
     model_type = 'ARIMA_PLUS_XREG',
@@ -804,7 +804,7 @@ You can change the primary date and holiday effect window used by the model for 
 
 The following example models all built-in holidays for the `US` holiday region, but models 3 years of the `EasterMonday` holiday with a 3-day holiday effect window instead of the default 9-day holiday effect window:
 
-```
+```googlesql
 OPTIONS (
     model_type = 'ARIMA_PLUS_XREG',
     holiday_region = 'US',...) AS (
@@ -833,7 +833,7 @@ To model only a subset of built-in holidays, don't specify a value for the `HOLI
 
 The following example models all built-in holidays for the `US` holiday region except for the `Christmas` and `NewYears` holidays:
 
-```
+```googlesql
 CREATE OR REPLACE MODEL mydataset.arima_model
   OPTIONS (
     model_type = 'ARIMA_PLUS_XREG',
@@ -883,7 +883,7 @@ The following examples show how to create different types of `ARIMA_PLUS_XREG` t
 
 This example shows how to create a time series model that forecasts a single time series:
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
  OPTIONS(MODEL_TYPE='ARIMA_PLUS_XREG',
          time_series_timestamp_col='date',
@@ -901,7 +901,7 @@ FROM
 
 This example shows how to create a time series model while improving training speed by using the `TIME_SERIES_LENGTH_FRACTION` and `MIN_TIME_SERIES_LENGTH` options:
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
  OPTIONS(MODEL_TYPE='ARIMA_PLUS_XREG',
          time_series_timestamp_col='date',

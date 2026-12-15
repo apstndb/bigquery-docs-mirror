@@ -265,7 +265,7 @@ To create a listing directly from an existing dataset, follow these steps:
 
 You can share [SQL stored procedures](https://docs.cloud.google.com/bigquery/docs/procedures) when creating listings with BigQuery datasets. Because stored procedures can create, drop, and manipulate tables, and invoke other stored procedures, sharing stored procedures requires additional authorization.
 
-A shared SQL stored procedure runs strictly with the permissions of the IAM role attached to the authorized procedure, not with the caller's credentials. Even if the caller has broader IAM permissions on a dataset or table, the procedure can't use those permissions.
+For supported operations, a shared SQL stored procedure runs with the permissions of the IAM role attached to the authorized procedure, rather than the caller's credentials. Even if the caller has broader IAM permissions on a dataset or table, the procedure requires its own authorization to access those resources.
 
 ### Subscriber authorization
 
@@ -292,7 +292,7 @@ The following rules and limitations apply to shared stored procedures:
 Keep the following security considerations in mind before subscribing to and authorizing a shared SQL stored procedure:
 
 - **Trust the publisher** : only subscribe to and authorize shared stored procedures from publishers you trust. Because a shared stored procedure can read from and write to datasets that you authorize it on, BigQuery sharing doesn't prevent data exfiltration on its own.
-- **Follow the principle of least privilege** : attach the narrowest predefined routine role—for example, [BigQuery Routine Data Viewer](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.routineDataViewer) ( `roles/bigquery.routineDataViewer` ) for read-only access—only on the datasets that the procedure needs.
+- **Follow the principle of least privilege** : always specify the narrowest predefined routine role—for example, [BigQuery Routine Data Viewer](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.routineDataViewer) ( `roles/bigquery.routineDataViewer` ) for read-only access—only on the datasets that the procedure needs. Don't omit the role when you authorize a stored procedure, because doing so grants broad default permissions on the dataset, including table read, write, create, and delete access.
 - **Monitor activity with Cloud Audit Logs** : review [Cloud Audit Logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) to verify which resources a shared stored procedure modifies.
 - **Use VPC Service Controls for exfiltration controls** : if you require additional protection against data exfiltration, place your projects in a VPC Service Controls service perimeter and configure the required [ingress and egress rules](https://docs.cloud.google.com/bigquery/docs/analytics-hub-vpc-sc-rules) . VPC Service Controls helps protect against unauthorized data movement, though it can't eliminate all side-channel exfiltration, so trusting the publisher remains essential.
 

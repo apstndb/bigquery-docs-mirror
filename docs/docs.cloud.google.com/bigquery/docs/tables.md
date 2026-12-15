@@ -107,7 +107,7 @@ To create an empty table with a schema definition:
     3.  In the **Schema** section, enter the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition. You can enter schema information manually by using one of the following methods:
         - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
-          ```
+          ```bash
           bq show --format=prettyjson dataset.table
           ```
 
@@ -126,7 +126,7 @@ The following example creates a table named `newtable` that expires on January 1
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.newtable (
       x INT64 OPTIONS (description = 'An optional INTEGER field'),
       y STRUCT <
@@ -170,7 +170,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     To create an empty table in an existing dataset with a schema definition, enter the following:
 
-    ```
+    ```bash
     bq mk \
     --table \
     --expiration=INTEGER \
@@ -199,7 +199,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     Enter the following command to create a table using an inline schema definition. This command creates a table named `mytable` in `mydataset` in your default project. The table expiration is set to 3600 seconds (1 hour), the description is set to `This is my table` , and the label is set to `organization:development` . The command uses the `-t` shortcut instead of `--table` . The schema is specified inline as: `qtr:STRING,sales:FLOAT,year:STRING` .
 
-    ```
+    ```bash
     bq mk \
      -t \
      --expiration 3600 \
@@ -211,7 +211,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     Enter the following command to create a table using a JSON schema file. This command creates a table named `mytable` in `mydataset` in your default project. The table expiration is set to 3600 seconds (1 hour), the description is set to `This is my table` , and the label is set to `organization:development` . The path to the schema file is `/tmp/myschema.json` .
 
-    ```
+    ```bash
     bq mk \
      --table \
      --expiration 3600 \
@@ -223,7 +223,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     Enter the following command to create a table using a JSON schema file. This command creates a table named `mytable` in `mydataset` in `myotherproject` . The table expiration is set to 3600 seconds (1 hour), the description is set to `This is my table` , and the label is set to `organization:development` . The path to the schema file is `/tmp/myschema.json` .
 
-    ```
+    ```bash
     bq mk \
      --table \
      --expiration 3600 \
@@ -829,7 +829,7 @@ The following example uses the [`CREATE TABLE` statement](https://docs.cloud.goo
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.trips AS (
       SELECT
         bike_id,
@@ -862,7 +862,7 @@ For more information, see [Creating a new table from an existing table](https://
 
     - `--replace` : If the destination table exists, it is overwritten with the query results.
 
-      ```
+      ```bash
       bq --location=location query \
       --destination_table project_id:dataset.table \
       --use_legacy_sql=false 'query'
@@ -888,7 +888,7 @@ For more information, see [Creating a new table from an existing table](https://
 
       Enter the following command to write query results to a destination table named `mytable` in `mydataset` . The dataset is in your default project. Since no write disposition flag is specified in the command, the table must be new or empty. Otherwise, an `Already exists` error is returned. The query retrieves data from the [USA Name Data public dataset](https://console.cloud.google.com/marketplace/product/social-security-administration/us-names) .
 
-      ```
+      ```bash
       bq query \
       --destination_table mydataset.mytable \
       --use_legacy_sql=false \
@@ -905,7 +905,7 @@ For more information, see [Creating a new table from an existing table](https://
 
       Enter the following command to use query results to overwrite a destination table named `mytable` in `mydataset` . The dataset is in your default project. The command uses the `--replace` flag to overwrite the destination table.
 
-      ```
+      ```bash
       bq query \
       --destination_table mydataset.mytable \
       --replace \
@@ -923,7 +923,7 @@ For more information, see [Creating a new table from an existing table](https://
 
       Enter the following command to append query results to a destination table named `mytable` in `mydataset` . The dataset is in `my-other-project` , not your default project. The command uses the `--append_table` flag to append the query results to the destination table.
 
-      ```
+      ```bash
       bq query \
       --append_table \
       --use_legacy_sql=false \
@@ -1027,7 +1027,7 @@ To authenticate to BigQuery, set up Application Default Credentials. For more in
 
 To save query results to a permanent table, set the [destination table](https://cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.QueryJobConfiguration.Builder#com_google_cloud_bigquery_QueryJobConfiguration_Builder_setDestinationTable_com_google_cloud_bigquery_TableId_) to the desired [TableId](https://cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.TableId) in a [QueryJobConfiguration](https://cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.QueryJobConfiguration) .
 
-```
+```java
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -1236,7 +1236,7 @@ To get information about tables:
 
     If you are getting information about a table in a project other than your default project, add the project ID to the dataset in the following format: `PROJECT_ID `` : `` DATASET` .
 
-    ```
+    ```bash
     bq show \
     --schema \
     --format=prettyjson \
@@ -1253,19 +1253,19 @@ To get information about tables:
 
     Enter the following command to display all information about `mytable` in `mydataset` . `mydataset` is in your default project.
 
-    ```
+    ```bash
     bq show --format=prettyjson mydataset.mytable
     ```
 
     Enter the following command to display all information about `mytable` in `mydataset` . `mydataset` is in `myotherproject` , not your default project.
 
-    ```
+    ```bash
     bq show --format=prettyjson myotherproject:mydataset.mytable
     ```
 
     Enter the following command to display only schema information about `mytable` in `mydataset` . `mydataset` is in `myotherproject` , not your default project.
 
-    ```
+    ```bash
     bq show --schema --format=prettyjson myotherproject:mydataset.mytable
     ```
 
@@ -1615,7 +1615,7 @@ To run the query against a project other than your default project, add the proj
 
 > **Note:** `INFORMATION_SCHEMA` view names are case-sensitive.
 
-```
+```googlesql
 SELECT
   table_catalog, table_schema, table_name, table_type,
   is_insertable_into, creation_time, ddl
@@ -1644,7 +1644,7 @@ The following example retrieves table metadata for all tables of type `CLONE` or
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA. `` view` ; for example, `` `myproject`.mydataset.INFORMATION_SCHEMA.TABLES `` .
 
-```
+```googlesql
 SELECT
     table_name, table_type, base_table_catalog,
     base_table_schema, base_table_name, snapshot_time_ms
@@ -1673,7 +1673,7 @@ The following example retrieves `table_name` and `ddl` columns from the `INFORMA
 
 Because the table you're querying is in another project, you add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA. `` view` . In this example, the value is `` `bigquery-public-data`.census_bureau_usa.INFORMATION_SCHEMA.TABLES `` .
 
-```
+```googlesql
 SELECT
   table_name, ddl
 FROM
@@ -2035,7 +2035,7 @@ To run the query against a project other than your default project, add the proj
 
 > **Note:** `INFORMATION_SCHEMA` view names are case-sensitive.
 
-```
+```googlesql
 SELECT
     *
   FROM
@@ -2064,7 +2064,7 @@ The following example retrieves metadata about all tables in `mydataset` that co
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA. `` view` ; for example, `` `myproject`.mydataset.INFORMATION_SCHEMA.TABLE_OPTIONS `` .
 
-```
+```googlesql
 SELECT
     *
   FROM
@@ -2279,7 +2279,7 @@ The following column is excluded from the query results:
 
 > **Note:** `INFORMATION_SCHEMA` view names are case-sensitive.
 
-```
+```googlesql
 SELECT
     * EXCEPT(is_updatable)
   FROM
@@ -2409,7 +2409,7 @@ To view metadata about the `author` and `difference` columns, run the following 
 
 > **Note:** `INFORMATION_SCHEMA` view names are case-sensitive.
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -2595,7 +2595,7 @@ The `TABLE_STORAGE` and `TABLE_STORAGE_BY_ORGANIZATION` views have the following
 
 The following example shows you the total logical bytes billed for the current project.
 
-```
+```googlesql
 SELECT
   SUM(total_logical_bytes) AS total_logical_bytes
 FROM
@@ -2616,7 +2616,7 @@ The result is similar to the following:
 
 The following example shows different storage bytes in GiB at the dataset(s) level for the current project.
 
-```
+```googlesql
 SELECT
   table_schema AS dataset_name,
   -- Logical
@@ -2650,7 +2650,7 @@ The prices used in the pricing variables for this query are for the `us-central1
 
 2.  Enter the following GoogleSQL query in the **Query editor** box. `INFORMATION_SCHEMA` requires GoogleSQL syntax. GoogleSQL is the default syntax in the Google Cloud console.
 
-    ```
+    ```googlesql
     DECLARE active_logical_gib_price FLOAT64 DEFAULT 0.02;
     DECLARE long_term_logical_gib_price FLOAT64 DEFAULT 0.01;
     DECLARE active_physical_gib_price FLOAT64 DEFAULT 0.04;
@@ -2785,7 +2785,7 @@ To list the tables in a dataset:
 
     - `--max_results` or `-n` : An integer indicating the maximum number of results. The default value is `50` .
 
-    ```
+    ```bash
     bq ls \
     --format=pretty \
     --max_results INTEGER \
@@ -2813,19 +2813,19 @@ To list the tables in a dataset:
 
     Enter the following command to list tables in dataset `mydataset` in your default project.
 
-    ```
+    ```bash
     bq ls --format=pretty mydataset
     ```
 
     Enter the following command to return more than the default output of 50 tables from `mydataset` . `mydataset` is in your default project.
 
-    ```
+    ```bash
     bq ls --format=pretty --max_results 60 mydataset
     ```
 
     Enter the following command to list tables in dataset `mydataset` in `myotherproject` .
 
-    ```
+    ```bash
     bq ls --format=pretty myotherproject:mydataset
     ```
 

@@ -31,7 +31,7 @@ GoogleSQL for BigQuery supports the following AEAD encryption functions. For a d
 
 ## `AEAD.DECRYPT_BYTES`
 
-```
+```googlesql
 AEAD.DECRYPT_BYTES(keyset, ciphertext, additional_data)
 ```
 
@@ -57,7 +57,7 @@ This example creates a table of unique IDs with associated plaintext values and 
 
 The following statement creates a table `CustomerKeysets` containing a column of unique IDs, a column of `AEAD_AES_GCM_256` keysets, and a column of favorite animals.
 
-```
+```googlesql
 CREATE TABLE aead.CustomerKeysets AS
 SELECT
   1 AS customer_id,
@@ -77,7 +77,7 @@ SELECT
 
 The following statement creates a table `EncryptedCustomerData` containing a column of unique IDs and a column of ciphertext. The statement encrypts the plaintext `favorite_animal` using the keyset value from `CustomerKeysets` corresponding to each unique ID.
 
-```
+```googlesql
 CREATE TABLE aead.EncryptedCustomerData AS
 SELECT
   customer_id,
@@ -89,7 +89,7 @@ FROM
 
 The following query uses the keysets in the `CustomerKeysets` table to decrypt data in the `EncryptedCustomerData` table.
 
-```
+```googlesql
 SELECT
   ecd.customer_id,
   AEAD.DECRYPT_BYTES(
@@ -104,7 +104,7 @@ FROM aead.EncryptedCustomerData AS ecd;
 
 ## `AEAD.DECRYPT_STRING`
 
-```
+```googlesql
 AEAD.DECRYPT_STRING(keyset, ciphertext, additional_data)
 ```
 
@@ -118,7 +118,7 @@ Like [`AEAD.DECRYPT_BYTES`](https://docs.cloud.google.com/bigquery/docs/referenc
 
 ## `AEAD.ENCRYPT`
 
-```
+```googlesql
 AEAD.ENCRYPT(keyset, plaintext, additional_data)
 ```
 
@@ -142,7 +142,7 @@ The output is ciphertext `BYTES` . The ciphertext contains a [Tink-specific](htt
 
 The following query uses the keysets for each `customer_id` in the `CustomerKeysets` table to encrypt the value of the plaintext `favorite_animal` in the `PlaintextCustomerData` table corresponding to that `customer_id` . The output contains a column of `customer_id` values and a column of corresponding ciphertext output as `BYTES` .
 
-```
+```googlesql
 WITH CustomerKeysets AS (
   SELECT 1 AS customer_id, KEYS.NEW_KEYSET('AEAD_AES_GCM_256') AS keyset UNION ALL
   SELECT 2, KEYS.NEW_KEYSET('AEAD_AES_GCM_256') UNION ALL
@@ -166,7 +166,7 @@ FROM PlaintextCustomerData AS pcd;
 
 ## `DETERMINISTIC_DECRYPT_BYTES`
 
-```
+```googlesql
 DETERMINISTIC_DECRYPT_BYTES(keyset, ciphertext, additional_data)
 ```
 
@@ -192,7 +192,7 @@ This example creates a table of unique IDs with associated plaintext values and 
 
 The following statement creates a table `CustomerKeysets` containing a column of unique IDs, a column of `DETERMINISTIC_AEAD_AES_SIV_CMAC_256` keysets, and a column of favorite animals.
 
-```
+```googlesql
 CREATE TABLE deterministic.CustomerKeysets AS
 SELECT
   1 AS customer_id,
@@ -212,7 +212,7 @@ SELECT
 
 The following statement creates a table `EncryptedCustomerData` containing a column of unique IDs and a column of ciphertext. The statement encrypts the plaintext `favorite_animal` using the keyset value from `CustomerKeysets` corresponding to each unique ID.
 
-```
+```googlesql
 CREATE TABLE deterministic.EncryptedCustomerData AS
 SELECT
   customer_id,
@@ -224,7 +224,7 @@ FROM
 
 The following query uses the keysets in the `CustomerKeysets` table to decrypt data in the `EncryptedCustomerData` table.
 
-```
+```googlesql
 SELECT
   ecd.customer_id,
   DETERMINISTIC_DECRYPT_BYTES(
@@ -239,7 +239,7 @@ FROM deterministic.EncryptedCustomerData AS ecd;
 
 ## `DETERMINISTIC_DECRYPT_STRING`
 
-```
+```googlesql
 DETERMINISTIC_DECRYPT_STRING(keyset, ciphertext, additional_data)
 ```
 
@@ -253,7 +253,7 @@ Like [`DETERMINISTIC_DECRYPT_BYTES`](https://docs.cloud.google.com/bigquery/docs
 
 ## `DETERMINISTIC_ENCRYPT`
 
-```
+```googlesql
 DETERMINISTIC_ENCRYPT(keyset, plaintext, additional_data)
 ```
 
@@ -277,7 +277,7 @@ The output is ciphertext `BYTES` . The ciphertext contains a [Tink-specific](htt
 
 The following query uses the keysets for each `customer_id` in the `CustomerKeysets` table to encrypt the value of the plaintext `favorite_animal` in the `PlaintextCustomerData` table corresponding to that `customer_id` . The output contains a column of `customer_id` values and a column of corresponding ciphertext output as `BYTES` .
 
-```
+```googlesql
 WITH CustomerKeysets AS (
   SELECT 1 AS customer_id,
   KEYS.NEW_KEYSET('DETERMINISTIC_AEAD_AES_SIV_CMAC_256') AS keyset UNION ALL
@@ -302,7 +302,7 @@ FROM PlaintextCustomerData AS pcd;
 
 ## `KEYS.ADD_KEY_FROM_RAW_BYTES`
 
-```
+```googlesql
 KEYS.ADD_KEY_FROM_RAW_BYTES(keyset, key_type, raw_key_bytes)
 ```
 
@@ -323,7 +323,7 @@ The primary cryptographic key remains the same as in `keyset` . The expected len
 
 The following query creates a table of customer IDs along with raw key bytes, called `CustomerRawKeys` , and a table of unique IDs, called `CustomerIds` . It creates a new `'AEAD_AES_GCM_256'` keyset for each `customer_id` ; then it adds a new key to each keyset, using the `raw_key_bytes` value corresponding to that `customer_id` . The output is a table where each row contains a `customer_id` and a keyset in `BYTES` , which contains the raw key added using KEYS.ADD_KEY_FROM_RAW_BYTES.
 
-```
+```googlesql
 WITH CustomerRawKeys AS (
   SELECT 1 AS customer_id, b'0123456789012345' AS raw_key_bytes UNION ALL
   SELECT 2, b'9876543210543210' UNION ALL
@@ -348,7 +348,7 @@ The output keysets each contain two things: the primary cryptographic key create
 
 ## `KEYS.KEYSET_CHAIN`
 
-```
+```googlesql
 KEYS.KEYSET_CHAIN(kms_resource_name, first_level_keyset)
 ```
 
@@ -362,7 +362,7 @@ This function takes the following arguments:
 
 - `kms_resource_name` : A non- `NULL` `STRING` literal, query parameter, or script variable that contains the resource path to the Cloud KMS key used to decrypt `first_level_keyset` . This key must reside in the same Cloud region or multi-region where this function is executed ( `global` isn't supported), and the caller must hold `roles/cloudkms.cryptoKeyDecrypterViaDelegation` ( `cloudkms.cryptoKeyVersions.useToDecryptViaDelegation` ). A Cloud KMS key looks like this:
 
-  ```
+  ```googlesql
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
@@ -378,7 +378,7 @@ This example creates a table of example data, then shows how to encrypt that dat
 
 The following statement creates a table `RawCustomerData` containing a column of customer ids and a column of favorite animals.
 
-```
+```googlesql
 CREATE TABLE aead.RawCustomerData AS
 SELECT
   1 AS customer_id,
@@ -395,7 +395,7 @@ SELECT
 
 The following statement creates a table `EncryptedCustomerData` containing a column of unique IDs and a column of ciphertext. The statement encrypts the plaintext `favorite_animal` using the first_level_keyset provided.
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE first_level_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -415,7 +415,7 @@ FROM
 
 The following query uses the first_level_keyset to decrypt data in the `EncryptedCustomerData` table.
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE first_level_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -436,7 +436,7 @@ The previous two steps also work with the `DETERMINISTIC_ENCRYPT` and `DETERMINI
 
 The following statement creates a table `EncryptedCustomerData` containing a column of unique IDs and a column of ciphertext. The statement encrypts the plaintext `favorite_animal` using the first_level_keyset provided. You can see that the ciphertext for `favorite_animal` is the same for customers 2 and 3 since their plaintext `favorite_animal` is the same.
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE first_level_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -456,7 +456,7 @@ FROM
 
 The following query uses the first_level_keyset to decrypt data in the `EncryptedCustomerData` table.
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE first_level_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -474,7 +474,7 @@ FROM daead.EncryptedCustomerData;
 
 For `FPE_ENCRYPT` and `FPE_DECRYPT` , you must create the wrapped keyset using the `FPE_FF1` key type. The following script creates a wrapped `FPE_FF1` keyset, then encrypts and decrypts a nine-digit array. In production, persist `wrapped_keyset` in a table rather than regenerating it on every run:
 
-```
+```googlesql
 DECLARE kms_resource_name STRING DEFAULT 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
 DECLARE wrapped_keyset BYTES;
 
@@ -505,7 +505,7 @@ FROM EncryptedData;
 
 ## `KEYS.KEYSET_FROM_JSON`
 
-```
+```googlesql
 KEYS.KEYSET_FROM_JSON(json_keyset)
 ```
 
@@ -521,7 +521,7 @@ Returns the input `json_keyset` `STRING` as serialized `BYTES` , which is a vali
 
 `KEYS.KEYSET_FROM_JSON` takes JSON-formatted `STRING` values like the following:
 
-```
+```json
 {
   "key":[
       {
@@ -541,13 +541,13 @@ Returns the input `json_keyset` `STRING` as serialized `BYTES` , which is a vali
 
 The following query creates a new keyset from a JSON-formatted `STRING` `json_keyset` :
 
-```
+```googlesql
 SELECT KEYS.KEYSET_FROM_JSON(json_keyset);
 ```
 
 This returns the `json_keyset` serialized as `BYTES` , like the following:
 
-```
+```googlesql
 \x08\x9d\x8e\x85\x82\x09\x12d\x0aX\x0a0
 type.googleapis.com/google.crypto.tink.AesGcmKey\x12\"\x1a qX\xe4IG\x87\x1f\xde
 \xe3)+e\x98\x0a\x1c}\xfe\x88<\x12\xeb\xc1t\xb8\x83\x1a\xcd\xa8\x97\x84g\x18\x01
@@ -556,7 +556,7 @@ type.googleapis.com/google.crypto.tink.AesGcmKey\x12\"\x1a qX\xe4IG\x87\x1f\xde
 
 ## `KEYS.KEYSET_LENGTH`
 
-```
+```googlesql
 KEYS.KEYSET_LENGTH(keyset)
 ```
 
@@ -572,7 +572,7 @@ Returns the number of keys in the provided keyset.
 
 This example references a JSON-formatted STRING called `json_keyset` that contains two keys:
 
-```
+```json
 {
    "primaryKeyId":1354994251,
    "key":[
@@ -604,7 +604,7 @@ This example references a JSON-formatted STRING called `json_keyset` that contai
 
 The following query converts `json_keyset` to a keyset and then returns the number of keys in the keyset:
 
-```
+```googlesql
 SELECT KEYS.KEYSET_LENGTH(KEYS.KEYSET_FROM_JSON(json_keyset)) as key_count;
 
 /*-----------+
@@ -616,7 +616,7 @@ SELECT KEYS.KEYSET_LENGTH(KEYS.KEYSET_FROM_JSON(json_keyset)) as key_count;
 
 ## `KEYS.KEYSET_TO_JSON`
 
-```
+```googlesql
 KEYS.KEYSET_TO_JSON(keyset)
 ```
 
@@ -632,13 +632,13 @@ Returns a JSON `STRING` representation of the input `keyset` . The returned JSON
 
 The following query returns a new `'AEAD_AES_GCM_256'` keyset as a JSON-formatted `STRING` .
 
-```
+```googlesql
 SELECT KEYS.KEYSET_TO_JSON(KEYS.NEW_KEYSET('AEAD_AES_GCM_256'));
 ```
 
 The result is a `STRING` like the following.
 
-```
+```json
 {
   "key":[
       {
@@ -658,7 +658,7 @@ The result is a `STRING` like the following.
 
 ## `KEYS.NEW_KEYSET`
 
-```
+```googlesql
 KEYS.NEW_KEYSET(key_type[, metadata => metadata_value])
 ```
 
@@ -686,7 +686,7 @@ This function takes the following arguments:
 
 The following query creates a keyset for each row in `CustomerIds` , which can subsequently be used to encrypt data. Each keyset contains a single encryption key with randomly-generated key data. Each row in the output contains a `customer_id` and an `'AEAD_AES_GCM_256'` key in `BYTES` .
 
-```
+```googlesql
 SELECT customer_id, KEYS.NEW_KEYSET('AEAD_AES_GCM_256') AS keyset
 FROM (
   SELECT 1 AS customer_id UNION ALL
@@ -697,7 +697,7 @@ FROM (
 
 The following query creates a raw test keyset for each row in `CustomerIds` using the `FPE_FF1` key type (use raw keysets for non-production testing only):
 
-```
+```googlesql
 SELECT customer_id, KEYS.NEW_KEYSET('FPE_FF1', metadata => '{"radix": 10, "input_length": 9}') AS keyset
 FROM (
   SELECT 1 AS customer_id UNION ALL
@@ -708,7 +708,7 @@ FROM (
 
 ## `KEYS.NEW_WRAPPED_KEYSET`
 
-```
+```googlesql
 KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, key_type[, metadata => metadata_value])
 ```
 
@@ -720,7 +720,7 @@ This function takes the following arguments:
 
 - `kms_resource_name` : A non- `NULL` constant `STRING` expression, query parameter, or script variable that contains the resource path to the Cloud KMS key. The Cloud KMS key must reside in the same Cloud region or multi-region where this function is executed ( `global` isn't supported), and the caller must hold `roles/cloudkms.cryptoKeyEncrypterViaDelegation` ( `cloudkms.cryptoKeyVersions.useToEncryptViaDelegation` ). A Cloud KMS key looks like this:
 
-  ```
+  ```googlesql
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
@@ -742,19 +742,19 @@ This function takes the following arguments:
 
 Put the following variables above each example query that you run:
 
-```
+```googlesql
 DECLARE kms_resource_name STRING DEFAULT 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
 ```
 
 The following query creates a wrapped keyset, which contains the ciphertext produced by encrypting a [Tink](https://github.com/google/tink/blob/master/proto/tink.proto) keyset with the specified Cloud KMS key. If you run the query multiple times, it generates multiple wrapped keysets, and each wrapped keyset is unique to each query that's run.
 
-```
+```googlesql
 SELECT KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, 'AEAD_AES_GCM_256');
 ```
 
 The following query creates a wrapped `FPE_FF1` keyset configured for 9 decimal digits ( `radix = 10` , `input_length = 9` ). When assigning the output to a script variable, wrap `KEYS.NEW_WRAPPED_KEYSET` in a scalar `SELECT` subquery:
 
-```
+```googlesql
 DECLARE wrapped_keyset BYTES;
 
 SET wrapped_keyset = (
@@ -768,7 +768,7 @@ SET wrapped_keyset = (
 
 Multiple calls to this function with the same arguments in one query return the same value. For example, the following query only creates one wrapped keyset and returns it for each row in a table called `my_table` (to create multiple distinct keysets with identical arguments, run separate SQL statements).
 
-```
+```googlesql
 SELECT
   *,
   KEYS.NEW_WRAPPED_KEYSET(kms_resource_name, 'AEAD_AES_GCM_256')
@@ -777,7 +777,7 @@ FROM my_table;
 
 ## `KEYS.REWRAP_KEYSET`
 
-```
+```googlesql
 KEYS.REWRAP_KEYSET(source_kms_resource_name, target_kms_resource_name, wrapped_keyset)
 ```
 
@@ -791,7 +791,7 @@ This function takes the following arguments:
 
 - `source_kms_resource_name` : A `STRING` literal representation of the Cloud KMS key you want to replace. This key must reside in the same Cloud region where this function is executed. A Cloud KMS key looks like this:
 
-  ```
+  ```googlesql
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
@@ -807,7 +807,7 @@ This function takes the following arguments:
 
 Put the following variables above each example query that you run:
 
-```
+```googlesql
 DECLARE source_kms_resource_name STRING;
 DECLARE target_kms_resource_name STRING;
 DECLARE wrapped_keyset BYTES;
@@ -818,13 +818,13 @@ SET wrapped_keyset = b'\012\044\000\107\275\360\176\264\206\332\235\215\304...';
 
 The following query rewraps a wrapped keyset. If you run the query multiple times, it generates multiple wrapped keysets, and each wrapped keyset is unique to each query that's run.
 
-```
+```googlesql
 SELECT KEYS.REWRAP_KEYSET(source_kms_resource_name, target_kms_resource_name, wrapped_keyset);
 ```
 
 Multiple calls to this function with the same arguments in one query returns the same value. For example, the following query only creates one wrapped keyset and returns it for each row in a table called `my_table` .
 
-```
+```googlesql
 SELECT
   *,
   KEYS.REWRAP_KEYSET(source_kms_resource_name, target_kms_resource_name, wrapped_keyset)
@@ -833,7 +833,7 @@ FROM my_table
 
 ## `KEYS.ROTATE_KEYSET`
 
-```
+```googlesql
 KEYS.ROTATE_KEYSET(keyset, key_type)
 ```
 
@@ -853,7 +853,7 @@ The new `key_type` must match the key type of existing keys in the `keyset` .
 
 The following statement creates a table containing a column of unique `customer_id` values and `'AEAD_AES_GCM_256'` keysets. Then, it creates a new primary cryptographic key within each keyset in the source table using `KEYS.ROTATE_KEYSET` . Each row in the output contains a `customer_id` and an `'AEAD_AES_GCM_256'` keyset in `BYTES` .
 
-```
+```googlesql
 WITH ExistingKeysets AS (
 SELECT 1 AS customer_id, KEYS.NEW_KEYSET('AEAD_AES_GCM_256') AS keyset
     UNION ALL
@@ -866,7 +866,7 @@ FROM ExistingKeysets;
 
 ## `KEYS.ROTATE_WRAPPED_KEYSET`
 
-```
+```googlesql
 KEYS.ROTATE_WRAPPED_KEYSET(kms_resource_name, wrapped_keyset, key_type)
 ```
 
@@ -880,7 +880,7 @@ This function takes the following arguments:
 
 - `kms_resource_name` : A `STRING` literal representation of the [Cloud KMS key](https://cloud.google.com/kms/docs/resource-hierarchy) that was used to wrap the wrapped keyset. The Cloud KMS key must reside in the same Cloud region where this function is executed. A Cloud KMS key looks like this:
 
-  ```
+  ```googlesql
   gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key
   ```
 
@@ -896,7 +896,7 @@ This function takes the following arguments:
 
 Put the following variables above each example query that you run:
 
-```
+```googlesql
 DECLARE kms_resource_name STRING;
 DECLARE wrapped_keyset BYTES;
 SET kms_resource_name = 'gcp-kms://projects/my-project/locations/us/keyRings/my-key-ring/cryptoKeys/my-crypto-key';
@@ -905,13 +905,13 @@ SET wrapped_keyset = b'\012\044\000\107\275\360\176\264\206\332\235\215\304...';
 
 The following query rotates a wrapped keyset. If you run the query multiple times, it generates multiple wrapped keysets, and each wrapped keyset is unique to each query that's run.
 
-```
+```googlesql
 SELECT KEYS.ROTATE_WRAPPED_KEYSET(kms_resource_name, wrapped_keyset, 'AEAD_AES_GCM_256');
 ```
 
 Multiple calls to this function with the same arguments in one query returns the same value. For example, the following query only creates one wrapped keyset and returns it for each row in a table called `my_table` .
 
-```
+```googlesql
 SELECT
   *,
   KEYS.ROTATE_WRAPPED_KEYSET(kms_resource_name, wrapped_keyset, 'AEAD_AES_GCM_256')

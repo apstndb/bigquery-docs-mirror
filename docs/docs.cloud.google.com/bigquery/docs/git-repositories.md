@@ -293,7 +293,7 @@ When you access a notebook from within a BigQuery Studio Git repository, you can
 
 To mount the Git repository, run the following Python code in your notebook:
 
-```
+```python
 from google_dataform_fuse_widget import FuseWidget
 FuseWidget()
 ```

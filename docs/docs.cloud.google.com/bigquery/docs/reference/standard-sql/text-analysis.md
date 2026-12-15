@@ -34,7 +34,7 @@ This analyzer doesn't support any text analyzer options or token filters.
 
 The following query uses `NO_OP_ANALYZER` as the text analyzer:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'NO_OP_ANALYZER'
@@ -71,7 +71,7 @@ This analyzer supports token filters. For more information, see [`token_filters`
 
 The following query uses `LOG_ANALYZER` as the text analyzer:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'LOG_ANALYZER'
@@ -86,7 +86,7 @@ SELECT TEXT_ANALYZE(
 
 Because `LOG_ANALYZER` is the default text analyzer, you don't need to specify it in the query. For example, the following query produces the same results as the preceding query:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.'
 ) AS results
@@ -106,7 +106,7 @@ This analyzer supports token filters. For more information, see [`token_filters`
 
 The following query uses `PATTERN_ANALYZER` as the text analyzer. Because the default regular expression is used, only words that have two or more characters are included as terms. Also, the results are lowercase. Notice that `i` and `2` don't appear in the results.
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'PATTERN_ANALYZER'
@@ -159,7 +159,7 @@ You can add any ASCII string as a delimiter. The length of a delimiter must be l
 
 **Example**
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'LOG_ANALYZER',
@@ -195,7 +195,7 @@ If this analyzer option isn't provided for the `PATTERN_ANALYZER` text analyzer,
 
 **Example**
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'PATTERN_ANALYZER',
@@ -233,7 +233,7 @@ For more information about the specific token filters you can add, see [Token fi
 
 For example, this query contains both `patterns` and `token_filters` options:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'PATTERN_ANALYZER',
@@ -342,7 +342,7 @@ Here are some of the filters that you can apply to terms, using the token filter
 
 In the following example, the terms are NFKC normalized, and then because ICU case folding is `true` , the terms are converted to lowercase. Finally, the lowercase words `pies` and `2` are removed from the query.
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -373,7 +373,7 @@ SELECT TEXT_ANALYZE(
 
 The following query is similar to the preceding one, but the order of token filters is re-ordered, and this affects the outcome of the query. In the results, `2` and `PIEs` is retained because `②` is normalized to `2` and `PIEs` is normalized to `pies` after the stop words token filter is applied:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -404,7 +404,7 @@ SELECT TEXT_ANALYZE(
 
 You can use the same token filter as many times as you'd like in a query. In the following query, `stop_words` is used twice:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -456,7 +456,7 @@ Normalization isn't applied to terms.
 
 In the following query, normalization isn't applied to the results:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -500,7 +500,7 @@ Performs ASCII lowercasing on the resulting terms.
 
 In the following query, ASCII lowercasing is applied to the results:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -544,7 +544,7 @@ Performs Unicode lowercasing on the resulting terms. Mapping between lowercase a
 
 In the following query, Unicode lowercasing is applied to the results:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -589,7 +589,7 @@ Performs ICU case folding, which converts the resulting terms to lowercase.
 
 In the following query, ICU case folding is applied to the results:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -635,7 +635,7 @@ Don't convert uppercase characters to lowercase characters in the resulting term
 
 In the following query, ICU case folding isn't applied to the results:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -681,7 +681,7 @@ Normalizes text with [ICU NFC normalization](https://en.wikipedia.org/wiki/Unico
 
 In the following query, NFC normalization is applied to the results:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -727,7 +727,7 @@ Normalizes text with [ICU NFKC normalization](https://en.wikipedia.org/wiki/Unic
 
 In the following query, NFKC normalization is applied to the results:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -772,7 +772,7 @@ Normalizes text with [ICU NFD normalization](https://en.wikipedia.org/wiki/Unico
 
 In the following query, although the input and output for `ñ` look the same, the bytes are different (input is `\u00f1` , output is `\u006e \u0303` ).
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -818,7 +818,7 @@ Normalizes text with [ICU NFKD normalization](https://en.wikipedia.org/wiki/Unic
 
 In the following query, although the input and output for `ñ` look the same, the bytes are different (input is `\u00f1` , output is `\u006e \u0303` ).
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like ❶ ② pies, you like Ño PIEs',
   analyzer=>'LOG_ANALYZER',
@@ -863,7 +863,7 @@ Exclude a list of terms (tokens) from the results.
 
 In the following query, the words `they` and `pie` are excluded from the results:
 
-```
+```googlesql
 SELECT TEXT_ANALYZE(
   'I like pie, you like-pie, they like 2 PIEs.',
   analyzer=>'LOG_ANALYZER',

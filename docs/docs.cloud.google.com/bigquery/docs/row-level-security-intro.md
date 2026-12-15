@@ -46,7 +46,7 @@ Consider the case where the table `dataset1.table1` contains rows belonging to d
 
 You can create and populate the example table by using the following query:
 
-```
+```googlesql
 CREATE TABLE IF NOT EXISTS
   dataset1.table1 (partner STRING,
     contact STRING,
@@ -66,7 +66,7 @@ VALUES
 
 Row-level security lets a data owner or administrator implement policies. The following statement implements a policy that restricts users in the APAC mailing group to see only partners from the APAC region:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY
   apac_filter
 ON
@@ -81,7 +81,7 @@ The resulting behavior is that users in the `sales-apac@example.com` group can v
 
 The following statement implements a policy that restricts both individuals and groups to see only partners from the US region:
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY
   us_filter
 ON
@@ -103,7 +103,7 @@ Now, consider a different use case, where you have a table that contains salary 
 
 You can create and populate the example table by using the following query:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE
   dataset1.table1 (name STRING,
     department STRING,
@@ -123,7 +123,7 @@ VALUES
 
 The row access policy in the following statement restricts querying to members of the company domain. In addition, the use of the `SESSION_USER()` function restricts access only to rows that belong to the user running the query, based on their user email address.
 
-```
+```googlesql
 CREATE ROW ACCESS POLICY
   salary_personal
 ON

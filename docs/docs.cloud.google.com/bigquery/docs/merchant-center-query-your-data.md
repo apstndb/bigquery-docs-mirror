@@ -28,7 +28,7 @@ In each of the following queries, replace ` dataset ` with your dataset name. Re
 
 The following SQL sample query provides the number of products, products with issues, and issues by day.
 
-```
+```googlesql
 SELECT
   _PARTITIONDATE AS date,
   COUNT(*) AS num_products,
@@ -48,7 +48,7 @@ ORDER BY
 
 The following SQL sample query provides the number of products that are not approved for display in Shopping Ads, separated by country. Disapproval can result from the destination being [excluded](https://support.google.com/merchants/answer/6324486) or because of an issue with the product.
 
-```
+```googlesql
 SELECT
   _PARTITIONDATE AS date,
   disapproved_country,
@@ -69,7 +69,7 @@ ORDER BY
 
 The following SQL sample query retrieves the number of products with disapproved issues, separated by country.
 
-```
+```googlesql
 SELECT
   _PARTITIONDATE AS date,
   applicable_country,

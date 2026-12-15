@@ -23,7 +23,7 @@ You can only use differentially private aggregate functions with [differentially
 
 ## `AVG` ( `DIFFERENTIAL_PRIVACY` )
 
-```
+```googlesql
 WITH DIFFERENTIAL_PRIVACY ...
   AVG(
     expression,
@@ -50,7 +50,7 @@ This function must be used with the [`DIFFERENTIAL_PRIVACY` clause](https://docs
 
 The following differentially private query gets the average number of each item requested per professor. Smaller aggregations might not be included. This query references a table called [`professors`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#dp_example_tables) .
 
-```
+```googlesql
 -- With noise, using the epsilon parameter.
 SELECT
   WITH DIFFERENTIAL_PRIVACY
@@ -70,7 +70,7 @@ GROUP BY item;
  +----------+------------------*/
 ```
 
-```
+```googlesql
 -- Without noise, using the epsilon parameter.
 -- (this un-noised version is for demonstration only)
 SELECT
@@ -100,7 +100,7 @@ GROUP BY item;
 
 #### Signature 1
 
-```
+```googlesql
 WITH DIFFERENTIAL_PRIVACY ...
   COUNT(
     *,
@@ -126,7 +126,7 @@ This function must be used with the [`DIFFERENTIAL_PRIVACY` clause](https://docs
 
 The following differentially private query counts the number of requests for each item. This query references a table called [`professors`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#dp_example_tables) .
 
-```
+```googlesql
 -- With noise, using the epsilon parameter.
 SELECT
   WITH DIFFERENTIAL_PRIVACY
@@ -146,7 +146,7 @@ GROUP BY item;
  +----------+-----------------*/
 ```
 
-```
+```googlesql
 -- Without noise, using the epsilon parameter.
 -- (this un-noised version is for demonstration only)
 SELECT
@@ -171,7 +171,7 @@ GROUP BY item;
 
 #### Signature 2
 
-```
+```googlesql
 WITH DIFFERENTIAL_PRIVACY ...
   COUNT(
     expression,
@@ -196,7 +196,7 @@ This function must be used with the [`DIFFERENTIAL_PRIVACY` clause](https://docs
 
 The following differentially private query counts the number of requests made for each type of item. This query references a table called [`professors`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#dp_example_tables) .
 
-```
+```googlesql
 -- With noise, using the epsilon parameter.
 SELECT
   WITH DIFFERENTIAL_PRIVACY
@@ -216,7 +216,7 @@ GROUP BY item;
  +----------+-----------------*/
 ```
 
-```
+```googlesql
 -- Without noise, using the epsilon parameter.
 -- (this un-noised version is for demonstration only)
 SELECT
@@ -241,7 +241,7 @@ GROUP BY item;
 
 ## `PERCENTILE_CONT` ( `DIFFERENTIAL_PRIVACY` )
 
-```
+```googlesql
 WITH DIFFERENTIAL_PRIVACY ...
   PERCENTILE_CONT(
     expression,
@@ -272,7 +272,7 @@ This function must be used with the [`DIFFERENTIAL_PRIVACY` clause](https://docs
 
 The following differentially private query gets the percentile of items requested. Smaller aggregations might not be included. This query references a view called [`professors`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#dp_example_tables) .
 
-```
+```googlesql
 -- With noise, using the epsilon parameter.
 SELECT
   WITH DIFFERENTIAL_PRIVACY
@@ -295,7 +295,7 @@ GROUP BY item;
 
 ## `SUM` ( `DIFFERENTIAL_PRIVACY` )
 
-```
+```googlesql
 WITH DIFFERENTIAL_PRIVACY ...
   SUM(
     expression,
@@ -325,7 +325,7 @@ One of the following [supertypes](https://docs.cloud.google.com/bigquery/docs/re
 
 The following differentially private query gets the sum of items requested. Smaller aggregations might not be included. This query references a view called [`professors`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#dp_example_tables) .
 
-```
+```googlesql
 -- With noise, using the epsilon parameter.
 SELECT
   WITH DIFFERENTIAL_PRIVACY
@@ -345,7 +345,7 @@ GROUP BY item;
  +----------+-----------*/
 ```
 
-```
+```googlesql
 -- Without noise, using the epsilon parameter.
 -- (this un-noised version is for demonstration only)
 SELECT
@@ -393,11 +393,11 @@ When clamping is implicit, part of the total epsilon is spent picking bounds. Th
 
 #### Explicitly clamp values
 
-```
+```googlesql
 contribution_bounds_per_group => (lower_bound,upper_bound)
 ```
 
-```
+```googlesql
 contribution_bounds_per_row => (lower_bound,upper_bound)
 ```
 

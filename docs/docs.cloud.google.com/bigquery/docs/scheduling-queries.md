@@ -71,7 +71,7 @@ To manually test a query string with `@run_time` and `@run_date` parameters befo
 
 The `@run_time` parameter is part of the query string in this example, which queries a public dataset named [`hacker_news.stories`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=hacker_news&page=dataset) .
 
-```
+```googlesql
 SELECT @run_time AS time,
   title,
   author,
@@ -272,7 +272,7 @@ To schedule a query, select one of the following options. For a description of t
 
 To create a scheduled query, add the options `destination_table` (or `target_dataset` ), `--schedule` , and `--display_name` to your `bq query` command.
 
-```
+```bash
 bq query \
 --display_name=name \
 --destination_table=table \
@@ -345,7 +345,7 @@ Optional flags:
 
 - `--destination_kms_key` specifies the [key resource ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption#key_resource_id) for the key if you use a customer-managed encryption key (CMEK) for this transfer. For information about how CMEK works with the BigQuery Data Transfer Service, see [Specify encryption key with scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries#CMEK) .
 
-```
+```bash
 bq mk \
 --transfer_config \
 --target_dataset=dataset \
@@ -798,7 +798,7 @@ Optional flags:
 
 - `--destination_kms_key` specifies the [key resource ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption#key_resource_id) for the Cloud KMS key if you use a customer-managed encryption key (CMEK) for this transfer. For information about how customer-managed encryption keys (CMEK) works with the BigQuery Data Transfer Service, see [Specify encryption key with scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries#CMEK) .
 
-```
+```bash
 bq update \
 --target_dataset=dataset \
 --display_name=name \
@@ -1147,7 +1147,7 @@ Enter the `bq mk` command and supply the transfer run flag `--transfer_run` . Th
 - `--start_time`
 - `--end_time`
 
-```
+```bash
 bq mk \
 --transfer_run \
 --start_time='start_time' \

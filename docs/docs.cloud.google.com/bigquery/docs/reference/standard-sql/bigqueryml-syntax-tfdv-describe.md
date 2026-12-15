@@ -12,7 +12,7 @@ This document describes the `ML.TFDV_DESCRIBE` function, which you can use to ge
 
 ## Syntax
 
-```
+```sql
 ML.TFDV_DESCRIBE(
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) },
   STRUCT(
@@ -44,7 +44,7 @@ ML.TFDV_DESCRIBE(
 
 The following example returns statistics for the `penguins` public dataset and uses 20 buckets for rank histograms for string values:
 
-```
+```sql
 SELECT * FROM ML.TFDV_DESCRIBE(
   TABLE `bigquery-public-data.ml_datasets.penguins`,
   STRUCT(20 AS num_rank_histogram_buckets)

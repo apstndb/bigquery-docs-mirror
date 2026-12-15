@@ -36,7 +36,7 @@ For service account keys created in Google Cloud console or by using the gcloud 
 
 The following example uses the [BigQuery client library for Java](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) to create and sign a JWT. The default scope for BigQuery API is set to `https://www.googleapis.com/auth/bigquery` in the client library.
 
-```
+```java
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryOptions;

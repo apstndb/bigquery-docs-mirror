@@ -67,7 +67,7 @@ To create an empty time-unit column-partitioned table with a schema definition:
     3.  In the **Schema** section, enter the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition. The schema must include a `DATE` , `TIMESTAMP` , or `DATETIME` column for the partitioning column. For more information, see [Specifying a schema](https://docs.cloud.google.com/bigquery/docs/schemas) . You can enter schema information manually by using one of the following methods:
         - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
-          ```
+          ```bash
           bq show --format=prettyjson dataset.table
           ```
 
@@ -90,7 +90,7 @@ The following example creates a table with daily partitions based on the `transa
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE
       mydataset.newtable (transaction_id INT64, transaction_date DATE)
     PARTITION BY
@@ -108,7 +108,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The default partitioning type for `DATE` columns is daily partitioning. To specify a different partitioning type, include the [`DATE_TRUNC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions#date_trunc) function in the `PARTITION BY` clause. For example, the following query creates a table with monthly partitions:
 
-```
+```googlesql
 CREATE TABLE
   mydataset.newtable (transaction_id INT64, transaction_date DATE)
 PARTITION BY
@@ -120,7 +120,7 @@ PARTITION BY
 
 You can also specify a `TIMESTAMP` or `DATETIME` column as the partitioning column. In that case, include the `TIMESTAMP_TRUNC` or `DATETIME_TRUNC` function in the `PARTITION BY` clause to specify the partition type. For example, the following statement creates a table with daily partitions based on a `TIMESTAMP` column:
 
-```
+```googlesql
 CREATE TABLE
   mydataset.newtable (transaction_id INT64, transaction_ts TIMESTAMP)
 PARTITION BY
@@ -138,7 +138,7 @@ PARTITION BY
 
 2.  Use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) command with the `--table` flag (or `-t` shortcut):
 
-    ```
+    ```bash
     bq mk \
        --table \
        --schema SCHEMA \
@@ -164,7 +164,7 @@ PARTITION BY
 
     The following example creates a table named `mytable` that is partitioned on the `ts` column, using hourly partitioning. The partition expiration is 259,200 seconds (3 days).
 
-    ```
+    ```bash
     bq mk \
        -t \
        --schema 'ts:TIMESTAMP,qtr:STRING,sales:FLOAT' \
@@ -535,7 +535,7 @@ The following example creates a table with daily partitions:
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE
       mydataset.newtable (transaction_id INT64)
     PARTITION BY
@@ -553,7 +553,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The default partitioning type for ingestion-time partitioning is daily partitioning. To specify a different partitioning type, include the [`DATE_TRUNC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions#date_trunc) function in the `PARTITION BY` clause. For example, the following query creates a table with monthly partitions:
 
-```
+```googlesql
 CREATE TABLE
   mydataset.newtable (transaction_id INT64)
 PARTITION BY
@@ -571,7 +571,7 @@ PARTITION BY
 
 2.  Use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) command with the `--table` flag (or `-t` shortcut):
 
-    ```
+    ```bash
     bq mk \
        --table \
        --schema SCHEMA \
@@ -595,7 +595,7 @@ PARTITION BY
 
     The following example creates an ingestion-time partitioned table named `mytable` . The table has daily partitioning, with a partition expiration of 259,200 seconds (3 days).
 
-    ```
+    ```bash
     bq mk \
        -t \
        --schema qtr:STRING,sales:FLOAT,year:STRING \
@@ -782,7 +782,7 @@ The following example creates a table that is partitioned on the `customer_id` c
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.newtable (customer_id INT64, date1 DATE)
     PARTITION BY
       RANGE_BUCKET(customer_id, GENERATE_ARRAY(0, 100, 10))
@@ -804,7 +804,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) command with the `--table` flag (or `-t` shortcut):
 
-    ```
+    ```bash
     bq mk \
        --schema schema \
        --range_partitioning=COLUMN_NAME,START,END,INTERVAL \
@@ -830,7 +830,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     The following example creates a table named `mytable` that is partitioned on the `customer_id` column.
 
-    ```
+    ```bash
     bq mk \
        -t \
        --schema 'customer_id:INTEGER,qtr:STRING,sales:FLOAT' \
@@ -1151,7 +1151,7 @@ The following example creates a table that is partitioned on the `transaction_da
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE
       mydataset.newtable (transaction_id INT64, transaction_date DATE)
     PARTITION BY
@@ -1180,7 +1180,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     Time-unit column-partitioning:
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --destination_table TABLE_NAME \
@@ -1191,7 +1191,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     Ingestion-time partitioning:
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --destination_table TABLE_NAME \
@@ -1201,7 +1201,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     Integer-range partitioning:
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --destination_table PROJECT_ID:DATASET.TABLE \
@@ -1223,7 +1223,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     The following example creates a table that is partitioned on the `transaction_date` column, using monthly partitioning.
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --destination_table mydataset.newtable \
@@ -1234,7 +1234,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     The following example creates a table that is partitioned on the `customer_id` column, using integer-range partitioning.
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --destination_table mydataset.newtable \
@@ -1244,7 +1244,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     For ingestion-time partitioned tables, you can also load data into a specific partition by using a [partition decorator](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-table-data#write-to-partition) . The following example creates a new ingestion-time partitioned table and loads data into the `20180201` (February 1, 2018) partition:
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false  \
        --time_partitioning_type=DAY \
@@ -1260,7 +1260,7 @@ To save query results to a partitioned table, call the [`jobs.insert`](https://d
 
 If you previously created date-sharded tables, you can convert the entire set of related tables into a single ingestion-time partitioned table by using the [`partition`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_partition) command in the bq command-line tool.
 
-```
+```bash
 bq --location=LOCATION partition \
     --time_partitioning_type=PARTITION_TYPE \
     --time_partitioning_expiration INTEGER \

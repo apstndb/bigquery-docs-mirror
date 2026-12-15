@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the description on a dataset with ID `my-dataset`
 
-```
+```bash
 gcloud alpha bq datasets update my-dataset --description 'My New Dataset Description'
 ```
 

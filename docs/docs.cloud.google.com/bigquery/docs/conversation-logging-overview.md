@@ -106,7 +106,7 @@ You can manage retention, access, encryption, and perimeter security for your co
 
   - **VPC Service Controls** : if you use a service perimeter, include both `geminidataanalytics.googleapis.com` and `bigquery.googleapis.com` in the perimeter that contains the agent's project. The service agent writes to the log table from Google-managed infrastructure, so if the perimeter restricts `bigquery.googleapis.com` , add an ingress rule like the following. Replace `PROJECT_NUMBER` with the agent's project number:
 
-    ```
+    ```yaml
     - ingressFrom:
         identities:
         - serviceAccount:service-PROJECT_NUMBER@gcp-sa-geminidataanalytics.iam.gserviceaccount.com

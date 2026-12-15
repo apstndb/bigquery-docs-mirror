@@ -12,7 +12,7 @@ You can create a search index in BigQuery to perform efficient text searches acr
 
 ## Create a search index
 
-To create a search index, use the [`CREATE SEARCH INDEX`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) DDL statement. To specify primitive data types to be indexed, see [Create a search index and specify the columns and data types](https://docs.cloud.google.com/bigquery/docs/search-index#create_a_search_index_and_specify_the_columns_and_data_types) . If you don't specify any data types, then by default, BigQuery indexes columns of the following types that contain `STRING` data:
+To create a search index, use the [`CREATE SEARCH INDEX`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) DDL statement. You can't create a search index directly on a view, materialized view, or external table. To specify primitive data types to be indexed, see [Create a search index and specify the columns and data types](https://docs.cloud.google.com/bigquery/docs/search-index#create_a_search_index_and_specify_the_columns_and_data_types) . If you don't specify any data types, then by default, BigQuery indexes columns of the following types that contain `STRING` data:
 
 - `STRING`
 - `ARRAY<STRING>`
@@ -25,7 +25,7 @@ When you create a search index, you can specify the type of [text analyzer](http
 
 In the following example, a search index is created on columns `a` and `c` of `simple_table` and uses the `LOG_ANALYZER` text analyzer by default:
 
-```
+```googlesql
 CREATE TABLE dataset.simple_table(a STRING, b INT64, c JSON);
 
 CREATE SEARCH INDEX my_index
@@ -38,7 +38,7 @@ When you create a search index on `ALL COLUMNS` , all `STRING` or `JSON` data in
 
 In the following example, a search index is created on `a` , `c.e` , and `c.f.g` , and uses the `NO_OP_ANALYZER` text analyzer:
 
-```
+```googlesql
 CREATE TABLE dataset.my_table(
   a STRING,
   b INT64,
@@ -60,7 +60,7 @@ When you create a search index, you can specify data types to use. Data types co
 
 In the following example, a search index is created on columns `a` , `b` , `c` and `d` of a table named `simple_table` . The supported column data types are `STRING` , `INT64` , and `TIMESTAMP` .
 
-```
+```googlesql
 CREATE TABLE dataset.simple_table(a STRING, b INT64, c JSON, d TIMESTAMP);
 
 CREATE SEARCH INDEX my_index
@@ -74,7 +74,7 @@ When you create a search index on `ALL COLUMNS` with the `data_types` option spe
 
 In the following example, a search index is created on `ALL COLUMNS` with data types specified. Columns `a` , `b` , `c` , `d.e` , `d.f` , `d.g.h` , `d.g.i` of a table named `my_table` is indexed:
 
-```
+```googlesql
 CREATE TABLE dataset.my_table(
   a STRING,
   b INT64,
@@ -105,19 +105,19 @@ Internally, BigQuery tables are organized into files. When you create an index, 
 
 For example, suppose you have the following table that contains job postings:
 
-```
+```sql
 CREATE TABLE my_dataset.job_postings (job_id INT64, company_name STRING, job_description STRING);
 ```
 
 The word *skills* probably appears frequently in the `job_description` column, but rarely in the `company_name` column. Suppose you run the following query:
 
-```
+```sql
 SELECT * FROM my_dataset.job_postings WHERE SEARCH(company_name, 'skills');
 ```
 
 If you created a search index on the columns `company_name` and `job_description` without specifying column granularity, then BigQuery would scan every file in which the word *skills* appears in either the `job_description` or `company_name` column. To improve the performance of this query, you could set the column granularity for `company_name` to `COLUMN` :
 
-```
+```sql
 CREATE SEARCH INDEX my_index
 ON my_dataset.job_postings (
   company_name OPTIONS(index_granularity = 'COLUMN'),
@@ -166,7 +166,7 @@ The following table can help you understand the cost of different index alterati
 
 You can use the `last_index_alteration_info` field in the [`INFORMATION_SCHEMA.SEARCH_INDEXES` view](https://docs.cloud.google.com/bigquery/docs/information-schema-indexes) to track the coverage of the revised index. For example, the following query shows the alteration status of all indexes on tables in the dataset `my_dataset` in the project `my_project` . If an index alteration is finished, then the value for `last_index_alteration_info` is `NULL` .
 
-```
+```googlesql
 SELECT
   table_name,
   index_name,
@@ -202,7 +202,7 @@ This section includes example queries of the `INFORMATION_SCHEMA.SEARCH_INDEXES`
 
 The following example shows all active search indexes on tables in the dataset `my_dataset` , located in the project `my_project` . It includes their names, the DDL statements used to create them, their coverage percentage, and their text analyzer. If an indexed base table is less than 10GB, then its index is not populated, in which case `coverage_percentage` is 0.
 
-```
+```googlesql
 SELECT table_name, index_name, ddl, coverage_percentage, analyzer
 FROM my_project.my_dataset.INFORMATION_SCHEMA.SEARCH_INDEXES
 WHERE index_status = 'ACTIVE';
@@ -225,7 +225,7 @@ This section includes example queries of the `INFORMATION_SCHEMA.SEARCH_INDEX_CO
 
 The following example creates a search index on all columns of `my_table` .
 
-```
+```googlesql
 CREATE TABLE dataset.my_table(
   a STRING,
   b INT64,
@@ -240,7 +240,7 @@ ON dataset.my_table(ALL COLUMNS);
 
 The following query extracts information on which fields are indexed. The `index_field_path` indicates which field of a column is indexed. This differs from the `index_column_name` only in the case of a `STRUCT` , where the full path to the indexed field is given. In this example, column `c` contains an `ARRAY<STRING>` field `e` and another `STRUCT` called `f` which contains a `STRING` field `g` , each of which is indexed.
 
-```
+```googlesql
 SELECT table_name, index_name, index_column_name, index_field_path
 FROM my_project.dataset.INFORMATION_SCHEMA.SEARCH_INDEX_COLUMNS
 ```
@@ -259,7 +259,7 @@ The result is similar to the following:
 
 The following query joins the `INFORMATION_SCHEMA.SEARCH_INDEX_COLUMNS` view with the `INFORMATION_SCHEMA.SEARCH_INDEXES` and `INFORMATION_SCHEMA.COLUMNS` views to include the search index status and the data type of each column:
 
-```
+```googlesql
 SELECT
   index_columns_view.index_catalog AS project_name,
   index_columns_view.index_SCHEMA AS dataset_name,
@@ -310,7 +310,7 @@ This section includes example queries of the `INFORMATION_SCHEMA.SEARCH_INDEXES_
 
 The following example illustrates if the total indexed base table size across an organization, utilizing shared slots within the US multi-region, exceeds 100 TB:
 
-```
+```sql
 WITH
  indexed_base_table_size AS (
  SELECT
@@ -354,7 +354,7 @@ The result is similar to the following:
 
 The following example gives the breakdown on each project in a US multi-region with the total size of indexed base tables:
 
-```
+```sql
 SELECT
  search_index.project_id,
  search_index.use_background_reservation,
@@ -395,7 +395,7 @@ The result is similar to the following:
 
 This following example returns all search indexes that are throttled within the organization and region:
 
-```
+```sql
 SELECT project_id, index_schema, table_name, index_name
 FROM
  `region-us`.INFORMATION_SCHEMA.SEARCH_INDEXES_BY_ORGANIZATION
@@ -452,7 +452,7 @@ Use the [`CREATE ASSIGNMENT` DDL statement](https://docs.cloud.google.com/bigque
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE ASSIGNMENT
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
     OPTIONS (
@@ -504,7 +504,7 @@ Replace the following:
 
 A new indexing job is created every time an index is created or updated on a single table. To view information about the job, query the [`INFORMATION_SCHEMA.JOBS*` views](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) . You can filter for indexing jobs by setting `` job_type IS NULL AND SEARCH(job_id, '`search_index`') `` in the `WHERE` clause of your query. The following example lists the five most recent indexing jobs in the project `my_project` :
 
-```
+```googlesql
 SELECT *
 FROM
  region-us.INFORMATION_SCHEMA.JOBS
@@ -551,7 +551,7 @@ The following estimates can help you to approximate how many slots your reservat
 
 The best way to assess the number of slots you need to efficiently run your index-management jobs is to monitor your slot utilization and adjust the reservation size accordingly. The following query produces the daily slot usage for index-management jobs. Only the past 30 days are included in the region `us-west1` :
 
-```
+```googlesql
 SELECT
   TIMESTAMP_TRUNC(job.creation_time, DAY) AS usage_date,
   -- Aggregate total_slots_ms used for index-management jobs in a day and divide
@@ -589,7 +589,7 @@ If an indexed table is deleted, its index is deleted automatically.
 
 Example:
 
-```
+```googlesql
 DROP SEARCH INDEX my_index ON dataset.simple_table;
 ```
 

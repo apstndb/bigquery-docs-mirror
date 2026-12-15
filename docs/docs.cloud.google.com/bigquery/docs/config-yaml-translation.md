@@ -178,7 +178,7 @@ Each `*.config.yaml` file must include a top-level `type` header that specifies 
 
 The following example uses the `experimental_object_rewriter` type to convert all output object names to uppercase:
 
-```
+```yaml
 type: experimental_object_rewriter
 global:
   outputName:
@@ -190,7 +190,7 @@ global:
 
 To perform entity-specific transformations, specify the source SQL entity in the configuration file. All `match` properties are optional; only use the `match` properties needed for a transformation. The `match` field compares against source object names after resolving any configured `defaultDatabase` and `schemaSearchPath` , except in `outputName` rules when `global.outputName` is also configured. For more information, see [Output name mapping](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#output_name_mapping) . The following configuration YAML exposes properties to be matched in order to select specific entities:
 
-```
+```yaml
 match:
   database: <literal_name>
   schema: <literal_name>
@@ -215,7 +215,7 @@ Description of each `match` property:
 
 For example, the following configuration YAML specifies the `match` properties to select the `testdb.acme.employee` table for a temporary table transformation.
 
-```
+```yaml
 type: object_rewriter
 relation:
 -
@@ -228,7 +228,7 @@ relation:
 
 You can use the `databaseRegex` , `schemaRegex` , `relationRegex` , and `attributeRegex` properties to specify regular expressions in order to select a subset of entities. The following example changes all relations from `tmp_schema` schema in `testdb` to temporary, as long as their name starts with `tmp_` :
 
-```
+```yaml
 type: object_rewriter
 relation:
 -
@@ -240,14 +240,14 @@ relation:
 
 Both literal and `regex` properties are matched in a case-insensitive manner. You can enforce case-sensitive matching by using a `regex` with a disabled `i` flag, as seen in the following example:
 
-```
+```yaml
 match:
   relationRegex: "(?-i:<actual_regex>)"
 ```
 
 You can also specify fully-qualified entities using an equivalent short-string syntax. A short-string syntax expects exactly 3 (for relation selection) or 4 (for attribute selection) name segments delimited with dots, as the example `testdb.acme.employee` . The segments are then internally interpreted as if they were passed as `database` , `schema` , `relation` and `attribute` respectively. This means that names are matched literally, thus regular expressions are not allowed in short syntax. The following example shows the use of short-string syntax to specify a fully-qualified entity in a configuration YAML file:
 
-```
+```yaml
 type: object_rewriter
 relation:
 -
@@ -257,7 +257,7 @@ relation:
 
 If a table contains a dot in the name, you cannot specify the name using a short syntax. In this case, you must use an object match. The following example changes the `testdb.acme.stg.employee` table to temporary:
 
-```
+```yaml
 type: object_rewriter
 relation:
 -
@@ -309,7 +309,7 @@ The following examples use Teradata or Apache Hive as the input SQL dialect and 
 
 The following configuration YAML changes the case of SQL object names to `UPPERCASE` or `LOWERCASE` . You can set `case` on `all` objects or override it for specific object types ( `database` , `schema` , `relation` , `attribute` , `function` , `sequence` , `index` , `variable` , or `projection` ):
 
-```
+```yaml
 type: experimental_object_rewriter
 global:
   outputName:
@@ -333,12 +333,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table TESTDB.testschema.x(A int);
+<td><pre class="sql"><code>create table TESTDB.testschema.x(A int);
       select * from TESTDB.testschema.x;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.TESTSCHEMA.X
+<td><pre class="googlesql"><code>CREATE TABLE testdb.TESTSCHEMA.X
       (
         a INT64
       )
@@ -360,7 +360,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML changes a regular table to a [temporary table](https://docs.cloud.google.com/bigquery/docs/writing-results#temporary-table) :
 
-```
+```yaml
 type: object_rewriter
 relation:
   -
@@ -378,11 +378,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a int);</code></pre></td>
+<td><pre class="sql"><code>create table testdb.testschema.x(a int);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TEMPORARY TABLE x
+<td><pre class="googlesql"><code>CREATE TEMPORARY TABLE x
     (
       a INT64
     )
@@ -399,7 +399,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML changes a regular table to an [ephemeral table](https://docs.cloud.google.com/bigquery/docs/managing-tables#updating_a_tables_expiration_time) with a 60 second expiration.
 
-```
+```yaml
 type: object_rewriter
 relation:
   -
@@ -418,11 +418,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a int);</code></pre></td>
+<td><pre class="sql"><code>create table testdb.testschema.x(a int);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.testschema.x
+<td><pre class="googlesql"><code>CREATE TABLE testdb.testschema.x
     (
       a INT64
     )
@@ -441,7 +441,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML changes the [expiration of a partitioned table](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables#partition-expiration) to 1 day:
 
-```
+```yaml
 type: object_rewriter
 relation:
   -
@@ -460,11 +460,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a date, b int) partition by (a);</code></pre></td>
+<td><pre class="sql"><code>create table testdb.testschema.x(a date, b int) partition by (a);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.testschema.x
+<td><pre class="googlesql"><code>CREATE TABLE testdb.testschema.x
     (
       a DATE,
       b INT64
@@ -485,7 +485,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML changes the [external location and format for a table](https://docs.cloud.google.com/bigquery/docs/external-data-sources#external_tables) :
 
-```
+```yaml
 type: object_rewriter
 relation:
   -
@@ -505,11 +505,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a int);</code></pre></td>
+<td><pre class="sql"><code>create table testdb.testschema.x(a int);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE EXTERNAL TABLE testdb.testschema.x
+<td><pre class="googlesql"><code>CREATE EXTERNAL TABLE testdb.testschema.x
     (
       a INT64
     )
@@ -531,7 +531,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML sets the description of a table:
 
-```
+```yaml
 type: object_rewriter
 relation:
   -
@@ -550,11 +550,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a int);</code></pre></td>
+<td><pre class="sql"><code>create table testdb.testschema.x(a int);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.testschema.x
+<td><pre class="googlesql"><code>CREATE TABLE testdb.testschema.x
     (
       a INT64
     )
@@ -569,7 +569,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML changes the [partitioning scheme of a table](https://docs.cloud.google.com/bigquery/docs/partitioned-tables) by using `add` , `remove` , or `set` , where `set` replaces any existing partition columns:
 
-```
+```yaml
 type: object_rewriter
 relation:
   -
@@ -594,12 +594,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a date, b int);
+<td><pre class="sql"><code>create table testdb.testschema.x(a date, b int);
     create table testdb.testschema.y(a date, b int) partition by (a);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.testschema.x
+<td><pre class="googlesql"><code>CREATE TABLE testdb.testschema.x
     (
       a DATE,
       b INT64
@@ -617,7 +617,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML changes the [partitioning scheme of a table](https://docs.cloud.google.com/bigquery/docs/partitioned-tables) so that it partitions by range bucket:
 
-```
+```yaml
 type: object_rewriter
 relation:
 -
@@ -642,7 +642,7 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>snowflake-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.mytable (
+<td><pre class="sql"><code>create table testdb.testschema.mytable (
         date timestamp_ntz,
         id number,
         content variant
@@ -650,7 +650,7 @@ A SQL translation with this configuration YAML file might look like the followin
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE TESTDB.TESTSCHEMA.MYTABLE
+<td><pre class="googlesql"><code>CREATE TABLE TESTDB.TESTSCHEMA.MYTABLE
       (
         DATE DATETIME,
         ID INT64,
@@ -668,7 +668,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML changes the [clustering scheme of a table](https://docs.cloud.google.com/bigquery/docs/clustered-tables) by using `add` , `remove` , or `set` , where `set` replaces any existing clustering columns:
 
-```
+```yaml
 type: object_rewriter
 relation:
   -
@@ -691,13 +691,13 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>hive-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a int, b int);
+<td><pre class="sql"><code>create table testdb.testschema.x(a int, b int);
     create table testdb.testschema.y(a int, b int)
       clustered by (b) into 16 buckets;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.testschema.x
+<td><pre class="googlesql"><code>CREATE TABLE testdb.testschema.x
     (
       a INT64,
       b INT64
@@ -721,7 +721,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML changes the data type for an attribute of a column:
 
-```
+```yaml
 type: object_rewriter
 attribute:
   -
@@ -745,11 +745,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a int, b int, aa int);</code></pre></td>
+<td><pre class="sql"><code>create table testdb.testschema.x(a int, b int, aa int);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.testschema.x
+<td><pre class="googlesql"><code>CREATE TABLE testdb.testschema.x
     (
       a NUMERIC(31, 2),
       b INT64,
@@ -764,7 +764,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 When no direct cast exists between the source and target types—for example, when converting an `INT` column that stores `YYYYMMDD` dates into a `DATE` column—provide GoogleSQL `sourceToTarget` and `targetToSource` conversion expressions. Use `?` as the placeholder for the column or expression value. For example:
 
-```
+```yaml
 type: object_rewriter
 attribute:
   -
@@ -785,13 +785,13 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.acme.employee(eid int, jd int);
+<td><pre class="sql"><code>create table testdb.acme.employee(eid int, jd int);
     insert into testdb.acme.employee select 42, 20011213;
     select eid, jd from testdb.acme.employee e where jd &gt; 20010101;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.acme.employee
+<td><pre class="googlesql"><code>CREATE TABLE testdb.acme.employee
     (
       eid INT64,
       jd DATE
@@ -821,7 +821,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML marks the source table as being an external table that points to data stored in an external data lake, specified by a data lake connection.
 
-```
+```yaml
 type: object_rewriter
 relation:
 -
@@ -840,7 +840,7 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>hive-input.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE testdb.testschema.x
+<td><pre class="sql"><code>CREATE TABLE testdb.testschema.x
     (
       a VARCHAR(150),
       b INT
@@ -848,7 +848,7 @@ A SQL translation with this configuration YAML file might look like the followin
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE EXTERNAL TABLE testdb.testschema.x
+<td><pre class="googlesql"><code>CREATE EXTERNAL TABLE testdb.testschema.x
     (
       a STRING,
       b INT64
@@ -870,7 +870,7 @@ By default, the BigQuery Migration Service attempts to automatically detect the 
 
 The following configuration YAML specifies the explicit character encoding of the input file as `ISO-8859-1` . You can match input files by using an exact path ( `path` ), a glob pattern ( `pathGlob` ), or a regular expression ( `pathRegex` ):
 
-```
+```yaml
 type: input_formats
 formats:
 - source:
@@ -898,7 +898,7 @@ The translation service supports the following data type conversions:
 
 In the following example, the configuration YAML converts a `TIMESTAMP` data type to `DATETIME` .
 
-```
+```yaml
 type: experimental_object_rewriter
 global:
   typeConvert:
@@ -923,7 +923,7 @@ You can configure the `char` and `varchar` fields under `global.typeConvert` wit
 
 The following configuration YAML converts `CHAR` to `VARCHAR` and removes truncation ( `SUBSTR` ), trailing-space ( `RTRIM` ), and case-insensitivity ( `UPPER` ) wrappers for both `CHAR` and `VARCHAR` columns:
 
-```
+```yaml
 type: experimental_object_rewriter
 global:
   typeConvert:
@@ -947,12 +947,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table r(a char(10), b varchar(20));
+<td><pre class="sql"><code>create table r(a char(10), b varchar(20));
       select cast(b as char(5)) from r where a = b group by 1;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE r
+<td><pre class="googlesql"><code>CREATE TABLE r
       (
         a STRING,
         b STRING
@@ -989,7 +989,7 @@ In the following example, the configuration YAML converts a `TIMESTAMP` and a `T
 
 For valid string time zone values, see [Time zones](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#time_zones) .
 
-```
+```yaml
 type: experimental_object_rewriter
 global:
   typeConvert:
@@ -1011,7 +1011,7 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>snowflake-input.sql</code></td>
-<td><pre data-fenced=""><code>create table x(c_timestamp timestamp_ltz, c_timestamptz timestamp_tz, c_datetime timestamp_ntz);
+<td><pre class="sql"><code>create table x(c_timestamp timestamp_ltz, c_timestamptz timestamp_tz, c_datetime timestamp_ntz);
 
       select c_timestamp from x where c_timestamp &gt; current_timestamp(0);
       select c_timestamptz from x where c_timestamptz &gt; cast(current_timestamp(0) as timestamp_tz);
@@ -1019,7 +1019,7 @@ A SQL translation with this configuration YAML file might look like the followin
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE X
+<td><pre class="googlesql"><code>CREATE TABLE X
       (
         C_TIMESTAMP DATETIME,
         C_TIMESTAMPTZ DATETIME,
@@ -1054,7 +1054,7 @@ By default, `TIMESTAMPTZ` is converted to `TIMESTAMP` with no configuration requ
 
 > **Note:** Don't combine `datetime` to `TIMESTAMP` conversion with `timestamp` or `timestamptz` to `DATETIME` conversion in the same translation job, because applying both rules rewrites temporal columns in opposite directions.
 
-```
+```yaml
 type: experimental_object_rewriter
 global:
   typeConvert:
@@ -1072,7 +1072,7 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>snowflake-input.sql</code></td>
-<td><pre data-fenced=""><code>create table x(c_timestamp timestamp_ltz, c_timestamptz timestamp_tz, c_datetime timestamp_ntz);
+<td><pre class="sql"><code>create table x(c_timestamp timestamp_ltz, c_timestamptz timestamp_tz, c_datetime timestamp_ntz);
 
       select c_timestamp from x where c_timestamp &gt; current_timestamp(0);
       select c_timestamptz from x where c_timestamptz &gt; cast(current_timestamp(0) as timestamp_tz);
@@ -1080,7 +1080,7 @@ A SQL translation with this configuration YAML file might look like the followin
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE X
+<td><pre class="googlesql"><code>CREATE TABLE X
       (
         C_TIMESTAMP TIMESTAMP,
         C_TIMESTAMPTZ TIMESTAMP,
@@ -1131,7 +1131,7 @@ The `select.groupBy` and `select.orderBy` fields support the following values:
 
 In the following example, the configuration YAML configures the star projection to `EXPAND` .
 
-```
+```yaml
 type: statement_rewriter
 select:
   starProjection: EXPAND
@@ -1147,12 +1147,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table x(a int, b TIMESTAMP);
+<td><pre class="sql"><code>create table x(a int, b TIMESTAMP);
       select * from x;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE x
+<td><pre class="googlesql"><code>CREATE TABLE x
       (
         a INT64,
         b TIMESTAMP
@@ -1174,7 +1174,7 @@ In most cases, the BigQuery SQL translator can automatically parse the DDL of ex
 
 The following configuration YAML specifies the signature of user-defined functions (UDFs) that are used in the source scripts. Specify each signature in the source dialect as `RETURN_TYPE `` `` FUNCTION_NAME `` ( `` ARG_NAME `` `` ARG_TYPE `` , ...)` , including a name for each parameter. Much like [metadata zip files](https://docs.cloud.google.com/bigquery/docs/generate-metadata) , UDF definitions can help produce a more accurate translation of input scripts.
 
-```
+```yaml
 type: metadata
 udfs:
   - "date parse_short_date(dt int)"
@@ -1190,12 +1190,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table x(dt int);
+<td><pre class="sql"><code>create table x(dt int);
       select parse_short_date(dt) + 1 from x;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE x
+<td><pre class="googlesql"><code>CREATE TABLE x
       (
         dt INT64
       )
@@ -1211,7 +1211,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 Some source dialects support UDFs that share a name across different argument signatures, sometimes called *overloaded UDFs* . For overloaded UDFs, specify `udf` and a distinct target `name` so that each signature maps to a unique function name in BigQuery:
 
-```
+```yaml
 type: metadata
 udfs:
   - "int custom_substr(pos int)"
@@ -1235,7 +1235,7 @@ The `nameAlias` field supports the following properties. Each property accepts a
 
 The following configuration YAML strips the leading `a_` prefix from identifiers when looking up object names in metadata:
 
-```
+```yaml
 type: metadata
 nameAlias:
   stripRegex: "^a_(.*)$"
@@ -1251,12 +1251,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table t(dt date);
+<td><pre class="sql"><code>create table t(dt date);
       select a_dt + 1 from t;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE t
+<td><pre class="googlesql"><code>CREATE TABLE t
       (
         dt DATE
       )
@@ -1278,7 +1278,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 By default, BigQuery Migration Service increases numeric precision to the highest precision available for a given scale. The following configuration YAML overrides this behavior by configuring the precision strictness to retain the decimal precision of the source statement.
 
-```
+```yaml
 type: statement_rewriter
 common:
   decimalPrecision: STRICT
@@ -1294,11 +1294,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table x(a decimal(3,0));</code></pre></td>
+<td><pre class="sql"><code>create table x(a decimal(3,0));</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE x
+<td><pre class="googlesql"><code>CREATE TABLE x
       (
         a NUMERIC(3)
       )
@@ -1319,7 +1319,7 @@ If your application doesn't rely on the source dialect's truncation behavior, co
 
 The following configuration YAML overrides this behavior by configuring the precision strictness to retain the string precision of the source statement.
 
-```
+```yaml
 type: statement_rewriter
 common:
   stringPrecision: STRICT
@@ -1335,11 +1335,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table x(a varchar(3));</code></pre></td>
+<td><pre class="sql"><code>create table x(a varchar(3));</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE x
+<td><pre class="googlesql"><code>CREATE TABLE x
       (
         a STRING(3)
       )
@@ -1368,7 +1368,7 @@ Use static name mapping to map the name of an entity. If you only want to change
 
 The following configuration YAML changes the name of the table from `my_db.my_schema.my_table` to `my_new_db.my_schema.my_new_table` .
 
-```
+```yaml
 type: experimental_object_rewriter
 relation:
 -
@@ -1388,11 +1388,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table my_db.my_schema.my_table(a int);</code></pre></td>
+<td><pre class="sql"><code>create table my_db.my_schema.my_table(a int);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE my_new_db.my_schema.my_new_table
+<td><pre class="googlesql"><code>CREATE TABLE my_new_db.my_schema.my_new_table
       (
         a INT64
       )
@@ -1403,7 +1403,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 Static name mapping works across all supported dialects to map tables from a source database and schema to a target BigQuery project ID and dataset in the `project_id.dataset.table` format. For dialects such as Databricks Unity Catalog that use a catalog as the top-level namespace, specify the catalog name in the `database` field. For example, the following configuration YAML file maps all tables in the `main` catalog and `sales` schema to the `my_bq_project.sales_dataset` dataset:
 
-```
+```yaml
 type: experimental_object_rewriter
 relation:
 -
@@ -1419,7 +1419,7 @@ You can also use static name mapping to update the region used by names in the [
 
 The following example changes the names in the `bqutil.fn` UDF from using the default `us` multi-region to using the `europe_west2` region:
 
-```
+```yaml
 type: experimental_object_rewriter
 function:
 -
@@ -1437,7 +1437,7 @@ Use dynamic name mapping to change several objects at the same time, and create 
 
 The following configuration YAML changes the name of all tables by adding the prefix `stg_` to those that belong to the `staging` schema, and then moves those tables to the `production` schema.
 
-```
+```yaml
 type: experimental_object_rewriter
 relation:
 -
@@ -1458,11 +1458,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table staging.my_table(a int);</code></pre></td>
+<td><pre class="sql"><code>create table staging.my_table(a int);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE production.stg_my_table
+<td><pre class="googlesql"><code>CREATE TABLE production.stg_my_table
       (
         a INT64
       )
@@ -1475,7 +1475,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 Use the `attribute` section under `type: experimental_object_rewriter` to rename columns across both table definitions and query references:
 
-```
+```yaml
 type: experimental_object_rewriter
 attribute:
 -
@@ -1496,12 +1496,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table employee(eid int, &quot;2name&quot; varchar(10));
+<td><pre class="sql"><code>create table employee(eid int, &quot;2name&quot; varchar(10));
       select eid, &quot;2name&quot; from employee e;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE employee
+<td><pre class="googlesql"><code>CREATE TABLE employee
       (
         eid INT64,
         col_2name STRING
@@ -1525,7 +1525,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML specifies a [default database](https://docs.cloud.google.com/bigquery/docs/output-name-mapping#default_database) and [schema search path](https://docs.cloud.google.com/bigquery/docs/output-name-mapping#default_schema) .
 
-```
+```yaml
 type: environment
 session:
   defaultDatabase: myproject
@@ -1542,12 +1542,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>SELECT * FROM mydb.mytable;
+<td><pre class="sql"><code>SELECT * FROM mydb.mytable;
       SELECT * FROM table1;</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>SELECT * FROM myproject.mydb.mytable;
+<td><pre class="googlesql"><code>SELECT * FROM myproject.mydb.mytable;
       SELECT * FROM myproject.myschema1.table1;</code></pre></td>
 </tr>
 </tbody>
@@ -1561,7 +1561,7 @@ A SQL translation with this configuration YAML file might look like the followin
 
 The following configuration YAML sets the `NLS_DATE_FORMAT` parameter to the format `DD/MM/YYYY` . We recommend that you specify `NLS_DATE_FORMAT` for implicit uses of date format and casts. If not set, the default format for translation, `DD-MON-RR` , is used.
 
-```
+```yaml
 type: environment
 session:
   dateFormat: DD/MM/YYYY
@@ -1577,12 +1577,12 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>oracle-input.sql</code></td>
-<td><pre data-fenced=""><code>create table x(dt date default &#39;31/12/1999&#39;);
+<td><pre class="sql"><code>create table x(dt date default &#39;31/12/1999&#39;);
     insert into x values (&#39;01/01/2000&#39;);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE X
+<td><pre class="googlesql"><code>CREATE TABLE X
       (
         DT DATETIME DEFAULT DATETIME &#39;1999-12-31 00:00:00&#39;
       )
@@ -1604,7 +1604,7 @@ The following configuration YAML uses `replace` rules under `global.outputName` 
 
 Global `outputName` transformations ( `replace` followed by `case` ) run before object-specific `outputName` rules, such as `schema` , `relation` , or `attribute` . An object-specific rule matches and can override the globally transformed name of its object. For `attribute` rules, `match` compares against the globally transformed `attribute` name alongside the source `database` , `schema` , and `relation` names:
 
-```
+```yaml
 type: experimental_object_rewriter
 global:
   outputName:
@@ -1628,11 +1628,11 @@ A SQL translation with this configuration YAML file might look like the followin
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table &quot;test special chars &gt;= 12&quot;(&quot;42eid&quot; int, &quot;custom column&quot; varchar(10));</code></pre></td>
+<td><pre class="sql"><code>create table &quot;test special chars &gt;= 12&quot;(&quot;42eid&quot; int, &quot;custom column&quot; varchar(10));</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE test_special_chars_gte_12
+<td><pre class="googlesql"><code>CREATE TABLE test_special_chars_gte_12
       (
         _42eid INT64,
         custom_column STRING
@@ -1652,7 +1652,7 @@ The following configuration YAML enables optional transformations. Each entry in
 - `enabled` (optional): a boolean that defaults to `true` . Set `enabled` to `false` to disable an optimization that is enabled by default for the source dialect.
 - `parameters` (optional): a map of optimization-specific parameters.
 
-```
+```yaml
 type: optimizer
 transformations:
   - name: PRECOMPUTE_INDEPENDENT_SUBSELECTS
@@ -1675,7 +1675,7 @@ transformations:
 
 The following optimization converts zero-scale numeric types with precision less than or equal to 38 to `INT64` in BigQuery.
 
-```
+```yaml
 # An INTEGER is internally represented as NUMBER(38,0) in Snowflake.
 # To convert Snowflake INTEGER to INT64 in BigQuery, enable the rewrite for precision <= 38.
 # Note that this can produce incorrect results if your application logic uses more than 18 digits of precision.
@@ -1698,11 +1698,11 @@ A SQL translation with this optimization might look like the following:
 <tbody>
 <tr class="odd">
 <td><code>snowflake-input.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE numbers(i INTEGER, n NUMERIC(10,0));</code></pre></td>
+<td><pre class="sql"><code>CREATE TABLE numbers(i INTEGER, n NUMERIC(10,0));</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE NUMBERS
+<td><pre class="googlesql"><code>CREATE TABLE NUMBERS
       (
         I INT64,
         N INT64
@@ -1714,7 +1714,7 @@ A SQL translation with this optimization might look like the following:
 
 The following configuration disables the optimization in dialects, such as Snowflake, where it is enabled by default. This configuration converts numeric types to either `NUMERIC` or `BIGNUMERIC` depending on the input precision, instead of the default of `INT64` .
 
-```
+```yaml
 type: optimizer
 transformations:
   - name: REWRITE_ZERO_SCALE_NUMERIC_AS_INTEGER
@@ -1731,11 +1731,11 @@ A SQL translation with this optimization might look like the following:
 <tbody>
 <tr class="odd">
 <td><code>snowflake-input.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE numbers(i INTEGER, n NUMERIC(10,0));</code></pre></td>
+<td><pre class="sql"><code>CREATE TABLE numbers(i INTEGER, n NUMERIC(10,0));</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TABLE NUMBERS
+<td><pre class="googlesql"><code>CREATE TABLE NUMBERS
       (
         I BIGNUMERIC(38),
         N NUMERIC(29)
@@ -1774,7 +1774,7 @@ The following examples create Gemini-based configuration YAML files which you ca
 
 #### Remove the upper function in the default translation output query
 
-```
+```yaml
 translation_rules:
 - instruction: "Remove upper() function"
   examples:
@@ -1784,7 +1784,7 @@ translation_rules:
 
 #### Create multiple translation rules to customize the translation output
 
-```
+```yaml
 translation_rules:
 - instruction: "Remove upper() function"
   suggestion_type: QUERY_CUSTOMIZATION
@@ -1799,7 +1799,7 @@ translation_rules:
 
 #### Remove SQL comments from the translation input query
 
-```
+```yaml
 translation_rules:
 - instruction: "Remove all the sql comments in the input sql query."
   suggestion_type: QUERY_CUSTOMIZATION
@@ -1810,14 +1810,14 @@ translation_rules:
 
 This example uses the default LLM prompts provided by the translation service to generate text explanations:
 
-```
+```yaml
 translation_rules:
 - suggestion_type: "TRANSLATION_EXPLANATION"
 ```
 
 #### Generates translation explanations using your own natural language prompts
 
-```
+```yaml
 translation_rules:
 - suggestion_type: "TRANSLATION_EXPLANATION"
   instruction: "Explain the syntax differences between the source Teradata query and the translated GoogleSQL query."
@@ -1825,7 +1825,7 @@ translation_rules:
 
 #### Multiple suggestion types in a single configuration YAML file
 
-```
+```yaml
 translation_rules:
 - suggestion_type: "TRANSLATION_EXPLANATION"
   instruction: "Explain the syntax differences between the source Teradata query and the translated GoogleSQL query."
@@ -1848,7 +1848,7 @@ The following example lists two separate configuration YAML files that were prov
 
 `change-type-example.config.yaml` :
 
-```
+```yaml
 type: object_rewriter
 attribute:
   -
@@ -1859,7 +1859,7 @@ attribute:
 
 `make-temp-example.config.yaml` :
 
-```
+```yaml
 type: object_rewriter
 relation:
   -
@@ -1877,11 +1877,11 @@ A SQL translation with these two configuration YAML files might look like the fo
 <tbody>
 <tr class="odd">
 <td><code>teradata-input.sql</code></td>
-<td><pre data-fenced=""><code>create table testdb.testschema.x(a int);</code></pre></td>
+<td><pre class="sql"><code>create table testdb.testschema.x(a int);</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>bq-output.sql</code></td>
-<td><pre data-fenced=""><code>CREATE TEMPORARY TABLE x
+<td><pre class="googlesql"><code>CREATE TEMPORARY TABLE x
     (
       a NUMERIC(31, 2)
     )

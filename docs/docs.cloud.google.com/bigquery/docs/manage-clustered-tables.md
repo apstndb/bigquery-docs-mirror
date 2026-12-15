@@ -64,7 +64,7 @@ For clustered tables, you can query the `CLUSTERING_ORDINAL_POSITION` column in 
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.data (column1 INT64, column2 INT64)
     CLUSTER BY column1, column2;
     SELECT
@@ -85,7 +85,7 @@ Issue the `bq show` command to display all table information. Use the `--schema`
 
 If you are getting information about a table in a project other than your default project, add the project ID to the dataset in the following format: `project_id:dataset` .
 
-```
+```bash
 bq show \
     --schema \
     --format=prettyjson \
@@ -149,7 +149,7 @@ Follow these steps to apply a new clustering specification to unpartitioned or p
 
 2.  To cluster all rows according to the new clustering specification, run the following `UPDATE` statement:
 
-    ```
+    ```googlesql
     UPDATE DATASET.ORIGINAL_TABLE SET CLUSTER_COLUMN=CLUSTER_COLUMN WHERE true
     ```
 

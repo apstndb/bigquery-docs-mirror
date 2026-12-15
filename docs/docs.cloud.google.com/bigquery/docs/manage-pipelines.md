@@ -240,7 +240,7 @@ To enable data lineage for your pipeline, follow these steps:
 
 3.  In the `workflow_settings.yaml` file of your pipeline, add the following `lineage` block:
 
-    ```
+    ```yaml
     lineage:
       enabled: true
     ```

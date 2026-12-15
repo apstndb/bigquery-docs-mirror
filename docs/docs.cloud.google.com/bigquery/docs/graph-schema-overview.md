@@ -72,7 +72,7 @@ To define a node, add a node definition in the [`NODE TABLES` clause](https://do
 
 In the following example, you use the `NODE TABLES` clause to define the `Account` node in the `FinGraph` graph. The node definition contains the input table `Account` .
 
-```
+```googlesql
 -- Create an Account table.
 CREATE TABLE graph_db.Account (
   id           INT64 NOT NULL,
@@ -100,7 +100,7 @@ A node definition also defines the *element key* , a collection of columns that 
 
 The following example defines an `Account` node and a `Person` node. The `Account` node uses the `Account` table's primary key as its element key. The `Person` node explicitly specifies the `id` column as the element key by using the `KEY` clause.
 
-```
+```googlesql
 CREATE TABLE graph_db.Person (
   id           INT64 NOT NULL,
   name         STRING
@@ -150,7 +150,7 @@ In the following example, you create a graph called `FinGraph` with the followin
 - `Person` and `Account` nodes
 - `PersonOwnAccount` edge
 
-```
+```googlesql
 CREATE TABLE graph_db.Person (
   id            INT64 NOT NULL,
   name          STRING,
@@ -201,7 +201,7 @@ You can define a node and its incoming or outgoing edges in a single table if yo
 
 For example, if the following `Account` table has a composite primary key `(owner_id, account_id)` , the `owner_id` column can be a foreign key that references a `Person` table. This structure allows the `Account` table to represent both the `Account` node and the incoming edge from the `Person` node.
 
-```
+```googlesql
 CREATE TABLE graph_db.Person (
   id INT64 NOT NULL,
   PRIMARY KEY (id) NOT ENFORCED
@@ -218,7 +218,7 @@ CREATE TABLE graph_db.Account (
 
 You can use the `Account` table to define both the `Account` node and its incoming `Owns` edge. This is shown in the following `CREATE PROPERTY GRAPH` statement. In the `EDGE TABLES` clause, you give the `Account` table the alias `Owns` . This is because each element in the graph schema must have a unique name.
 
-```
+```googlesql
 CREATE PROPERTY GRAPH graph_db.FinGraph
   NODE TABLES (
     graph_db.Person,
@@ -237,7 +237,7 @@ You can use the [`LABEL`](https://docs.cloud.google.com/bigquery/docs/reference/
 
 The following example defines a `Person` node with a custom property and an `Account` node with multiple labels:
 
-```
+```googlesql
 CREATE TABLE graph_db.Person (
   id               INT64 NOT NULL,
   name             STRING,
@@ -316,7 +316,7 @@ You are responsible for avoiding breaking schema changes. Follow these best prac
 
 To see the `CREATE PROPERTY GRAPH` statement used to construct an existing graph, query the [`INFORMATION_SCHEMA.PROPERTY_GRAPHS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-property-graphs) :
 
-```
+```googlesql
 SELECT
   property_graph_name,
   ddl
@@ -348,7 +348,7 @@ To restrict the properties that you include in a node or edge definition, use th
 
 The following node table definition restricts the properties for the `Person` node table to `id` and `name` :
 
-```
+```googlesql
 NODE TABLES (
   graph_db.Person PROPERTIES (id, name)
 )
@@ -360,7 +360,7 @@ BigQuery can use [primary and foreign key constraints](https://docs.cloud.google
 
 The following example defines primary and foreign key constraints on the node tables `Person` and `Account` , and the edge table `PersonOwnAccount` :
 
-```
+```googlesql
 CREATE OR REPLACE TABLE graph_db.Person (
   id               INT64,
   name             STRING,

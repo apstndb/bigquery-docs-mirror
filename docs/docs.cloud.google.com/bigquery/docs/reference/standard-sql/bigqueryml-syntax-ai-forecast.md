@@ -15,7 +15,7 @@ This document describes the `AI.FORECAST` function, which lets you forecast time
 
 For example, imagine you have a table containing sales data for a product. You could run a query similar to the following to forecast sales for the next 30 data points:
 
-```
+```googlesql
 SELECT *
 FROM AI.FORECAST(
   TABLE `mydataset.input_table`,
@@ -276,7 +276,7 @@ The following examples show how to perform univariate and multivariate forecasti
 
 The following example performs univariate forecasting to predict the daily number of bike trips for each different user type for the next 30 days:
 
-```
+```googlesql
 WITH
   citibike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*) AS num_trips
@@ -309,7 +309,7 @@ The result is similar to the following:
 
 The following example performs univariate forecasting to predict the daily number of bike trips for each different user type, the `output_historical_time_series` argument is set to `TRUE` , so the output includes historical and forecasted data.
 
-```
+```googlesql
 WITH
   citibike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*) AS num_trips
@@ -347,7 +347,7 @@ The result is similar to the following:
 
 The following example performs multivariate forecasting to predict the daily number of bike trips and their average duration for the next 30 days:
 
-```
+```googlesql
 WITH
   citibike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*) AS num_trips, AVG(tripduration) AS avg_duration
@@ -387,7 +387,7 @@ The result is similar to the following, with values rounded for clarity. It incl
 
 The following example performs multivariate forecasting to predict daily bike trips for subscribers and unsubscribed (casual) users. The query uses the average trip duration as a past covariate because this value is not available for the future. The query uses whether the date is a weekend as a future covariate because the day of the week is known in advance.
 
-```
+```googlesql
 WITH data AS (
   SELECT
     DATE(starttime) AS dt,

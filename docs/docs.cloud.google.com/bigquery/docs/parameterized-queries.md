@@ -59,7 +59,7 @@ To run a parameterized query in the Google Cloud console, configure parameters i
 
     **Example** :
 
-    ```
+    ```sql
     SELECT
         word,
         word_count
@@ -91,7 +91,7 @@ To run a parameterized query in the Google Cloud console, configure parameters i
 
     (Optional) Specify your [location](https://docs.cloud.google.com/bigquery/docs/locations) using the `--location` flag.
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --parameter=corpus::romeoandjuliet \
@@ -648,7 +648,7 @@ Arrays in parameterized queries aren't supported by the Google Cloud console.
 
     > **Note:** This example queries a US-based public dataset. Because the public dataset is stored in the US multi-region location, the dataset that contains your destination table must also be in the US. You cannot query a dataset in one location and write the results to a destination table in another location.
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --parameter='gender::M' \
@@ -1001,7 +1001,7 @@ Follow the steps for [adding parameters in the Google Cloud console](https://doc
 
 2.  This query adds an hour to the timestamp parameter value:
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --parameter='ts_value:TIMESTAMP:2016-12-07 08:00:00' \
@@ -1279,7 +1279,7 @@ Structs in parameterized queries aren't supported by the Google Cloud console.
 
 2.  This trivial query demonstrates the use of structured types by returning the parameter value:
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --parameter='struct_value:STRUCT<x INT64, y STRING>:{"x": 1, "y": "foo"}' \
@@ -1540,7 +1540,7 @@ Ranges in parameterized queries aren't supported by the Google Cloud console.
 
 2.  This query demonstrates the use of range types by returning the parameter value:
 
-    ```
+    ```bash
     bq query \
        --use_legacy_sql=false \
        --parameter='my_param:RANGE<DATE>:[2020-01-01, 2020-12-31)' \

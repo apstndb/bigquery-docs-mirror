@@ -54,7 +54,7 @@ To preview how many bytes a statement processes, [Check the estimated cost befor
 
 Use the `INSERT` statement when you want to add new rows to a table.
 
-```
+```googlesql
 INSERT [INTO] target_name
  [(column_1 [, ..., column_n ] )]
  input
@@ -91,7 +91,7 @@ Values added with an `INSERT` statement must be compatible with the target colum
 
 #### `INSERT` using explicit values
 
-```
+```googlesql
 INSERT dataset.Inventory (product, quantity)
 VALUES('top load washer', 10),
       ('front load washer', 20),
@@ -118,7 +118,7 @@ VALUES('top load washer', 10),
 
 If you set a default value for a column, then you can use the `DEFAULT` keyword in place of a value to insert the default value:
 
-```
+```googlesql
 ALTER TABLE dataset.NewArrivals ALTER COLUMN quantity SET DEFAULT 100;
 
 INSERT dataset.NewArrivals (product, quantity, warehouse)
@@ -139,7 +139,7 @@ VALUES('top load washer', DEFAULT, 'warehouse #1'),
 
 If your table has an [identity column](https://docs.cloud.google.com/bigquery/docs/identity-columns) , then you can use the `DEFAULT` keyword to insert a generated ID value:
 
-```
+```googlesql
 CREATE TABLE dataset.Products (
   id INT64 GENERATED ALWAYS AS IDENTITY(INCREMENT BY 2),
   product STRING);
@@ -160,7 +160,7 @@ VALUES (DEFAULT, 'dryer'),
 
 #### `INSERT SELECT` statement
 
-```
+```googlesql
 INSERT dataset.Warehouse (warehouse, state)
 SELECT *
 FROM UNNEST([('warehouse #1', 'WA'),
@@ -180,7 +180,7 @@ FROM UNNEST([('warehouse #1', 'WA'),
 
 You can also use `WITH` when using `INSERT SELECT` . For example, you can rewrite the previous query using `WITH` :
 
-```
+```googlesql
 INSERT dataset.Warehouse (warehouse, state)
 WITH w AS (
   SELECT ARRAY<STRUCT<warehouse string, state string>>
@@ -193,7 +193,7 @@ SELECT warehouse, state FROM w, UNNEST(w.col)
 
 The following example shows how to copy a table's contents into another table:
 
-```
+```googlesql
 INSERT dataset.DetailedInventory (product, quantity, supply_constrained)
 SELECT product, quantity, false
 FROM dataset.Inventory
@@ -217,7 +217,7 @@ FROM dataset.Inventory
 
 The following example shows how to insert a row into a table, where one of the values is computed using a subquery:
 
-```
+```googlesql
 INSERT dataset.DetailedInventory (product, quantity)
 VALUES('countertop microwave',
   (SELECT quantity FROM dataset.DetailedInventory
@@ -241,7 +241,7 @@ VALUES('countertop microwave',
 
 #### `INSERT` without column names
 
-```
+```googlesql
 INSERT dataset.Warehouse VALUES('warehouse #4', 'WA'), ('warehouse #5', 'NY')
 ```
 
@@ -275,7 +275,7 @@ This is the `Warehouse` table after you run the query:
 
 The following example shows how to insert a row into a table, where some of the fields are [`STRUCT` types](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#struct_type) .
 
-```
+```sql
 INSERT dataset.DetailedInventory
 VALUES('top load washer', 10, FALSE, [(CURRENT_DATE, "comment1")], ("white","1 year",(30,40,28))),
       ('front load washer', 20, FALSE, [(CURRENT_DATE, "comment1")], ("beige","1 year",(35,45,30)))
@@ -296,7 +296,7 @@ Here is the `DetailedInventory` table after you run the query:
 
 The following example show how to insert a row into a table, where one of the fields is an [`ARRAY` type](https://docs.cloud.google.com/bigquery/docs/arrays) .
 
-```
+```sql
 CREATE TABLE IF NOT EXISTS dataset.table1 (names ARRAY<STRING>);
 
 INSERT INTO dataset.table1 (names)
@@ -305,7 +305,7 @@ VALUES (["name1","name2"])
 
 Here is the table after you run the query:
 
-```
+```googlesql
 +-------------------+
 |       names       |
 +-------------------+
@@ -317,7 +317,7 @@ Here is the table after you run the query:
 
 The following example shows how to insert rows into a table, where the fields are [`RANGE` type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions) .
 
-```
+```sql
 INSERT mydataset.my_range_table (emp_id, dept_id, duration)
 VALUES(10, 1000, RANGE<DATE> '[2010-01-10, 2010-03-10)'),
       (10, 2000, RANGE<DATE> '[2010-03-10, 2010-07-15)'),
@@ -342,7 +342,7 @@ SELECT * FROM mydataset.my_range_table ORDER BY emp_id;
 
 Use the `DELETE` statement when you want to delete rows from a table.
 
-```
+```googlesql
 DELETE [FROM] target_name [alias]
 WHERE condition
 ```
@@ -361,7 +361,7 @@ The `WHERE` keyword is mandatory for any `DELETE` statement.
 
 #### `DELETE` with `WHERE` clause
 
-```
+```googlesql
 DELETE dataset.Inventory
 WHERE quantity = 0
 ```
@@ -399,7 +399,7 @@ After:
 
 #### `DELETE` with subquery
 
-```
+```googlesql
 DELETE dataset.Inventory i
 WHERE i.product NOT IN (SELECT product from dataset.NewArrivals)
 ```
@@ -444,7 +444,7 @@ Inventory
 
 Alternately, you can use `DELETE` with the `EXISTS` clause:
 
-```
+```googlesql
 DELETE dataset.Inventory
 WHERE NOT EXISTS
   (SELECT * from dataset.NewArrivals
@@ -457,7 +457,7 @@ The `TRUNCATE TABLE` statement removes all rows from a table but leaves the tabl
 
 > **Note:** This statement is a metadata operation and does not incur a charge.
 
-```
+```sql
 TRUNCATE TABLE [[project_name.]dataset_name.]table_name
 ```
 
@@ -475,7 +475,7 @@ Truncating views, materialized views, models, or external tables is not supporte
 
 The following example removes all rows from the table named `Inventory` .
 
-```
+```sql
 TRUNCATE TABLE dataset.Inventory
 ```
 
@@ -483,7 +483,7 @@ TRUNCATE TABLE dataset.Inventory
 
 Use the `UPDATE` statement when you want to update existing rows within a table.
 
-```
+```googlesql
 UPDATE target_name [[AS] alias]
 SET set_clause
 [FROM from_clause]
@@ -531,7 +531,7 @@ Caveats:
 
 The following example updates a table named `Inventory` by reducing the value of the `quantity` field by 10 for all products that contain the string `washer` . Assume that the default value for the `supply_constrained` column is set to `TRUE` .
 
-```
+```googlesql
 UPDATE dataset.Inventory
 SET quantity = quantity - 10,
     supply_constrained = DEFAULT
@@ -576,7 +576,7 @@ Inventory
 
 The following example generates a table with inventory totals that include existing inventory and inventory from the `NewArrivals` table, and marks `supply_constrained` as `false` :
 
-```
+```googlesql
 UPDATE dataset.Inventory
 SET quantity = quantity +
   (SELECT quantity FROM dataset.NewArrivals
@@ -587,7 +587,7 @@ WHERE product IN (SELECT product FROM dataset.NewArrivals)
 
 Alternately, you can join the tables:
 
-```
+```googlesql
 UPDATE dataset.Inventory i
 SET quantity = i.quantity + n.quantity,
     supply_constrained = false
@@ -642,7 +642,7 @@ After:
 
 The following example updates nested record fields.
 
-```
+```googlesql
 UPDATE dataset.DetailedInventory
 SET specifications.color = 'white',
     specifications.warranty = '1 year'
@@ -651,7 +651,7 @@ WHERE product like '%washer%'
 
 Alternatively, you can update the entire record:
 
-```
+```googlesql
 UPDATE dataset.DetailedInventory
 SET specifications
    = STRUCT<color STRING, warranty STRING,
@@ -678,7 +678,7 @@ WHERE product like '%washer%'
 
 The following example appends an entry to a repeated record in the `comments` column for products that contain the string `washer` :
 
-```
+```googlesql
 UPDATE dataset.DetailedInventory
 SET comments = ARRAY(
   SELECT comment FROM UNNEST(comments) AS comment
@@ -705,7 +705,7 @@ WHERE product like '%washer%'
 
 Alternatively, you can use the `ARRAY_CONCAT` function:
 
-```
+```googlesql
 UPDATE dataset.DetailedInventory
 SET comments = ARRAY_CONCAT(comments,
   ARRAY<STRUCT<created DATE, comment STRING>>[(CAST('2016-01-01' AS DATE), 'comment1')])
@@ -714,7 +714,7 @@ WHERE product like '%washer%'
 
 The following example appends a second entry to the repeated record in the `comments` column for all rows:
 
-```
+```googlesql
 UPDATE dataset.DetailedInventory
 SET comments = ARRAY(
   SELECT comment FROM UNNEST(comments) AS comment
@@ -743,7 +743,7 @@ SELECT product, comments FROM dataset.DetailedInventory
 
 To delete repeated value entries, you can use `WHERE ... NOT LIKE` :
 
-```
+```googlesql
 UPDATE dataset.DetailedInventory
 SET comments = ARRAY(
   SELECT c FROM UNNEST(comments) AS c
@@ -771,7 +771,7 @@ WHERE true
 
 The following example sets `supply_constrained` to `true` for all products from `NewArrivals` where the warehouse location is in `'WA'` state.
 
-```
+```googlesql
 UPDATE dataset.DetailedInventory
 SET supply_constrained = true
 FROM dataset.NewArrivals, dataset.Warehouse
@@ -782,7 +782,7 @@ WHERE DetailedInventory.product = NewArrivals.product AND
 
 Note that the join predicate for the join with the updated table ( `DetailedInventory` ) must be specified using `WHERE` . However, joins between the other tables ( `NewArrivals` and `Warehouse` ) can be specified using an explicit `JOIN ... ON` clause. For example, the following query is equivalent to the previous query:
 
-```
+```googlesql
 UPDATE dataset.DetailedInventory
 SET supply_constrained = true
 FROM dataset.NewArrivals
@@ -849,7 +849,7 @@ A `MERGE` statement is a DML statement that can combine `INSERT` , `UPDATE` , an
 
 > **Note:** If as part of a `MERGE` a new row is inserted in the target table, the newly inserted row is not eligible for a match with rows from the source table. Matching is based on the state the tables are in when the query is started.
 
-```
+```googlesql
 MERGE [INTO] target_name [[AS] alias]
 USING source_name [[AS] alias]
 ON merge_condition
@@ -921,7 +921,7 @@ Where:
 
 In the following example, the query adds new items from the `Inventory` table to the `DetailedInventory` table. For items with low inventory, the `supply_constrained` value is set to `true` , and comments are added.
 
-```
+```googlesql
 MERGE dataset.DetailedInventory T
 USING dataset.Inventory S
 ON T.product = S.product
@@ -983,7 +983,7 @@ DetailedInventory
 
 In the following example, the query merges items from the `NewArrivals` table into the `Inventory` table. If an item is already present in `Inventory` , the query increments the `quantity` field. Otherwise, the query inserts a new row. Assume that the default value for the `supply_constrained` column is set to `NULL` .
 
-```
+```googlesql
 MERGE dataset.Inventory T
 USING dataset.NewArrivals S
 ON T.product = S.product
@@ -1042,7 +1042,7 @@ Inventory
 
 In the following example, the query increases the quantity of products from warehouse \#1 by 20 in the `NewArrivals` table. The query deletes all other products except for those from warehouse \#2.
 
-```
+```googlesql
 MERGE dataset.NewArrivals T
 USING (SELECT * FROM dataset.NewArrivals WHERE warehouse <> 'warehouse #2') S
 ON T.product = S.product
@@ -1083,7 +1083,7 @@ NewArrivals
 
 In the following example, the query replaces all products like `'%washer%'` in the `Inventory` table by using the values in the `NewArrivals` table.
 
-```
+```googlesql
 MERGE dataset.Inventory T
 USING dataset.NewArrivals S
 ON FALSE
@@ -1140,7 +1140,7 @@ Inventory
 
 In the following example, the query adds a comment in the `DetailedInventory` table if the product has a lower than average quantity in `Inventory` table.
 
-```
+```googlesql
 MERGE dataset.DetailedInventory T
 USING dataset.Inventory S
 ON T.product = S.product
@@ -1200,7 +1200,7 @@ This is the `DetailedInventory` table after you run the query:
 
 In the following example, the query increases the inventory of products from the warehouse in `CA` . The products from other states are deleted, and any product that is not present in the `NewArrivals` table is unchanged.
 
-```
+```googlesql
 MERGE dataset.Inventory T
 USING (SELECT product, quantity, state FROM dataset.NewArrivals t1 JOIN dataset.Warehouse t2 ON t1.warehouse = t2.warehouse) S
 ON T.product = S.product
@@ -1265,7 +1265,7 @@ Inventory
 
 In the following example, a runtime error is returned because the query attempts to update a target table when the source contains more than one matched row. To resolve the error, you need to change the `merge_condition` or `search_condition` to avoid duplicate matches in the source.
 
-```
+```googlesql
 MERGE dataset.Inventory T
 USING dataset.NewArrivals S
 ON T.product = S.product
@@ -1309,7 +1309,7 @@ UPDATE/MERGE must match at most one source row for each target row
 
 In the following example, all of the products in the `NewArrivals` table are replaced with values from the subquery. The `INSERT` clause does not specify column names for either the target table or the source subquery.
 
-```
+```googlesql
 MERGE dataset.NewArrivals
 USING (SELECT * FROM UNNEST([('microwave', 10, 'warehouse #1'),
                              ('dryer', 30, 'warehouse #1'),
@@ -1352,7 +1352,7 @@ The example queries in this document use the following tables.
 
 ### Inventory table
 
-```
+```googlesql
 [
   {"name": "product", "type": "string"},
   {"name": "quantity", "type": "integer"},
@@ -1362,7 +1362,7 @@ The example queries in this document use the following tables.
 
 DDL statement to create this table:
 
-```
+```sql
 CREATE OR REPLACE TABLE
   dataset.Inventory (product STRING,
     quantity INT64,
@@ -1371,7 +1371,7 @@ CREATE OR REPLACE TABLE
 
 ### NewArrivals table
 
-```
+```googlesql
 [
   {"name": "product", "type": "string"},
   {"name": "quantity", "type": "integer"},
@@ -1381,7 +1381,7 @@ CREATE OR REPLACE TABLE
 
 DDL statement to create this table:
 
-```
+```sql
 CREATE OR REPLACE TABLE
   dataset.NewArrivals (product STRING,
     quantity INT64,
@@ -1390,7 +1390,7 @@ CREATE OR REPLACE TABLE
 
 ### Warehouse table
 
-```
+```googlesql
 [
   {"name": "warehouse", "type": "string"},
   {"name": "state", "type": "string"}
@@ -1399,7 +1399,7 @@ CREATE OR REPLACE TABLE
 
 DDL statement to create this table:
 
-```
+```sql
 CREATE OR REPLACE TABLE
   dataset.Warehouse (warehouse STRING,
     state STRING);
@@ -1407,7 +1407,7 @@ CREATE OR REPLACE TABLE
 
 ### DetailedInventory table
 
-```
+```googlesql
 [
   {"name": "product", "type": "string"},
   {"name": "quantity", "type": "integer"},
@@ -1430,7 +1430,7 @@ CREATE OR REPLACE TABLE
 
 DDL statement to create this table:
 
-```
+```sql
 CREATE OR REPLACE TABLE
   dataset.DetailedInventory (product STRING,
     quantity INT64,

@@ -83,7 +83,7 @@ When configuring the export, the columns in the `SELECT` statement must have ali
 
 The `uri` option must match the AlloyDB instance configured in the `WITH CONNECTION` clause. Format the URI with the `https://` prefix and omit the `/v1/` version segment. This format differs from the `//alloydb.googleapis.com/` prefix that you use when you create an AlloyDB connection.
 
-```
+```googlesql
 EXPORT DATA
   WITH CONNECTION `PROJECT_ID.CONNECTION_LOCATION.CONNECTION_ID`
   OPTIONS(
@@ -122,7 +122,7 @@ This section provides examples of `EXPORT DATA` statements for different use cas
 
 The following example appends selected fields from the `mydataset.table1` table into an AlloyDB table named `my_target_table` :
 
-```
+```googlesql
 EXPORT DATA
   WITH CONNECTION `myproject.us-central1.my-alloydb-conn`
   OPTIONS (
@@ -146,7 +146,7 @@ FROM
 
 The following example upserts records from `mydataset.customers` into the AlloyDB `customer_profiles` table, which includes updating existing records matching the `customer_id` primary key and inserting new records:
 
-```
+```googlesql
 EXPORT DATA
   WITH CONNECTION `myproject.us-central1.my-alloydb-conn`
   OPTIONS (

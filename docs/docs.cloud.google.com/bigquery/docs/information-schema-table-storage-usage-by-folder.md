@@ -97,7 +97,7 @@ Replace the following:
 
 To retrieve storage information for tables in the specified project's parent folder, run the following query:
 
-```
+```googlesql
 SELECT * FROM `myProject`.`region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE_BY_FOLDER;
 ```
 
@@ -105,7 +105,7 @@ SELECT * FROM `myProject`.`region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE
 
 The following query shows usage for all tables in the folder on the most recent date:
 
-```
+```googlesql
 SELECT
   usage_date,
   project_id,

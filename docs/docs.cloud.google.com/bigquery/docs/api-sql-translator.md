@@ -126,7 +126,7 @@ The preceding command returns a response that includes a workflow ID written in 
 
 To translate the Teradata SQL scripts in the Cloud Storage directory `gs://my_data_bucket/teradata/input/` and store the results in the Cloud Storage directory `gs://my_data_bucket/teradata/output/` , you might use the following query:
 
-```
+```json
 {
   "tasks": {
      "task_name": {
@@ -148,7 +148,7 @@ To translate the Teradata SQL scripts in the Cloud Storage directory `gs://my_da
 
 This call will return a message containing the created workflow ID in the `"name"` field:
 
-```
+```json
 {
   "name": "projects/123456789/locations/us/workflows/12345678-9abc-def1-2345-6789abcdef00",
   "tasks": {
@@ -170,7 +170,7 @@ To get the updated status for the workflow, [run a `GET` query](https://docs.clo
 
 The following example translates the Teradata SQL scripts located in the `gs://my_data_bucket/teradata/input/` Cloud Storage directory and stores results in the Cloud Storage directory `gs://my_data_bucket/teradata/output/` with additional AI suggestion:
 
-```
+```json
 {
   "tasks": {
      "task_name": {
@@ -238,7 +238,7 @@ After the workflow is created, view the results by [checking the job status](htt
 
 To translate the Apache Hive SQL string `select 1` interactively, you might use the following query:
 
-```
+```json
 "tasks": {
   string: {
     "type": "HiveQL2BigQuery_Translation",
@@ -263,7 +263,7 @@ You can use any `relative_path` you would like for your literal, but the transla
 
 This call will return a message containing the created workflow ID in the `"name"` field:
 
-```
+```json
 {
   "name": "projects/123456789/locations/us/workflows/12345678-9abc-def1-2345-6789abcdef00",
   "tasks": {
@@ -275,7 +275,7 @@ This call will return a message containing the created workflow ID in the `"name
 
 To get the updated status for the workflow, [check the job status](https://docs.cloud.google.com/bigquery/docs/api-sql-translator#check_job_status) . The job is complete when `"state"` changes to `COMPLETED` . If the task succeeds, you will find the translated SQL in the response message:
 
-```
+```json
 {
   "name": "projects/123456789/locations/us/workflows/12345678-9abc-def1-2345-6789abcdef00",
   "tasks": {
@@ -354,7 +354,7 @@ How you retrieve results depends on whether you submitted a [batch translation o
 
 - **Interactive translations** : For jobs configured with string literal inputs and `target_return_literals` , the translated query is returned directly in the workflow response under the `translatedLiterals` field:
 
-  ```
+  ```json
   "taskResult": {
     "translationTaskResult": {
       "translatedLiterals": [

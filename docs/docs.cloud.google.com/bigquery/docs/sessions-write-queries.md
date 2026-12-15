@@ -60,13 +60,13 @@ You can run multi-statement transactions over multiple queries in a session. For
 
 The following query begins a transaction.
 
-```
+```googlesql
 BEGIN TRANSACTION
 ```
 
 Inside of the transaction, the following query creates a temporary table called `Flights` and then returns the data in this table. Two statements are included in the query.
 
-```
+```googlesql
 CREATE TEMP TABLE Flights(total INT64)  AS SELECT * FROM UNNEST([10,23,3,14,55]) AS a;
 
 SELECT * FROM Flights;
@@ -74,13 +74,13 @@ SELECT * FROM Flights;
 
 The following query commits the transaction.
 
-```
+```googlesql
 COMMIT
 ```
 
 You can find an active transaction that affects the `Flights` table:
 
-```
+```googlesql
 WITH running_transactions AS (
   SELECT DISTINCT transaction_id
   FROM
@@ -116,7 +116,7 @@ This is an example of the session workflow in the Google Cloud console:
 
 2.  In the editor tab, add the following query:
 
-    ```
+    ```googlesql
     CREATE TEMP TABLE Flights(total INT64)  AS SELECT * FROM UNNEST([10,23,3,14,55]) AS a;
     SELECT * FROM Flights;
     ```
@@ -137,7 +137,7 @@ This is an example of the session workflow in the Google Cloud console:
 
 4.  Delete the content inside the editor tab and add the following query:
 
-    ```
+    ```googlesql
     SELECT * FROM Flights LIMIT 2;
     ```
 
@@ -154,7 +154,7 @@ This is an example of the session workflow in the Google Cloud console:
 
 6.  Delete the content inside the editor tab and add the following query:
 
-    ```
+    ```googlesql
     DECLARE x INT64 DEFAULT 10;
 
     SELECT total * x AS total_a FROM Flights LIMIT 2;
@@ -194,7 +194,7 @@ This is an example of the session workflow in the Google Cloud console:
 
 8.  Delete the content inside the editor tab and add the following query:
 
-    ```
+    ```googlesql
     SELECT STRING(TIMESTAMP "2008-12-20 15:30:00+00", @@time_zone) AS default_time_zone;
 
     SET @@time_zone = "America/Los_Angeles";

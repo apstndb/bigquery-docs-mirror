@@ -72,7 +72,7 @@ To create a reservation, use the [`CREATE RESERVATION` DDL statement](https://do
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     OPTIONS (
@@ -231,7 +231,7 @@ To change the size of a reservation, use the [`ALTER RESERVATION SET OPTIONS` da
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     SET OPTIONS (
@@ -356,7 +356,7 @@ Query the `ignore_idle_slots` column of the [`INFORMATION_SCHEMA.RESERVATIONS_BY
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       reservation_name,
       ignore_idle_slots
@@ -434,7 +434,7 @@ To delete a reservation, use the [`DROP RESERVATION` DDL statement](https://docs
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`;
     ```

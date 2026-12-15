@@ -75,7 +75,7 @@ For more information about the data, see the Social Security Administration's [B
 
 1.  If you launched Cloud Shell from the documentation, enter the following command to set your project ID. This prevents you from having to specify the project ID in each CLI command.
 
-    ```
+    ```bash
     gcloud config set project PROJECT_ID
     ```
 
@@ -85,7 +85,7 @@ For more information about the data, see the Social Security Administration's [B
 
 1.  Enter the following command to create a dataset named `babynames` :
 
-    ```
+    ```bash
     bq mk --dataset babynames
     ```
 
@@ -97,7 +97,7 @@ For more information about the data, see the Social Security Administration's [B
 
 2.  Confirm that the dataset `babynames` now appears in your project:
 
-    ```
+    ```bash
     bq ls --datasets=true
     ```
 
@@ -113,7 +113,7 @@ For more information about the data, see the Social Security Administration's [B
 
 1.  In the `babynames` dataset, load the source file `yob2024.txt` into a new table named `names2024` :
 
-    ```
+    ```bash
     bq load babynames.names2024 yob2024.txt name:string,assigned_sex_at_birth:string,count:integer
     ```
 
@@ -126,7 +126,7 @@ For more information about the data, see the Social Security Administration's [B
 
 2.  Confirm that the table `names2024` now appears in the `babynames` dataset:
 
-    ```
+    ```bash
     bq ls --format=pretty babynames
     ```
 
@@ -142,7 +142,7 @@ For more information about the data, see the Social Security Administration's [B
 
 3.  Confirm that the table schema of your new `names2024` table is `name: string` , `assigned_sex_at_birth: string` , and `count: integer` :
 
-    ```
+    ```bash
     bq show babynames.names2024
     ```
 
@@ -160,7 +160,7 @@ For more information about the data, see the Social Security Administration's [B
 
 1.  Determine the most popular girls' names in the data:
 
-    ```
+    ```googlesql
     bq query \
         'SELECT
           name,
@@ -190,7 +190,7 @@ For more information about the data, see the Social Security Administration's [B
 
 2.  Determine the least popular boys' names in the data:
 
-    ```
+    ```googlesql
     bq query \
         'SELECT
           name,
@@ -249,7 +249,7 @@ If you used an existing project, delete the resources that you created:
 
 1.  Delete the `babynames` dataset:
 
-    ```
+    ```bash
     bq rm --recursive=true babynames
     ```
 

@@ -56,7 +56,7 @@ Set up [Application Default Credentials (ADC)](https://docs.cloud.google.com/doc
 
 1.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -64,7 +64,7 @@ Set up [Application Default Credentials (ADC)](https://docs.cloud.google.com/doc
 
 2.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -120,13 +120,13 @@ In most cases, you can use your user credentials to authenticate from a local de
 
 You can set up the gcloud CLI to use service account impersonation by using the [`gcloud config set` command](https://docs.cloud.google.com/sdk/gcloud/reference/config) :
 
-```
+```bash
 gcloud config set auth/impersonate_service_account SERVICE_ACCT_EMAIL
 ```
 
 For select languages, you can use service account impersonation to create a local ADC file for use by client libraries. This approach is supported only for the Go, Java, Node.js, and Python client libraries—it is not supported for the other languages. To set up a local ADC file with service account impersonation, use the [`--impersonate-service-account` flag](https://docs.cloud.google.com/sdk/gcloud/reference#--impersonate-service-account) with the [`gcloud auth application-default login` command](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login) :
 
-```
+```bash
 gcloud auth application-default login --impersonate-service-account=SERVICE_ACCT_EMAIL
 ```
 
@@ -142,7 +142,7 @@ Use the gcloud CLI to create a service account and attach it to your resource:
 
 1.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -154,7 +154,7 @@ Use the gcloud CLI to create a service account and attach it to your resource:
 
     2.  Create the service account:
 
-        ```
+        ```bash
         gcloud iam service-accounts create SERVICE_ACCOUNT_NAME
         ```
 
@@ -162,7 +162,7 @@ Use the gcloud CLI to create a service account and attach it to your resource:
 
     3.  To provide access to your project and your resources, grant a role to the service account:
 
-        ```
+        ```bash
         gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com" --role=ROLE
         ```
 
@@ -178,7 +178,7 @@ Use the gcloud CLI to create a service account and attach it to your resource:
 
     5.  Grant the required role to the principal that will attach the service account to other resources.
 
-        ```
+        ```bash
         gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com --member="user:USER_EMAIL" --role=roles/iam.serviceAccountUser
         ```
 
@@ -196,7 +196,7 @@ Use the gcloud CLI to create a service account and attach it to your resource:
     - Set the `--zone` flag to the [zone](https://docs.cloud.google.com/compute/docs/zones#available) in which you want to create your instance.
     - Set the `--service-account` flag to the email address for the service account that you created.
 
-    ```
+    ```bash
     gcloud compute instances create INSTANCE_NAME --zone=ZONE --service-account=SERVICE_ACCOUNT_EMAIL
     ```
 

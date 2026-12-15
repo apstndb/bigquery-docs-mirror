@@ -111,7 +111,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -119,7 +119,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -135,7 +135,7 @@ Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.generate_text`
       REMOTE WITH CONNECTION DEFAULT
       OPTIONS (ENDPOINT = 'gemini-3.5-flash-lite');
@@ -151,7 +151,7 @@ Use the [`CALL` statement](https://docs.cloud.google.com/bigquery/docs/reference
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CALL `bqutil.procedure.bqml_generate_text`(
         "bigquery-public-data.bbc_news.fulltext",          -- source table
         "PROJECT_ID.bqml_tutorial.news_generated_text",  -- destination table
@@ -168,7 +168,7 @@ Use the [`CALL` statement](https://docs.cloud.google.com/bigquery/docs/reference
 
 3.  When the query finishes running, confirm that there are no rows in the `bqml_tutorial.news_generated_text` table that contain a retryable error. In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT *
     FROM `bqml_tutorial.news_generated_text`
     WHERE ml_generate_text_status LIKE '%A retryable error occurred%';
@@ -178,7 +178,7 @@ Use the [`CALL` statement](https://docs.cloud.google.com/bigquery/docs/reference
 
 4.  In the query editor, run the following statement to inspect a sample of the generated text results:
 
-    ```
+    ```googlesql
     SELECT
       filename,
       prompt,
@@ -241,7 +241,7 @@ If you want to reuse the project, then delete the resources that you created for
 
 Delete the `bqml_tutorial` dataset, the remote model, and the output table:
 
-```
+```bash
 bq rm --dataset --recursive bqml_tutorial
 ```
 

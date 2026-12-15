@@ -272,7 +272,7 @@ Do one of the following:
 
 - Provision the service identity by running the following command:
 
-  ```
+  ```bash
   gcloud beta services identity create \
       --service=geminidataanalytics.googleapis.com \
       --project=PROJECT_ID

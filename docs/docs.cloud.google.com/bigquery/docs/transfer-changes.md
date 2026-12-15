@@ -152,7 +152,7 @@ By April 3, 2026, the Google Ads connector will add the columns `campaign_start_
 
 For each pair of columns, only one column is populated with values from the Google Ads API while the other is populated with `null` . To prepare for the Google Ads API v23 update, update your queries to specify one of the two columns. If your SQL query selects the deprecated columns, update the query so that it specifies the correct column, for example:
 
-```
+```googlesql
 IFNULL(DATE(campaign_start_date_time), campaign_start_date)
 ```
 
@@ -274,7 +274,7 @@ By Jan 16, 2026, the Google Ads connector will add the columns `metrics_trueview
 
 For each pair of columns, only one column is populated with values from the Google Ads API while the other is populated with `null` . In response to the Google Ads API v22 update, update your queries to specify one of the two columns. For example, if your SQL query selects the column `metrics_average_cpv` , update the query so that it specifies the correct column:
 
-```
+```googlesql
 IFNULL(metrics_average_cpv, metrics_trueview_average_cpv)
 ```
 
@@ -329,13 +329,13 @@ This update for the Google Ads connector started on January 20, 2025, and was co
 
 To ensure your queries work after the update, change your queries to select both old and new values. For example, if you have the following `WHERE` condition in your SQL query:
 
-```
+```googlesql
 WHERE asset_type='DISCOVERY_CAROUSEL_CARD'
 ```
 
 Replace with the following statement:
 
-```
+```googlesql
 WHERE
   asset_type='DISCOVERY_CAROUSEL_CARD'
   OR asset_type='DEMAND_GEN_CAROUSEL_CARD'
@@ -429,13 +429,13 @@ With Google Ads API v14, new columns, such as `segments_product_category_level1`
 
 For each pair of columns, only one column is populated with values from the Google Ads API while the other will be populated with `null` . To ensure your existing queries keep working after the update, update your queries to choose one of the two columns. For example, if you have the following statement in your SQL query:
 
-```
+```googlesql
 segments_product_bidding_category_level1
 ```
 
 Replace with the following statement that specifies the correct column:
 
-```
+```googlesql
 IFNULL(segments_product_category_level1, segments_product_bidding_category_level1)
 ```
 
@@ -455,13 +455,13 @@ This change affects all standard and custom report tables. Existing data already
 
 To prepare before the rollout begins, update your SQL queries that filter or group by `(not set)` by February 28, 2027, so that they handle both `(not set)` and `null` values. For example, if your SQL query includes the following `WHERE` clause:
 
-```
+```googlesql
 WHERE DIMENSION_COLUMN = '(not set)'
 ```
 
 Update the query to check for both values:
 
-```
+```googlesql
 WHERE
   DIMENSION_COLUMN = '(not set)'
   OR DIMENSION_COLUMN IS NULL

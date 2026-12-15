@@ -53,7 +53,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```googlesql
 `[PROJECT_ID].[LOCATION].[CONNECTION_ID]`
 ```
 
@@ -77,7 +77,7 @@ If you are using the remote model to analyze unstructured data from an [object t
 
 **Example**
 
-```
+```googlesql
 `myproject.us.my_connection`
 ```
 
@@ -85,7 +85,7 @@ If you are using the remote model to analyze unstructured data from an [object t
 
 **Syntax**
 
-```
+```sql
 REMOTE_SERVICE_TYPE = { 'CLOUD_AI_NATURAL_LANGUAGE_V1' | 'CLOUD_AI_TRANSLATE_V3' | 'CLOUD_AI_VISION_V1' | 'CLOUD_AI_DOCUMENT_V1' | 'CLOUD_AI_SPEECH_TO_TEXT_V2' }
 ```
 
@@ -109,7 +109,7 @@ After you create a remote model based on a Cloud AI service, you can use the mod
 
 **Example**
 
-```
+```sql
 REMOTE_SERVICE_TYPE = 'CLOUD_AI_VISION_V1'
 ```
 
@@ -128,7 +128,7 @@ You can provide the `DOCUMENT_PROCESSOR` value in one of the following formats:
 - Use the processor ID if you want to use the default processor version. You can find the processor ID by [viewing the processor details page](https://docs.cloud.google.com/document-ai/docs/create-processor#get-processor) . The processor ID is in the **ID** field in the **Basic information** section. The processor ID is a unique string such as `639b990bd98a132a` .
 - Use the full processor name if you want to use a specific processor version. You can specify the full processor name in the following format:
 
-```
+```sql
 projects/PROJECT_NUMBER/locations/LOCATION/processors/PROCESSOR_ID/processorVersions/PROCESSOR_VERSION
 ```
 
@@ -157,7 +157,7 @@ You can't use this option with any other type of remote model.
 
 The `SPEECH_RECOGNIZER` value must be a string in the following format:
 
-```
+```sql
 projects/PROJECT_NUMBER/locations/LOCATION/recognizers/RECOGNIZER_ID
 ```
 

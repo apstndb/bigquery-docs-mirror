@@ -16,7 +16,7 @@ Before configuring these rules, you should be familiar with [VPC Service Control
 
 BigQuery sharing doesn't support [method-based rules](https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules) . You must specify `method: '*'` to allow all methods in your ingress and egress rules:
 
-```
+```yaml
 - ingressTo:
     operations:
       - methodSelectors:
@@ -28,7 +28,7 @@ BigQuery sharing doesn't support [method-based rules](https://docs.cloud.google.
 
 If service perimeters also protect BigQuery resources, you must allow ingress and egress rules for the BigQuery service. Allowing ingress and egress rules isn't required when you create a data exchange. The ingress and egress rules for BigQuery are similar to those for BigQuery sharing:
 
-```
+```yaml
 - ingressTo:
     operations:
       - methodSelectors:
@@ -115,7 +115,7 @@ To let the background worker update the linked dataset, configure your ingress o
 
 To modify the ingress policy on the subscriber project's perimeter, add an ingress rule that lets the calling principal access the `bigquery.googleapis.com` service from any source IP address ( `*` ):
 
-```
+```yaml
 - ingressFrom:
     sources:
       - accessLevel: "*"
@@ -133,7 +133,7 @@ To modify the ingress policy on the subscriber project's perimeter, add an ingre
 
 Alternatively, to modify the egress policy on the publisher's perimeter, add the calling identity to the `identities` list in the egress rule for the subscriber project:
 
-```
+```yaml
 - egressFrom:
     identities:
       - "user:CALLING_USER_EMAIL"

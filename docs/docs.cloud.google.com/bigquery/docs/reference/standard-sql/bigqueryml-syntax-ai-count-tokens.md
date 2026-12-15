@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 This document describes the `AI.COUNT_TOKENS` function, which estimates the token count of text input that you provide.
 
-```
+```googlesql
 # The result is approximately 11.
 SELECT
   AI.COUNT_TOKENS("Token count isn't always equal to word count.").result AS num_tokens;
@@ -22,7 +22,7 @@ The `AI.COUNT_TOKENS` function estimates the input token count. The number of th
 
 ## Syntax
 
-```
+```googlesql
 AI.COUNT_TOKENS(
   INPUT,
   [, endpoint => ENDPOINT ]
@@ -47,7 +47,7 @@ AI.COUNT_TOKENS(
 
 The following example counts tokens in sample reviews from the `bigquery-public-data.imdb.reviews` table:
 
-```
+```googlesql
 SELECT
   review,
   AI.COUNT_TOKENS(review).*

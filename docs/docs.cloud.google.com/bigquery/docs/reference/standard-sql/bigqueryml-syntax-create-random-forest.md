@@ -87,7 +87,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = { 'RANDOM_FOREST_CLASSIFIER' | 'RANDOM_FOREST_REGRESSOR' }
 ```
 
@@ -99,7 +99,7 @@ Specifies the model type. This option is required.
 
 **Syntax**
 
-```
+```sql
 APPROX_GLOBAL_FEATURE_CONTRIB = { TRUE | FALSE }
 ```
 
@@ -368,7 +368,7 @@ A `STRING` value.
 
 **Syntax**
 
-```
+```googlesql
 AUTO_CLASS_WEIGHTS = { TRUE | FALSE }
 ```
 
@@ -382,7 +382,7 @@ By default, the training data used to create the model is unweighted. If the lab
 
 To balance every class, set this option to `TRUE` . Balance is accomplished using the following formula:
 
-```
+```googlesql
 total_input_rows / (input_rows_for_class_n * number_of_unique_classes)
 ```
 
@@ -406,7 +406,7 @@ An `ARRAY` of `STRUCT` values. Each `STRUCT` contains a `STRING` value that spec
 
 A `CLASS_WEIGHTS` value might look like the following example:
 
-```
+```googlesql
 CLASS_WEIGHTS = [STRUCT('example_label', .2)]
 ```
 
@@ -414,7 +414,7 @@ CLASS_WEIGHTS = [STRUCT('example_label', .2)]
 
 **Syntax**
 
-```
+```googlesql
 ENABLE_GLOBAL_EXPLAIN = { TRUE | FALSE }
 ```
 
@@ -432,7 +432,7 @@ A `BOOL` value. The default value is `FALSE` .
 
 **Syntax**
 
-```
+```googlesql
 EARLY_STOP = { TRUE | FALSE }
 ```
 
@@ -476,7 +476,7 @@ A one-element `ARRAY` of string values. Defaults to `label` .
 
 **Syntax**
 
-```
+```googlesql
 DATA_SPLIT_METHOD = { 'AUTO_SPLIT' | 'RANDOM' | 'CUSTOM' | 'SEQ' | 'NO_SPLIT' }
 ```
 
@@ -633,7 +633,7 @@ An `INT64` value between `1` and `5` , inclusive. The default value is `1` .
 
 **Syntax**
 
-```
+```googlesql
 HPARAM_TUNING_ALGORITHM = { 'VIZIER_DEFAULT' | 'RANDOM_SEARCH' | 'GRID_SEARCH' }
 ```
 
@@ -657,13 +657,13 @@ Specify one of the following values:
 
 For `RANDOM_FOREST_CLASSIFIER` models:
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'PRECISION' | 'RECALL' | 'ACCURACY' | 'F1_SCORE' | 'LOG_LOSS' | 'ROC_AUC' }
 ```
 
 For `RANDOM_FOREST_REGRESSOR` models:
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'MEAN_ABSOLUTE_ERROR' | 'MEAN_SQUARED_ERROR' | 'MEAN_SQUARED_LOG_ERROR' | 'MEDIAN_ABSOLUTE_ERROR' | 'R2_SCORE' | 'EXPLAINED_VARIANCE' }
 ```
 
@@ -705,7 +705,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -737,7 +737,7 @@ For information about supported locations, see [Locations for non-remote models]
 
 The following example trains a random forest classifier model against `'mytable'` with `'mylabel'` as the label column.
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
 OPTIONS(MODEL_TYPE='RANDOM_FOREST_CLASSIFIER',
         NUM_PARALLEL_TREE = 50,
@@ -752,7 +752,7 @@ AS SELECT * FROM `project_id.mydataset.mytable`;
 
 The following example creates and trains a Random Forest classifier model. It uses hyperparameter tuning to improve model performance.
 
-```
+```sql
 CREATE MODEL
   `mydataset.mymodel`
 OPTIONS

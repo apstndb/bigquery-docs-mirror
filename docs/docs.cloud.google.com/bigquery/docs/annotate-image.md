@@ -84,7 +84,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -92,7 +92,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -110,7 +110,7 @@ The Cloud Storage bucket used by the object table should be in the same project 
 
 Create a remote model named `my_model` with a [`REMOTE_SERVICE_TYPE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service#remote_service_type) of `CLOUD_AI_VISION_V1` :
 
-```
+```googlesql
 CREATE OR REPLACE MODEL
 `PROJECT_ID.bqml_tutorial.my_model`
 REMOTE WITH CONNECTION DEFAULT
@@ -125,7 +125,7 @@ Use the `ML.ANNOTATE_IMAGE` function with your preferred [features](https://docs
 
 1.  To label the items shown in the images, use the `ML.ANNOTATE_IMAGE` function with the [`label_detection`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-annotate-image#syntax) feature:
 
-    ```
+    ```googlesql
     SELECT *
     FROM ML.ANNOTATE_IMAGE(
     MODEL `PROJECT_ID.bqml_tutorial.my_model`,
@@ -138,7 +138,7 @@ Use the `ML.ANNOTATE_IMAGE` function with your preferred [features](https://docs
 
 2.  To detect any faces shown in the images and return image attributes, like dominant colors, use the `ML.ANNOTATE_IMAGE` function with the [`face_detection`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-annotate-image#syntax) and [`image_properties`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-annotate-image#syntax) features:
 
-    ```
+    ```googlesql
     SELECT *
     FROM ML.ANNOTATE_IMAGE(
     MODEL `PROJECT_ID.bqml_tutorial.my_model`,

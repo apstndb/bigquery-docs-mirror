@@ -218,7 +218,7 @@ All queries that originate from Connected Sheets are assigned a unique job ID pr
 
 The following query provides a summary of the top Connected Sheets users in your organization over the last 30 days, ranked by their total billed data. The query aggregates the total number of queries, total bytes billed, and total slot milliseconds for each user. This information is useful for understanding adoption and for identifying top consumers of resources.
 
-```
+```googlesql
 SELECT
   user_email,
   COUNT(*) AS total_queries,
@@ -260,7 +260,7 @@ The result looks similar to the following:
 
 The following query provides a detailed log of every individual job run by Connected Sheets. This information is useful for auditing and identifying specific high-cost queries.
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,
@@ -299,7 +299,7 @@ The result looks similar to the following:
 
 If you don't have organization-level permissions or only need to monitor a specific project, run the following query to identify the top Connected Sheets users within a project over the last 30 days. The query aggregates the total number of queries, total bytes billed, and total slot milliseconds for each user. This information is useful for understanding adoption and for identifying top consumers of resources.
 
-```
+```googlesql
 SELECT
   user_email,
   COUNT(*) AS total_queries,
@@ -344,7 +344,7 @@ The result looks similar to the following:
 
 If you don't have organization-level permissions or only need to monitor a specific project, run the following query to see a detailed log of all Connected Sheets queries for the current project:
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,

@@ -18,7 +18,7 @@ The following are common use cases:
 
 For example, you can use the `AI.CLASSIFY` function to classify product reviews into categories:
 
-```
+```googlesql
 SELECT
   AI.CLASSIFY(review, ['Billing', 'Shipping', 'Product Quality', 'Customer Service']) AS category,
 FROM  mydataset.product_reviews;
@@ -38,7 +38,7 @@ This function passes your input to a Gemini model and incurs charges in Gemini E
 
 ## Syntax
 
-```
+```googlesql
 AI.CLASSIFY(
   [ input => ] INPUT,
   [ categories => ] CATEGORIES
@@ -106,7 +106,7 @@ AI.CLASSIFY(
 
 - `ENDPOINT` : a `STRING` value that specifies the Agent Platform endpoint to use for the model. You can specify any [generally available](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#generally_available_models) or [preview](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#preview_models) Gemini model. If you specify the model name, BigQuery ML automatically identifies and uses the full endpoint of the model. If you don't specify an `ENDPOINT` value, BigQuery ML dynamically chooses a model based on your query to have the best cost to quality tradeoff for the task. You can also specify the [global endpoint](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#use_the_global_endpoint) :
 
-  ```
+  ```bash
   https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/GEMINI_ENDPOINT
   ```
 
@@ -175,7 +175,7 @@ The following examples show how to use the `AI.CLASSIFY` function to classify te
 
 The following query categorizes BBC news articles into high-level categories:
 
-```
+```googlesql
 SELECT
   title,
   body,
@@ -201,7 +201,7 @@ The result is similar to the following:
 
 To extract your categories from a table instead of using an array of string literals directly in your query, you can use variables. Suppose you have a table called `mydataset.categories` with a string column called `category` that contains each of the categories from the previous example. You can rewrite the previous query using a variable in the following way:
 
-```
+```googlesql
 DECLARE article_types ARRAY<STRING>
   DEFAULT (SELECT ARRAY_AGG(category) FROM mydataset.categories);
 
@@ -220,7 +220,7 @@ LIMIT 100;
 
 The following query categorizes each news article into one or more high-level categories and provides two examples of categorization to the function:
 
-```
+```googlesql
 WITH NewsArticles AS (
   SELECT
     'A major streaming platform announced a high-tech virtual reality broadcast for the upcoming championship game.' AS article_text
@@ -261,7 +261,7 @@ The result is similar to the following:
 
 The following query categorizes BBC news articles using optimized mode:
 
-```
+```googlesql
 SELECT
   title,
   body,
@@ -281,7 +281,7 @@ For this example, embeddings are generated on-the-fly. In practice, we recommend
 
 The following query classifies movie reviews of The English Patient by sentiment according to a custom color scheme. For example, a review that is very positive is classified as 'green'.
 
-```
+```googlesql
 SELECT
   AI.CLASSIFY(
     ('Classify the review by sentiment: ', review),
@@ -301,7 +301,7 @@ WHERE
 
 The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket. Then, it classifies each image as a box, ball, bottle, stand, or other type of item.
 
-```
+```googlesql
 -- Create a dataset
 CREATE SCHEMA IF NOT EXISTS cymbal_pets;
 
@@ -326,7 +326,7 @@ LIMIT 10;
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and classifies up to 10 files:
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
@@ -346,7 +346,7 @@ LIMIT 10;
 
 The following example uses the [`ML.METRICS` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-metrics) to calculate classification metrics for news categories predicted by the `AI.CLASSIFY` function against actual labeled categories:
 
-```
+```googlesql
 SELECT *
 FROM ML.METRICS(
   (
@@ -379,7 +379,7 @@ The result is similar to the following:
 
 The following query classifies news articles but sets `max_error_ratio` to `0.05` , meaning the query fails if more than 5% of rows return an error during inference:
 
-```
+```googlesql
 SELECT
   title,
   body,

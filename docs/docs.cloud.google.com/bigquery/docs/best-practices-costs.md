@@ -103,7 +103,7 @@ To perform a dry run, do the following:
 
 Enter a query like the following using the `--dry_run` flag.
 
-```
+```bash
 bq query \
 --use_legacy_sql=false \
 --dry_run \
@@ -405,7 +405,7 @@ To set the maximum bytes billed:
 
 Use the `bq query` command with the `--maximum_bytes_billed` flag.
 
-```
+```bash
 bq query --maximum_bytes_billed=1000000 \
   --use_legacy_sql=false \
   'SELECT
@@ -624,9 +624,9 @@ A similar scenario will be observed for non-autoscaling reservations—billing i
 
 There can be multiple reasons for the actual billing to be less than the calculated bytes processed:
 
-- Each project is provided with 1 TB of free tier querying per month for no extra charge.
+- Each project is provided with 1 TiB of free tier querying per month for no extra charge.
 - `SCRIPT` type jobs were not excluded from the calculation, which could lead to some values being counted twice.
-- Different types of savings applied to your Cloud Billing account, such as negotiated discounts, promotional credits and others. Check the Savings section of the [Cloud Billing report](https://docs.cloud.google.com/billing/docs/how-to/cost-breakdown#credits) . The free tier 1 TB of querying per month is also included here.
+- Different types of savings applied to your Cloud Billing account, such as negotiated discounts, promotional credits and others. Check the Savings section of the [Cloud Billing report](https://docs.cloud.google.com/billing/docs/how-to/cost-breakdown#credits) . The free tier 1 TiB of querying per month is also included here.
 
 #### Billing is larger than the bytes processed calculated through INFORMATION_SCHEMA.JOBS for project running on-demand queries
 
@@ -640,13 +640,13 @@ If the billing amount is larger than the value you calculated by querying the `I
 
   Performing ML operations in BigQuery
 
-  - BigQuery ML pricing for on-demand queries depends on the type of model being created. Some of these model operations are charged at a higher rate than non-ML queries. Therefore, if you just add up all of the `total_billed_bytes` for the project and use the standard on-demand pricing per-TB rate, this won't be a correct pricing aggregation—you need to account for the pricing difference per-TB.
+  - BigQuery ML pricing for on-demand queries depends on the type of model being created. Some of these model operations are charged at a higher rate than non-ML queries. Therefore, if you just add up all of the `total_billed_bytes` for the project and use the standard on-demand pricing per-TiB rate, this won't be a correct pricing aggregation—you need to account for the pricing difference per-TiB.
 
   </div>
 
 - Incorrect pricing amounts
 
-  - Confirm that the correct per-TB pricing values are used in the calculations - make sure to choose the correct region as prices are location-dependent. See the [Pricing documentation](https://cloud.google.com/bigquery/pricing?e=48754805#bigquery-pricing) .
+  - Confirm that the correct per-TiB pricing values are used in the calculations - make sure to choose the correct region as prices are location-dependent. See the [Pricing documentation](https://cloud.google.com/bigquery/pricing?e=48754805#bigquery-pricing) .
 
 The general advice is following the recommended way of calculating the on-demand job usage for billing in our [public documentation](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs#compare_on-demand_job_usage_to_billing_data) .
 

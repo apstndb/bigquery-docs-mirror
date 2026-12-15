@@ -20,7 +20,7 @@ This document describes the `AI.GENERATE_BOOL` function, which lets you analyze 
 
 For example, you could use the following query to determine if titles from a table of news articles are about technology:
 
-```
+```googlesql
 SELECT title, AI.GENERATE_BOOL((title, 'Is this article about technology?')).result
 FROM `bigquery-public-data.bbc_news.fulltext`
 LIMIT 5;
@@ -51,7 +51,7 @@ When you analyze unstructured data, that data must meet the following requiremen
 
 ## Syntax
 
-```
+```googlesql
 AI.GENERATE_BOOL(
   [ prompt => ] 'PROMPT',
   [, endpoint => 'ENDPOINT']
@@ -83,7 +83,7 @@ AI.GENERATE_BOOL(
 
 - `ENDPOINT` : a `STRING` value that specifies the Agent Platform endpoint to use for the model. You can specify any [generally available](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#generally_available_models) or [preview](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#preview_models) Gemini model. If you specify the model name, BigQuery ML automatically identifies and uses the full endpoint of the model. If you don't specify an `ENDPOINT` value, BigQuery ML selects a recent stable version of Gemini to use. The default endpoint is `gemini-3.5-flash-lite` . You can also specify the [global endpoint](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#use_the_global_endpoint) . For example, specify the following endpoint:
 
-  ```
+  ```bash
   https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/GEMINI_ENDPOINT
   ```
 
@@ -155,7 +155,7 @@ The following examples assume that you have granted the [Agent Platform User rol
 
 To determine whether each city is located in the US, call the `AI.GENERATE_BOOL` function and select the `result` field in the output by running the following query:
 
-```
+```googlesql
 SELECT
   city,
   AI.GENERATE_BOOL(('Is ', city, ' a US city?')).result
@@ -179,7 +179,7 @@ The result is similar to the following:
 
 You can use the `AI.GENERATE_BOOL` function in a `WHERE` clause to filter rows based on a condition described in natural language. The following example uses `AI.GENERATE_BOOL` to filter news articles, and then uses the [`AI.GENERATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate) to summarize the filtered articles:
 
-```
+```googlesql
 SELECT
   title,
   AI.GENERATE((body, "Summarize the article in a single sentence.")).result
@@ -207,7 +207,7 @@ The result is similar to the following:
 
 The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket:
 
-```
+```googlesql
 CREATE SCHEMA IF NOT EXISTS bqml_tutorial;
 
 CREATE OR REPLACE EXTERNAL TABLE bqml_tutorial.product_images
@@ -218,7 +218,7 @@ CREATE OR REPLACE EXTERNAL TABLE bqml_tutorial.product_images
 
 To determine which items show cat food, call the `AI.GENERATE_BOOL` function and select the `result` field in the output by running the following query:
 
-```
+```googlesql
 SELECT
   uri,
   OBJ.GET_READ_URL(ref).url AS signed_url,
@@ -235,7 +235,7 @@ The result is similar to the following:
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and uses the `AI.GENERATE_BOOL` function to check whether each file shows cat food:
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
@@ -254,7 +254,7 @@ Disabling the thinking budget is useful for tasks that don't require complex rea
 
 The following query shows how to set the `model_params` argument to set the model's thinking budget to `0` for the request:
 
-```
+```googlesql
 SELECT
   city,
   AI.GENERATE_BOOL(('Is ', city, ' a US city?'),

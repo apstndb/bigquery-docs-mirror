@@ -61,7 +61,7 @@ Typical steps for this use case are as follows:
 
 2.  Run the `ML.TFDV_VALIDATE` function on your training and serving data statistics, or on two sets of serving data statistics, to evaluate data skew or feature drift, respectively. The training and serving data must be provided as a TensorFlow [`DatasetFeatureStatisticsList` protocol buffer](https://www.tensorflow.org/tfx/tf_metadata/api_docs/python/tfmd/proto/statistics_pb2/DatasetFeatureStatisticsList) in JSON format. You can generate a protocol buffer in the correct format by running the `ML.TFDV_DESCRIBE` function, or you can load it from outside of BigQuery. The following example shows how to evaluate feature skew:
 
-    ```
+    ```googlesql
     DECLARE stats1 JSON;
     DECLARE stats2 JSON;
 

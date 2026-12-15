@@ -108,7 +108,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -116,7 +116,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -164,7 +164,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -187,7 +187,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -210,7 +210,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -515,7 +515,7 @@ Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.embedding_model`
       REMOTE WITH CONNECTION `LOCATION.CONNECTION_ID`
       OPTIONS (ENDPOINT = 'gemini-embedding-001');
@@ -536,7 +536,7 @@ Use the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquer
 
 2.  In the query editor, run the following statement to generate embeddings for five news articles:
 
-    ```
+    ```googlesql
     SELECT
       title,
       content,
@@ -590,7 +590,7 @@ After you generate embeddings, you can compare them with the [`VECTOR_SEARCH` fu
 
 2.  In the query editor, run the following multi-statement query to store embeddings for four sample movie reviews in a temporary table, and then order them by cosine distance to the query `"This movie was average"` :
 
-    ```
+    ```googlesql
     CREATE TEMPORARY TABLE movie_review_embeddings AS (
       SELECT *
       FROM
@@ -696,13 +696,13 @@ If you want to reuse the project, then delete the resources that you created for
 
 1.  Delete the `bqml_tutorial` dataset and the remote model:
 
-    ```
+    ```bash
     bq rm --dataset --recursive bqml_tutorial
     ```
 
 2.  If you created a connection for this tutorial, then delete the connection:
 
-    ```
+    ```bash
     bq rm --connection \
     PROJECT_ID.LOCATION.CONNECTION_ID
     ```

@@ -65,7 +65,7 @@ For queries with a dataset qualifier, you must have permissions for the dataset.
 
 The following query shows the constraints for a single table in a dataset:
 
-```
+```googlesql
 SELECT *
 FROM PROJECT_ID.DATASET.INFORMATION_SCHEMA.KEY_COLUMN_USAGE
 WHERE table_name = TABLE;
@@ -79,7 +79,7 @@ Replace the following:
 
 Conversely, the following query shows the key columns usage for all tables in a single dataset.
 
-```
+```googlesql
 SELECT *
 FROM PROJECT_ID.DATASET.INFORMATION_SCHEMA.KEY_COLUMN_USAGE;
 ```
@@ -96,11 +96,11 @@ If a table or a dataset has no constraints, the query results look like this:
 
 The following DDL statements create a primary key table and a foreign key table.
 
-```
+```googlesql
 CREATE TABLE composite_pk (x int64, y string, primary key (x, y) NOT ENFORCED);
 ```
 
-```
+```googlesql
 CREATE TABLE composite_fk (x int64, y string, z string, primary key (x, y)
 NOT ENFORCED, CONSTRAINT composite_fk foreign key (z, x)
 REFERENCES composite_pk (y, x) NOT ENFORCED);

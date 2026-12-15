@@ -98,7 +98,7 @@ To create a capacity commitment, use the [`CREATE CAPACITY` DDL statement](https
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CAPACITY
       `ADMIN_PROJECT_ID.region-LOCATION.COMMITMENT_ID`
     OPTIONS (
@@ -194,7 +194,7 @@ To view the commitments for an administration project, query the [`INFORMATION_S
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       capacity_commitment_id
     FROM
@@ -442,7 +442,7 @@ Deny policies can be created for a set of users or all, and they can be configur
 
 For example, the following policy denies all users the permission to create capacity commitments with the exception of the principal "lucian@example.com":
 
-```
+```json
 {
   "deniedPrincipals": [
     "principalSet://goog/public:all"

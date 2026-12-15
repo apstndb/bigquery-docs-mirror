@@ -30,13 +30,13 @@ EXAMPLES
 
 To extract Snowflake metadata to `gs://my-bucket/snowflake/` using the extractor on this machine (which prompts for the password), run:
 
-```
+```bash
 gcloud alpha bq migration metadata extract --connector=snowflake --output=gs://my-bucket/snowflake/ -- --host=my-account.snowflakecomputing.com --user=my-user --database=MY_DB --warehouse=MY_WH
 ```
 
 To run the same extraction on a Compute Engine instance in zone `us-central1-a` , run:
 
-```
+```bash
 gcloud alpha bq migration metadata extract --connector=snowflake --output=gs://my-bucket/snowflake/ --run-mode=cloud --zone=us-central1-a -- --host=my-account.snowflakecomputing.com --user=my-user --password=my-password --database=MY_DB --warehouse=MY_WH
 ```
 

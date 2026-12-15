@@ -154,7 +154,7 @@ To view metadata about the `author` and `difference` columns, run the following 
 
 > **Note:** `INFORMATION_SCHEMA` view names are case-sensitive.
 
-```
+```googlesql
 SELECT
   *
 FROM

@@ -497,7 +497,7 @@ To ensure that no duplicate rows exist after you are done streaming, use the fol
 
 2.  After streaming has stopped, perform the following query to check for duplicates:
 
-    ```
+    ```googlesql
     #standardSQL
     SELECT
       MAX(count) FROM(
@@ -514,7 +514,7 @@ To ensure that no duplicate rows exist after you are done streaming, use the fol
 
 3.  To remove duplicates, run the following query. Specify a destination table, allow large results, and disable result flattening.
 
-    ```
+    ```googlesql
     #standardSQL
     SELECT
       * EXCEPT(row_number)
@@ -695,7 +695,7 @@ Depending on the specific quota limit that was reached, look at `total_rows` or 
 
 For example, the following query shows total bytes ingested per minute, and the total number of quota errors:
 
-```
+```googlesql
 SELECT
  start_timestamp,
  error_code,

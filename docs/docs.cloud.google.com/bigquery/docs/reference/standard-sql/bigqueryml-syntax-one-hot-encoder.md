@@ -44,7 +44,7 @@ ML.ONE_HOT_ENCODER(string_expression [, drop] [, top_k] [, frequency_threshold])
 
 The following example performs dummy encoding on a set of string expressions. It limits the encoding vocabulary to the ten categories that occur the most frequently in the data and that also occur zero or more times.
 
-```
+```sql
 SELECT f, ML.ONE_HOT_ENCODER(f, 'most_frequent', 10, 0) OVER () AS output
 FROM UNNEST([NULL, 'a', 'b', 'b', 'c', 'c', 'c', 'd', 'd']) AS f
 ORDER BY f;

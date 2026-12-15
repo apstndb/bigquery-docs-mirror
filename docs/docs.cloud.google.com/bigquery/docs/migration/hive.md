@@ -20,7 +20,7 @@ The following sections describe how to collect information about table statistic
 
 Gather information about source Hive tables such as their number of rows, number of columns, column data types, size, input format of the data, and location. This information is useful in the migration process and also to validate the data migration. If you have a Hive table named `employees` in a database named `corp` , use the following commands to collect table information:
 
-```
+```bash
 # Find the number of rows in the table
 hive> SELECT COUNT(*) FROM corp.employees;
 
@@ -71,7 +71,7 @@ BigQuery can load data files in Avro, ORC, and Parquet formats directly without 
 
 Hive and BigQuery have different access control mechanisms. Collect all the Hive access control settings such as roles, groups, members, and privileges granted to them. Map out a security model in BigQuery on a per-dataset level and implement a fine-grained ACL. For example, a Hive user can be mapped to a [Google account](https://docs.cloud.google.com/iam/docs/principals-overview#google-account) and an HDFS group can be mapped to a [Google group](https://docs.cloud.google.com/iam/docs/overview#google_group) . Access can be set on the dataset level. Use the following commands to collect access control settings in Hive:
 
-```
+```bash
 # List all the users
 > hdfs dfs -ls /user/ | cut -d/ -f3
 
@@ -110,7 +110,7 @@ In Hive, data in partitioned tables is stored in a directory structure. Each par
 
 The following example shows that the source Hive table is partitioned on the columns `joining_date` and `department` . The data files under this table don't contain any data related to these two columns.
 
-```
+```bash
 hive> SHOW PARTITIONS corp.employees_partitioned
 joining_date="2018-10-01"/department="HR"
 joining_date="2018-10-01"/department="Analyst"
@@ -130,7 +130,7 @@ The first step in data migration is to copy the data to Cloud Storage. Use [Hado
 
 After selecting the Cloud Storage bucket location, you can use the following command to list out all the data files present at the `employees` Hive table location:
 
-```
+```bash
 > hdfs dfs -ls hdfs://demo_cluster/user/hive/warehouse/corp/employees
 hdfs://demo_cluster/user/hive/warehouse/corp/employees/000000_0
 hdfs://demo_cluster/user/hive/warehouse/corp/employees/000001_0
@@ -139,7 +139,7 @@ hdfs://demo_cluster/user/hive/warehouse/corp/employees/000002_0
 
 Copy all the preceding files to Cloud Storage:
 
-```
+```bash
 > hadoop distcp
 hdfs://demo_cluster/user/hive/warehouse/corp/employees
 gs://hive_data/corp/employees
@@ -155,7 +155,7 @@ BigQuery supports [batch loading data](https://docs.cloud.google.com/bigquery/do
 
 The following command shows the data copied from Hive for a non-ACID table:
 
-```
+```bash
 > gcloud storage ls gs://hive_data/corp/employees/
 gs://hive-migration/corp/employees/
 gs://hive-migration/corp/employees/000000_0
@@ -165,7 +165,7 @@ gs://hive-migration/corp/employees/000002_0
 
 To load your Hive data into BigQuery, use the [`bq load` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_load) . You can use a wildcard character \* in the URL to load data from multiple files that share a common object prefix. For example, use the following command to load all the files sharing the prefix `gs://hive_data/corp/employees/` :
 
-```
+```bash
 bq load --source_format=AVRO corp.employees gs://hive_data/corp/employees/*
 ```
 
@@ -226,7 +226,7 @@ The following sections describe migrating Hive data based on whether or not it i
 
 Assuming there are no file compactions in Hive, Hive creates new data files when ingesting new data. During the first run, store the list of files in the tracking table and complete the initial migration of the Hive table by copying these files to Cloud Storage and loading them into BigQuery.
 
-```
+```bash
 > hdfs dfs -ls hdfs://demo_cluster/user/hive/warehouse/corp/employees
 Found 3 items
 hdfs://demo_cluster/user/hive/warehouse/corp/employees/000000_0
@@ -236,7 +236,7 @@ hdfs://demo_cluster/user/hive/warehouse/corp/employees/000002_0
 
 After the initial migration, some data is ingested in Hive. You only need to migrate this incremental data to BigQuery. In the subsequent migration runs, list out the data files again and compare them with the information from the tracking table to detect new data files that haven't been migrated.
 
-```
+```bash
 > hdfs dfs -ls hdfs://demo_cluster/user/hive/warehouse/corp/employees
 Found 5 items
 hdfs://demo_cluster/user/hive/warehouse/corp/employees/000000_0
@@ -252,21 +252,21 @@ In this example, two new files are present at the table location. Migrate the da
 
 In this case, you can use the maximum value of incremental columns to determine if any new data was added. While performing the initial migration, query the Hive table to fetch the maximum value of the incremental column and store it in the tracking table:
 
-```
+```bash
 hive> SELECT MAX(timestamp_identifier) FROM corp.employees;
 2018-12-31 22:15:04
 ```
 
 In the subsequent runs of migration, repeat the same query again to fetch the present maximum value of the incremental column and compare it with the previous maximum value from the tracking table to check if incremental data exists:
 
-```
+```bash
 hive> SELECT MAX(timestamp_identifier) FROM corp.employees;
 2019-01-04 07:21:16
 ```
 
 If the present maximum value is greater than the previous maximum value, it indicates that incremental data has been ingested into the Hive table as in the example. To migrate the incremental data, create a staging table and load only the incremental data into it.
 
-```
+```bash
 hive> CREATE TABLE stage_employees LIKE corp.employees;
 hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE timestamp_identifier>"2018-12-31 22:15:04" and timestamp_identifier<="2019-01-04 07:21:16"
 ```
@@ -279,7 +279,7 @@ Ingestion of data into a partitioned table might create new partitions, append i
 
 While migrating the table for the first time, run the `SHOW PARTITIONS` command and store the information about the different partitions in the tracking table.
 
-```
+```bash
 hive> SHOW PARTITIONS corp.employees
 partition_column=2018-10-01
 partition_column=2018-11-01
@@ -294,7 +294,7 @@ The following output shows that the table `employees` has two partitions. A simp
 
 In the subsequent migration runs, run the `SHOW PARTITIONS` command again to list all the partitions and compare these with the partition information from the tracking table to check if any new partitions are present which haven't been migrated.
 
-```
+```bash
 hive> SHOW PARTITIONS corp.employees
 partition_column=2018-10-01
 partition_column=2018-11-01
@@ -310,7 +310,7 @@ In this scenario, the Hive table is partitioned and an incremental column is pre
 
 When migrating the table for the first time, store the minimum and maximum values of the incremental column in each partition along with the information about the table partitions in the tracking table.
 
-```
+```bash
 hive> SHOW PARTITIONS corp.employees
 partition_column=2018-10-01
 partition_column=2018-11-01
@@ -331,7 +331,7 @@ The following output shows that the table employees has two partitions and the m
 
 In the subsequent runs, run the same queries to fetch the present maximum value in each partition and compare it with the previous maximum value from the tracking table.
 
-```
+```bash
 hive> SHOW PARTITIONS corp.employees
 partition_column=2018-10-01
 partition_column=2018-11-01

@@ -36,7 +36,7 @@ Projection refers to the number of columns that are read by your query. Projecti
 
 - **Use `SELECT * EXCEPT`** . Querying a subset of data or using `SELECT * EXCEPT` can greatly reduce the amount of data that is read by a query. In addition to the cost savings, performance is improved by reducing the amount of data I/O and the amount of materialization that is required for the query results.
 
-  ```
+  ```googlesql
   SELECT * EXCEPT (col1, col2, col5)
   FROM mydataset.newtable
   ```
@@ -83,7 +83,7 @@ The amount and source of data read by a query can impact query performance and c
 
 For time-unit partitioned tables, filtering the data with `_PARTITIONTIME` or *partitioning column* lets you specify a date or range of dates. For example, the following `WHERE` clause uses the `_PARTITIONTIME` pseudocolumn to specify partitions between January 1, 2016 and January 31, 2016:
 
-```
+```googlesql
 WHERE _PARTITIONTIME
 BETWEEN TIMESTAMP("20160101")
 AND TIMESTAMP("20160131")
@@ -99,7 +99,7 @@ Using a [`GROUP BY` clause](https://docs.cloud.google.com/bigquery/docs/referenc
 
 For queries with `GROUP BY` and `JOIN` , perform aggregation earlier in the query to reduce the amount of data processed. For example, the following query performs a `JOIN` on two large tables without any filtering beforehand:
 
-```
+```googlesql
 WITH
   users_posts AS (
   SELECT *
@@ -123,7 +123,7 @@ LIMIT 20;
 
 This query pre-aggregates the comment counts which reduces the amount of data read for the `JOIN` :
 
-```
+```googlesql
 WITH
   comments AS (
   SELECT
@@ -230,7 +230,7 @@ BigQuery doesn't automatically check for data integrity, so you must ensure that
 
 - **Use a `LIMIT` clause.** If you are ordering a very large number of values but don't need to have all of them returned, use a `LIMIT` clause. For example, the following query orders a very large result set and throws a `Resources exceeded` error. The query sorts by the `title` column in `mytable` . The `title` column contains millions of values.
 
-  ```
+  ```googlesql
   SELECT
   title
   FROM
@@ -241,7 +241,7 @@ BigQuery doesn't automatically check for data integrity, so you must ensure that
 
   To remove the error, use a query like the following:
 
-  ```
+  ```googlesql
   SELECT
   title
   FROM
@@ -254,7 +254,7 @@ BigQuery doesn't automatically check for data integrity, so you must ensure that
 
 - **Use a window function.** If you are ordering a very large number of values, use a window function, and limit data before calling the window function. For example, the following query lists the ten oldest Stack Overflow users and their ranking, with the oldest account being ranked lowest:
 
-  ```
+  ```googlesql
   SELECT
   id,
   reputation,
@@ -269,7 +269,7 @@ BigQuery doesn't automatically check for data integrity, so you must ensure that
 
   Instead, you should limit the dataset before computing the window function in order to improve performance:
 
-  ```
+  ```googlesql
   WITH users AS (
   SELECT
   id,
@@ -368,7 +368,7 @@ If batching your `UPDATE` statements yields many tuples in very long queries, yo
 
 For example, you could load your set of replacement records into another table, then write the DML statement to update all values in the original table if the non-updated columns match. For example, if the original data is in table `t` and the updates are staged in table `u` , the query would look like the following:
 
-```
+```googlesql
 UPDATE
   dataset.t t
 SET

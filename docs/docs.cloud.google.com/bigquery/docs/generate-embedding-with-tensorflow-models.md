@@ -84,7 +84,7 @@ Use the [`CREATE SCHEMA` statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SCHEMA `PROJECT_ID.tf_models_tutorial`;
     ```
 
@@ -100,7 +100,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  To create the dataset, run the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) :
 
-    ```
+    ```bash
     bq mk --dataset --location=us PROJECT_ID:tf_models_tutorial
     ```
 
@@ -120,7 +120,7 @@ For more detailed instructions on generating text embeddings using pretrained Te
 
 2.  Generate an NNLM model. The following Python code loads an NNLM model from TensorFlow Hub and prepares it for BigQuery:
 
-    ```
+    ```python
     from bigquery_ml_utils import model_generator
     import tensorflow_text
 
@@ -135,7 +135,7 @@ For more detailed instructions on generating text embeddings using pretrained Te
 
 3.  Optional: Print the generated model's signature:
 
-    ```
+    ```python
     import tensorflow as tf
 
     reload_embedding_model = tf.saved_model.load(OUTPUT_MODEL_PATH)
@@ -160,7 +160,7 @@ For more detailed instructions on generating text embeddings using pretrained Te
 
 2.  Generate a SWIVEL model. The following Python code loads a SWIVEL model from TensorFlow Hub and prepares it for BigQuery:
 
-    ```
+    ```python
     from bigquery_ml_utils import model_generator
     import tensorflow_text
 
@@ -175,7 +175,7 @@ For more detailed instructions on generating text embeddings using pretrained Te
 
 3.  Optional: Print the generated model's signature:
 
-    ```
+    ```python
     import tensorflow as tf
 
     reload_embedding_model = tf.saved_model.load(OUTPUT_MODEL_PATH)
@@ -200,7 +200,7 @@ For more detailed instructions on generating text embeddings using pretrained Te
 
 2.  Generate a BERT model. The following Python code loads a BERT model from TensorFlow Hub and prepares it for BigQuery:
 
-    ```
+    ```python
     from bigquery_ml_utils import model_generator
     import tensorflow_text
 
@@ -215,7 +215,7 @@ For more detailed instructions on generating text embeddings using pretrained Te
 
 3.  Optional: Print the generated model's signature:
 
-    ```
+    ```python
     import tensorflow as tf
 
     reload_embedding_model = tf.saved_model.load(OUTPUT_MODEL_PATH)
@@ -242,7 +242,7 @@ Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL tf_models_tutorial.nnlm_model
     OPTIONS (
       model_type = 'TENSORFLOW',
@@ -263,7 +263,7 @@ Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL tf_models_tutorial.swivel_model
     OPTIONS (
       model_type = 'TENSORFLOW',
@@ -322,7 +322,7 @@ To create a remote model based on the Agent Platform endpoint, use the [`CREATE 
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL tf_models_tutorial.bert_model
     INPUT(content STRING)
     OUTPUT(embedding ARRAY<FLOAT64>)
@@ -355,7 +355,7 @@ In this section, you use the [`ML.PREDICT()` inference function](https://docs.cl
 
 ### NNLM
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -387,7 +387,7 @@ The result is similar to the following:
 
 ### SWIVEL
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -419,7 +419,7 @@ The result is similar to the following:
 
 ### BERT
 
-```
+```googlesql
 SELECT
   *
 FROM

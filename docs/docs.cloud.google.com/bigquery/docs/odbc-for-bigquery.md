@@ -74,7 +74,7 @@ You can install and configure the ODBC driver for BigQuery using either a Window
 
     The following example updates the `.ini` files in a Linux system:
 
-    ```
+    ```bash
     unzip linux_odbc-driver.VERSION.zip -d linux_odbc-driver.VERSION/
     cd ./linux_odbc-driver.VERSION
     export INSTALL_DIR=$(pwd)
@@ -100,7 +100,7 @@ To establish a connection between your application and BigQuery with the ODBC dr
 
 The connection string has the following format:
 
-```
+```bash
 Driver=ODBC Driver for BigQuery;Catalog=PROJECT_ID;OAuthMechanism=AUTH_TYPE;AUTH_PROPS;OTHER_PROPS
 ```
 
@@ -495,7 +495,7 @@ Configure logging and DSN options using the DSN configuration dialog in the ODBC
 
 1.  Create or edit a configuration file, such as `googlebigqueryodbc.ini` , and add driver options under the `[Driver]` section. The following is an example:
 
-    ```
+    ```ini
     [Driver]
     LogLevel=3
     LogPath=/path/to/log/directory
@@ -507,7 +507,7 @@ Configure logging and DSN options using the DSN configuration dialog in the ODBC
 
 2.  Set the `GOOGLEBIGQUERYODBCINI` environment variable to the path of this file:
 
-    ```
+    ```bash
     export GOOGLEBIGQUERYODBCINI=/path/to/googlebigqueryodbc.ini
     ```
 
@@ -539,7 +539,7 @@ The following examples demonstrate how to use parameterized queries and multi-st
 
 **Parameterized queries**
 
-```
+```c++
 // 1. Prepare statement
 std::string insert_stmt = "INSERT INTO MyTable VALUES (?, ?, ?)";
 status = SQLPrepare(hstmt, (SQLCHAR*)insert_stmt.c_str(), SQL_NTS);
@@ -570,7 +570,7 @@ status = SQLExecute(hstmt);
 
 **Multi-statement scripts**
 
-```
+```c++
 // 1. Prepare and execute the multi-statement script
 std::string query =
     "CREATE OR REPLACE TABLE MyTable (StringField STRING, IntegerField INTEGER); "

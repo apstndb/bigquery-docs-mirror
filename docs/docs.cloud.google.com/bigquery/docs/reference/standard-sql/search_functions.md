@@ -17,7 +17,7 @@ GoogleSQL for BigQuery supports the following search functions.
 
 ## `SEARCH`
 
-```
+```googlesql
 SEARCH(
   data_to_search, search_query
   [, json_scope => { 'JSON_VALUES' | 'JSON_KEYS' | 'JSON_KEYS_AND_VALUES' } ]
@@ -125,7 +125,7 @@ Rules for `backtick_term` in [`search_query`](https://docs.cloud.google.com/bigq
 
   For example:
 
-  ```
+  ```googlesql
   -- FALSE because backticks require an exact match, including capitalization
   SELECT
     SEARCH( 'Hello-world', '`WORLD`',
@@ -165,13 +165,13 @@ Rules for `phrase_term` in [`search_query`](https://docs.cloud.google.com/bigque
 
   For example:
 
-  ```
+  ```googlesql
   -- FALSE because 'foo' and 'bar' aren't next to each other in
   -- 'foo baz.bar'.
   SEARCH('foo baz.bar', '"foo bar"')
   ```
 
-  ```
+  ```googlesql
   -- TRUE because 'foo' and 'baz' are next to each other in
   -- 'foo baz.bar'.
   SEARCH('foo baz.bar', '"foo baz"')
@@ -226,7 +226,7 @@ General rules for [`data_to_search`](https://docs.cloud.google.com/bigquery/docs
 
 The following queries show how tokens in `search_query` are analyzed by a `SEARCH` function call using the default analyzer, `LOG_ANALYZER` :
 
-```
+```googlesql
 SELECT
   -- ERROR: `search_query` is NULL.
   SEARCH('foobarexample', NULL) AS a,
@@ -235,7 +235,7 @@ SELECT
   SEARCH('foobarexample', '') AS b,
 ```
 
-```
+```googlesql
 SELECT
   -- TRUE: '-' and ' ' are delimiters.
   SEARCH('foobar-example', 'foobar example') AS a,
@@ -266,7 +266,7 @@ SELECT
  +-------+-------+-------+-------+-------+-------+-------*/
 ```
 
-```
+```googlesql
 SELECT
   -- TRUE: The order of terms doesn't matter.
   SEARCH('foobar-example', 'example foobar') AS a,
@@ -297,7 +297,7 @@ SELECT
  +-------+-------+-------+-------+-------+-------+-------*/
 ```
 
-```
+```googlesql
 SELECT
   -- FALSE: No single array entry matches all search terms.
   SEARCH(['foobar', 'example'], 'foobar example') AS a,
@@ -334,7 +334,7 @@ SELECT
 
 The following queries show how logical expression can be used in `search_query` to perform a `SEARCH` function call:
 
-```
+```googlesql
 SELECT
   -- TRUE: A whitespace is an implicit AND.
   -- Both `foo` and `bar` are in `foo bar baz`.
@@ -362,7 +362,7 @@ SELECT
 
 The following queries show how phrases in `search_query` are analyzed by a `SEARCH` function call:
 
-```
+```googlesql
 SELECT
   -- TRUE: The phrase `foo bar` is in `foo bar baz`.
   -- The tokens in `data_to_search` are `foo`, `bar`, and `baz`.
@@ -417,7 +417,7 @@ SELECT
  +-------+-------+-------+-------+-------+-------*/
 ```
 
-```
+```googlesql
 SELECT
   -- FALSE: Only double quotes need to be escaped in a phrase.
   -- The tokens in `data_to_search` are `foo`, `bar`, and `baz`.
@@ -479,7 +479,7 @@ SELECT
 
 The following query shows examples of calls to the `SEARCH` function using the `NO_OP_ANALYZER` text analyzer and reasons for various return values:
 
-```
+```googlesql
 SELECT
   -- TRUE: exact match
   SEARCH('foobar', 'foobar', analyzer=>'NO_OP_ANALYZER') AS a,
@@ -516,7 +516,7 @@ SELECT
 
 Consider the following table called `meals` with columns `breakfast` , `lunch` , and `dinner` :
 
-```
+```googlesql
 /*-------------------+-------------------------+------------------+
  | breakfast         | lunch                   | dinner           |
  +-------------------+-------------------------+------------------+
@@ -527,7 +527,7 @@ Consider the following table called `meals` with columns `breakfast` , `lunch` ,
 
 The following query shows how to search single columns, multiple columns, and whole tables, using the default [`LOG_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#log_analyzer) text analyzer with the default analyzer options:
 
-```
+```googlesql
 WITH
   meals AS (
     SELECT
@@ -556,7 +556,7 @@ FROM meals;
 
 The following query shows additional ways to search, using the default [`LOG_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#log_analyzer) text analyzer with default analyzer options:
 
-```
+```googlesql
 WITH data AS ( SELECT 'Please use foobar@example.com as your email.' AS email )
 SELECT
   SEARCH(email, 'exam') AS a,
@@ -575,7 +575,7 @@ FROM data;
 
 The following query shows additional ways to search, using the default [`LOG_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#log_analyzer) text analyzer with custom analyzer options. Terms are only split when a space or `@` symbol is encountered.
 
-```
+```googlesql
 WITH data AS ( SELECT 'Please use foobar@example.com as your email.' AS email )
 SELECT
   SEARCH(email, 'foobar', analyzer_options=>'{"delimiters": [" ", "@"]}') AS a,
@@ -594,7 +594,7 @@ FROM data;
 
 The following query shows how to search, using the [`NO_OP_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#no_op_analyzer) text analyzer:
 
-```
+```googlesql
 WITH meals AS ( SELECT 'Tomato soup' AS lunch )
 SELECT
   SEARCH(lunch, 'Tomato soup', analyzer=>'NO_OP_ANALYZER') AS a,
@@ -612,7 +612,7 @@ FROM meals;
 
 The following query shows how to use the [`PATTERN_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#pattern_analyzer) text analyzer with default analyzer options:
 
-```
+```googlesql
 WITH data AS ( SELECT 'Please use foobar@example.com as your email.' AS email )
 SELECT
   SEARCH(email, 'exam', analyzer=>'PATTERN_ANALYZER') AS a,
@@ -630,7 +630,7 @@ FROM data;
 
 The following query shows additional ways to search, using the [`PATTERN_ANALYZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis#pattern_analyzer) text analyzer with custom analyzer options:
 
-```
+```googlesql
 WITH data AS ( SELECT 'Please use foobar@EXAMPLE.com as your email.' AS email )
 SELECT
   SEARCH(email, 'EXAMPLE', analyzer=>'PATTERN_ANALYZER', analyzer_options=>'{"patterns": ["[A-Z]*"]}') AS a,
@@ -654,7 +654,7 @@ For helpful analyzer recipes that you can use to enhance analyzer-supported quer
 
 Use the following syntax for batch searches, when you want to perform a vector search for multiple rows in a table or query result:
 
-```
+```googlesql
 VECTOR_SEARCH(
   { TABLE base_table | (base_table_query) },
   column_to_search,
@@ -670,7 +670,7 @@ Use the following syntax (in [Preview](https://cloud.google.com/products#product
 
 > **Note:** To give feedback or request support for this feature, contact <bq-vector-search@google.com>
 
-```
+```googlesql
 VECTOR_SEARCH(
   { TABLE base_table | (base_table_query) },
   column_to_search,
@@ -787,7 +787,7 @@ In addition to performing `VECTOR_SEARCH` using `STRING` input, you can also use
 
 The following example shows how to use the `VECTOR_SEARCH` function to perform semantic search on `ObjectRef` s:
 
-```
+```googlesql
 SELECT *
 FROM
   VECTOR_SEARCH(
@@ -818,7 +818,7 @@ BigQuery data security and governance rules apply to the use of `VECTOR_SEARCH` 
 
 The following queries create test tables `base_table` and `query_table` to use in subsequent query examples. These tables use a fictional 2-dimensional embedding of various animal names for readability, but a typical text embedding uses hundreds or thousands of dimensions.
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.base_table
 (
   id STRING,
@@ -836,7 +836,7 @@ VALUES('dog', 'Man\'s best friend', [1.0, 2.0]),
 ('whale', 'The ocean\'s gentle giant', [-5.0, -1.0]);
 ```
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.query_table
 (
   query_id STRING,
@@ -850,7 +850,7 @@ VALUES('dog', [1.0, 2.0]),
 
 The following example searches the `my_embedding` column of `base_table` for the top two embeddings that match each row of data in the `embedding` column of `query_table` :
 
-```
+```googlesql
 SELECT
   query.query_id, query.embedding, base.id, base.my_embedding, distance
 FROM
@@ -880,7 +880,7 @@ FROM
 
 The following example pre-filters `base_table` to rows where `id` isn't equal to "wolf" and then searches the `my_embedding` column of `base_table` for the top two embeddings that match each row of data in the `embedding` column of `query_table` .
 
-```
+```googlesql
 SELECT
   query.query_id, query.embedding, base.id, base.my_embedding, distance
 FROM
@@ -910,7 +910,7 @@ FROM
 
 The following example searches the `my_embedding` column of `base_table` for the top two embeddings that match each row of data in the `embedding` column of `query_table` , and uses the `COSINE` distance type to measure the distance between the embeddings:
 
-```
+```googlesql
 SELECT
   query.query_id, query.embedding, base.id, base.my_embedding, distance
 FROM
@@ -941,7 +941,7 @@ FROM
 
 The following example searches the `my_embedding` column of `base_table` for the top two embeddings that match the single embedding value `[1.0, -1.0]` . It uses the optimized syntax for single searches:
 
-```
+```googlesql
 SELECT
   base.id, base.my_embedding, distance
 FROM
@@ -964,7 +964,7 @@ FROM
 
 Instead of including the embedding value as a literal in your query, you can generate it by using an embedding function such as `AI.EMBED` . The following example shows how you could search the `my_embedding` column of `base_table` for the top two embeddings that match the computed embedding value for `'butterfly'` . It uses the optimized syntax for single searches:
 
-```
+```googlesql
 SELECT *
 FROM
   VECTOR_SEARCH(
@@ -978,7 +978,7 @@ FROM
 
 The following example shows a hybrid search query. The query combines a semantic search of the embedded name column `my_embedding` with a keyword search of the `description` column for `striped hunter` :
 
-```
+```googlesql
 SELECT *
 FROM
   VECTOR_SEARCH(

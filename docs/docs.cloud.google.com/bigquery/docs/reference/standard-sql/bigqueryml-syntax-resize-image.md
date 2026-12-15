@@ -53,7 +53,7 @@ The first array in the struct represents the dimensions of the image, and the se
 
 The following example resizes input images to have a height and width of 240 pixels:
 
-```
+```sql
 CREATE OR REPLACE TABLE `mydataset.results`
 AS (
   SELECT uri, prediction_results
@@ -72,7 +72,7 @@ AS (
 
 The following example resizes input images while preserving the aspect ratio. With the settings shown, the function returns an image with dimensions of `(10, 100)` for an input image with dimensions of `(20, 200)` .
 
-```
+```sql
 CREATE OR REPLACE TABLE `mydataset.results`
 AS (
   SELECT uri, prediction_results

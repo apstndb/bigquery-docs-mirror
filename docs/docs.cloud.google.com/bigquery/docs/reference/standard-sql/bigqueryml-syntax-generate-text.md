@@ -585,7 +585,7 @@ The model and input table must be in the same region.
 
 This example shows a request to a Claude model that provides a single prompt.
 
-```
+```sql
 SELECT *
 FROM
   ML.GENERATE_TEXT(
@@ -597,7 +597,7 @@ FROM
 
 This example shows a request to a Gemini model that provides prompt data from a table column named `question` that is aliased as `prompt` .
 
-```
+```sql
 SELECT *
 FROM
   ML.GENERATE_TEXT(
@@ -609,7 +609,7 @@ FROM
 
 This example shows a request to a Gemini model that concatenates strings and a table column to provide the prompt data.
 
-```
+```sql
 SELECT *
 FROM
   ML.GENERATE_TEXT(
@@ -627,7 +627,7 @@ FROM
 
 This example shows a request a Gemini model that excludes model responses that contain the strings `Golf` or `football` .
 
-```
+```sql
 SELECT *
 FROM
   ML.GENERATE_TEXT(
@@ -648,7 +648,7 @@ This example shows a request to a Gemini model with the following characteristic
 - Flattens the JSON response into separate columns.
 - Retrieves and returns public web data for response grounding.
 
-```
+```sql
 SELECT *
 FROM
   ML.GENERATE_TEXT(
@@ -667,7 +667,7 @@ This example shows a request to a Gemini model with the following characteristic
 - Provides prompt data from a table column that's named `prompt` .
 - Uses the ` ``MODEL_PARAMS`` ` argument to pass model parameters as a JSON-formatted string.
 
-```
+```sql
 SELECT *
 FROM
   ML.GENERATE_TEXT(
@@ -699,7 +699,7 @@ FROM
 
 This example adds product description information to a table by analyzing the object data in an `ObjectRef` column named `image` :
 
-```
+```sql
 UPDATE mydataset.products
 SET
   image_description = (
@@ -722,7 +722,7 @@ WHERE image IS NOT NULL;
 
 This example analyzes visual content from an object table that's named `dogs` and identifies the breed of dog contained in the content. The content returned is filtered by the specified safety settings:
 
-```
+```sql
 SELECT
   uri,
   ml_generate_text_llm_result
@@ -745,7 +745,7 @@ FROM
 
 This example translates and transcribes audio content from an object table that's named `feedback` :
 
-```
+```sql
 SELECT
   uri,
   ml_generate_text_llm_result
@@ -764,7 +764,7 @@ FROM
 
 This example classifies PDF content from an object table that's named `documents` :
 
-```
+```sql
 SELECT
   uri,
   ml_generate_text_llm_result
@@ -815,7 +815,7 @@ This section contains information about known issues.
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 

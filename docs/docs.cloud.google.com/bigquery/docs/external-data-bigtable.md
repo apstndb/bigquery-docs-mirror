@@ -96,7 +96,7 @@ To query a temporary table using a table definition file, enter the `bq query` c
 
 (Optional) Supply the `--location` flag and set the value to your [location](https://docs.cloud.google.com/bigquery/docs/locations) .
 
-```
+```bash
 bq --location=LOCATION query \
 --use_legacy_sql=false \
 --external_table_definition=TABLE::DEFINITION_FILE \
@@ -274,7 +274,7 @@ You can add query filters when querying an external table to reduce BigQuery res
 
 Queries with a row key equality filter only read that specific row. For example, in GoogleSQL syntax:
 
-```
+```googlesql
 SELECT
   COUNT(follows.column.name)
 FROM
@@ -291,7 +291,7 @@ Range filters such as `rowkey > '1'` and `rowkey < '8'` are also supported, but 
 
 You can also select a specific column family or a specific qualifier within a column family. To filter by column family, select the column family name, and the result includes only the selected column family. In the following example, `user_info` represents a column family:
 
-```
+```googlesql
 SELECT
       rowkey AS user_id,
       user_info
@@ -301,7 +301,7 @@ SELECT
 
 To filter by a specific qualifier, you must first declare them in `"columns"` in the external table definition:
 
-```
+```googlesql
 CREATE OR REPLACE EXTERNAL TABLE project.dataset.table
   OPTIONS (
     format = 'CLOUD_BIGTABLE',
@@ -334,7 +334,7 @@ CREATE OR REPLACE EXTERNAL TABLE project.dataset.table
 
 After the external table is created, use a `SELECT` statement to query a specific qualifier. This ensures that BigQuery pushes down the filter to Bigtable and only loads the specified qualifiers when running a `SELECT` statement from BigQuery, not the entire column family's data. This reduces BigQuery resource consumption.
 
-```
+```googlesql
 SELECT
       rowkey AS user_id,
       user_info.email.cell[SAFE_OFFSET(0)].value as email

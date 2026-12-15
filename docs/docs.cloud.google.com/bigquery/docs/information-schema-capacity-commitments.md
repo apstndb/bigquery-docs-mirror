@@ -63,7 +63,7 @@ Replace the following:
 
 The following example returns a list of active capacity commitments for the current project:
 
-```
+```googlesql
 SELECT
   capacity_commitment_id,
   slot_count

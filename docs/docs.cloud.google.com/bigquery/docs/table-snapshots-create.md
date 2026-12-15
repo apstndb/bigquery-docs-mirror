@@ -84,7 +84,7 @@ Use the [`CREATE SNAPSHOT TABLE` DDL statement](https://docs.cloud.google.com/bi
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SNAPSHOT TABLE SNAPSHOT_PROJECT_ID.SNAPSHOT_DATASET_NAME.SNAPSHOT_NAME
     CLONE TABLE_PROJECT_ID.TABLE_DATASET_NAME.TABLE_NAME
       OPTIONS (
@@ -111,7 +111,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Enter the following command in the Cloud Shell:
 
-```
+```bash
 bq cp \
 --snapshot \
 --no_clobber \
@@ -155,7 +155,7 @@ Call the [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/r
 </tr>
 <tr class="even">
 <td>Request body</td>
-<td><pre data-fenced=""><code>{
+<td><pre class="json"><code>{
   &quot;configuration&quot;: {
     &quot;copy&quot;: {
       &quot;sourceTables&quot;: [
@@ -226,7 +226,7 @@ Use the [`CREATE SNAPSHOT TABLE` DDL statement](https://docs.cloud.google.com/bi
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SNAPSHOT TABLE SNAPSHOT_PROJECT_ID.SNAPSHOT_DATASET_NAME.SNAPSHOT_NAME
     CLONE TABLE_PROJECT_ID.TABLE_DATASET_NAME.TABLE_NAME
     FOR SYSTEM_TIME AS OF
@@ -250,7 +250,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Enter the following command in the Cloud Shell:
 
-```
+```bash
 bq cp \
 --no_clobber \
 --snapshot \
@@ -291,7 +291,7 @@ Call the [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/r
 </tr>
 <tr class="even">
 <td>Request body</td>
-<td><pre data-fenced=""><code>{
+<td><pre class="json"><code>{
   &quot;configuration&quot;: {
     &quot;copy&quot;: {
       &quot;sourceTables&quot;: [

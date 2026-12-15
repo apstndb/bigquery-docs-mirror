@@ -82,7 +82,7 @@ To set the maximum concurrency target for a new reservation, use the [`CREATE RE
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE RESERVATION `ADMIN_PROJECT_ID.LOCATION.RESERVATION_NAME`
       OPTIONS (
         target_job_concurrency = CONCURRENCY);
@@ -171,7 +171,7 @@ To update the maximum concurrency target for an existing reservation, use the [`
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION `ADMIN_PROJECT_ID.LOCATION.RESERVATION_NAME`
     SET OPTIONS (
       target_job_concurrency = CONCURRENCY);
@@ -218,7 +218,7 @@ To find out which queries are running and which are queued, look at the [`INFORM
 
 To view how many concurrent queries ran when the dynamic concurrency threshold was reached for each second over the last day, run the following query:
 
-```
+```googlesql
 SELECT
   t1.period_start,
   t1.job_count AS dynamic_concurrency_threshold

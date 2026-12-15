@@ -28,7 +28,7 @@ To specify precision with sketches, use the following functions:
 
 ## `APPROX_COUNT_DISTINCT`
 
-```
+```googlesql
 APPROX_COUNT_DISTINCT(
   expression
   [ WHERE where_expression ]
@@ -55,7 +55,7 @@ Any data type **except** :
 
 **Examples**
 
-```
+```googlesql
 SELECT APPROX_COUNT_DISTINCT(x) as approx_distinct
 FROM UNNEST([0, 1, 1, 2, 3, 5]) as x;
 
@@ -68,7 +68,7 @@ FROM UNNEST([0, 1, 1, 2, 3, 5]) as x;
 
 ## `APPROX_QUANTILES`
 
-```
+```googlesql
 APPROX_QUANTILES(
   [ DISTINCT ]
   expression, number
@@ -101,7 +101,7 @@ To learn more about the optional aggregate clauses that you can pass into this f
 
 **Examples**
 
-```
+```googlesql
 SELECT APPROX_QUANTILES(x, 2) AS approx_quantiles
 FROM UNNEST([1, 1, 1, 4, 5, 6, 7, 8, 9, 10]) AS x;
 
@@ -112,7 +112,7 @@ FROM UNNEST([1, 1, 1, 4, 5, 6, 7, 8, 9, 10]) AS x;
  +------------------*/
 ```
 
-```
+```googlesql
 SELECT APPROX_QUANTILES(x, 100)[OFFSET(90)] AS percentile_90
 FROM UNNEST([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) AS x;
 
@@ -123,7 +123,7 @@ FROM UNNEST([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) AS x;
  +---------------*/
 ```
 
-```
+```googlesql
 SELECT APPROX_QUANTILES(DISTINCT x, 2) AS approx_quantiles
 FROM UNNEST([1, 1, 1, 4, 5, 6, 7, 8, 9, 10]) AS x;
 
@@ -134,7 +134,7 @@ FROM UNNEST([1, 1, 1, 4, 5, 6, 7, 8, 9, 10]) AS x;
  +------------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT("%T", APPROX_QUANTILES(x, 2 RESPECT NULLS)) AS approx_quantiles
 FROM UNNEST([NULL, NULL, 1, 1, 1, 4, 5, 6, 7, 8, 9, 10]) AS x;
 
@@ -145,7 +145,7 @@ FROM UNNEST([NULL, NULL, 1, 1, 1, 4, 5, 6, 7, 8, 9, 10]) AS x;
  +------------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT("%T", APPROX_QUANTILES(DISTINCT x, 2 RESPECT NULLS)) AS approx_quantiles
 FROM UNNEST([NULL, NULL, 1, 1, 1, 4, 5, 6, 7, 8, 9, 10]) AS x;
 
@@ -158,7 +158,7 @@ FROM UNNEST([NULL, NULL, 1, 1, 1, 4, 5, 6, 7, 8, 9, 10]) AS x;
 
 ## `APPROX_TOP_COUNT`
 
-```
+```googlesql
 APPROX_TOP_COUNT(expression, number)
 ```
 
@@ -183,7 +183,7 @@ To learn more about the optional aggregate clauses that you can pass into this f
 
 **Examples**
 
-```
+```googlesql
 SELECT APPROX_TOP_COUNT(x, 2) as approx_top_count
 FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as x;
 
@@ -198,7 +198,7 @@ FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as x;
 
 `APPROX_TOP_COUNT` doesn't ignore `NULL` s in the input. For example:
 
-```
+```googlesql
 SELECT APPROX_TOP_COUNT(x, 2) as approx_top_count
 FROM UNNEST([NULL, "pear", "pear", "pear", "apple", NULL]) as x;
 
@@ -211,7 +211,7 @@ FROM UNNEST([NULL, "pear", "pear", "pear", "apple", NULL]) as x;
 
 ## `APPROX_TOP_SUM`
 
-```
+```googlesql
 APPROX_TOP_SUM(expression, weight, number)
 ```
 
@@ -246,7 +246,7 @@ To learn more about the optional aggregate clauses that you can pass into this f
 
 **Examples**
 
-```
+```googlesql
 SELECT APPROX_TOP_SUM(x, weight, 2) AS approx_top_sum FROM
 UNNEST([
   STRUCT("apple" AS x, 3 AS weight),
@@ -267,7 +267,7 @@ UNNEST([
 
 `APPROX_TOP_SUM` doesn't ignore `NULL` values for the `expression` and `weight` parameters.
 
-```
+```googlesql
 SELECT APPROX_TOP_SUM(x, weight, 2) AS approx_top_sum FROM
 UNNEST([STRUCT("apple" AS x, NULL AS weight), ("pear", 0), ("pear", NULL)]);
 
@@ -278,7 +278,7 @@ UNNEST([STRUCT("apple" AS x, NULL AS weight), ("pear", 0), ("pear", NULL)]);
  +----------------------------*/
 ```
 
-```
+```googlesql
 SELECT APPROX_TOP_SUM(x, weight, 2) AS approx_top_sum FROM
 UNNEST([STRUCT("apple" AS x, 0 AS weight), (NULL, 2)]);
 
@@ -289,7 +289,7 @@ UNNEST([STRUCT("apple" AS x, 0 AS weight), (NULL, 2)]);
  +-------------------------*/
 ```
 
-```
+```googlesql
 SELECT APPROX_TOP_SUM(x, weight, 2) AS approx_top_sum FROM
 UNNEST([STRUCT("apple" AS x, 0 AS weight), (NULL, NULL)]);
 

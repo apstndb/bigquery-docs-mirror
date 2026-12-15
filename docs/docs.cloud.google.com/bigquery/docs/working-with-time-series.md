@@ -34,7 +34,7 @@ Typically, time aggregation is performed to combine multiple data points in a ti
 
 For the queries in this section, create a table called `mydataset.environmental_data_hourly` :
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.environmental_data_hourly AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<zip_code INT64, time TIMESTAMP, aqi INT64, temperature INT64>>[
@@ -95,7 +95,7 @@ One interesting observation about the preceding data is that measurements are ta
 
 The following query computes a 3-hour average air quality index (AQI) and temperature for each zip code. The `TIMESTAMP_BUCKET` function performs time aggregation by assigning each time value to a particular day.
 
-```
+```googlesql
 SELECT
   TIMESTAMP_BUCKET(time, INTERVAL 3 HOUR) AS time,
   zip_code,
@@ -131,7 +131,7 @@ ORDER BY zip_code, time;
 
 In the following query, you compute 3-hour minimum and maximum temperatures for each zip code:
 
-```
+```googlesql
 SELECT
   TIMESTAMP_BUCKET(time, INTERVAL 3 HOUR) AS time,
   zip_code,
@@ -169,7 +169,7 @@ When you perform time series aggregation, you use a specific alignment for time 
 
 In the following query, the origin is set as `2020-01-01 02:00:00` . This changes the alignment and produces buckets that start at times like `02:00:00` , `05:00:00` , and `08:00:00` :
 
-```
+```googlesql
 SELECT
   TIMESTAMP_BUCKET(time, INTERVAL 3 HOUR, TIMESTAMP '2020-01-01 02:00:00') AS time,
   zip_code,
@@ -213,7 +213,7 @@ Sometimes after you aggregate a time series, the data might have gaps that need 
 
 For the queries in this section, create a table called `mydataset.environmental_data_hourly_with_gaps` , which is based on the data used in the preceding section, but with gaps in it. In the real world scenarios, data could have missing data points due to a short-term weather station malfunction.
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.environmental_data_hourly_with_gaps AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<zip_code INT64, time TIMESTAMP, aqi INT64, temperature INT64>>[
@@ -266,7 +266,7 @@ SELECT * FROM UNNEST(
 
 The following query computes 3-hour average AQI and temperature for each zip code:
 
-```
+```googlesql
 SELECT
   TIMESTAMP_BUCKET(time, INTERVAL 3 HOUR) AS time,
   zip_code,
@@ -302,7 +302,7 @@ Note how the output has gaps at certain time intervals. For example, the time se
 
 Use the query from the previous section and add the `GAP_FILL` function to fill the gaps:
 
-```
+```googlesql
 WITH aggregated_3_hr AS (
   SELECT
     TIMESTAMP_BUCKET(time, INTERVAL 3 HOUR) AS time,
@@ -349,7 +349,7 @@ The output table now contains a missing row at `2020-09-08 12:00:00` for zip cod
 
 In the following query, the `GAP_FILL` function is used with the LOCF gap-filling method for the `aqi` column and linear interpolation for the `temperature` column:
 
-```
+```googlesql
 WITH aggregated_3_hr AS (
   SELECT
     TIMESTAMP_BUCKET(time, INTERVAL 3 HOUR) AS time,
@@ -412,7 +412,7 @@ You can use the `GAP_FILL` table function with LOCF or linear gap-filling method
 
 Create a table `mydataset.device_data` , which resembles the previous illustration:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.device_data AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<device_id INT64, time TIMESTAMP, signal INT64, state STRING>>[
@@ -432,7 +432,7 @@ SELECT * FROM UNNEST(
 
 The following is the actual data ordered by `time` and `device_id` columns:
 
-```
+```googlesql
 SELECT * FROM mydataset.device_data ORDER BY time, device_id;
 
 /*-----------+---------------------+--------+----------+
@@ -459,7 +459,7 @@ The table contains the time series for each device with two metric columns:
 
 In the following query, the `GAP_FILL` function is used to align the time series at 1-minute intervals. Note how linear interpolation is used to compute values for the `signal` column and LOCF for the `state` column. For this example data, linear interpolation is a suitable choice to compute the output values.
 
-```
+```googlesql
 SELECT *
 FROM GAP_FILL(
   TABLE mydataset.device_data,
@@ -503,7 +503,7 @@ Sometimes you need to join two or more tables with time series data. Consider th
 
 To create these tables, run the following queries:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.sensor_temperatures AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<sensor_id INT64, ts TIMESTAMP, temp FLOAT64>>[
@@ -529,7 +529,7 @@ SELECT * FROM UNNEST(
 
 The following is the actual data from the tables:
 
-```
+```googlesql
 SELECT * FROM mydataset.sensor_temperatures ORDER BY sensor_id, ts;
 
  /*-----------+---------------------+------+
@@ -563,7 +563,7 @@ Although the data in the two time series is unaligned, it is sampled at the same
 
 The following queries illustrate how each timestamp can be assigned to 15-second windows using the [`TIMESTAMP_BUCKET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/time-series-functions#timestamp_bucket) function:
 
-```
+```googlesql
 SELECT *, TIMESTAMP_BUCKET(ts, INTERVAL 15 SECOND) ts_window
 FROM mydataset.sensor_temperatures
 ORDER BY sensor_id, ts;
@@ -597,7 +597,7 @@ ORDER BY sensor_id, ts;
 
 You can use this concept to join the fuel consumption rate data with the temperature reported by each sensor:
 
-```
+```googlesql
 SELECT
   t1.sensor_id AS sensor_id,
   t1.ts AS temp_ts,
@@ -629,7 +629,7 @@ For this section, use the `mydataset.sensor_temperatures` table and create a new
 
 The `mydataset.sensor_temperatures` table contains temperature data from different sensors, reported every 15 seconds:
 
-```
+```googlesql
 SELECT * FROM mydataset.sensor_temperatures ORDER BY sensor_id, ts;
 
 /*-----------+---------------------+------+
@@ -646,7 +646,7 @@ SELECT * FROM mydataset.sensor_temperatures ORDER BY sensor_id, ts;
 
 To create `mydataset.sensor_location` , run the following query:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.sensor_locations AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<sensor_id INT64, ts TIMESTAMP, location GEOGRAPHY>>[
@@ -674,7 +674,7 @@ One way to do this in BigQuery is to transform the timestamp data into a range, 
 
 Use the [`LEAD`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/navigation_functions#lead) window function to find the next data point in the time series, relative to the current data point, which is also the end-boundary of the temporal validity of the current row. The following queries demonstrate this, converting location data to validity ranges:
 
-```
+```googlesql
 WITH locations_ranges AS (
   SELECT
     sensor_id,
@@ -696,7 +696,7 @@ SELECT * FROM locations_ranges ORDER BY sensor_id, ts_range;
 
 Now you can join temperatures data (left) with the location data (right):
 
-```
+```googlesql
 WITH locations_ranges AS (
   SELECT
     sensor_id,
@@ -735,7 +735,7 @@ In this section, combine range data that have overlapping ranges and split range
 
 Tables with range values might have overlapping ranges. In the following query, the time ranges capture the state of sensors at approximately 5-minute intervals:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.sensor_metrics AS
 SELECT * FROM UNNEST(
   ARRAY<STRUCT<sensor_id INT64, duration RANGE<DATETIME>, flow INT64, spins INT64>>[
@@ -752,7 +752,7 @@ SELECT * FROM UNNEST(
 
 The following query on the table shows several overlapping ranges:
 
-```
+```googlesql
 SELECT * FROM mydataset.sensor_metrics;
 
 /*-----------+--------------------------------------------+------+-------+
@@ -771,7 +771,7 @@ SELECT * FROM mydataset.sensor_metrics;
 
 For some of the overlapping ranges, the value in the `flow` column is the same. For example, rows 1 and 2 overlap, and also have the same `flow` readings. You can combine these two rows to reduce the number of rows in the table. You can use the `RANGE_SESSIONIZE` table function to find ranges that overlap with each row, and provide an additional `session_range` column that contains a range that is the union of all ranges that overlap. To display the session ranges for each row, run the following query:
 
-```
+```googlesql
 SELECT sensor_id, session_range, flow
 FROM RANGE_SESSIONIZE(
   # Input data.
@@ -802,7 +802,7 @@ Note that for `sensor_id` having value `2` , the first row's end boundary has th
 
 To combine the ranges, group the results by `session_range` and the partitioning columns ( `sensor_id` and `flow` ):
 
-```
+```googlesql
 SELECT sensor_id, session_range, flow
 FROM RANGE_SESSIONIZE(
   (SELECT sensor_id, duration, flow FROM mydataset.sensor_metrics),
@@ -825,7 +825,7 @@ ORDER BY sensor_id, session_range;
 
 Finally, add the `spins` column in the session data by aggregating it using `SUM` .
 
-```
+```googlesql
 SELECT sensor_id, session_range, flow, SUM(spins) as spins
 FROM RANGE_SESSIONIZE(
   TABLE mydataset.sensor_metrics,
@@ -850,7 +850,7 @@ ORDER BY sensor_id, session_range;
 
 You can also split a range into smaller ranges. For this example, use the following table with range data:
 
-```
+```googlesql
 /*-----------+--------------------------+------+-------+
  | sensor_id |         duration         | flow | spins |
  +-----------+--------------------------+------+-------+
@@ -863,7 +863,7 @@ You can also split a range into smaller ranges. For this example, use the follow
 
 Now, split the original ranges into 3-month intervals:
 
-```
+```googlesql
 WITH sensor_data AS (
   SELECT * FROM UNNEST(
     ARRAY<STRUCT<sensor_id INT64, duration RANGE<DATE>, flow INT64, spins INT64>>[
@@ -900,7 +900,7 @@ FROM sensor_data, UNNEST(GENERATE_RANGE_ARRAY(duration, INTERVAL 3 MONTH)) AS ex
 
 In the previous query, each original range was broken down into smaller ranges, with width set to `INTERVAL 3 MONTH` . However, the 3-month ranges are not aligned to a common origin. To align these ranges to a common origin `2020-01-01` , run the following query:
 
-```
+```googlesql
 WITH sensor_data AS (
   SELECT * FROM UNNEST(
     ARRAY<STRUCT<sensor_id INT64, duration RANGE<DATE>, flow INT64, spins INT64>>[
@@ -941,7 +941,7 @@ ON RANGE_OVERLAPS(duration, expanded_range);
 
 In the previous query, the row with the range `[2020-04-15, 2021-04-15)` is split into 5 ranges, starting with the range `[2020-04-01, 2020-07-01)` . Note that the start boundary now extends beyond the original start boundary, in order to align with the common origin. If you don't want the start boundary to not extend beyond the original start boundary, you can restrict the `JOIN` condition:
 
-```
+```googlesql
 WITH sensor_data AS (
   SELECT * FROM UNNEST(
     ARRAY<STRUCT<sensor_id INT64, duration RANGE<DATE>, flow INT64, spins INT64>>[

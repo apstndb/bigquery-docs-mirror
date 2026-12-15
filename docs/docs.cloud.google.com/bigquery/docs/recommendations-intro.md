@@ -44,7 +44,7 @@ To view your recommendations using the Google Cloud console, do the following:
 
 You can also view your recommendations and insights using `INFORMATION_SCHEMA` views. For example, you can use the `INFORMATION_SCHEMA.RECOMMENDATIONS` view to view your top three recommendations based on slots savings, as seen in the following example:
 
-```
+```googlesql
 SELECT
    recommender,
    target_resources,

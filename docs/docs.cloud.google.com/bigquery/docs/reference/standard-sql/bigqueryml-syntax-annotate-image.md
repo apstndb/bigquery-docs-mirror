@@ -65,7 +65,7 @@ See [Cloud AI service functions quotas and limits](https://docs.cloud.google.com
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 
@@ -83,7 +83,7 @@ To iterate through inference calls until all rows are successfully processed, yo
 
 The following example performs label detection on the object table `mytable` in `mydataset` :
 
-```
+```sql
 # Create model
 CREATE OR REPLACE MODEL
 `myproject.mydataset.myvisionmodel`
@@ -91,7 +91,7 @@ REMOTE WITH CONNECTION `myproject.myregion.myconnection`
 OPTIONS (remote_service_type = 'cloud_ai_vision_v1');
 ```
 
-```
+```sql
 # Annotate image
 SELECT *
 FROM ML.ANNOTATE_IMAGE(
@@ -103,7 +103,7 @@ FROM ML.ANNOTATE_IMAGE(
 
 The result is similar to the following:
 
-```
+```bash
 ml_annotate_image_result  | ml_annotate_image_status | uri | generation | content_type |  size   |  md5_hash  |  updated | metadata |
 ------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | --------
 {"label_annotations":[{"description":"Food","mid":"/m/02wbm","score":0.97591567,"topicality":0.97591567}]}  | | gs://my-bucket/images/Cheeseburger.jpg | 1661921874516197 | image/jpeg   |  174600 | a259a5076c22696848a1bc10b7162cc2 | 2022-08-31 04:57:54 | []
@@ -113,7 +113,7 @@ ml_annotate_image_result  | ml_annotate_image_status | uri | generation | conten
 
 The following example annotates images in the object table `mytable` , selects the rows where the detected label is `food` and the score is higher than `0.97` , and then returns the results in separate columns:
 
-```
+```sql
 CREATE TABLE
   `mydataset.label_score` AS (
   SELECT
@@ -139,7 +139,7 @@ WHERE
 
 The result is similar to the following:
 
-```
+```bash
 Input image path  | Detected label | Score | Topicality | Status |
 ------- | -------- | -------- | -------- | --------
 gs://my-bucket/images/Cheeseburger.jpg | Food |  0.97591567 | 0.97591567 | |
@@ -147,7 +147,7 @@ gs://my-bucket/images/Cheeseburger.jpg | Food |  0.97591567 | 0.97591567 | |
 
 If you get an error like `query limit exceeded` , you might have exceeded the [quota](https://docs.cloud.google.com/bigquery/quotas#cloud_ai_service_functions) for this function, which can leave you with unprocessed rows. Use the following query to complete processing the unprocessed rows:
 
-```
+```sql
 CREATE TABLE
   `mydataset.label_score_next` AS (
   SELECT

@@ -41,7 +41,7 @@ ML.BUCKETIZE(numerical_expression, array_split_points [, exclude_boundaries] [, 
 
 The following example bucketizes a numerical expression both with and without boundaries:
 
-```
+```sql
 SELECT
   ML.BUCKETIZE(2.5, [1, 2, 3]) AS bucket,
   ML.BUCKETIZE(2.5, [1, 2, 3], TRUE) AS bucket_without_boundaries,

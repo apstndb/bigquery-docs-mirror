@@ -128,7 +128,7 @@ Replace the following:
 
 The following example calculates the number of logical bytes used by each storage tier in all of the tables in a dataset named `mydataset` :
 
-```
+```googlesql
 SELECT
   storage_tier,
   SUM(total_logical_bytes) AS logical_bytes
@@ -155,7 +155,7 @@ The results look similar to the following:
 
 The following example creates a column that extracts the partition type from the `partition_id` field and aggregates partition information at the table level for the public `bigquery-public-data.covid19_usafacts` dataset:
 
-```
+```googlesql
 SELECT
   table_name,
   CASE

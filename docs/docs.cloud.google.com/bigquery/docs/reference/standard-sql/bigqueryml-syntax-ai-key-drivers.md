@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 This document describes the `AI.KEY_DRIVERS` function, which you can use to identify segments of data that cause statistically significant changes to a summable metric. For example, if you launch a new product, then the following query identifies the locations where new product sales were most unexpected:
 
-```
+```googlesql
 SELECT *
 FROM AI.KEY_DRIVERS(
   TABLE `mydataset.sales_table`,
@@ -174,7 +174,7 @@ To set up the input data, you can create tables of test and control data separat
 
 The following query shows how to use the `AI.KEY_DRIVERS` function to analyze publicly available Iowa liquor sale data from 2024. The reference data consists of sales that happened in the first half of the year 2024 and the interest data consists of sales that happened in the second half of the year 2024. The `min_apriori_support` argument is set to 0 so that all segments are included in the output.
 
-```
+```googlesql
 WITH InputData AS (
   SELECT
     CAST(sale_dollars AS BIGNUMERIC) AS sale_dollars,

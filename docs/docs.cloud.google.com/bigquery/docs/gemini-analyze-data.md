@@ -111,7 +111,7 @@ Consider that you want to understand a complex query that someone else wrote. Ge
 
 2.  In the query editor, open or paste the query that you want explained. For example:
 
-    ```
+    ```googlesql
     SELECT
       u.id AS user_id,
       u.first_name,
@@ -160,7 +160,7 @@ To prompt Gemini in BigQuery to generate a query that lists your top products, f
 
     The pound character ( `#` ) prompts Gemini in BigQuery to generate SQL. Gemini in BigQuery suggests a SQL query similar to the following:
 
-    ```
+    ```googlesql
     SELECT
       sum(sale_price),
       DATE(created_at),
@@ -190,7 +190,7 @@ You use the following example query with actual sales, which are used as an inpu
 
 1.  To create a forecasting ML model, in the query editor, run the following SQL query:
 
-    ```
+    ```googlesql
     CREATE MODEL bqml_tutorial.sales_forecasting_model
       OPTIONS (
         MODEL_TYPE = 'ARIMA_PLUS',
@@ -224,7 +224,7 @@ You use the following example query with actual sales, which are used as an inpu
 
     Based on the context of the prompt, the response includes an example of an ML model that forecasts sales:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM

@@ -70,7 +70,7 @@ The following sample query analyzes Google Ads campaign performance for the past
 
 ### Console
 
-```
+```googlesql
 SELECT
   c.customer_id,
   c.campaign_name,
@@ -96,7 +96,7 @@ ORDER BY
 
 ### bq
 
-```
+```bash
 bq query --use_legacy_sql=false '
   SELECT
     c.customer_id,
@@ -132,7 +132,7 @@ The following sample query analyzes keywords by campaign, ad group, and keyword 
 
 ### Console
 
-```
+```googlesql
 SELECT
     c.campaign_status AS CampaignStatus,
     a.ad_group_status AS AdGroupStatus,
@@ -157,7 +157,7 @@ SELECT
 
 ### bq
 
-```
+```bash
 bq query --use_legacy_sql=false '
   SELECT
     c.campaign_status AS CampaignStatus,

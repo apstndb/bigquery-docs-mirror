@@ -161,7 +161,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for search indexes in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.SEARCH_INDEXES;
 ```
@@ -170,7 +170,7 @@ SELECT * FROM myDataset.INFORMATION_SCHEMA.SEARCH_INDEXES;
 
 The following example shows all active search indexes on tables in the dataset `my_dataset` , located in the project `my_project` . It includes their names, the DDL statements used to create them, their coverage percentage, and their text analyzer. If an indexed base table is less than 10GB, then its index is not populated, in which case `coverage_percentage` is 0.
 
-```
+```googlesql
 SELECT table_name, index_name, ddl, coverage_percentage, analyzer
 FROM my_project.my_dataset.INFORMATION_SCHEMA.SEARCH_INDEXES
 WHERE index_status = 'ACTIVE';

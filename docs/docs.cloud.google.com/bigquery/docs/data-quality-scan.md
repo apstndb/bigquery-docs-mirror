@@ -268,7 +268,7 @@ To create a data quality scan, use the [`gcloud dataplex datascans create data-q
 
 If the source data is organized in a Knowledge Catalog lake, include the `--data-source-entity` flag:
 
-```
+```bash
 gcloud dataplex datascans create data-quality DATASCAN \
     --location=LOCATION \
     --data-quality-spec-file=DATA_QUALITY_SPEC_FILE \
@@ -277,7 +277,7 @@ gcloud dataplex datascans create data-quality DATASCAN \
 
 If the source data isn't organized in a Knowledge Catalog lake, include the `--data-source-resource` flag:
 
-```
+```bash
 gcloud dataplex datascans create data-quality DATASCAN \
     --location=LOCATION \
     --data-quality-spec-file=DATA_QUALITY_SPEC_FILE \
@@ -676,7 +676,7 @@ To create a data quality scan, use the [`dataScans.create` method](https://docs.
 
 The following request creates a one-time data quality scan:
 
-```
+```json
 POST https://dataplex.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/dataScans?data_scan_id=DATASCAN_ID
 
 {

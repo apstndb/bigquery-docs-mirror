@@ -231,7 +231,7 @@ To schedule recurring copies and configure email or Pub/Sub notifications, use t
 
 3.  To [create a BigQuery dataset](https://docs.cloud.google.com/bigquery/docs/datasets) , use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) with the dataset creation flag `--dataset` and the `location` flag:
 
-    ```
+    ```bash
     bq mk \
       --dataset \
       --location=LOCATION \
@@ -246,7 +246,7 @@ To schedule recurring copies and configure email or Pub/Sub notifications, use t
 
 4.  To copy a dataset, use the `bq mk` command with the transfer creation flag [`--transfer_config`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-transfer-config) and the `--data_source` flag. You must set the `--data_source` flag to `cross_region_copy` . For a complete list of valid values for the `--data_source` flag, see the [transfer-config flags](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-transfer-config) in the bq command-line tool reference.
 
-    ```
+    ```bash
     bq mk \
       --transfer_config \
       --project_id=PROJECT \
@@ -295,7 +295,7 @@ To schedule recurring copies and configure email or Pub/Sub notifications, use t
 
     For example, the following command creates a dataset copy configuration that's named `My Transfer` with a target dataset that's named `mydataset` and a project with the ID of `myproject` .
 
-    ```
+    ```bash
     bq mk \
       --transfer_config \
       --project_id=myproject \
@@ -488,7 +488,7 @@ The following example deletes a dataset named `mydataset` :
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP SCHEMA IF EXISTS mydataset;
     ```
 
@@ -496,7 +496,7 @@ The following example deletes a dataset named `mydataset` :
 
     By default, `DROP SCHEMA` only deletes an empty dataset. To delete a dataset and all of its contents, use the `CASCADE` keyword:
 
-    ```
+    ```googlesql
     DROP SCHEMA IF EXISTS mydataset CASCADE;
     ```
 
@@ -512,7 +512,7 @@ After you run the command, the system asks for confirmation. You can use the `-f
 
 If you are deleting a table in a project other than your default project, add the project ID to the dataset name in the following format: `PROJECT_ID `` : `` DATASET` .
 
-```
+```bash
 bq rm -r -f -d PROJECT_ID:DATASET
 ```
 

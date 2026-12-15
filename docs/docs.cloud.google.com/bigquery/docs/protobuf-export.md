@@ -81,7 +81,7 @@ Create a UDF that converts a BigQuery `STRUCT` data type into a Protobuf column:
 
 8.  Using the query editor, create a UDF named `toMyProtoMessage` that builds a Protobuf column from existing BigQuery table columns:
 
-    ```
+    ```googlesql
     CREATE FUNCTION
       DATASET_ID.toMyProtoMessage(input STRUCT<INPUT_FIELDS>)
       RETURNS BYTES
@@ -130,7 +130,7 @@ Create a UDF that converts a BigQuery `STRUCT` data type into a Protobuf column:
 
 Run the `toMyProtoMessage` UDF to format BigQuery table columns as Protobuf values:
 
-```
+```googlesql
   SELECT
     UDF_DATASET_ID.toMyProtoMessage(STRUCT(INPUT_COLUMNS)) AS protoResult
   FROM
@@ -149,7 +149,7 @@ Replace the following:
 
 For example, if you use a `toMyProtoMessage` UDF based on `dummy.proto` , the following `SELECT` statement works:
 
-```
+```googlesql
 SELECT
   mydataset.toMyProtoMessage(STRUCT(word)) AS protoResult
 FROM

@@ -78,7 +78,7 @@ To send a federated query to Oracle from a GoogleSQL query, use the [`EXTERNAL_Q
 
 The following example is a federated query that joins customer records in BigQuery named `mydataset.customers` with live order records from an Oracle database:
 
-```
+```googlesql
 SELECT
   bq_cust.customer_id,
   bq_cust.customer_name,
@@ -102,7 +102,7 @@ You can query the Oracle data dictionary views through `EXTERNAL_QUERY` to inspe
 
 ### List all accessible tables
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'projects/PROJECT_ID/locations/LOCATION/connections/CONNECTION_ID',
@@ -113,7 +113,7 @@ FROM EXTERNAL_QUERY(
 
 ### View columns and data types in a table
 
-```
+```googlesql
 SELECT *
 FROM EXTERNAL_QUERY(
   'projects/PROJECT_ID/locations/LOCATION/connections/CONNECTION_ID',

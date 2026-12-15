@@ -51,7 +51,7 @@ For details, see the [`third_party/bigframes_vendored`](https://github.com/googl
 
 If you're familiar with pandas, you can use BigQuery DataFrames to work with BigQuery data with minimal changes to your code. For example, you can use familiar pandas methods to analyze data from a BigQuery table:
 
-```
+```python
 import bigframes.pandas as bpd
 
 # Load data from BigQuery

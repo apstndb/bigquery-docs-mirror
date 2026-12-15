@@ -97,7 +97,7 @@ The following examples demonstrate how to use the `AI.CAUSAL_EFFECT` function.
 
 The following example shows you how to use the `AI.CAUSAL_EFFECT` function to analyze differences in Wikipedia page views related to the 2023 Nobel Prize winners:
 
-```
+```sql
 SELECT * FROM AI.CAUSAL_EFFECT(
   (
     SELECT
@@ -153,7 +153,7 @@ In contrast, broad scientific disciplines and adjacent concepts showed no statis
 
 The following example shows you how to use the `AI.CAUSAL_EFFECT` function to quantify the impact of the COVID-19 pandemic on taxi trips in New York City:
 
-```
+```googlesql
 SELECT pickup_date, trip_count, predicted_trip_count, lower_bound, upper_bound
 FROM
   AI.CAUSAL_EFFECT(

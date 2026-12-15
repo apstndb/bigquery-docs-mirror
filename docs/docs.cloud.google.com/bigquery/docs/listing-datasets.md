@@ -46,7 +46,7 @@ Query the [`INFORMATION_SCHEMA.SCHEMATA` view](https://docs.cloud.google.com/big
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       schema_name
     FROM
@@ -75,7 +75,7 @@ Additional flags include:
 - `--filter` : List datasets that match the filter expression. Use a space-separated list of label keys and values in the form `labels. `` key:value` . For more information on filtering datasets using labels, see [Adding and using labels](https://docs.cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels) . Use the `status: `` live` keyword to filter datasets based on status. Valid values of `status` are `live` (default), `deleted` , and `any` .
 - `--max_results` or `-n` : An integer indicating the maximum number of results. The default value is `50` .
 
-```
+```bash
 bq ls --filter labels.key:value \
 --max_results integer \
 --format=prettyjson \
@@ -362,7 +362,7 @@ Query the [`INFORMATION_SCHEMA.SCHEMATA` view](https://docs.cloud.google.com/big
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       * EXCEPT (schema_owner)
     FROM
@@ -380,7 +380,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 You can also query the [`INFORMATION_SCHEMA.SCHEMATA_OPTIONS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-datasets-schemata-options) .
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -393,7 +393,7 @@ Issue the `bq show` command. The `--format` flag can be used to control the outp
 
 To show information about a [hidden dataset](https://docs.cloud.google.com/bigquery/docs/datasets#hidden_datasets) , use the [`bq ls --all`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_ls) command to list all datasets and then use the name of the hidden dataset in the `bq show` command.
 
-```
+```bash
 bq show --format=prettyjson project_id:dataset
 ```
 

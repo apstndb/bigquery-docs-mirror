@@ -87,7 +87,7 @@ To get information about materialized view replicas, query the [`INFORMATION_SCH
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT * FROM PROJECT_ID.DATASET_ID.INFORMATION_SCHEMA.TABLES
     WHERE table_type = 'MATERIALIZED VIEW';
     ```
@@ -105,7 +105,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) :
 
-```
+```bash
 bq show --project=project_id --format=prettyjson dataset.materialized_view_replica
 ```
 

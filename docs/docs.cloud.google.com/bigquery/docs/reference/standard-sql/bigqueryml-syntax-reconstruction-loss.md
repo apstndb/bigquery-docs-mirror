@@ -55,7 +55,7 @@ ML.RECONSTRUCTION_LOSS(
 
 The following query computes reconstruction losses for the model `mydataset.mymodel` in your default project:
 
-```
+```sql
 SELECT *
 FROM ML.RECONSTRUCTION_LOSS(
   MODEL `mydataset.mymodel`,

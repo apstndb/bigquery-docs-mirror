@@ -58,7 +58,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for datasets in a region.
 SELECT * FROM region-us.INFORMATION_SCHEMA.SCHEMATA_OPTIONS;
 ```
@@ -69,13 +69,13 @@ SELECT * FROM region-us.INFORMATION_SCHEMA.SCHEMATA_OPTIONS;
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format:
 
-```
+```bash
 `PROJECT_ID`.INFORMATION_SCHEMA.SCHEMATA_OPTIONS
 ```
 
 for example, `` `myproject`.INFORMATION_SCHEMA.SCHEMATA_OPTIONS `` .
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -105,13 +105,13 @@ The result is similar to the following:
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format:
 
-```
+```bash
 `PROJECT_ID`.INFORMATION_SCHEMA.SCHEMATA_OPTIONS
 ```
 
 ; for example, `` `myproject`.INFORMATION_SCHEMA.SCHEMATA_OPTIONS `` .
 
-```
+```googlesql
 SELECT
   *
 FROM

@@ -32,7 +32,7 @@ The following JOIN types are supported by continuous queries:
 
 The following query shows you how to join a taxi rides table to a taxi requests table and identify the closest available taxi to the requester within a 5-minute time window, and export this data into another BigQuery table:
 
-```
+```googlesql
 INSERT INTO
  `real_time_taxi_streaming.matched_rides`
 SELECT

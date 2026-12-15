@@ -16,7 +16,7 @@ GoogleSQL for BigQuery supports the following vector index functions.
 
 ## `VECTOR_INDEX.STATISTICS`
 
-```
+```googlesql
 VECTOR_INDEX.STATISTICS(
   TABLE table_name
 )
@@ -42,6 +42,6 @@ A `FLOAT64` value in the range `[0,1)` . A lower value indicates less drift. Typ
 
 This example returns the drift for the table `mytable` .
 
-```
+```googlesql
 SELECT * FROM VECTOR_INDEX.STATISTICS(TABLE mydataset.mytable);
 ```

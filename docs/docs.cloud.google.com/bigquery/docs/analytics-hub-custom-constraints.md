@@ -120,7 +120,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -156,7 +156,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -166,7 +166,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -196,7 +196,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -214,7 +214,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -222,7 +222,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -243,7 +243,7 @@ To create a custom constraint, follow these steps:
 
 1.  To define the constraint, save the following configuration as `constraint-enforce-dataExchangeDiscovery.yaml` :
 
-    ```
+    ```yaml
     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceDataExchangeDiscovery
     resourceTypes:
     - analyticshub.googleapis.com/DataExchange
@@ -261,13 +261,13 @@ To create a custom constraint, follow these steps:
 
 2.  To apply the constraint, run the `gcloud org-policies set-custom-constraint` command in your local terminal or Cloud Shell:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint ~/constraint-enforce-dataExchangeDiscovery.yaml
     ```
 
 3.  To verify that the constraint exists, list the custom constraints for your organization:
 
-    ```
+    ```bash
     gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
     ```
 
@@ -285,7 +285,7 @@ To enforce the custom constraint on your project, do the following:
 
 1.  To define the policy, save the following configuration as `policy-enforce-dataExchangeDiscovery.yaml` :
 
-    ```
+    ```yaml
     name: projects/PROJECT_ID/policies/custom.enforceDataExchangeDiscovery
     spec:
       rules:
@@ -296,13 +296,13 @@ To enforce the custom constraint on your project, do the following:
 
 2.  To apply the policy, run the `gcloud org-policies set-policy` command in your local terminal or Cloud Shell:
 
-    ```
+    ```bash
     gcloud org-policies set-policy ~/policy-enforce-dataExchangeDiscovery.yaml
     ```
 
 3.  To verify that the policy exists, list the policies for your project:
 
-    ```
+    ```bash
     gcloud org-policies list --project=PROJECT_ID
     ```
 
@@ -344,7 +344,7 @@ This table provides syntax examples for some common custom constraints.
 <tbody>
 <tr class="odd">
 <td>Deny publicly discoverable data exchanges.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceDataExchangeDiscovery
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceDataExchangeDiscovery
     resource_types: analyticshub.googleapis.com/DataExchange
     method_types:
       - CREATE
@@ -356,7 +356,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Allow data exchanges only in a data clean room (DCR).</td>
-<td><pre data-fenced=""><code>name:
+<td><pre class="yaml"><code>name:
       organizations/ORGANIZATION_ID/customConstraints/custom.analyticsHubAllowDCRDataExchange
     resource_types: analyticshub.googleapis.com/DataExchange
     method_types:
@@ -368,7 +368,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="odd">
 <td>Allow data exchanges only with subscriber email logging enabled.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.subscriberEmailLoggingAllowed
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.subscriberEmailLoggingAllowed
     resource_types: analyticshub.googleapis.com/DataExchange
     method_types:
       - CREATE
@@ -380,7 +380,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Deny publicly discoverable listings.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.noPublicListing
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.noPublicListing
     resource_types: analyticshub.googleapis.com/Listing
     method_types:
       - CREATE
@@ -392,7 +392,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="odd">
 <td>Allow listings only if they reference a BigQuery dataset.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.listingWithBQDataset
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.listingWithBQDataset
     resource_types: analyticshub.googleapis.com/Listing
     method_types:
       - CREATE
@@ -404,7 +404,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Allow listings only with restricted export policies enabled.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.listingWithRestrictedExportPolicy
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.listingWithRestrictedExportPolicy
     resource_types: analyticshub.googleapis.com/Listing
     method_types:
       - CREATE

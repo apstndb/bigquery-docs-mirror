@@ -125,7 +125,7 @@ To run data profile scans, Knowledge Catalog uses a service account that require
 
 1.  Get the Knowledge Catalog service account email address. If you haven't created a data profile or data quality scan in this project before, run the following `gcloud` command to generate the service identity:
 
-    ```
+    ```bash
     gcloud beta services identity create --service=dataplex.googleapis.com
     ```
 
@@ -135,7 +135,7 @@ To run data profile scans, Knowledge Catalog uses a service account that require
 
 2.  Grant the service account the **BigQuery Job User** ( `roles/bigquery.jobUser` ) role on your project. This role lets the service account run BigQuery jobs for the scan.
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID \
         --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-dataplex.iam.gserviceaccount.com" \
         --role="roles/bigquery.jobUser"
@@ -148,7 +148,7 @@ To run data profile scans, Knowledge Catalog uses a service account that require
 
 3.  Grant the service account the **BigQuery Data Viewer** ( `roles/bigquery.dataViewer` ) role for each table that you want to profile. This role grants read-only access to the tables.
 
-    ```
+    ```bash
     gcloud bigquery tables add-iam-policy-binding DATASET_ID.TABLE_ID \
         --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-dataplex.iam.gserviceaccount.com" \
         --role="roles/bigquery.dataViewer"

@@ -47,7 +47,7 @@ The output is in descending order by the eigenvalues of the principal components
 
 The following example retrieves the principal components from the model `mydataset.mymodel` in your default project:
 
-```
+```sql
 SELECT
   *
 FROM

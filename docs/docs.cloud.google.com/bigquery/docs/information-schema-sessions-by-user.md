@@ -66,7 +66,7 @@ Replace the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.SESSIONS_BY_USER
 ```
 
@@ -74,7 +74,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.SESSIONS_BY_USER `` .
 
 The following example lists sessions that were created by the current user:
 
-```
+```googlesql
 SELECT
   session_id,
   creation_time

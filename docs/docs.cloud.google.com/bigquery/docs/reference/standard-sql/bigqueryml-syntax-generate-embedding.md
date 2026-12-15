@@ -58,7 +58,7 @@ Depending on the task, the `ML.GENERATE_EMBEDDING` function works in one of the 
 
 ### Text embedding
 
-```
+```googlesql
 ML.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) },
@@ -95,7 +95,7 @@ ML.GENERATE_EMBEDDING(
 
   When using this task type, it is helpful to include the document title in the query statement in order to improve embedding quality. The document title must be in a column either named `title` or aliased as `title` , for example:
 
-  ```
+  ```googlesql
   SELECT *
   FROM
   ML.GENERATE_EMBEDDING(
@@ -128,7 +128,7 @@ The model and input table must be in the same region.
 
 ### Open models
 
-```
+```googlesql
 ML.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) },
@@ -160,7 +160,7 @@ The model and input table must be in the same region.
 
 ### Multimodal embedding
 
-```
+```googlesql
 # Syntax for standard tables
 ML.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
@@ -171,7 +171,7 @@ ML.GENERATE_EMBEDDING(
 )
 ```
 
-```
+```googlesql
 # Syntax for object tables
 ML.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
@@ -235,7 +235,7 @@ The model and input table must be in the same region.
 
 ### PCA
 
-```
+```googlesql
 ML.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) }
@@ -264,7 +264,7 @@ The model and input table must be in the same region.
 
 ### Autoencoder
 
-```
+```googlesql
 ML.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) },
@@ -296,7 +296,7 @@ The model and input table must be in the same region.
 
 ### Matrix factorization
 
-```
+```googlesql
 ML.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   STRUCT([TRIAL_ID AS trial_id])
@@ -403,7 +403,7 @@ There is no limitation on the length of the video files you can use with this fu
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 
@@ -419,7 +419,7 @@ This example shows how to generate an embedding of a single piece of sample text
 
 Create the remote model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.text_embedding`
 REMOTE WITH CONNECTION DEFAULT
 OPTIONS(ENDPOINT = 'text-embedding-005')
@@ -427,7 +427,7 @@ OPTIONS(ENDPOINT = 'text-embedding-005')
 
 Generate the embedding:
 
-```
+```sql
 SELECT *
 FROM
   ML.GENERATE_EMBEDDING(
@@ -443,7 +443,7 @@ This example shows how to generate embeddings from visual content by using a rem
 
 Create the remote model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.multimodalembedding`
 REMOTE WITH CONNECTION DEFAULT
 OPTIONS(ENDPOINT = 'gemini-embedding-2')
@@ -453,7 +453,7 @@ OPTIONS(ENDPOINT = 'gemini-embedding-2')
 
 Generate embeddings from visual content in an `ObjectRef` value:
 
-```
+```sql
 SELECT *
 FROM ML.GENERATE_EMBEDDING(
   MODEL `mydataset.multimodalembedding`,
@@ -469,7 +469,7 @@ FROM ML.GENERATE_EMBEDDING(
 
 Generate embeddings from visual content in an object table:
 
-```
+```sql
 SELECT *
 FROM ML.GENERATE_EMBEDDING(
   MODEL `mydataset.multimodalembedding`,
@@ -482,7 +482,7 @@ This example shows how to generate embeddings that represent the principal compo
 
 Create the PCA model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.pca_nyc_trees`
   OPTIONS (
     MODEL_TYPE = 'PCA',
@@ -504,7 +504,7 @@ AS (
 
 Generate embeddings that represent principal components:
 
-```
+```sql
 SELECT *
 FROM
   ML.GENERATE_EMBEDDING(
@@ -530,7 +530,7 @@ This example shows how to generate embeddings that represent the latent space di
 
 Create the autoencoder model:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.my_autoencoder_model`
   OPTIONS (
     model_type = 'autoencoder',
@@ -558,7 +558,7 @@ FROM
 
 Generate embeddings that represent latent space dimensions:
 
-```
+```sql
 SELECT
   *
 FROM
@@ -573,7 +573,7 @@ This example shows how to generate embeddings that represent the underlying weig
 
 Create the matrix factorization model:
 
-```
+```sql
 CREATE OR REPLACE MODEL
   `mydataset.my_mf_model`
 OPTIONS (
@@ -593,7 +593,7 @@ GROUP BY user_id, item_id;
 
 Generate embeddings that represent model weights and intercepts:
 
-```
+```sql
 SELECT
   *
 FROM

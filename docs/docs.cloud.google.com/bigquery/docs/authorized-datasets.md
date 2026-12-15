@@ -86,7 +86,7 @@ You can authorize a dataset's current and future views to access another dataset
 
 2.  Write the existing metadata (including the access control list) for the dataset you want to share into a JSON file by using the [`bq show`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) command.
 
-    ```
+    ```bash
     bq show --format=prettyjson PROJECT:SHARED_DATASET > FILE_PATH
     ```
 
@@ -94,7 +94,7 @@ You can authorize a dataset's current and future views to access another dataset
 
     For example:
 
-    ```
+    ```json
     "access": [
      ...
      {
@@ -111,13 +111,13 @@ You can authorize a dataset's current and future views to access another dataset
 
 4.  Update the shared dataset by using the [`bq update`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) command. For example:
 
-    ```
+    ```bash
     bq update --source FILE_PATH PROJECT:SHARED_DATASET
     ```
 
 5.  To verify that the authorized dataset has been added, enter the `bq show` command again. For example:
 
-    ```
+    ```bash
     bq show --format=prettyjson PROJECT:SHARED_DATASET
     ```
 
@@ -125,7 +125,7 @@ You can authorize a dataset's current and future views to access another dataset
 
 1.  Get the current metadata for the dataset you want to share by calling the [`datasets.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get) method, as follows:
 
-    ```
+    ```json
     GET https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT/datasets/SHARED_DATASET
     ```
 
@@ -133,7 +133,7 @@ You can authorize a dataset's current and future views to access another dataset
 
 2.  Add the dataset that you want authorize into the `access` section of the JSON metadata that was returned in the `Dataset` resource as follows:
 
-    ```
+    ```json
     "access": [
      ...
      {
@@ -150,7 +150,7 @@ You can authorize a dataset's current and future views to access another dataset
 
 3.  Use the [`datasets.update`](https://docs.cloud.google.com/bigquery/docs/reference/v2/datasets/update) method to update the dataset with the added authorization:
 
-    ```
+    ```json
     PUT https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT/datasets/SHARED_DATASET
     ```
 
@@ -191,13 +191,13 @@ To revoke the access granted to the views in an authorized dataset, remove the a
 
 2.  Write the existing metadata (including the access control list) for the shared dataset into a JSON file by using the [`bq show`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) command.
 
-    ```
+    ```bash
     bq show --format=prettyjson PROJECT:SHARED_DATASET > FILE_PATH
     ```
 
 3.  Use a text editor to remove the authorized dataset from the `access` section of the JSON file that was created at ` FILE_PATH ` , as follows:
 
-    ```
+    ```json
     {
         "dataset": {
           "dataset": {
@@ -211,13 +211,13 @@ To revoke the access granted to the views in an authorized dataset, remove the a
 
 4.  Update the shared dataset by using the [`bq update`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) command. For example:
 
-    ```
+    ```bash
     bq update --source FILE_PATH PROJECT:SHARED_DATASET
     ```
 
 5.  To verify that the authorized dataset has been removed, enter the `bq show` command again. For example:
 
-    ```
+    ```bash
     bq show --format=prettyjson PROJECT:SHARED_DATASET
     ```
 
@@ -225,7 +225,7 @@ To revoke the access granted to the views in an authorized dataset, remove the a
 
 1.  Get the current metadata for the shared dataset by calling the [`datasets.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get) method, as follows:
 
-    ```
+    ```json
     GET https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT/datasets/SHARED_DATASET
     ```
 
@@ -233,7 +233,7 @@ To revoke the access granted to the views in an authorized dataset, remove the a
 
 2.  Remove the authorized dataset from the `access` section of the JSON that was returned in the `Dataset` resource, for example:
 
-    ```
+    ```json
     {
        "dataset": {
          "dataset": {
@@ -247,7 +247,7 @@ To revoke the access granted to the views in an authorized dataset, remove the a
 
 3.  Use the [`datasets.update`](https://docs.cloud.google.com/bigquery/docs/reference/v2/datasets/update) method to update the dataset with the removed authorization:
 
-    ```
+    ```json
     PUT https://bigquery.googleapis.com/bigquery/v2/projects/PROJECT/datasets/SHARED_DATASET
     ```
 

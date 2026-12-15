@@ -112,7 +112,7 @@ To create a reservation, use the [`CREATE RESERVATION` data definition language 
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     OPTIONS (
@@ -169,7 +169,7 @@ To attach a dataset to a reservation, use the [`ALTER SCHEMA SET OPTIONS` DDL st
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER SCHEMA
       `DATASET_NAME`
     SET OPTIONS (
@@ -215,7 +215,7 @@ The following example walks you through the steps to migrate from CRR to DR with
 
 To begin migrating your dataset to DR, first create a reservation with the Enterprise Plus edition. In this example, the name of the reservation is `myreservation` .
 
-```
+```sql
 CREATE RESERVATION `myproject.region-us-central1.myreservation`
 OPTIONS (
   slot_capacity = 0,
@@ -226,7 +226,7 @@ OPTIONS (
 
 Once the reservation is created, you can then attach the dataset to the reservation. The following example attaches the dataset to the reservation:
 
-```
+```sql
 ALTER SCHEMA
   `myproject.mydataset`
 SET OPTIONS (
@@ -235,7 +235,7 @@ SET OPTIONS (
 
 Then, verify that the dataset has been successfully attached.
 
-```
+```sql
 SELECT
   failover_reservation_project_id,failover_reservation_name,
 FROM

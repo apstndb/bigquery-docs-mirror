@@ -82,7 +82,7 @@ ML.ENTITY_FEATURES_AT_TIME(
 
   Running this query:
 
-  ```
+  ```sql
   SELECT *
   FROM
     ML.ENTITY_FEATURES_AT_TIME(
@@ -125,7 +125,7 @@ Then the function doesn't return any output for that entity time table row.
 
 This example shows a how to retrain a model using only features that were created or updated before the timestamps identified in `mydataset.entity_time_table` :
 
-```
+```sql
 CREATE OR REPLACE
   `mydataset.mymodel` OPTIONS (WARM_START = TRUE)
 AS
@@ -142,7 +142,7 @@ FROM
 
 This example shows a how to get predictions from a model based on features that were created or updated before the timestamps identified in `mydataset.entity_time_table` :
 
-```
+```sql
 SELECT
   *
 FROM
@@ -164,7 +164,7 @@ FROM
 
 This is a contrived example that you can use to see the output of the function:
 
-```
+```sql
 WITH
   feature_table AS (
     SELECT * FROM UNNEST(

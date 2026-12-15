@@ -18,13 +18,13 @@ EXAMPLES
 
 To translate a batch of Teradata queries in Cloud Storage in location `us-central1` , run:
 
-```
+```bash
 gcloud alpha bq migration translate-batch --source-dialect=teradata --target-dialect=bigquery --location=us-central1 --source-gcs-uris=gs://my-bucket/queries/ --target-gcs-path=gs://my-bucket/output/
 ```
 
 To upload queries from a local directory and translate them, run:
 
-```
+```bash
 gcloud alpha bq migration translate-batch --source-dialect=teradata --target-dialect=bigquery --location=us-central1 --source-local-dirs=./queries=gs://my-bucket/queries/ --target-gcs-path=gs://my-bucket/output/
 ```
 

@@ -299,13 +299,11 @@ After you [create a stored procedure](https://docs.cloud.google.com/bigquery/doc
 
 1.  Go to the **BigQuery** page.
 
-2.  In the left pane, click database **Data Explorer** :
-
-    ![Highlighted button for the Data pane.](https://docs.cloud.google.com/static/bigquery/images/data-explorer-tab.png)
+2.  In the left pane, click category **Classic Explorer** .
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Data** pane, expand your project and select the stored procedure for Spark that you want to run.
+3.  In the **Classic Explorer** pane, expand your project and select the stored procedure for Spark that you want to run.
 
 4.  In the **Stored procedure info** window, click **Invoke stored procedure** . Alternatively, you can expand the **View actions** option and click **Invoke** .
 
@@ -329,7 +327,7 @@ To call a stored procedure, use the [`CALL PROCEDURE` statement](https://docs.cl
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CALL `PROJECT_ID`.DATASET.PROCEDURE_NAME()
     ```
 
@@ -411,7 +409,7 @@ The following example shows how to create a stored procedure for Spark by using 
 
 ### Python
 
-```
+```bash
 CREATE PROCEDURE my_bq_project.my_dataset.spark_proc()
 WITH CONNECTION `my-project-id.us.my-connection`
 OPTIONS(engine="SPARK", runtime_version="2.2", main_file_uri="gs://my-bucket/my-pyspark-main.py")
@@ -422,7 +420,7 @@ LANGUAGE PYTHON
 
 Use `main_file_uri` to create a stored procedure:
 
-```
+```bash
 CREATE PROCEDURE my_bq_project.my_dataset.scala_proc_wtih_main_jar()
 WITH CONNECTION `my-project-id.us.my-connection`
 OPTIONS(engine="SPARK", runtime_version="2.2", main_file_uri="gs://my-bucket/my-scala-main.jar")
@@ -431,7 +429,7 @@ LANGUAGE SCALA
 
 Use `main_class` to create a stored procedure:
 
-```
+```bash
 CREATE PROCEDURE my_bq_project.my_dataset.scala_proc_with_main_class()
 WITH CONNECTION `my-project-id.us.my-connection`
 OPTIONS(engine="SPARK", runtime_version="2.2",
@@ -443,7 +441,7 @@ LANGUAGE SCALA
 
 The following example shows how to create a stored procedure for Spark by using the connection `my-project-id.us.my-connection` and inline PySpark code:
 
-```
+```bash
 CREATE OR REPLACE PROCEDURE my_bq_project.my_dataset.spark_proc()
 WITH CONNECTION `my-project-id.us.my-connection`
 OPTIONS(engine="SPARK", runtime_version="2.2")
@@ -480,7 +478,7 @@ In the PySpark code, you can obtain the input parameters of the stored procedure
 
 The following example shows how to get the value of an input parameter of type `INT64` into your PySpark code:
 
-```
+```bash
 CREATE OR REPLACE PROCEDURE my_bq_project.my_dataset.spark_proc(num INT64)
 WITH CONNECTION `my-project-id.us.my-connection`
 OPTIONS(engine="SPARK", runtime_version="2.2")
@@ -523,7 +521,7 @@ In the PySpark code, you can simply import a built-in library and use it to popu
 
 The following example shows how to import the built-in library and use it to populate an input parameter of type INT64 and an input parameter of type ARRAY\<STRUCT\<a INT64, b STRING\>\> into your PySpark code:
 
-```
+```bash
 CREATE OR REPLACE PROCEDURE my_bq_project.my_dataset.spark_proc(num INT64, info ARRAY<STRUCT<a INT64, b STRING>>)
 WITH CONNECTION `my-project-id.us.my-connection`
 OPTIONS(engine="SPARK", runtime_version="2.2")
@@ -571,7 +569,7 @@ String input_param = System.getenv("BIGQUERY_PROC_PARAM.input_param");
 
 Output parameters return the value from the Spark procedure, whereas the `INOUT` parameter accepts a value for the procedure and returns a value from the procedure. To use the `OUT` and `INOUT` parameters, add the `OUT` or `INOUT` keyword before the parameter name when creating the Spark procedure. In the PySpark code, you use the built-in library to return a value as an `OUT` or an `INOUT` parameter. Same as input parameters, the built-in library supports most of the BigQuery data types except `INTERVAL` , `GEOGRAPHY` , `NUMERIC` , and `BIGNUMERIC` . The `TIME` and `DATETIME` type values are converted to the UTC timezone when returning as the `OUT` or `INOUT` parameters.
 
-```
+```bash
 CREATE OR REPLACE PROCEDURE my_bq_project.my_dataset.pyspark_proc(IN int INT64, INOUT datetime DATETIME,OUT b BOOL, OUT info ARRAY<STRUCT<a INT64, b STRING>>, OUT time TIME, OUT f FLOAT64, OUT bs BYTES, OUT date DATE, OUT ts TIMESTAMP, OUT js JSON)
 WITH CONNECTION `my_bq_project.my_dataset.my_connection`
 OPTIONS(engine="SPARK", runtime_version="2.2") LANGUAGE PYTHON AS
@@ -605,7 +603,7 @@ spark_proc_param_context.js = {"name": "Alice", "age": 30}
 
 The following example shows how to transform a Hive Metastore table and write the results to BigQuery:
 
-```
+```bash
 CREATE OR REPLACE PROCEDURE my_bq_project.my_dataset.spark_proc()
 WITH CONNECTION `my-project-id.us.my-connection`
 OPTIONS(engine="SPARK", runtime_version="2.2")
@@ -640,7 +638,7 @@ After you [call a stored procedure for Spark](https://docs.cloud.google.com/bigq
 
 2.  In the query editor, list child jobs of the stored procedure's script job:
 
-    ```
+    ```bash
     bq ls -j --parent_job_id=$parent_job_id
     ```
 
@@ -648,7 +646,7 @@ After you [call a stored procedure for Spark](https://docs.cloud.google.com/bigq
 
     The output is similar to the following:
 
-    ```
+    ```bash
     jobId                         Job Type     State       Start Time         Duration
     ---------------------------------------------- ---------   ---------  ---------------  ----------------
     script_job_90fb26c32329679c139befcc638a7e71_0   query      SUCCESS   07 Sep 18:00:27   0:05:15.052000
@@ -656,7 +654,7 @@ After you [call a stored procedure for Spark](https://docs.cloud.google.com/bigq
 
 3.  Identify the `jobId` for your stored procedure and use the `bq show` command to view details of the job:
 
-    ```
+    ```bash
     bq show --format=prettyjson --job $child_job_id
     ```
 
@@ -664,7 +662,7 @@ After you [call a stored procedure for Spark](https://docs.cloud.google.com/bigq
 
     The output is similar to the following:
 
-    ```
+    ```bash
     {
     "configuration": {...}
     …
@@ -687,7 +685,7 @@ After you [call a stored procedure for Spark](https://docs.cloud.google.com/bigq
 
 4.  For Logging, [generate log filters](https://docs.cloud.google.com/logging/docs/view/building-queries) with the `SparkStatistics` fields:
 
-    ```
+    ```bash
     resource.type = sparkStatistics.loggingInfo.resourceType
     resource.labels.resource_container=sparkStatistics.loggingInfo.projectId
     resource.labels.spark_job_id=sparkStatistics.sparkJobId

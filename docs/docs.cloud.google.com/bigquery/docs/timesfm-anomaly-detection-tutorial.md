@@ -47,7 +47,7 @@ Follow these steps to detect anomalies with the TimesFM model:
 
 2.  In the query editor, paste in the following query and click **Run** , the query takes 1-2 minutes to complete:
 
-    ```
+    ```googlesql
     WITH
       bike_share_trips AS (
         SELECT
@@ -103,7 +103,7 @@ Follow these steps to detect anomalies with the TimesFM model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     WITH
       bike_share_trips AS (
         SELECT

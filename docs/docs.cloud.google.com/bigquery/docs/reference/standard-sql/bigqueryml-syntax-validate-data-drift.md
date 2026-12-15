@@ -16,7 +16,7 @@ You can optionally visualize the function output by using [Gemini Enterprise Age
 
 ## Syntax
 
-```
+```sql
 ML.VALIDATE_DATA_DRIFT(
   { TABLE `PROJECT_ID.DATASET.BASE_TABLE_NAME` | (BASE_QUERY_STATEMENT) },
   { TABLE `PROJECT_ID.DATASET.STUDY_TABLE_NAME` | (STUDY_QUERY_STATEMENT) },
@@ -95,7 +95,7 @@ The following examples show how to use the `ML.VALIDATE_DATA_DRIFT` function.
 
 The following example computes data drift between a snapshot of the serving data table and the current serving data table, with a categorical feature threshold of `0.2` :
 
-```
+```sql
 SELECT *
 FROM ML.VALIDATE_DATA_DRIFT(
   TABLE `myproject.mydataset.previous_serving_data`,
@@ -120,7 +120,7 @@ The output looks similar to the following:
 
 The following example computes data drift between a snapshot of the serving data table and the current serving data table, with a categorical feature threshold of `0.2` :
 
-```
+```sql
 SELECT *
 FROM ML.VALIDATE_DATA_DRIFT(
   TABLE `myproject.mydataset.previous_serving_data`,

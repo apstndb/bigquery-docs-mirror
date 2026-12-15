@@ -185,7 +185,7 @@ Set the policy tag by [modifying a schema](https://docs.cloud.google.com/bigquer
 
 1.  Write the schema to a local file.
 
-    ```
+    ```bash
     bq show --schema --format=prettyjson \
        project-id:dataset.table > schema.json
     ```
@@ -198,7 +198,7 @@ Set the policy tag by [modifying a schema](https://docs.cloud.google.com/bigquer
 
 2.  Modify schema.json to set a policy tag on a column. For the value of the `names` field of `policyTags` , use the [policy tag resource name](https://docs.cloud.google.com/bigquery/docs/column-level-security#retrieve_policy_tag_name) .
 
-    ```
+    ```googlesql
     [
      ...
      {
@@ -215,7 +215,7 @@ Set the policy tag by [modifying a schema](https://docs.cloud.google.com/bigquer
 
 3.  Update the schema.
 
-    ```
+    ```bash
     bq update \
        project-id:dataset.table schema.json
     ```
@@ -1031,7 +1031,7 @@ In the **Current schema** page, under **Policy tags** , click **X** .
 
 1.  Retrieve the schema and save it to a local file.
 
-    ```
+    ```bash
     bq show --schema --format=prettyjson \
        project-id:dataset.table > schema.json
     ```
@@ -1044,7 +1044,7 @@ In the **Current schema** page, under **Policy tags** , click **X** .
 
 2.  Modify schema.json to clear a policy tag from a column.
 
-    ```
+    ```googlesql
     [
      ...
      {
@@ -1061,7 +1061,7 @@ In the **Current schema** page, under **Policy tags** , click **X** .
 
 3.  Update the schema.
 
-    ```
+    ```bash
     bq update \
        project-id:dataset.table schema.json
     ```
@@ -1104,7 +1104,7 @@ If a user has dataset access but does not have the Data Catalog Fine-Grained Rea
 
 - Modify the query to exclude the columns that the user cannot access. For example, if the user does not have access to the `ssn` column, but does have access to the remaining columns, the user can run the following query:
 
-  ```
+  ```googlesql
   SELECT * EXCEPT (ssn) FROM ...
   ```
 
@@ -1194,7 +1194,7 @@ To troubleshoot this issue, confirm the following details:
 
 - Ensure that your queries aren't using [cached query results](https://docs.cloud.google.com/bigquery/docs/cached-results) . If you use the bq command-line tool to test your queries, then use the `--nouse_cache` flag to disable the query cache. For example:
 
-  ```
+  ```bash
   bq query --nouse_cache --use_legacy_sql=false "SELECT * EXCEPT (customer_pii) FROM my_table;"
   ```
 

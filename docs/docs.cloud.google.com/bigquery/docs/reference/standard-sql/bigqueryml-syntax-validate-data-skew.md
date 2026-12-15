@@ -16,7 +16,7 @@ Statistics are only computed for feature columns in the serving data that match 
 
 ## Syntax
 
-```
+```sql
 ML.VALIDATE_DATA_SKEW(
   MODEL `PROJECT_ID.DATASET.MODEL_NAME`,
   { TABLE `PROJECT_ID.DATASET.TABLE_NAME` | (QUERY_STATEMENT) },
@@ -98,7 +98,7 @@ The following examples demonstrate how to use the `ML.VALIDATE_DATA_SKEW` functi
 
 The following example computes data skew between the serving data and the training data used to create the model, with a categorical feature threshold of `0.2` :
 
-```
+```sql
 SELECT *
 FROM ML.VALIDATE_DATA_SKEW(
   MODEL `myproject.mydataset.mymodel`,
@@ -123,7 +123,7 @@ The output looks similar to the following:
 
 The following example computes data skew between the serving data and the training data used to create the model, with a categorical feature threshold of `0.2` :
 
-```
+```sql
 SELECT *
 FROM ML.VALIDATE_DATA_SKEW(
   MODEL `myproject.mydataset.mymodel`,
@@ -165,7 +165,7 @@ Copying and pasting the visualization link into a browser tab returns results si
 
 The following example shows how to automate skew detection for a linear regression model:
 
-```
+```sql
 DECLARE anomalies ARRAY<STRING>;
 
 SET anomalies = (

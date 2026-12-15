@@ -56,7 +56,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```googlesql
 `[PROJECT_ID].[LOCATION].[CONNECTION_ID]`
 ```
 
@@ -80,7 +80,7 @@ If you are using the remote model to analyze unstructured data from an [object t
 
 **Example**
 
-```
+```googlesql
 `myproject.us.my_connection`
 ```
 

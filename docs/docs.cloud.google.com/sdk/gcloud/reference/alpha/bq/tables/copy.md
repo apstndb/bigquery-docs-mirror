@@ -22,7 +22,7 @@ EXAMPLES
 
 The following copies table `my-table` to table `my-other-table` , in dataset `my-dataset` overwriting destination if it exists:
 
-```
+```bash
 gcloud alpha bq tables copy --source my-table --destination my-other-table --source-dataset my-dataset --overwrite
 ```
 

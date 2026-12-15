@@ -106,7 +106,7 @@ Create a BigQuery dataset to contain your resources:
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -152,7 +152,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -175,7 +175,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -198,7 +198,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -537,7 +537,7 @@ Use the [`CREATE EXTERNAL TABLE` statement](https://docs.cloud.google.com/bigque
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE `PROJECT_ID.DATASET_ID.TABLE_NAME`
     WITH CONNECTION {`PROJECT_ID.REGION.CONNECTION_ID`| DEFAULT}
     OPTIONS(
@@ -589,7 +589,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) .
 
-```
+```bash
 bq mk --table \
 --external_table_definition=BUCKET_PATH@REGION.CONNECTION_ID \
 --object_metadata=SIMPLE \
@@ -636,7 +636,7 @@ Replace the following:
 
 2.  Using the SQL editor, create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`
     REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
     OPTIONS (ENDPOINT = 'ENDPOINT');
@@ -666,7 +666,7 @@ Replace the following:
 
 Generate video embeddings with the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) by using video data from an object table:
 
-```
+```googlesql
 SELECT *
 FROM AI.GENERATE_EMBEDDING(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -692,7 +692,7 @@ Replace the following:
 
 The following example shows how to create embeddings for the videos in the `videos` object table. Embeddings are created for each 5 second interval between the 10 second and 40 second marks in each video.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_EMBEDDING(

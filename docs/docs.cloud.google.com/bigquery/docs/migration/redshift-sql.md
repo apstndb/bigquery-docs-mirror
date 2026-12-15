@@ -476,7 +476,7 @@ Amazon Redshift offers a configurable `DEFAULT` keyword for columns. In BigQuery
 
 BigQuery also supports inserting values using a subquery (where one of the values is computed using a subquery), which is not supported in Amazon Redshift. For example:
 
-```
+```sql
 INSERT INTO table (column1, column2)
 VALUES ('value_1', (
 SELECT column2
@@ -571,7 +571,7 @@ Amazon Redshift supports temporary tables, which are only visible within the cur
 
 - Table TTL: Create a table that has a table-specific short time to live using DDL statements similar to the following:
 
-  ```
+  ```sql
   CREATE TABLE
   temp.name (col1, col2, ...)
   OPTIONS (expiration_timestamp=TIMESTAMP_ADD(CURRENT_TIMESTAMP(),

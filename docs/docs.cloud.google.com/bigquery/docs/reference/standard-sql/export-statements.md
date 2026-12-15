@@ -78,7 +78,7 @@ The following examples show common use cases for exporting to Cloud Storage, Ama
 
 The following example exports data to a CSV file. It includes options to overwrite the destination location, write header rows, and use `';'` as a delimiter.
 
-```
+```sql
 EXPORT DATA OPTIONS(
   uri='gs://bucket/folder/*.csv',
   format='CSV',
@@ -92,7 +92,7 @@ SELECT field1, field2 FROM mydataset.table1 ORDER BY field1 LIMIT 10
 
 The following example exports data to Avro format using Snappy compression.
 
-```
+```sql
 EXPORT DATA OPTIONS(
   uri='gs://bucket/folder/*',
   format='AVRO',
@@ -104,7 +104,7 @@ SELECT field1, field2 FROM mydataset.table1 ORDER BY field1 LIMIT 10
 
 The following example exports data to Parquet format. It includes the option to overwrite the destination location.
 
-```
+```sql
 EXPORT DATA OPTIONS(
   uri='gs://bucket/folder/*',
   format='PARQUET',
@@ -118,7 +118,7 @@ You can only export data to Amazon S3 from queries that run against BigLake tabl
 
 The following example exports query results from the BigLake table `mydataset.table1` to an Amazon S3 bucket using a connection in the `aws-us-east-1` location:
 
-```
+```sql
 EXPORT DATA
   WITH CONNECTION `myproject.aws-us-east-1.myconnection`
   OPTIONS(
@@ -189,7 +189,7 @@ The option list specifies options for exporting to Bigtable.
 
 The following example exports data to a Bigtable table. Data in `field1` becomes a row key in Bigtable destination table. The fields `field2` , `field3` and `field4` are written as columns `cbtFeld2` , `cbtField3` and `cbtField4` into column family `column_family` .
 
-```
+```sql
 EXPORT DATA OPTIONS (
 uri="https://bigtable.googleapis.com/projects/my-project/instances/my-instance/tables/my-table",
 format="CLOUD_BIGTABLE",
@@ -231,7 +231,7 @@ The option list specifies options for exporting to Pub/Sub.
 
 The following example shows a continuous query that filters data from a BigQuery table that is receiving streaming taxi ride information, and publishes the data to a Pub/Sub topic in real time:
 
-```
+```sql
 EXPORT DATA
   OPTIONS (
     format = 'CLOUD_PUBSUB',
@@ -269,7 +269,7 @@ The option list specifies options for the export operation.
 
 The following example exports data to a Spanner table:
 
-```
+```sql
 EXPORT DATA OPTIONS (
   uri="https://spanner.googleapis.com/projects/my-project/instances/my-instance/databases/my-database",
   format="CLOUD_SPANNER",
@@ -302,7 +302,7 @@ The option list specifies options for exporting to AlloyDB.
 
 The following example exports data to an AlloyDB table using `UPSERT` mode:
 
-```
+```sql
 EXPORT DATA
   WITH CONNECTION `myproject.us-central1.my-alloydb-conn`
   OPTIONS (

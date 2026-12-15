@@ -32,7 +32,7 @@ The example query includes 3 parts:
 
 3.  Select customer information and first order date in the final result set.
 
-```
+```googlesql
 SELECT c.customer_id, c.name, rq.first_order_date
 FROM mydataset.customers AS c
 LEFT OUTER JOIN EXTERNAL_QUERY(
@@ -47,13 +47,13 @@ GROUP BY c.customer_id, c.name, rq.first_order_date;
 
 You can use the `EXTERNAL_QUERY` function to query `information_schema` tables to access database metadata. For example, you can list all of the tables in the database or view the table schema. For more information, see [PostgreSQL information_schema tables](https://www.postgresql.org/docs/9.1/information-schema.html) .
 
-```
+```googlesql
 -- List all tables in a database.
 SELECT * FROM EXTERNAL_QUERY("region.connection_id",
 "select * from information_schema.tables;");
 ```
 
-```
+```googlesql
 -- List all columns in a table.
 SELECT * FROM EXTERNAL_QUERY("region.connection_id",
 "select * from information_schema.columns where table_name='x';");

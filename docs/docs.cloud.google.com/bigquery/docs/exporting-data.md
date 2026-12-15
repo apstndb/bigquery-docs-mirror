@@ -135,7 +135,7 @@ Use the [`EXPORT DATA` statement](https://docs.cloud.google.com/bigquery/docs/re
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     EXPORT DATA
       OPTIONS (
         uri = 'gs://bucket/folder/*.csv',
@@ -195,7 +195,7 @@ Examples:
 
 For example, the following command exports `mydataset.mytable` into a gzip compressed file named `myfile.csv` . `myfile.csv` is stored in a Cloud Storage bucket named `example-bucket` .
 
-```
+```bash
 bq extract \
 --compression GZIP \
 'mydataset.mytable' \
@@ -204,7 +204,7 @@ gs://example-bucket/myfile.csv
 
 The default destination format is CSV. To export into JSON or Avro, use the `destination_format` flag and set it to either `NEWLINE_DELIMITED_JSON` or `AVRO` . For example:
 
-```
+```bash
 bq extract \
 --destination_format NEWLINE_DELIMITED_JSON \
 'mydataset.mytable' \
@@ -213,7 +213,7 @@ gs://example-bucket/myfile.json
 
 The following command exports `mydataset.mytable` into an Avro file that is compressed using Snappy. The file is named `myfile.avro` . `myfile.avro` is exported to a Cloud Storage bucket named `example-bucket` .
 
-```
+```bash
 bq extract \
 --destination_format AVRO \
 --compression SNAPPY \
@@ -223,7 +223,7 @@ gs://example-bucket/myfile.avro
 
 The following command exports a single partition of `mydataset.my_partitioned_table` into a CSV file in Cloud Storage:
 
-```
+```bash
 bq extract \
 --destination_format CSV \
 'mydataset.my_partitioned_table$0' \
@@ -567,7 +567,7 @@ end
 
 To export table metadata from [Iceberg tables](https://docs.cloud.google.com/bigquery/docs/iceberg-tables) , use the following SQL statement:
 
-```
+```googlesql
 EXPORT TABLE METADATA FROM `[[PROJECT_NAME.]DATASET_NAME.]TABLE_NAME`;
 ```
 
@@ -662,7 +662,7 @@ The Parquet schema represents nested data as a group and repeated records as rep
 
 To export `JSON` data to Parquet, convert the `JSON` values to `STRING` values by using the [`TO_JSON_STRING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#to_json_string) in an [`EXPORT DATA` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements#export_data_statement) . The following example converts a top-level `JSON` column and a `JSON` field that's nested in a repeated `STRUCT` column:
 
-```
+```googlesql
 EXPORT DATA
   OPTIONS (
     uri = 'gs://BUCKET/FOLDER/*.parquet',
@@ -749,7 +749,7 @@ When you export more than 1 GB of data in a single export, you must use a wildca
 
 2.  Create a new table that is partitioned and clustered by a new randomly generated column called `export_id` . The following example shows how to create a new `processed_table` from an existing table called `source_table` which requires `n` partitions to achieve the chosen file size:
 
-    ```
+    ```googlesql
     CREATE TABLE my_dataset.processed_table
     PARTITION BY RANGE_BUCKET(export_id, GENERATE_ARRAY(0, n, 1))
     CLUSTER BY export_id
@@ -761,7 +761,7 @@ When you export more than 1 GB of data in a single export, you must use a wildca
 
 3.  For each integer `i` between 0 and `n-1` , run an `EXPORT DATA` statement on the following query:
 
-    ```
+    ```googlesql
     SELECT * EXCEPT(export_id)
     FROM my_dataset.processed_table
     WHERE export_id = i;
@@ -991,7 +991,7 @@ To promote exported files safely, write shards to a staging prefix, copy them to
 
 1.  To write exported shards to a unique staging prefix for each job attempt and keep the `overwrite` option set to `false` , run the following `EXPORT DATA` statement:
 
-    ```
+    ```googlesql
     EXPORT DATA
       OPTIONS (
         uri = 'gs://BUCKET/staging/RUN_ID/data_*.csv',
@@ -1039,7 +1039,7 @@ Configure an [Object Lifecycle Management](https://docs.cloud.google.com/storage
 
 1.  Save a lifecycle configuration file named `staging-lifecycle.json` that deletes objects under the `staging/` prefix after 1 day. If your bucket already has lifecycle rules, merge this rule into your existing configuration, because updating the bucket replaces existing rules:
 
-    ```
+    ```json
     {
       "lifecycle": {
         "rule": [
@@ -1092,7 +1092,7 @@ Usage for extract jobs is available in the `INFORMATION_SCHEMA` . The job entry 
 
 You can view your current usage of query, load, extract, or copy jobs by running an `INFORMATION_SCHEMA` query to view metadata about the jobs ran over a specified time period. You can compare your current usage against the [quota limit](https://docs.cloud.google.com/bigquery/quotas#copy_jobs) to determine your quota usage for a particular type of job. The following example query uses the `INFORMATION_SCHEMA.JOBS` view to list the number of query, load, extract, and copy jobs by project:
 
-```
+```googlesql
 SELECT
   sum(case  when job_type="QUERY" then 1 else 0 end) as QRY_CNT,
   sum(case  when job_type="LOAD" then 1 else 0 end) as LOAD_CNT,
@@ -1164,7 +1164,7 @@ If you would like to gather usages of exports data over recent days, you can try
 
 - Alternatively you can query [`INFORMATION_SCHEMA.JOBS_BY_PROJECT`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) to see your total extract bytes over a few days. For example, the following query returns the daily total bytes processed by `EXTRACT` jobs in the past seven days.
 
-  ```
+  ```googlesql
   SELECT
   TIMESTAMP_TRUNC(creation_time, DAY) AS day,
   SUM ( total_bytes_processed ) / POW(1024, 3) AS total_gibibytes_processed
@@ -1179,7 +1179,7 @@ If you would like to gather usages of exports data over recent days, you can try
 
 - You can then further refine the results by identifying the specific jobs that are consuming more bytes than expected. The following example returns the top 100 `EXTRACT` jobs which are consuming more than 100 GB processed over the past seven days.
 
-  ```
+  ```googlesql
   SELECT
   creation_time,
   job_id,
@@ -1221,7 +1221,7 @@ Depending on your source schema, there are several methods that you can use to f
 
 The following example shows a schema with nested `STRUCT` fields and a query that flattens them for export. In the example, the export query fails due to the nested fields in the `user_details` column. You can use the suggested fix to flatten the file structure into two columns, `user_details.name` and `user_details.email` .
 
-```
+```googlesql
 -- Schema example:
   root
     ├── id (INTEGER)
@@ -1245,7 +1245,7 @@ The following example shows a schema with nested `STRUCT` fields and a query tha
 
 The following example shows a schema with repeated `ARRAY` fields and a query that flattens them for export. In the example, the export query fails due to the repeated fields in the `line_items` column. You can use the suggested fix which uses the `UNNEST()` operator to convert the array elements into individual rows.
 
-```
+```googlesql
 -- Schema example:
   root
     ├── order_id (STRING)
@@ -1275,7 +1275,7 @@ Alternatively, you can use `ARRAY_TO_STRING()` if you only need to represent an 
 
 `ARRAY_TO_STRING()` concatenates all elements of the interests array into a single string, using a comma as a separator. This transformation is useful when the exact structure of each array element isn't crucial for the export.
 
-```
+```googlesql
 -- Schema example:
   root
     ├── user_id (STRING)

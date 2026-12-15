@@ -57,7 +57,7 @@ When you use a DML statement to add rows to an ingestion-time partitioned table,
 
 For example, the following `INSERT` statement adds a row to the May 1, 2017 partition of `mytable` — `“2017-05-01”` .
 
-```
+```googlesql
 INSERT INTO
   project_id.dataset.mytable (_PARTITIONTIME,
     field1,
@@ -70,7 +70,7 @@ SELECT
 
 Only timestamps that correspond to exact date boundaries can be used. For example, the following DML statement returns an error:
 
-```
+```googlesql
 INSERT INTO
   project_id.dataset.mytable (_PARTITIONTIME,
     field1,
@@ -89,7 +89,7 @@ Inserting data into a partitioned table using DML is the same as inserting data 
 
 For example, the following `INSERT` statement adds rows to partitioned table `mycolumntable` by selecting data from `mytable2` (a non-partitioned table).
 
-```
+```googlesql
 INSERT INTO
   project_id.dataset.mycolumntable (ts,
     field1)
@@ -108,7 +108,7 @@ You use a DML [`DELETE` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 The following `DELETE` statement deletes all rows from the June 1, 2017 partition ( `"2017-06-01"` ) of `mytable` where `field1` is equal to `21` . You reference the partition using the [`_PARTITIONTIME` pseudocolumn](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables#query_an_ingestion-time_partitioned_table) .
 
-```
+```googlesql
 DELETE
   project_id.dataset.mytable
 WHERE
@@ -122,7 +122,7 @@ Deleting data in a partitioned table using DML is the same as deleting data from
 
 For example, the following `DELETE` statement deletes all rows from the June 1, 2017 partition ( `"2017-06-01"` ) of `mycolumntable` where `field1` is equal to `21` .
 
-```
+```googlesql
 DELETE
   project_id.dataset.mycolumntable
 WHERE
@@ -134,7 +134,7 @@ WHERE
 
 If a qualifying `DELETE` statement covers all rows in a partition, BigQuery removes the entire partition. This removal is done without scanning bytes or consuming slots. The following example of a `DELETE` statement covers the entire partition of a filter on the `_PARTITIONDATE` pseudocolumn:
 
-```
+```googlesql
 DELETE mydataset.mytable
 WHERE _PARTITIONDATE IN ('2076-10-07', '2076-03-06');
 ```
@@ -156,7 +156,7 @@ As a best practice, perform a dry run to verify that the query results in 0 byte
 
 This optimization works within a [multi-statement transaction](https://docs.cloud.google.com/bigquery/docs/transactions) . The following query example replaces a partition with data from another table in a single transaction, without scanning the partition for the `DELETE` statement.
 
-```
+```googlesql
 DECLARE REPLACE_DAY DATE;
 BEGIN TRANSACTION;
 
@@ -181,7 +181,7 @@ You use an [`UPDATE` statement](https://docs.cloud.google.com/bigquery/docs/refe
 
 The following `UPDATE` statement moves rows from one partition to another. Rows in the May 1, 2017 partition ( `“2017-05-01”` ) of `mytable` where `field1` is equal to `21` are moved to the June 1, 2017 partition ( `“2017-06-01”` ).
 
-```
+```googlesql
 UPDATE
   project_id.dataset.mytable
 SET
@@ -195,7 +195,7 @@ WHERE
 
 Updating data in a partitioned table using DML is the same as updating data from a non-partitioned table. For example, the following `UPDATE` statement moves rows from one partition to another. Rows in the May 1, 2017 partition ( `“2017-05-01”` ) of `mytable` where `field1` is equal to `21` are moved to the June 1, 2017 partition ( `“2017-06-01”` ).
 
-```
+```googlesql
 UPDATE
   project_id.dataset.mycolumntable
 SET
@@ -209,14 +209,14 @@ WHERE
 
 You can use DML statements to modify an hourly, monthly, or yearly partitioned table. Provide the hour, month, or year range of the relevant dates/timestamps/datetimes, as in the following example for monthly partitioned tables:
 
-```
+```bash
 bq query --nouse_legacy_sql 'DELETE FROM my_dataset.my_table WHERE
     TIMESTAMP_TRUNC(ts_column, MONTH) = "2020-01-01 00:00:00";'
 ```
 
 Or another example for partitioned tables with `DATETIME` column:
 
-```
+```bash
 bq query --nouse_legacy_sql 'DELETE FROM my_dataset.my_table WHERE
     dt_column BETWEEN DATETIME("2020-01-01")
     AND DATETIME("2020-05-01");'
@@ -236,7 +236,7 @@ Each of the examples below queries an ingestion-time partitioned table using the
 
 In the following `MERGE` statement, the subquery in the `USING` clause filters on the `_PARTITIONTIME` pseudocolumn in the source table.
 
-```
+```googlesql
 MERGE dataset.target T
 USING (SELECT * FROM dataset.source WHERE _PARTITIONTIME = '2018-01-01') S
 ON T.COLUMN_ID = S.COLUMN_ID
@@ -256,7 +256,7 @@ WHERE equal($11, 1514764800.000000000)
 
 If a `search_condition` contains a filter, then the query optimizer attempts to prune partitions. For example, in the following `MERGE` statement, each `WHEN MATCHED` and `WHEN NOT MATCHED` clause contains a filter on the `_PARTITIONTIME` pseudocolumn.
 
-```
+```googlesql
 MERGE dataset.target T
 USING dataset.source S
 ON T.COLUMN_ID = S.COLUMN_ID
@@ -281,7 +281,7 @@ WHERE or(equal($2, 1514764800.000000000), equal($2, 1514851200.000000000), equal
 
 However, in the following example, the `WHEN NOT MATCHED BY SOURCE` clause does not have a filter expression:
 
-```
+```googlesql
 MERGE dataset.target T
 USING dataset.source S
 ON T.COLUMN_ID = S.COLUMN_ID
@@ -299,7 +299,7 @@ If you use the `WHEN NOT MATCHED` and `WHEN NOT MATCHED BY SOURCE` clauses toget
 
 The following example scans only the `'2018-01-01'` partition in both the target and source tables.
 
-```
+```googlesql
 MERGE dataset.target T
 USING dataset.source S
 ON FALSE
@@ -315,7 +315,7 @@ The query optimizer attempts to use a filter in a `merge_condition` to prune par
 
 In the following example, the `merge_condition` is used as a predicate to join the source and target tables. The query optimizer can push this predicate down when it scans both tables. As a result, the query only scans the `'2018-01-01'` partition in both the target and source tables.
 
-```
+```googlesql
 MERGE dataset.target T
 USING dataset.source S
 ON T.COLUMN_ID = S.COLUMN_ID AND
@@ -327,7 +327,7 @@ WHEN MATCHED THEN
 
 In the next example, the `merge_condition` does not contain a predicate for the source table, so no partition pruning can be performed on the source table. The statement does contain a predicate for the target table, but the statement uses a `WHEN NOT MATCHED BY SOURCE` clause, rather than a `WHEN MATCHED` clause. That means the query has to scan the entire target table for the rows that don't match.
 
-```
+```googlesql
 MERGE dataset.target T
 USING dataset.source S
 ON T.COLUMN_ID = S.COLUMN_ID AND T._PARTITIONTIME = '2018-01-01'

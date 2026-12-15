@@ -99,7 +99,7 @@ To create a capacity commitment, use the [`CREATE CAPACITY` DDL statement](https
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CAPACITY
       `ADMIN_PROJECT_ID.region-LOCATION.COMMITMENT_ID`
     OPTIONS (
@@ -181,7 +181,7 @@ To view the commitments for an administration project, query the [`INFORMATION_S
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       capacity_commitment_id
     FROM
@@ -455,7 +455,7 @@ To delete a capacity commitment, use the [`DROP CAPACITY` DDL statement](https:/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP CAPACITY
       `ADMIN_PROJECT_ID.region-LOCATION.COMMITMENT_ID`;
     ```

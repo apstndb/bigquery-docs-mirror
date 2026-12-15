@@ -82,7 +82,7 @@ Use the [`CREATE SCHEMA` DDL statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SCHEMA github_source_data;
     ```
 
@@ -245,7 +245,7 @@ Use the [`CREATE SCHEMA` DDL statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SCHEMA shared_views;
     ```
 
@@ -294,7 +294,7 @@ To create the view in the new dataset, choose one of the following options:
 
 2.  In the query editor, enter the following query.
 
-    ```
+    ```googlesql
     SELECT
     commit,
     author.name AS author,
@@ -326,7 +326,7 @@ Use the [`CREATE VIEW` DDL statement](https://docs.cloud.google.com/bigquery/doc
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE VIEW shared_views.github_analyst_view
     AS (
       SELECT
@@ -533,7 +533,7 @@ To verify the configuration, a data analyst should run the following query:
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM

@@ -14,11 +14,25 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 15, 2026
+
+Change
+
+In [BigQuery Studio](https://docs.cloud.google.com/bigquery/docs/bigquery-web-ui#studio-overview) , the **Classic Explorer** tab has been restored in place of the **Data** tab in the left pane, and the **Add data** button has been moved back to the **Explorer** tab.
+
 ## December 14, 2026
 
 Feature
 
 The BigQuery [**Pipelines & Connections** page](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) is generally available ( [GA](https://cloud.google.com/products#product-launch-stages) ). This unified page permanently replaces the separate **Data transfers** , **Scheduling** , and **Scheduled queries** pages in the navigation menu to provide a centralized location for managing and monitoring your data integration assets.
+
+Feature
+
+You can now [create pipeline property graphs](https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs) to model relational tables and views as graph nodes and edges. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
+
+Feature
+
+[Custom constraints](https://docs.cloud.google.com/bigquery/docs/custom-constraints) for BigQuery routines, models, row access policies, and data policies are [generally available](https://cloud.google.com/products#product-launch-stages) . Data policy custom constraints are supported only in the v1 API.
 
 ## December 10, 2026
 

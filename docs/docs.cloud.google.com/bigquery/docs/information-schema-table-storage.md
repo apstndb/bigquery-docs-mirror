@@ -256,7 +256,7 @@ SELECT * FROM `region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_BY_PROJECT;
 
 The following example shows you the total logical bytes billed for the current project.
 
-```
+```googlesql
 SELECT
   SUM(total_logical_bytes) AS total_logical_bytes
 FROM
@@ -277,7 +277,7 @@ The result is similar to the following:
 
 The following example shows different storage bytes in GiB at the dataset(s) level for the current project.
 
-```
+```googlesql
 SELECT
   table_schema AS dataset_name,
   -- Logical
@@ -311,7 +311,7 @@ The prices used in the pricing variables for this query are for the `us-central1
 
 2.  Enter the following GoogleSQL query in the **Query editor** box. `INFORMATION_SCHEMA` requires GoogleSQL syntax. GoogleSQL is the default syntax in the Google Cloud console.
 
-    ```
+    ```googlesql
     DECLARE active_logical_gib_price FLOAT64 DEFAULT 0.02;
     DECLARE long_term_logical_gib_price FLOAT64 DEFAULT 0.01;
     DECLARE active_physical_gib_price FLOAT64 DEFAULT 0.04;

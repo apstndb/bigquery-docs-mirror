@@ -76,7 +76,7 @@ Format strings generally support the following elements:
 
 Examples:
 
-```
+```googlesql
 SELECT FORMAT_DATE("%b-%d-%Y", DATE "2008-12-25") AS formatted;
 
 /*-------------+
@@ -86,7 +86,7 @@ SELECT FORMAT_DATE("%b-%d-%Y", DATE "2008-12-25") AS formatted;
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT
   FORMAT_DATETIME("%c", DATETIME "2008-12-25 15:30:00")
   AS formatted;
@@ -98,7 +98,7 @@ SELECT
  +--------------------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT_TIME("%R", TIME "15:30:00") as formatted_time;
 
 /*----------------+
@@ -108,7 +108,7 @@ SELECT FORMAT_TIME("%R", TIME "15:30:00") as formatted_time;
  +----------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT_TIMESTAMP("%b %Y %Ez", TIMESTAMP "2008-12-25 15:30:00+00")
   AS formatted;
 
@@ -119,7 +119,7 @@ SELECT FORMAT_TIMESTAMP("%b %Y %Ez", TIMESTAMP "2008-12-25 15:30:00+00")
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_DATE("%Y%m%d", "20081225") AS parsed;
 
 /*------------+
@@ -129,7 +129,7 @@ SELECT PARSE_DATE("%Y%m%d", "20081225") AS parsed;
  +------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%S', '1998-10-18 13:45:55') AS datetime;
 
 /*---------------------+
@@ -139,7 +139,7 @@ SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%S', '1998-10-18 13:45:55') AS datetime;
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_TIME('%I:%M:%S %p', '2:23:38 pm') AS parsed_time
 
 /*-------------+
@@ -149,7 +149,7 @@ SELECT PARSE_TIME('%I:%M:%S %p', '2:23:38 pm') AS parsed_time
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_TIMESTAMP("%c", "Thu Dec 25 07:30:00 2008") AS parsed;
 
 -- Display of results may differ, depending upon the environment and
@@ -163,7 +163,7 @@ SELECT PARSE_TIMESTAMP("%c", "Thu Dec 25 07:30:00 2008") AS parsed;
 
 ## Format clause for CAST
 
-```
+```googlesql
 format_clause:
   FORMAT format_model
 
@@ -177,7 +177,7 @@ The format clause includes a format model. The format model can contain format e
 
 ### Format bytes as string
 
-```
+```googlesql
 CAST(bytes_expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -198,7 +198,7 @@ You can cast a sequence of bytes to a string with a format element in the format
 
 **Example**
 
-```
+```googlesql
 SELECT CAST(b'\x48\x65\x6c\x6c\x6f' AS STRING FORMAT 'ASCII') AS bytes_to_string;
 
 /*-----------------+
@@ -210,7 +210,7 @@ SELECT CAST(b'\x48\x65\x6c\x6c\x6f' AS STRING FORMAT 'ASCII') AS bytes_to_string
 
 ### Format string as bytes
 
-```
+```googlesql
 CAST(string_expression AS BYTES FORMAT format_string_expression)
 ```
 
@@ -235,7 +235,7 @@ In the string expression, whitespace characters, such as `\n` , are ignored if t
 
 **Example**
 
-```
+```googlesql
 SELECT CAST('Hello' AS BYTES FORMAT 'ASCII') AS string_to_bytes
 
 -- Displays the bytes output value (b'\x48\x65\x6c\x6c\x6f').
@@ -273,7 +273,7 @@ When the output of some format element contains letters, the letter cases of the
 
 #### Format year part as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -351,7 +351,7 @@ Input: DATE '8-01-30' Output: 08</td>
 
 **Example**
 
-```
+```googlesql
 SELECT CAST(DATE '2018-01-30' AS STRING FORMAT 'YYYY') AS date_time_to_string;
 
 /*---------------------+
@@ -363,7 +363,7 @@ SELECT CAST(DATE '2018-01-30' AS STRING FORMAT 'YYYY') AS date_time_to_string;
 
 #### Format month part as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -392,7 +392,7 @@ If `expression` or `format_string_expression` is `NULL` the return value is `NUL
 
 **Example**
 
-```
+```googlesql
 SELECT CAST(DATE '2018-01-30' AS STRING FORMAT 'MONTH') AS date_time_to_string;
 
 /*---------------------+
@@ -404,7 +404,7 @@ SELECT CAST(DATE '2018-01-30' AS STRING FORMAT 'MONTH') AS date_time_to_string;
 
 #### Format day part as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -435,7 +435,7 @@ If `expression` or `format_string_expression` is `NULL` the return value is `NUL
 
 **Example**
 
-```
+```googlesql
 SELECT CAST(DATE '2018-02-15' AS STRING FORMAT 'DD') AS date_time_to_string;
 
 /*---------------------+
@@ -447,7 +447,7 @@ SELECT CAST(DATE '2018-02-15' AS STRING FORMAT 'DD') AS date_time_to_string;
 
 #### Format hour part as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -476,7 +476,7 @@ If `expression` or `format_string_expression` is `NULL` the return value is `NUL
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'HH24') AS date_time_to_string;
 
 /*---------------------+
@@ -486,7 +486,7 @@ SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'HH24') AS date_time_to_string;
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'HH12') AS date_time_to_string;
 
 /*---------------------+
@@ -498,7 +498,7 @@ SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'HH12') AS date_time_to_string;
 
 #### Format minute part as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -525,7 +525,7 @@ If `expression` or `format_string_expression` is `NULL` the return value is `NUL
 
 **Example**
 
-```
+```googlesql
 SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'MI') AS date_time_to_string;
 
 /*---------------------+
@@ -537,7 +537,7 @@ SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'MI') AS date_time_to_string;
 
 #### Format second part as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -596,7 +596,7 @@ Input for FF3: TIME '01:05:07.16' Output: 016</td>
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST(TIME '21:30:25.16' AS STRING FORMAT 'SS') AS date_time_to_string;
 
 /*---------------------+
@@ -606,7 +606,7 @@ SELECT CAST(TIME '21:30:25.16' AS STRING FORMAT 'SS') AS date_time_to_string;
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(TIME '21:30:25.16' AS STRING FORMAT 'FF2') AS date_time_to_string;
 
 /*---------------------+
@@ -618,7 +618,7 @@ SELECT CAST(TIME '21:30:25.16' AS STRING FORMAT 'FF2') AS date_time_to_string;
 
 #### Format meridian indicator part as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -690,7 +690,7 @@ Input for aM: TIME '01:02:03' Output: am</td>
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'AM') AS date_time_to_string;
 SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'PM') AS date_time_to_string;
 
@@ -701,7 +701,7 @@ SELECT CAST(TIME '21:30:00' AS STRING FORMAT 'PM') AS date_time_to_string;
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(TIME '01:30:00' AS STRING FORMAT 'AM') AS date_time_to_string;
 SELECT CAST(TIME '01:30:00' AS STRING FORMAT 'PM') AS date_time_to_string;
 
@@ -714,7 +714,7 @@ SELECT CAST(TIME '01:30:00' AS STRING FORMAT 'PM') AS date_time_to_string;
 
 #### Format time zone part as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -743,7 +743,7 @@ If `expression` or `format_string_expression` is `NULL` the return value is `NUL
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST(TIMESTAMP '2008-12-25 00:00:00+00:00' AS STRING FORMAT 'TZH') AS date_time_to_string;
 
 -- Results depend upon where this query was executed.
@@ -754,7 +754,7 @@ SELECT CAST(TIMESTAMP '2008-12-25 00:00:00+00:00' AS STRING FORMAT 'TZH') AS dat
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(TIMESTAMP '2008-12-25 00:00:00+00:00' AS STRING FORMAT 'TZH' AT TIME ZONE 'Asia/Kolkata')
 AS date_time_to_string;
 
@@ -766,7 +766,7 @@ AS date_time_to_string;
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(TIMESTAMP '2008-12-25 00:00:00+00:00' AS STRING FORMAT 'TZM') AS date_time_to_string;
 
 -- Results depend upon where this query was executed.
@@ -777,7 +777,7 @@ SELECT CAST(TIMESTAMP '2008-12-25 00:00:00+00:00' AS STRING FORMAT 'TZM') AS dat
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(TIMESTAMP '2008-12-25 00:00:00+00:00' AS STRING FORMAT 'TZM' AT TIME ZONE 'Asia/Kolkata')
 AS date_time_to_string;
 
@@ -791,7 +791,7 @@ AS date_time_to_string;
 
 #### Format literal as string
 
-```
+```googlesql
 CAST(expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -890,7 +890,7 @@ When casting a string to date and time parts, you must ensure the *format model*
 
 #### Format string as year part
 
-```
+```googlesql
 CAST(string_expression AS type FORMAT format_string_expression)
 ```
 
@@ -987,7 +987,7 @@ The data type to which the string was cast. This can be:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST('18-12-03' AS DATE FORMAT 'YY-MM-DD') AS string_to_date
 
 /*----------------+
@@ -999,7 +999,7 @@ SELECT CAST('18-12-03' AS DATE FORMAT 'YY-MM-DD') AS string_to_date
 
 #### Format string as month part
 
-```
+```googlesql
 CAST(string_expression AS type FORMAT format_string_expression)
 ```
 
@@ -1035,7 +1035,7 @@ The data type to which the string was cast. This can be:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST('DEC 03, 2018' AS DATE FORMAT 'MON DD, YYYY') AS string_to_date
 
 /*----------------+
@@ -1047,7 +1047,7 @@ SELECT CAST('DEC 03, 2018' AS DATE FORMAT 'MON DD, YYYY') AS string_to_date
 
 #### Format string as day part
 
-```
+```googlesql
 CAST(string_expression AS type FORMAT format_string_expression)
 ```
 
@@ -1081,7 +1081,7 @@ The data type to which the string was cast. This can be:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST('DECEMBER 03, 2018' AS DATE FORMAT 'MONTH DD, YYYY') AS string_to_date
 
 /*----------------+
@@ -1093,7 +1093,7 @@ SELECT CAST('DECEMBER 03, 2018' AS DATE FORMAT 'MONTH DD, YYYY') AS string_to_da
 
 #### Format string as hour part
 
-```
+```googlesql
 CAST(string_expression AS type FORMAT format_string_expression)
 ```
 
@@ -1129,7 +1129,7 @@ The data type to which the string was cast. This can be:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST('15:30' AS TIME FORMAT 'HH24:MI') AS string_to_date_time
 
 /*---------------------+
@@ -1141,7 +1141,7 @@ SELECT CAST('15:30' AS TIME FORMAT 'HH24:MI') AS string_to_date_time
 
 #### Format string as minute part
 
-```
+```googlesql
 CAST(string_expression AS type FORMAT format_string_expression)
 ```
 
@@ -1175,7 +1175,7 @@ The data type to which the string was cast. This can be:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST('03:30 P.M.' AS TIME FORMAT 'HH:MI P.M.') AS string_to_date_time
 
 /*---------------------+
@@ -1187,7 +1187,7 @@ SELECT CAST('03:30 P.M.' AS TIME FORMAT 'HH:MI P.M.') AS string_to_date_time
 
 #### Format string as second part
 
-```
+```googlesql
 CAST(string_expression AS type FORMAT format_string_expression)
 ```
 
@@ -1253,7 +1253,7 @@ The data type to which the string was cast. This can be:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST('01:05:07.16' AS TIME FORMAT 'HH24:MI:SS.FF1') AS string_to_date_time
 
 /*---------------------+
@@ -1265,7 +1265,7 @@ SELECT CAST('01:05:07.16' AS TIME FORMAT 'HH24:MI:SS.FF1') AS string_to_date_tim
 
 #### Format string as meridian indicator part
 
-```
+```googlesql
 CAST(string_expression AS type FORMAT format_string_expression)
 ```
 
@@ -1323,7 +1323,7 @@ The data type to which the string was cast. This can be:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST('03:30 P.M.' AS TIME FORMAT 'HH:MI A.M.') AS string_to_date_time
 
 /*---------------------+
@@ -1335,7 +1335,7 @@ SELECT CAST('03:30 P.M.' AS TIME FORMAT 'HH:MI A.M.') AS string_to_date_time
 
 #### Format string as time zone part
 
-```
+```googlesql
 CAST(string_expression AS type FORMAT format_string_expression)
 ```
 
@@ -1370,7 +1370,7 @@ The data type to which the string was cast. This can be:
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST('2020.06.03 00:00:53+00' AS TIMESTAMP FORMAT 'YYYY.MM.DD HH:MI:SSTZH') AS string_to_date_time
 
 /*-----------------------------+
@@ -1382,7 +1382,7 @@ SELECT CAST('2020.06.03 00:00:53+00' AS TIMESTAMP FORMAT 'YYYY.MM.DD HH:MI:SSTZH
 
 #### Format string as literal
 
-```
+```googlesql
 CAST(string_expression AS data_type FORMAT format_string_expression)
 ```
 
@@ -1452,7 +1452,7 @@ Input: "a\"b\\c" Output: a"b\c</td>
 
 ### Format numeric type as string
 
-```
+```googlesql
 CAST(numeric_expression AS STRING FORMAT format_string_expression)
 ```
 
@@ -1475,7 +1475,7 @@ Except for the exponent format element ( `EEEE` ), all of the format elements ge
 
 **Example**
 
-```
+```googlesql
 SELECT input, CAST(input AS STRING FORMAT '$999,999.999') AS output
 FROM UNNEST([1.2, 12.3, 123.456, 1234.56, -12345.678, 1234567.89]) AS input
 
@@ -1545,7 +1545,7 @@ Input: <code>43981</code> Format: <code>'0000000X'</code> Output: <code>' 0000AB
 
 **Example**
 
-```
+```googlesql
 SELECT
   CAST(12 AS STRING FORMAT '999') as a,
   CAST(-12 AS STRING FORMAT '999') as b;
@@ -1572,7 +1572,7 @@ The following format elements output a decimal point. These format elements are 
 
 **Example**
 
-```
+```googlesql
 SELECT CAST(12.5 AS STRING FORMAT '99.99') as a;
 
 /*--------+
@@ -1634,7 +1634,7 @@ Input: <code>-12</code> Format: <code>'9999PR'</code> Output: <code>' &lt;12&gt;
 
 **Example**
 
-```
+```googlesql
 SELECT
   CAST(12 AS STRING FORMAT 'S99') as a,
   CAST(-12 AS STRING FORMAT 'S99') as b;
@@ -1690,7 +1690,7 @@ Input: <code>-12</code> Format: <code>'c999'</code> Output: <code>' -usd12'</cod
 
 **Example**
 
-```
+```googlesql
 SELECT
   CAST(12 AS STRING FORMAT '$99') as a,
   CAST(-12 AS STRING FORMAT '$99') as b;
@@ -1717,7 +1717,7 @@ The following format elements output a group separator.
 
 **Example**
 
-```
+```googlesql
 SELECT CAST(1234 AS STRING FORMAT '999,999') as a;
 
 /*----------+
@@ -1781,7 +1781,7 @@ Input: <code>299792458</code> Format: <code>'S9.999EEEE'</code> Output: <code>'+
 
 **Example**
 
-```
+```googlesql
 SELECT CAST(-123456 AS STRING FORMAT '9.999EEEE') as a;"
 
 /*------------+

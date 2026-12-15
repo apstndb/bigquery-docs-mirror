@@ -62,7 +62,7 @@ Use the [`ALTER SCHEMA SET OPTIONS` DDL statement](https://docs.cloud.google.com
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER SCHEMA mydataset
     SET OPTIONS (labels = []);
     ```
@@ -77,7 +77,7 @@ To delete a dataset label, issue the `bq update` command with the `clear_label` 
 
 If the dataset is in a project other than your default project, add the project ID to the dataset in the following format: `project_id:dataset` .
 
-```
+```bash
 bq update \
 --clear_label key \
 project_id:dataset
@@ -317,7 +317,7 @@ Use the [`ALTER TABLE SET OPTIONS` DDL statement](https://docs.cloud.google.com/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mytable
     SET OPTIONS (labels = []);
     ```
@@ -332,7 +332,7 @@ To delete a label from a table or view, issue the `bq update` command with the `
 
 If the table or view is in a project other than your default project, add the project ID to the dataset in the following format: `project_id:dataset` .
 
-```
+```bash
 bq update \
 --clear_label key \
 project_id:dataset.table_or_view
@@ -553,7 +553,7 @@ To delete a reservation label, use the [`ALTER RESERVATION SET OPTIONS` DDL stat
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION myreservation
     SET OPTIONS (
       labels = []);
@@ -567,7 +567,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 To delete a reservation label, issue the `bq update` command with the `clear_label` flag and `--reservation` flag. To delete multiple labels, repeat the flag.
 
-```
+```bash
 bq update --clear_label KEY  --reservation RESERVATION_NAME
 ```
 

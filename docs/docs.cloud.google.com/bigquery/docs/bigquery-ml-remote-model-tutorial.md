@@ -209,7 +209,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -217,7 +217,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -233,13 +233,13 @@ You must have a Cloud resource connection to connect to a Gemini Enterprise Agen
 
 1.  Go to the **BigQuery** page.
 
-2.  In the left pane, click database **Data Explorer** :
+2.  In the left pane, click **Explorer** :
 
-    ![Highlighted button for the Data pane.](https://docs.cloud.google.com/static/bigquery/images/data-explorer-tab.png)
+    ![Highlighted button for the Explorer pane.](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Data** pane, click **Add data** .
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
@@ -267,7 +267,7 @@ You must have a Cloud resource connection to connect to a Gemini Enterprise Agen
 
 1.  Create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=US --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE bqml_tutorial
     ```
@@ -284,7 +284,7 @@ You must have a Cloud resource connection to connect to a Gemini Enterprise Agen
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.us.bqml_tutorial
     ```
 
@@ -329,7 +329,7 @@ When you create the remote model, you need the endpoint ID that was generated wh
 
 3.  In the query editor, enter this `CREATE MODEL` statement, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `PROJECT_ID.bqml_tutorial.bert_sentiment`
     INPUT (text STRING)
     OUTPUT(scores ARRAY<FLOAT64>)
@@ -374,7 +374,7 @@ When you create the remote model, you need the endpoint ID that was generated wh
 
     The output is similar to the following:
 
-    ```
+    ```bash
     Id               Model Type   Labels    Creation Time
     ---------------- ------------ -------- -----------------
     bert_sentiment                         28 Jan 17:39:43
@@ -394,7 +394,7 @@ In this example, 10,000 records are selected and sent for prediction. The remote
 
 3.  In the query editor, enter this query that uses the `ML.PREDICT` function, and then click **Run** .
 
-    ```
+    ```googlesql
     SELECT *
     FROM ML.PREDICT (
         MODEL `PROJECT_ID.bqml_tutorial.bert_sentiment`,

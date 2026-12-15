@@ -87,7 +87,7 @@ You can load data into BigQuery with the [`LOAD DATA [INTO|OVERWRITE]` statement
 
 The following example loads a parquet file named `sample.parquet` from an Amazon S3 bucket into the `test_parquet` table with an auto-detect schema:
 
-```
+```googlesql
 LOAD DATA INTO mydataset.testparquet
   FROM FILES (
     uris = ['s3://test-bucket/sample.parquet'],
@@ -100,7 +100,7 @@ LOAD DATA INTO mydataset.testparquet
 
 The following example loads a CSV file with the prefix `sampled*` from your Blob Storage into the `test_csv` table with predefined column partitioning by time:
 
-```
+```googlesql
 LOAD DATA INTO mydataset.test_csv (Number INT64, Name STRING, Time DATE)
   PARTITION BY Time
   FROM FILES (
@@ -114,7 +114,7 @@ LOAD DATA INTO mydataset.test_csv (Number INT64, Name STRING, Time DATE)
 
 The following example overwrites the existing table `test_parquet` with data from a file named `sample.parquet` with an auto-detect schema:
 
-```
+```googlesql
 LOAD DATA OVERWRITE mydataset.testparquet
   FROM FILES (
     uris = ['s3://test-bucket/sample.parquet'],
@@ -151,7 +151,7 @@ Suppose you have a BigLake table named `myawsdataset.orders` that references dat
 
 First, display information about the `myawsdataset.orders` table:
 
-```
+```bash
 bq show myawsdataset.orders;
 ```
 
@@ -171,7 +171,7 @@ The output is similar to the following:
 
 Next, display information about the `myotherdataset.shipments` table:
 
-```
+```bash
 bq show myotherdataset.shipments
 ```
 
@@ -192,7 +192,7 @@ The output is similar to the following. Some columns are omitted to simplify the
 
 Now, using the `CREATE TABLE AS SELECT` statement you can selectively load data to the `myotherdataset.orders` table in the US multi-region:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE
   myotherdataset.orders
   PARTITION BY DATE_TRUNC(l_commitdate, YEAR) AS
@@ -208,7 +208,7 @@ WHERE
 
 You can then perform a join operation with the newly created table:
 
-```
+```googlesql
 SELECT
   orders.l_orderkey,
   orders.l_orderkey,
@@ -230,7 +230,7 @@ WHERE orders.l_returnflag = 'R'; -- 'R' means refunded.
 
 When new data is available, append the data of the 1993 year to the destination table using the `INSERT INTO SELECT` statement:
 
-```
+```googlesql
 INSERT INTO
    myotherdataset.orders
  SELECT
@@ -245,7 +245,7 @@ INSERT INTO
 
 The following example inserts data into an ingestion-time partitioned table:
 
-```
+```googlesql
 CREATE TABLE
  mydataset.orders(id String, numeric_id INT64)
 PARTITION BY _PARTITIONDATE;
@@ -253,7 +253,7 @@ PARTITION BY _PARTITIONDATE;
 
 After creating a partitioned table, you can insert data into the ingestion-time partitioned table:
 
-```
+```googlesql
 INSERT INTO
  mydataset.orders(
    _PARTITIONTIME,
@@ -358,7 +358,7 @@ A new local materialized view is created (if it wasn't specified) and authorized
 
 5.  Create materialized view replicas by using the [`CREATE MATERIALIZED VIEW AS REPLICA OF` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_as_replica_of_statement) :
 
-    ```
+    ```googlesql
     CREATE MATERIALIZED VIEW PROJECT_ID.BQ_DATASET.REPLICA_NAME
     OPTIONS(replication_interval_seconds=REPLICATION_INTERVAL)
     AS REPLICA OF PROJECT_ID.S3_DATASET.MATERIALIZED_VIEW_NAME;
@@ -375,7 +375,7 @@ A new local materialized view is created (if it wasn't specified) and authorized
 
     The following example creates a materialized view replica named `mv_replica` in `bq_dataset` :
 
-    ```
+    ```googlesql
     CREATE MATERIALIZED VIEW `myproject.bq_dataset.mv_replica`
     OPTIONS(
     replication_interval_seconds=600

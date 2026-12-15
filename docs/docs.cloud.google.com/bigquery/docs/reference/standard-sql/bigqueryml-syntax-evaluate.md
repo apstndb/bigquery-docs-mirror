@@ -231,7 +231,7 @@ ML.EVALUATE(
 
 ### Remote over Claude
 
-```
+```googlesql
 ML.EVALUATE(
   MODEL `PROJECT_ID.DATASET.MODEL`
   [, { TABLE `PROJECT_ID.DATASET.TABLE` | (QUERY_STATEMENT) }],
@@ -752,7 +752,7 @@ The following examples show how to use `ML.EVALUATE` .
 
 The following query evaluates a model with no input data specified:
 
-```
+```sql
 SELECT
   *
 FROM
@@ -763,7 +763,7 @@ FROM
 
 The following query evaluates a model with input data and a custom threshold of `0.55` :
 
-```
+```sql
 SELECT
   *
 FROM
@@ -782,7 +782,7 @@ FROM
 
 The following query evaluates the 30-point forecasting accuracy for a time series model:
 
-```
+```sql
 SELECT
   *
 FROM
@@ -800,7 +800,7 @@ FROM
 
 The following query evaluates the forecasting accuracy for each of the 30 forecasted points of a time series model. It also computes the prediction interval based on a confidence level of `0.9` .
 
-```
+```sql
 SELECT
   *
 FROM
@@ -819,7 +819,7 @@ FROM
 
 The following query evaluates the forecasting accuracy for each of the 30 forecasted points of a time series model. It also computes the prediction interval based on a confidence level of `0.9` . Note that you need to include the side features for the evaluation data.
 
-```
+```sql
 SELECT
   *
 FROM
@@ -840,7 +840,7 @@ FROM
 
 The following query evaluates the LLM text generation accuracy for the classification task type for each label from the evaluation table.
 
-```
+```sql
 SELECT
   *
 FROM

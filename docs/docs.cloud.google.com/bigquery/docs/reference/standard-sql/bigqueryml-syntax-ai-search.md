@@ -12,21 +12,21 @@ This document describes the `AI.SEARCH` function, which is a table-valued functi
 
 If the table has an AI index, you can search across all of the indexed columns by passing only the table and a search query:
 
-```
+```googlesql
 SELECT *
 FROM AI.SEARCH(TABLE mydataset.products, 'shoes that keep your feet dry in the rain');
 ```
 
 If the table has autonomous embedding generation enabled, you specify the column to search. For example, you could use a query like the following to search a table of product descriptions for anything described as a fun toy. In this example, the `product_description` column has autonomous embedding generation enabled.
 
-```
+```googlesql
 SELECT *
 FROM AI.SEARCH(TABLE product_table, 'product_description', "A really fun toy");
 ```
 
 You can also perform semantic search using an `ObjectRef` input if the base table has autonomous embedding generation enabled for an `ObjectRef` column, as long as that table's embedding generation model supports the `ObjectRef` data type:
 
-```
+```googlesql
 SELECT *
 FROM AI.SEARCH(
   TABLE mydataset.images,
@@ -53,7 +53,7 @@ You can use `AI.SEARCH` to help with the following tasks:
 
 ## Syntax
 
-```
+```googlesql
 AI.SEARCH(
   { TABLE base_table | base_table_query },
   column_to_search,
@@ -142,7 +142,7 @@ Rows that are missing a generated embedding are skipped during the search. When 
 
 The following example shows how to create a table of products and descriptions with autonomous embedding enabled on the description column, add some data to the table, and then search it for products that would be fun to play with.
 
-```
+```googlesql
 # Create a table of products and descriptions with a generated embedding column.
 CREATE TABLE mydataset.products (
   name STRING,
@@ -178,7 +178,7 @@ FROM AI.SEARCH(TABLE mydataset.products, 'description', "A really fun toy");
 
 The following example uses a hybrid search to find products that are fun to play with.
 
-```
+```googlesql
 SELECT base.name, base.description, distance
 FROM
   AI.SEARCH(
@@ -198,7 +198,7 @@ FROM
 
 The following example searches for products that are fun to play with and enables semantic reranking on the results.
 
-```
+```googlesql
 SELECT base.name, base.description, distance, rerank_score
 FROM
   AI.SEARCH(

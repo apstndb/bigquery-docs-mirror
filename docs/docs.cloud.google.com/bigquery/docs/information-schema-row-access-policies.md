@@ -87,7 +87,7 @@ The following examples show how to query the `INFORMATION_SCHEMA.ROW_ACCESS_POLI
 
 The following example retrieves metadata for all active row access policies in the `us` region for your default project:
 
-```
+```googlesql
 SELECT
   table_catalog,
   table_schema,
@@ -115,7 +115,7 @@ The result is similar to the following:
 
 The following example retrieves metadata for all active row access policies in a specific dataset named `my_dataset` :
 
-```
+```googlesql
 SELECT
   table_name,
   row_access_policy_name,
@@ -141,7 +141,7 @@ The result is similar to the following:
 
 The following example counts the number of active row access policies on the `my_table` table in `my_project.my_dataset` :
 
-```
+```googlesql
 SELECT
   COUNT(1) AS total_policies
 FROM

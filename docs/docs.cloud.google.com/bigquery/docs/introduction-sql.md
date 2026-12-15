@@ -61,7 +61,7 @@ The default SQL dialect is GoogleSQL. You can set the SQL dialect by including t
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     #legacySQL
     SELECT
       weight_pounds, state, year, gestation_weeks
@@ -85,7 +85,7 @@ The default query dialect in the `bq` command-line tool is legacy SQL. To switch
 
 To use GoogleSQL syntax in a query job, set the `use_legacy_sql` parameter to `false` .
 
-```
+```bash
   bq query \
   --use_legacy_sql=false \
   'SELECT

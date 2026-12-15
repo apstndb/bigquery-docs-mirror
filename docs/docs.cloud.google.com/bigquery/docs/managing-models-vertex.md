@@ -57,7 +57,7 @@ All models created using BigQuery ML still display in the BigQuery user interfac
 
 The following example shows how to create and register a k-means model:
 
-```
+```googlesql
 CREATE OR REPLACE MODEL `mydataset.my_kmeans_model`
   MODEL_TYPE = 'KMEANS',
   MODEL_REGISTRY = 'VERTEX_AI',
@@ -103,7 +103,7 @@ The following examples show how to register an existing model:
 
 Use the [`ALTER MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-alter-model) :
 
-```
+```googlesql
 ALTER MODEL IF EXISTS mymodel SET OPTIONS (vertex_ai_model_id='my_vertex_ai_model_id');
 ```
 
@@ -111,7 +111,7 @@ ALTER MODEL IF EXISTS mymodel SET OPTIONS (vertex_ai_model_id='my_vertex_ai_mode
 
 Use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) with the `--model` flag:
 
-```
+```bash
 bq update --model --vertex_ai_model_id 'my_vertex_ai_model_id' myproject:mydataset.mymodel
 ```
 
@@ -119,7 +119,7 @@ bq update --model --vertex_ai_model_id 'my_vertex_ai_model_id' myproject:mydatas
 
 Use the [`models.patch` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/patch) . Pass in an [`Model` object](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models#Model) that contains a [`trainingRuns` object](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models#TrainingRun) with a populated `vertexAiModelId` field:
 
-```
+```bash
 {
   "trainingRuns": [
     {

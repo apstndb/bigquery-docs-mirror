@@ -28,25 +28,25 @@ EXAMPLES
 
 To export the configuration for a dataset, run:
 
-```
+```bash
 gcloud alpha bq datasets config export my-dataset
 ```
 
 To export the configuration for a dataset to a file, run:
 
-```
+```bash
 gcloud alpha bq datasets config export my-dataset --path=/path/to/dir/
 ```
 
 To export the configuration for a dataset in Terraform HCL format, run:
 
-```
+```bash
 gcloud alpha bq datasets config export my-dataset --resource-format=terraform
 ```
 
 To export the configurations for all datasets within a project, run:
 
-```
+```bash
 gcloud alpha bq datasets config export --all
 ```
 

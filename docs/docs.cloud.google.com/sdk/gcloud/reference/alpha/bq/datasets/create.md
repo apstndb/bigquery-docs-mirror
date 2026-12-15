@@ -22,13 +22,13 @@ EXAMPLES
 
 The following command creates a dataset with ID `my-dataset`
 
-```
+```bash
 gcloud alpha bq datasets create my-dataset --description 'My New Dataset'
 ```
 
 The following command creates a dataset with ID `my-other-dataset` , overwritting destination if it exists:
 
-```
+```bash
 gcloud alpha bq datasets create my-other-dataset --description 'My Other Dataset' --overwrite
 ```
 

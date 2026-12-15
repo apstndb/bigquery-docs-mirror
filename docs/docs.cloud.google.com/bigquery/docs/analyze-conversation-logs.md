@@ -32,7 +32,7 @@ Creating views and table functions in `ANALYTICS_DATASET` requires write access 
 
 The following query creates the `v_bqca_sdk_events` view, which is used in the next step to validate your table schema and event coverage:
 
-```
+```sql
 CREATE OR REPLACE VIEW `PROJECT_ID.ANALYTICS_DATASET.v_bqca_sdk_events` AS
 WITH allowlisted AS (
   SELECT
@@ -83,7 +83,7 @@ FROM allowlisted;
 
 After creating the compatibility view, initialize the SDK `Client` . You can optionally run `client.doctor()` to validate your table schema and event coverage:
 
-```
+```python
 from datetime import datetime, timedelta, timezone
 from bigquery_agent_analytics import Client, TraceFilter
 
@@ -115,7 +115,7 @@ Start with [Create the cross-agent events view ( `v_ca_events` )](https://docs.c
 
 This view returns one row per event, with agent ID, conversation ID, question, answer text, insights, tokens, and latency as plain columns. Filters on `timestamp` pass through to the log table, so partition pruning still works. The view doesn't remove duplicate events; write retries are rare, but if you want to inspect or filter duplicate events by `event_id` , see [Remove duplicate rows](https://docs.cloud.google.com/bigquery/docs/analyze-conversation-logs#recipe-deduplicate-events) :
 
-```
+```sql
 CREATE OR REPLACE VIEW `PROJECT_ID.ANALYTICS_DATASET.v_ca_events` AS
 SELECT
   timestamp,
@@ -191,7 +191,7 @@ FROM `PROJECT_ID.LOG_DATASET.LOG_TABLE`;
 
 This table function takes a time window and returns one row per turn. Because it applies the time filter to the log table, you pay only for the days that you ask for:
 
-```
+```sql
 CREATE OR REPLACE TABLE FUNCTION `PROJECT_ID.ANALYTICS_DATASET.ca_turns`(start_ts TIMESTAMP, end_ts TIMESTAMP) AS
 SELECT
   turn_id,
@@ -223,7 +223,7 @@ GROUP BY turn_id;
 
 Set `target_user` to the user's email address, or to the internal key for callers without an email address:
 
-```
+```sql
 DECLARE target_user STRING DEFAULT 'analyst@example.com';
 
 SELECT turn_start, data_agent_id, conversation_id, user_question, agent_response, agent_insights
@@ -238,7 +238,7 @@ ORDER BY turn_start;
 
 This query returns about 10% of the turns from the last 24 hours. Change `0.10` to set your review rate:
 
-```
+```sql
 SELECT data_agent_id, turn_start, user_question, agent_response, agent_assumptions
 FROM `PROJECT_ID.ANALYTICS_DATASET.ca_turns`(
   TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY), CURRENT_TIMESTAMP())
@@ -251,7 +251,7 @@ ORDER BY data_agent_id, turn_start;
 
 The `internal_user_key` field falls back to `attributes.session_metadata.user_id` when `user_id` is `NULL` (for example, for some federated identities), so daily user counts stay consistent per person:
 
-```
+```sql
 SELECT
   turn_date,
   COUNT(DISTINCT internal_user_key) AS active_users,
@@ -268,7 +268,7 @@ ORDER BY turn_date DESC;
 
 To count distinct agents, conversations, and questions per user over the last 30 days, run the following query:
 
-```
+```sql
 SELECT
   t.internal_user_key,
   COUNT(DISTINCT t.data_agent_id) AS agents_used,
@@ -286,7 +286,7 @@ ORDER BY questions DESC;
 
 To compare users, conversations, question volume, average latency, error rate, and total tokens across all data agents in your project, run the following query:
 
-```
+```sql
 SELECT
   data_agent_id,
   COUNT(DISTINCT internal_user_key) AS users,
@@ -305,7 +305,7 @@ ORDER BY questions DESC;
 
 To roll up multi-turn conversations over the last 7 days, run the following query:
 
-```
+```sql
 SELECT
   conversation_id,
   MAX(data_agent_id) AS data_agent_id,
@@ -326,7 +326,7 @@ LIMIT 100;
 
 To break down model call counts and token usage by date, data agent ID, and model version over the last 7 days, query `v_ca_events` for `LLM_RESPONSE` rows:
 
-```
+```sql
 SELECT
   event_date,
   data_agent_id,
@@ -357,7 +357,7 @@ For each `LLM_RESPONSE` row, the `total_tokens` value equals the input tokens pl
 
 To check error counts by agent and day over the last 7 days, run the following query:
 
-```
+```sql
 SELECT
   event_date,
   data_agent_id,
@@ -377,7 +377,7 @@ To summarize the root cause of recent errors, use the [`AI.GENERATE`](https://do
 
 The CTE caps the rows before the model is called, so cost stays predictable:
 
-```
+```sql
 WITH recent_errors AS (
   SELECT
     timestamp,
@@ -407,7 +407,7 @@ FROM recent_errors;
 
 This step is optional. A retried write can occasionally produce the same event twice. The following query demonstrates how to select unique rows per `event_id` for the last 24 hours:
 
-```
+```sql
 SELECT * EXCEPT (row_num)
 FROM (
   SELECT

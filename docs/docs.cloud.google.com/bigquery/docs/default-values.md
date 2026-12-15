@@ -33,7 +33,7 @@ Functions are evaluated right before the data is written to the table during job
 
 You can set the default value for columns when you create a new table. You use the [`CREATE TABLE` DDL statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) and add the `DEFAULT` keyword and default value expression after the column name and type. The following example creates a table called `simple_table` with two `STRING` columns, `a` and `b` . Column `b` has the default value `'hello'` .
 
-```
+```googlesql
 CREATE TABLE mydataset.simple_table (
   a STRING,
   b STRING DEFAULT 'hello');
@@ -41,7 +41,7 @@ CREATE TABLE mydataset.simple_table (
 
 When you insert data into `simple_table` that omits column `b` , the default value `'hello'` is used instead—for example:
 
-```
+```googlesql
 INSERT mydataset.simple_table (a) VALUES ('val1'), ('val2');
 ```
 
@@ -58,7 +58,7 @@ The table `simple_table` contains the following values:
 
 If a column has type `STRUCT` , then you must set the default value for the entire `STRUCT` field. You cannot set the default value for a subset of the fields. The default value for an array cannot be `NULL` or contain any `NULL` elements. The following example creates a table called `complex_table` and sets a default value for the column `struct_col` , which contains nested fields, including an `ARRAY` type:
 
-```
+```googlesql
 CREATE TABLE mydataset.complex_table (
   struct_col STRUCT<x STRUCT<x1 TIMESTAMP, x2 NUMERIC>, y ARRAY<DATE>>
     DEFAULT ((CURRENT_TIMESTAMP(), NULL),
@@ -102,7 +102,7 @@ Use the [`ALTER COLUMN SET DEFAULT` DDL statement](https://docs.cloud.google.com
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mytable
     ALTER COLUMN column_name SET DEFAULT default_expression;
     ```
@@ -113,13 +113,13 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Setting the default value for a column only affects future inserts to the table. It does not change any existing table data. The following example sets the default value of column `a` to `SESSION_USER()` ;
 
-```
+```googlesql
 ALTER TABLE mydataset.simple_table ALTER COLUMN a SET DEFAULT SESSION_USER();
 ```
 
 If you insert a row into `simple_table` that omits column `a` , the current session user is used instead.
 
-```
+```googlesql
 INSERT mydataset.simple_table (b) VALUES ('goodbye');
 ```
 
@@ -169,7 +169,7 @@ Use the [`ALTER COLUMN DROP DEFAULT` DDL statement](https://docs.cloud.google.co
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mytable ALTER COLUMN column_name DROP DEFAULT;
     ```
 
@@ -183,7 +183,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 You can add rows with default values to a table by using the [`INSERT` DML statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#insert_statement) . The default value is used when the value for a column is not specified, or when the keyword `DEFAULT` is used in place of the value expression. The following example creates a table and inserts a row where every value is the default value:
 
-```
+```googlesql
 CREATE TABLE mydataset.mytable (
   x TIME DEFAULT CURRENT_TIME(),
   y INT64 DEFAULT 5,
@@ -204,7 +204,7 @@ The table `mytable` looks like the following:
 
 Column `z` doesn't have a default value, so `NULL` is used as the default. When the default value is a function, such as `CURRENT_TIME()` , it is evaluated at the time the value is written. Calling `INSERT` with the default value for column `x` again results in a different value for `TIME` . In the following example, only column `z` has a value set explicitly, and the omitted columns use their default values:
 
-```
+```googlesql
 INSERT mydataset.mytable (z) VALUES (TRUE);
 ```
 
@@ -221,7 +221,7 @@ The table `mytable` looks like the following:
 
 You can update a table with default values by using the [`MERGE` DML statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#merge_statement) . The following example creates two tables and updates one of them with a `MERGE` statement:
 
-```
+```googlesql
 CREATE TABLE mydataset.target_table (
   a STRING,
   b STRING DEFAULT 'default_b',
@@ -266,7 +266,7 @@ The result is the following:
 
 You can update a table with default values by using the [`UPDATE` DML statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#update_statement) . The following example updates the table `source_table` so that each row of column `b` is equal to its default value:
 
-```
+```googlesql
 UPDATE mydataset.source_table
 SET b =  DEFAULT
 WHERE TRUE;
@@ -287,7 +287,7 @@ The result is the following:
 
 You can use the `bq query` command with the `--append_table` flag to append the results of a query to a destination table that has default values. If the query omits a column with a default value, the default value is assigned. The following example appends data that specifies values only for column `z` :
 
-```
+```bash
 bq query \
     --nouse_legacy_sql \
     --append_table \
@@ -316,7 +316,7 @@ Binary formats, such as AVRO, Parquet, or ORC, have encoded file schemas. When t
 
 Text formats, such as JSON and CSV, don't have encoded file schema. To specify their schema using the bq command-line tool, you can use the `--autodetect` flag or supply a [JSON schema](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . To specify their schema using the `LOAD DATA` statement, you must provide a list of columns. The following is an example that loads only column `a` from a CSV file:
 
-```
+```googlesql
 LOAD DATA INTO mydataset.insert_table (a)
 FROM FILES(
   uris = ['gs://test-bucket/sample.csv'],
@@ -327,7 +327,7 @@ FROM FILES(
 
 The Storage Write API (gRPC) only populates default values when the [write stream](https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.WriteStream) schema is missing a field that is contained in the destination table schema. In this case, the missing field is populated with the default value on the column for every write. If the field exists in the write stream schema but is missing from the data itself, then the missing field is populated with `NULL` . For example, suppose you are writing data to a BigQuery table with the following schema:
 
-```
+```json
 [
   {
     "name": "a",
@@ -351,7 +351,7 @@ The Storage Write API (gRPC) only populates default values when the [write strea
 
 The following [write stream schema](https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.TableSchema) is missing the field `c` that is present in the destination table:
 
-```
+```json
 [
   {
     "name": "a",
@@ -366,7 +366,7 @@ The following [write stream schema](https://docs.cloud.google.com/bigquery/docs/
 
 Suppose you stream the following values to the table:
 
-```
+```json
 {'a': 'val_a', 'b': 'val_b'}
 {'a': 'val_a'}
 ```
@@ -386,7 +386,7 @@ The write stream schema contains the field `b` , so the default value `default_b
 
 The following write stream schema matches the schema of the table you're writing to:
 
-```
+```json
 [
   {
     "name": "a",
@@ -405,7 +405,7 @@ The following write stream schema matches the schema of the table you're writing
 
 Suppose you stream the following values to the table:
 
-```
+```json
 {'a': 'val_a', 'b': 'val_b'}
 {'a': 'val_a'}
 ```
@@ -437,7 +437,7 @@ The [Storage Write API (REST)](https://docs.cloud.google.com/bigquery/docs/strea
 
 For example, suppose you have the following table schema:
 
-```
+```json
 [
   {
     "name": "a",
@@ -461,7 +461,7 @@ For example, suppose you have the following table schema:
 
 Suppose you stream the following values to the table:
 
-```
+```json
 {'a': 'val_a', 'b': 'val_b'}
 {'a': 'val_a'}
 {}
@@ -485,7 +485,7 @@ The first inserted row doesn't contain a value for the field `c` , so the defaul
 
 To see the default value for a column, query the `INFORMATION_SCHEMA.COLUMNS` view . The `column_default` column field contains the default value for the column. If no default value is set, it is `NULL` . The following example shows the column names and default values for the table `mytable` :
 
-```
+```googlesql
 SELECT
   column_name,
   column_default

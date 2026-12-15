@@ -22,7 +22,7 @@ EXAMPLES
 
 To get the details of a lineage job with ID `12345678-1234-1234-1234-1234567890ab` in location `us-central1` , run:
 
-```
+```bash
 gcloud alpha bq migration lineage describe 12345678-1234-1234-1234-1234567890ab --location=us-central1
 ```
 

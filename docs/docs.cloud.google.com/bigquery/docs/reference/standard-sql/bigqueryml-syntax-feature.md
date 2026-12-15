@@ -56,7 +56,7 @@ You must have the `bigquery.models.create` and `bigquery.models.getData` [Identi
 
 The following example retrieves feature information from the model `mydataset.mymodel` in your default project:
 
-```
+```sql
 SELECT
   *
 FROM

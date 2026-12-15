@@ -20,7 +20,7 @@ To create a procedure, use the [`CREATE PROCEDURE`](https://docs.cloud.google.co
 
 In the following conceptual example, `procedure_name` represents the procedure and the body of the procedure appears between [`BEGIN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#begin) and `END` statements:
 
-```
+```googlesql
 CREATE PROCEDURE dataset_name.procedure_name()
 BEGIN
 -- statements here
@@ -29,7 +29,7 @@ END
 
 The following example shows a procedure that contains a multi-statement query. The multi-statement query sets a variable, runs an `INSERT` statement, and displays the result as a formatted text string.
 
-```
+```googlesql
 CREATE OR REPLACE PROCEDURE mydataset.create_customer()
 BEGIN
   DECLARE id STRING;
@@ -44,7 +44,7 @@ In the preceding example, the name of the procedure is `mydataset.create_custome
 
 To call the procedure, use the [`CALL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement:
 
-```
+```googlesql
 CALL mydataset.create_customer();
 ```
 
@@ -201,7 +201,7 @@ def create_procedure(
 
 A procedure can have input parameters. An input parameter allows input for a procedure, but does not allow output.
 
-```
+```googlesql
 CREATE OR REPLACE PROCEDURE mydataset.create_customer(name STRING)
 BEGIN
   DECLARE id STRING;
@@ -218,7 +218,7 @@ A procedure can have output parameters. An output parameter returns a value from
 
 For example, this version of the procedure returns the new customer ID through the `id` parameter:
 
-```
+```googlesql
 CREATE OR REPLACE PROCEDURE mydataset.create_customer(name STRING, OUT id STRING)
 BEGIN
   SET id = GENERATE_UUID();
@@ -230,7 +230,7 @@ END
 
 To call this procedure, you must use a variable to receive the output value:
 
-```
+```googlesql
 --- Create a new customer record.
 DECLARE id STRING;
 CALL mydataset.create_customer("alice",id);
@@ -260,7 +260,7 @@ Choose one of the following options to call a stored procedure:
 
 To call a stored procedure, use the [`CALL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. For example, the following statement calls the stored procedure `create_customer` :
 
-```
+```googlesql
 CALL mydataset.create_customer();
 ```
 
@@ -326,7 +326,7 @@ Choose one of the following options to call a system procedure:
 
 To call a built-in system procedure, use the [`CALL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. For example, the following statement calls the system procedure `BQ.REFRESH_MATERIALIZED_VIEW` :
 
-```
+```googlesql
 CALL BQ.REFRESH_MATERIALIZED_VIEW;
 ```
 
@@ -382,7 +382,7 @@ Choose one of the following options to drop a stored procedure:
 
 To drop a stored procedure, use the [`DROP PROCEDURE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_procedure_statement) statement:
 
-```
+```googlesql
 DROP PROCEDURE IF EXISTS mydataset.create_customer;
 ```
 

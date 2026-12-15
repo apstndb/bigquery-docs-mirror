@@ -39,7 +39,7 @@ The following table shows data type equivalents in BigQuery, BigQuery DataFrames
 
 When used with local data, BigQuery DataFrames converts data types to their corresponding BigQuery DataFrames equivalents wherever a [type mapping is defined](https://docs.cloud.google.com/bigquery/docs/dataframes-data-types#type-mappings) , as shown in the following example:
 
-```
+```python
 import pandas as pd
 
 import bigframes.pandas as bpd
@@ -53,7 +53,7 @@ PyArrow dictates behavior when there are discrepancies between the data type equ
 
 The following code sample uses the `datetime.date + timedelta` operation to show that, unlike the Python datetime library that still returns a date instance, BigQuery DataFrames follows the PyArrow behavior by returning a timestamp instance:
 
-```
+```python
 import datetime
 
 import pandas as pd
@@ -84,7 +84,7 @@ The `timedelta` type lacks a direct equivalent within the BigQuery built-in type
 
 You can directly load `timedelta` values into BigQuery DataFrames and `Series` objects, as shown in the following example:
 
-```
+```python
 import pandas as pd
 
 import bigframes.pandas as bpd
@@ -98,7 +98,7 @@ bpd.read_pandas(s)
 
 Unlike pandas, BigQuery DataFrames only supports `timedelta` values with microsecond precision. If your data includes nanoseconds, you must round them to avoid potential exceptions, as shown in the following example:
 
-```
+```python
 import pandas as pd
 
 s = pd.Series([pd.Timedelta("999ns")])
@@ -109,7 +109,7 @@ bpd.read_pandas(s.dt.round("us"))
 
 You can use the `bigframes.pandas.to_timedelta` function to cast a BigQuery DataFrames `Series` object to the `timedelta` type, as shown in the following example:
 
-```
+```python
 import bigframes.pandas as bpd
 
 bpd.to_timedelta([1, 2, 3], unit="s")
@@ -129,7 +129,7 @@ For certain composite types, BigQuery DataFrames provides tools that let you acc
 
 The `ListAccessor` object can help you perform operations on each list element by using the list property of the `Series` object, as shown in the following example:
 
-```
+```python
 import bigframes.pandas as bpd
 
 s = bpd.Series([[1, 2, 3], [4, 5], [6]])  # dtype: list<item: int64>[pyarrow]
@@ -153,7 +153,7 @@ s.list.len()
 
 The `StructAccessor` object can access and process fields in a series of structs. The API accessor object is `series.struct` , as shown in the following example:
 
-```
+```python
 import bigframes.pandas as bpd
 
 structs = [
@@ -172,7 +172,7 @@ s.struct.field("id")
 
 If the `struct` field you plan to access is unambiguous from other `Series` properties, you can skip calling `struct` , as shown in the following example:
 
-```
+```python
 import bigframes.pandas as bpd
 
 structs = [
@@ -196,7 +196,7 @@ However, it's a best practice to use `struct` for accessing fields, because it m
 
 You can access the `StringAccessor` object with the `str` property on a `Series` object, as shown in the following example:
 
-```
+```python
 import bigframes.pandas as bpd
 
 s = bpd.Series(["abc", "de", "1"])  # dtype: string[pyarrow]
@@ -227,7 +227,7 @@ s.str.upper()
 
 BigQuery DataFrames provides a `GeographyAccessor` object that shares similar APIs with the GeoSeries structure provided by the GeoPandas library. You can invoke the `GeographyAccessor` object with the `geo` property on a `Series` object, as shown in the following example:
 
-```
+```python
 from shapely.geometry import Point
 
 import bigframes.pandas as bpd

@@ -100,7 +100,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -108,7 +108,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -126,7 +126,7 @@ Follow these steps to create the training data table:
 
 2.  Create the training data table. In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.analytics_session_data`
     AS
     WITH
@@ -176,7 +176,7 @@ Follow these steps to create the training data table:
 
 3.  View a subset of the training data. In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT * FROM `bqml_tutorial.analytics_session_data` LIMIT 5;
     ```
 
@@ -212,7 +212,7 @@ The following `CREATE MODEL` statement uses these columns to generate recommenda
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.mf_implicit`
       OPTIONS (
         MODEL_TYPE = 'matrix_factorization',
@@ -285,7 +285,7 @@ Follow these steps to evaluate the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -314,7 +314,7 @@ Follow these steps to get predicted ratings:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -355,7 +355,7 @@ Follow these steps to generate recommendations:
 
 2.  Write the predicted ratings to a table. In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.recommend_content`
     AS
     SELECT
@@ -366,7 +366,7 @@ Follow these steps to generate recommendations:
 
 3.  Select the top five results per visitor. In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       visitorId,
       ARRAY_AGG(

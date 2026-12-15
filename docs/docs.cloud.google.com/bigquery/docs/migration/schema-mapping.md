@@ -228,7 +228,7 @@ The following two `*.config.yaml` files customize a source `SALES_DB.PUBLIC.ORDE
 
 The `name-mapping.config.yaml` file converts target identifiers to lowercase, maps `SALES_DB.PUBLIC` to `` `my-project`.sales_dataset `` , and renames `CUST_ID` to `customer_id` :
 
-```
+```yaml
 type: experimental_object_rewriter
 global:
   outputName:
@@ -249,7 +249,7 @@ attribute:
 
 The `table-layout.config.yaml` file matches the unmapped source table and column names to set a table description, partition by `ORDER_DATE` , cluster by `CUST_ID` , and map `PAYLOAD` from `VARIANT` to `STRING` :
 
-```
+```yaml
 type: object_rewriter
 relation:
 - match: "SALES_DB.PUBLIC.ORDERS"
@@ -301,7 +301,7 @@ Each YAML file under `metadata/config/` describes how a single source table or v
 
 Running metadata translation by using `name-mapping.config.yaml` and `table-layout.config.yaml` from [Example `*.config.yaml` files for a target schema](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping#example-config-files) produces `metadata/config/sales_db/public/orders.yaml` . The following example omits internal staging fields and shows how identifiers, table layout lists, type overrides, and nested column types fit together:
 
-```
+```yaml
 sourceName: "SALES_DB.PUBLIC.ORDERS"
 targetName: "`my-project`.sales_dataset.orders"
 targetPartitioningColumns:

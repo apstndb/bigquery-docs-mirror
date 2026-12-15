@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe a migration workflow `projects/123/locations/eu/workflows/1234` , run:
 
-```
+```bash
 gcloud bq migration-workflows describe projects/123/locations/eu/workflows/1234
 ```
 
@@ -87,10 +87,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha bq migration-workflows describe
 ```
 
-```
+```bash
 gcloud beta bq migration-workflows describe
 ```

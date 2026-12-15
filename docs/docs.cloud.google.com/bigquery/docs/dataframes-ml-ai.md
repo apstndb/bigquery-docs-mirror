@@ -65,7 +65,7 @@ You can use the `bigframes.ml.cluster` module to create estimators for clusterin
 
 The following code sample shows using the `bigframes.ml.cluster KMeans` class to create a k-means clustering model for data segmentation:
 
-```
+```python
 from bigframes.ml.cluster import KMeans
 import bigframes.pandas as bpd
 
@@ -127,7 +127,7 @@ The following code sample shows using `bigframes.ml` to do the following:
 - Clean and prepare training data.
 - Create and apply a [bigframes.ml.LinearRegression](https://dataframes.bigquery.dev/reference/api/bigframes.ml.linear_model.LinearRegression.html#bigframes.ml.linear_model.LinearRegression) regression model.
 
-```
+```python
 from bigframes.ml.linear_model import LinearRegression
 import bigframes.pandas as bpd
 
@@ -173,7 +173,7 @@ You can create estimators for LLMs by using the [`bigframes.ml.llm` module](http
 
 The following code sample shows using the `bigframes.ml.llm` [`GeminiTextGenerator`](https://dataframes.bigquery.dev/reference/api/bigframes.ml.llm.GeminiTextGenerator.html#bigframes.ml.llm.GeminiTextGenerator) class to create a Gemini model for code generation:
 
-```
+```python
 from bigframes.ml.llm import GeminiTextGenerator
 import bigframes.pandas as bpd
 
@@ -225,13 +225,13 @@ To split your training and testing datasets and select the best models, use the 
 
 - To split the data into training and testing (evaluation sets), as shown in the following code sample, use the [`train_test_split` function](https://dataframes.bigquery.dev/reference/api/bigframes.ml.model_selection.train_test_split.html#bigframes.ml.model_selection.train_test_split) :
 
-  ```
+  ```python
   X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
   ```
 
 - To create multi-fold training and testing sets to train and evaluate models, as shown in the following code sample, use the [`KFold` class](https://dataframes.bigquery.dev/reference/api/bigframes.ml.model_selection.KFold.html#bigframes.ml.model_selection.KFold) and the [`KFold.split` method](http://dataframes.bigquery.dev/reference/api/bigframes.ml.model_selection.KFold.split.html) . This feature is valuable for small datasets.
 
-  ```
+  ```python
   kf = KFold(n_splits=5)
   for i, (X_train, X_test, y_train, y_test) in enumerate(kf.split(X, y)):
   # Train and evaluate models with training and testing sets
@@ -239,7 +239,7 @@ To split your training and testing datasets and select the best models, use the 
 
 - To automatically create multi-fold training and testing sets, train and evaluate the model, and get the result of each fold, as shown in the following code sample, use the [`cross_validate` function](https://dataframes.bigquery.dev/reference/api/bigframes.ml.model_selection.cross_validate.html#bigframes.ml.model_selection.cross_validate) :
 
-  ```
+  ```python
   scores = cross_validate(model, X, y, cv=5)
   ```
 

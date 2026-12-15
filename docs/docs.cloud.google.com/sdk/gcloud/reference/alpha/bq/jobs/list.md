@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command list all jobs in current project (for all users)
 
-```
+```bash
 gcloud alpha bq jobs list --show-all-users
 ```
 

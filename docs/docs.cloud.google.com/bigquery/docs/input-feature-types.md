@@ -36,6 +36,6 @@ BigQuery ML supports `ARRAY<STRUCT>` as sparse input during model training. Each
 
 Below is an example of a sparse tensor input for the integer array `[0,1,0,0,0,0,1]` :
 
-```
+```googlesql
 ARRAY<STRUCT<k INT64, v INT64>>[(1, 1), (6, 1)] AS f1
 ```

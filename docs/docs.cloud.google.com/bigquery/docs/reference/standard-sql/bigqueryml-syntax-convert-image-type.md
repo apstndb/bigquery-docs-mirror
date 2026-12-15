@@ -40,7 +40,7 @@ The first array in the struct represents the dimensions of the image, and the se
 
 The [SSD Mobilenet V2 Object detection model](https://tfhub.dev/tensorflow/ssd_mobilenet_v2/2) model requires input to be in `tf.uint8` . The following example changes the pixel values for the input images from floating point numbers to integers so that they work with this model:
 
-```
+```sql
 CREATE OR REPLACE TABLE mydataset.detections
 AS (
   SELECT uri, detection_scores

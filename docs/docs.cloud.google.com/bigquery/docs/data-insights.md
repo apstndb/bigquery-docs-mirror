@@ -68,7 +68,7 @@ Data insights generates the following sample queries for this table:
 
 - Identify customers who have subscribed to all premium services and have been customers for more than 50 months.
 
-  ```
+  ```googlesql
   SELECT
     CustomerID,
     Contract,
@@ -84,7 +84,7 @@ Data insights generates the following sample queries for this table:
 
 - Identify which internet service has the most churned customers.
 
-  ```
+  ```googlesql
   SELECT
     InternetService,
     COUNT(DISTINCT CustomerID) AS customers
@@ -107,7 +107,7 @@ Based on these relationships, Gemini might generate the following cross-table qu
 
 Identify the top 5 product categories with the highest average sale price and their corresponding average cost.
 
-```
+```googlesql
 SELECT
   ii.product_category,
   AVG(oi.sale_price) AS avg_sale_price,

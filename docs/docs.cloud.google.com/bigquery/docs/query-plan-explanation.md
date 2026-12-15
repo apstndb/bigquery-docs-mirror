@@ -351,7 +351,7 @@ The step details typically include the following substeps:
 
 [Federated queries](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro) let you send a query statement to an external data source by using the [`EXTERNAL_QUERY` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions#external_query) . Federated queries are subject to the optimization technique known as [SQL pushdowns](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro#sql_pushdowns) and the query plan shows operations pushed down to the external data source, if any. For example, if you run the following query:
 
-```
+```googlesql
 SELECT id, name
 FROM EXTERNAL_QUERY("<connection>", "SELECT * FROM company")
 WHERE country_code IN ('ee', 'hu') AND name like '%TV%'
@@ -414,7 +414,7 @@ The query timeline reports progress at specific points in time, providing snapsh
 
 The following query counts the number of rows in the Shakespeare public dataset and has a second conditional count that restricts results to rows that reference 'hamlet':
 
-```
+```googlesql
 SELECT
   COUNT(1) as rowcount,
   COUNTIF(corpus = 'hamlet') as rowcount_hamlet

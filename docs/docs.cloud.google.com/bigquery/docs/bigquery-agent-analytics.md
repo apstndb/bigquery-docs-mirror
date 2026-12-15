@@ -116,7 +116,7 @@ The SDK reads and evaluates events that a logging integration writes. A typical 
 
 2.  **Initialize the client** : connect to your log dataset from the Python SDK:
 
-    ```
+    ```python
     from google.cloud import bigquery
     from bigquery_agent_analytics import Client
 
@@ -136,7 +136,7 @@ The SDK reads and evaluates events that a logging integration writes. A typical 
 
 3.  **Reconstruct a session trace** : fetch a specific conversation session to visualize and review the exact sequence of events:
 
-    ```
+    ```python
     trace = client.get_session_trace(
         session_id="YOUR_SESSION_ID"
     )
@@ -150,7 +150,7 @@ The SDK reads and evaluates events that a logging integration writes. A typical 
 
 4.  **Run automated evaluations** : programmatically score session trajectories or check for regression against a golden test suite:
 
-    ```
+    ```python
     from bigquery_agent_analytics import (
         LLMAsJudge,
         TraceFilter,
@@ -176,7 +176,7 @@ Beyond row-level `agent_events` logs, the BigQuery agent analytics SDK can mater
 
 The graph is defined by your BigQuery table DDL and a `CREATE PROPERTY GRAPH` schema. When you run the SDK's `bqaa context-graph` command, it reads the property graph definition from `INFORMATION_SCHEMA.PROPERTY_GRAPHS` and derives the entity and relationship extractions from your live table schemas:
 
-```
+```bash
 bqaa context-graph \
     --project-id "YOUR_PROJECT_ID" \
     --dataset-id "YOUR_DATASET_ID" \

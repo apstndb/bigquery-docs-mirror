@@ -12,7 +12,7 @@ This document describes the `AI.DETECT_ANOMALIES` function, which lets you detec
 
 For example, imagine you have a table containing sales data for a product. You could run a query similar to the following to detect anomalous spikes or drops in sales in the last 10 data points:
 
-```
+```googlesql
 SELECT *
 FROM AI.DETECT_ANOMALIES(
   TABLE `mydataset.input_table`,
@@ -152,7 +152,7 @@ The following examples detect anomalies in the number of bike trips recorded in 
 
 This query shows how to perform the same anomaly detection by providing a single input table and using the `target_start_timestamp` argument to separate the historical and target data:
 
-```
+```googlesql
 WITH bike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, COUNT(*) AS num_trips
     FROM `bigquery-public-data.new_york.citibike_trips`
@@ -172,7 +172,7 @@ FROM
 
 This query shows how to perform the anomaly detection by providing a single input table and using the `target_last_n_points` argument to only detect anomalies on the last 10 data points of the input table:
 
-```
+```googlesql
 WITH bike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, COUNT(*) AS num_trips
     FROM `bigquery-public-data.new_york.citibike_trips`
@@ -192,7 +192,7 @@ FROM
 
 This query breaks down the anomalies by the dimensions `usertype` and `gender` , specifies that BigQuery should use the `TimesFM 2.5` model, and sets `anomaly_prob_threshold` to 0.8:
 
-```
+```googlesql
 WITH bike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, usertype, gender, COUNT(*) AS num_trips
     FROM `bigquery-public-data.new_york.citibike_trips`

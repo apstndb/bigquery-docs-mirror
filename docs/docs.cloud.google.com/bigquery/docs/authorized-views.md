@@ -99,7 +99,7 @@ The following examples of VPC Service Controls ingress and egress rules enable t
 
 For example, if you create a view in `PROJECT_A` (view) that accesses data in `PROJECT_B` (source), you would need the following set of ingress rules for `PROJECT_B` and another set of ingress rules for `PROJECT_A` :
 
-```
+```yaml
 - ingressFrom:
     identityType: caller_r
     sources:
@@ -117,7 +117,7 @@ For example, if you create a view in `PROJECT_A` (view) that accesses data in `P
 
 The following YAML file shows the set of egress rules for `PROJECT_B` (source). You would also need a set of egress rules for `PROJECT_A` (view):
 
-```
+```yaml
 - egressTo:
     operations:
     - serviceName: bigquery.googleapis.com
@@ -414,7 +414,7 @@ To remove authorization to a view, select one of the following options:
 
 To remove authorization from a view, use the `bq rm` command. Enter the `table_id` for the view you want to remove authorization from.
 
-```
+```bash
 bq rm \
     project_id:dataset:table_id
 ```

@@ -139,7 +139,7 @@ Select one of the following options:
 
 Use the [`bq mk --transfer_config` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-transfer-config) to create a Blob Storage transfer:
 
-```
+```bash
 bq mk \
   --transfer_config \
   --project_id=PROJECT_ID \
@@ -175,7 +175,7 @@ Replace the following:
 
 For example, the following creates a Blob Storage data transfer called `mytransfer` :
 
-```
+```bash
 bq mk \
   --transfer_config \
   --data_source=azure_blob_storage \

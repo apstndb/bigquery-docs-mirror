@@ -62,7 +62,7 @@ Before configuring a Cloud Storage event-driven transfer, you must perform the f
 
 2.  Apply a notification configuration to your Cloud Storage bucket:
 
-    ```
+    ```bash
     gcloud storage buckets notifications create gs://BUCKET_NAME --topic=TOPIC_NAME --event-types=OBJECT_FINALIZE
     ```
 
@@ -81,7 +81,7 @@ Before configuring a Cloud Storage event-driven transfer, you must perform the f
 
     If successful, the response looks similar to the following:
 
-    ```
+    ```json
     etag: '132'
     id: '132'
     kind: storage#notification
@@ -92,7 +92,7 @@ Before configuring a Cloud Storage event-driven transfer, you must perform the f
 
 4.  Create a pull subscription for the topic:
 
-    ```
+    ```bash
     gcloud pubsub subscriptions create SUBSCRIPTION_ID --topic=TOPIC_NAME
     ```
 
@@ -126,7 +126,7 @@ Before configuring a Cloud Storage event-driven transfer, you must perform the f
 
     Follow the instructions in [Setting a policy](https://docs.cloud.google.com/pubsub/docs/access-control#setting_a_policy) to add the following binding:
 
-    ```
+    ```json
     {
       "role": "roles/pubsub.subscriber",
       "members": [
@@ -156,7 +156,7 @@ The following Google Cloud CLI commands includes all the necessary commands to s
 
 ### gcloud
 
-```
+```bash
 PROJECT_ID=project_id
 CONFIG_NAME=config_name
 RESOURCE_NAME="bqdts-event-driven-${CONFIG_NAME}"

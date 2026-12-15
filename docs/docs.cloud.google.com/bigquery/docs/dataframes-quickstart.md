@@ -46,7 +46,7 @@ Try BigQuery DataFrames by following these steps:
 
 2.  Add the following code to the code cell:
 
-    ```
+    ```python
     import bigframes.pandas as bpd
 
     # Set BigQuery DataFrames options
@@ -77,7 +77,7 @@ Try BigQuery DataFrames by following these steps:
 
 5.  Create a new code cell in the notebook and add the following code:
 
-    ```
+    ```python
     # Use the DataFrame just as you would a pandas DataFrame, but calculations
     # happen in the BigQuery query engine instead of the local system.
     average_body_mass = df["body_mass_g"].mean()
@@ -90,7 +90,7 @@ Try BigQuery DataFrames by following these steps:
 
 7.  Create a new code cell in the notebook and add the following code:
 
-    ```
+    ```python
     import bigframes.bigquery as bbq
     from google.cloud import bigquery
 

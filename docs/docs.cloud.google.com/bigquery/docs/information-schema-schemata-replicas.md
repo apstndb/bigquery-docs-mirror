@@ -63,7 +63,7 @@ This section lists example queries of the `INFORMATION_SCHEMA.SCHEMATA_REPLICAS`
 
 The following example lists all the replicated datasets in the `US` region:
 
-```
+```googlesql
 SELECT * FROM `region-us`.INFORMATION_SCHEMA.SCHEMATA_REPLICAS;
 ```
 
@@ -82,7 +82,7 @@ The result is similar to the following:
 
 The following example lists all replicated datasets and their primary replica in the `US` region:
 
-```
+```googlesql
 SELECT
  catalog_name,
  schema_name,
@@ -112,7 +112,7 @@ The result is similar to the following:
 
 The following example lists all replicated datasets and their replica states:
 
-```
+```googlesql
 SELECT
   catalog_name,
   schema_name,
@@ -144,7 +144,7 @@ The result is similar to the following:
 
 The following example lists all replicas and when that replica was created. When a secondary replica is created, its data is not fully synced with the primary replica until `creation_complete` equals `TRUE` .
 
-```
+```googlesql
 SELECT
  catalog_name,
  schema_name,
@@ -175,7 +175,7 @@ The following example shows the most recent timestamp when the secondary replica
 
 You must run this query in the region that contains the secondary replica. Some tables in the dataset might be ahead of the reported replication time.
 
-```
+```googlesql
 SELECT
  catalog_name,
  schema_name,

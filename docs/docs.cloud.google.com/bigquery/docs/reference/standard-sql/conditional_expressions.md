@@ -28,7 +28,7 @@ In contrast to regular functions, where all inputs are evaluated before calling 
 
 ### `CASE expr`
 
-```
+```googlesql
 CASE expr
   WHEN expr_to_match THEN result
   [ ... ]
@@ -54,7 +54,7 @@ This expression supports specifying [collation](https://docs.cloud.google.com/bi
 
 **Example**
 
-```
+```googlesql
 WITH Numbers AS (
   SELECT 90 as A, 2 as B UNION ALL
   SELECT 50, 8 UNION ALL
@@ -84,7 +84,7 @@ FROM Numbers
 
 ### `CASE`
 
-```
+```googlesql
 CASE
   WHEN condition THEN result
   [ ... ]
@@ -112,7 +112,7 @@ This expression supports specifying [collation](https://docs.cloud.google.com/bi
 
 **Example**
 
-```
+```googlesql
 WITH Numbers AS (
   SELECT 90 as A, 2 as B UNION ALL
   SELECT 50, 6 UNION ALL
@@ -140,7 +140,7 @@ FROM Numbers
 
 ### `COALESCE`
 
-```
+```googlesql
 COALESCE(expr[, ...])
 ```
 
@@ -158,7 +158,7 @@ An input expression can be any type. There can be multiple input expression type
 
 **Examples**
 
-```
+```googlesql
 SELECT COALESCE('A', 'B', 'C') as result
 
 /*--------+
@@ -168,7 +168,7 @@ SELECT COALESCE('A', 'B', 'C') as result
  +--------*/
 ```
 
-```
+```googlesql
 SELECT COALESCE(NULL, 'B', 'C') as result
 
 /*--------+
@@ -178,7 +178,7 @@ SELECT COALESCE(NULL, 'B', 'C') as result
  +--------*/
 ```
 
-```
+```googlesql
 -- The first expression is non-NULL, so it's used. The division-by-zero error
 -- from the second expression isn't produced.
 SELECT COALESCE(10, 1 / 0) as result
@@ -192,7 +192,7 @@ SELECT COALESCE(10, 1 / 0) as result
 
 In the following example, `COALESCE` includes scalar subqueries as fallback arguments. Because conditional expressions don't guarantee lazy execution, all three subqueries might be evaluated even if the first subquery returns a non- `NULL` value:
 
-```
+```googlesql
 SELECT COALESCE(
   (SELECT event_date FROM recent_events LIMIT 1),
   (SELECT MAX(event_date) FROM weekly_events),
@@ -202,7 +202,7 @@ SELECT COALESCE(
 
 ### `IF`
 
-```
+```googlesql
 IF(expr, true_result, else_result)
 ```
 
@@ -218,7 +218,7 @@ If `expr` evaluates to `TRUE` , returns `true_result` , else returns the evaluat
 
 **Examples**
 
-```
+```googlesql
 SELECT
   10 AS A,
   20 AS B,
@@ -231,7 +231,7 @@ SELECT
  +------------------*/
 ```
 
-```
+```googlesql
 SELECT
   30 AS A,
   20 AS B,
@@ -246,7 +246,7 @@ SELECT
 
 ### `IFNULL`
 
-```
+```googlesql
 IFNULL(expr, null_result)
 ```
 
@@ -264,7 +264,7 @@ If `expr` is non- `NULL` , the expression behaves as if `null_result` isn't eval
 
 **Examples**
 
-```
+```googlesql
 SELECT IFNULL(NULL, 0) as result
 
 /*--------+
@@ -274,7 +274,7 @@ SELECT IFNULL(NULL, 0) as result
  +--------*/
 ```
 
-```
+```googlesql
 SELECT IFNULL(10, 0) as result
 
 /*--------+
@@ -284,7 +284,7 @@ SELECT IFNULL(10, 0) as result
  +--------*/
 ```
 
-```
+```googlesql
 -- The first expression is non-NULL, so it's used. The division-by-zero error
 -- from the second expression isn't produced.
 SELECT IFNULL(10, 1 / 0) as result
@@ -298,7 +298,7 @@ SELECT IFNULL(10, 1 / 0) as result
 
 ### `NULLIF`
 
-```
+```googlesql
 NULLIF(expr, expr_to_match)
 ```
 
@@ -316,7 +316,7 @@ This expression supports specifying [collation](https://docs.cloud.google.com/bi
 
 **Example**
 
-```
+```googlesql
 SELECT NULLIF(0, 0) as result
 
 /*--------+
@@ -326,7 +326,7 @@ SELECT NULLIF(0, 0) as result
  +--------*/
 ```
 
-```
+```googlesql
 SELECT NULLIF(10, 0) as result
 
 /*--------+

@@ -56,7 +56,7 @@ When you create an AI index with `AUTO COLUMNS` , BigQuery automatically scans t
 
 2.  In the query editor, run the following SQL statement:
 
-    ```
+    ```googlesql
     CREATE AI INDEX INDEX_NAME
     ON DATASET_NAME.TABLE_NAME(AUTO COLUMNS);
     ```
@@ -69,7 +69,7 @@ When you create an AI index with `AUTO COLUMNS` , BigQuery automatically scans t
 
 In the following example, an AI index is created with `AUTO COLUMNS` on `mydataset.products` :
 
-```
+```googlesql
 CREATE AI INDEX products_ai_index
 ON mydataset.products(AUTO COLUMNS);
 ```
@@ -80,14 +80,14 @@ You can create an AI index on a single column or a specific subset of columns. F
 
 In the following example, an AI index is created only on the `name` and `description` columns of `mydataset.products` :
 
-```
+```googlesql
 CREATE AI INDEX products_ai_index
 ON mydataset.products(name, description);
 ```
 
 In the following example, an AI index is created only on the `description` column of `mydataset.products` :
 
-```
+```googlesql
 CREATE AI INDEX products_ai_index
 ON mydataset.products(description);
 ```
@@ -104,7 +104,7 @@ To search across all columns covered by the AI index, omit the `column_to_search
 
 The following example searches all columns in `mydataset.products` that are covered by the AI index:
 
-```
+```googlesql
 SELECT
   base.id,
   base.name,
@@ -130,7 +130,7 @@ You can monitor the status, coverage, and indexed columns of your AI indexes by 
 
 The following query shows the coverage and storage size of all AI indexes in `my_project.my_dataset` :
 
-```
+```googlesql
 SELECT
   table_name,
   index_name,
@@ -156,7 +156,7 @@ The result is similar to the following:
 
 The following query lists the indexed columns for AI indexes in `my_project.my_dataset` :
 
-```
+```googlesql
 SELECT
   table_name,
   index_name,
@@ -182,7 +182,7 @@ The result is similar to the following:
 
 To track the `total_slot_ms` and `total_bytes_billed` values for background AI index data processing jobs on a table, query the `INFORMATION_SCHEMA.JOBS` view for jobs with a `job_id` prefix of `gc_` :
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,
@@ -217,7 +217,7 @@ Replace the following:
 
 When you delete an indexed table, its AI index is also deleted. To delete an AI index without deleting the table, use the [`DROP AI INDEX`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_ai_index) DDL statement:
 
-```
+```googlesql
 DROP AI INDEX IF EXISTS INDEX_NAME ON DATASET_NAME.TABLE_NAME;
 ```
 

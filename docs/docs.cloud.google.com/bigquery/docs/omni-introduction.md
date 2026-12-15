@@ -147,7 +147,7 @@ You should consider how the staleness interval and metadata caching mode values 
 
 To find information about metadata refresh jobs, query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) , as shown in the following example:
 
-```
+```googlesql
 SELECT *
 FROM `region-us.INFORMATION_SCHEMA.JOBS_BY_PROJECT`
 WHERE job_id LIKE '%metadata_cache_refresh%'

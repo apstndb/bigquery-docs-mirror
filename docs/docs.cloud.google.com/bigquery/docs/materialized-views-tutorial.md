@@ -100,7 +100,7 @@ Create a BigQuery dataset to contain your resources:
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -112,7 +112,7 @@ Because materialized views must belong to the same project or organization as th
 
 1.  **Create a partitioned base table in your project** . Copy a seven-day sample of data from the public Wikipedia pageviews dataset into a table in your `mv_tutorial` dataset:
 
-    ```
+    ```googlesql
     CREATE TABLE `PROJECT_ID.mv_tutorial.wiki_pageviews`
     PARTITION BY DATE(datehour)
     CLUSTER BY wiki AS
@@ -134,7 +134,7 @@ Because materialized views must belong to the same project or organization as th
 
 2.  **Create a partitioned, clustered materialized view** that precomputes daily views by `view_date` and `wiki` :
 
-    ```
+    ```googlesql
     CREATE MATERIALIZED VIEW `PROJECT_ID.mv_tutorial.wikipedia_daily_traffic_mv`
     PARTITION BY DATE(view_date)
     CLUSTER BY wiki
@@ -162,13 +162,13 @@ Because materialized views must belong to the same project or organization as th
 
     You can wait for the automatic background refresh to finish, or run the following statement to trigger an immediate manual refresh:
 
-    ```
+    ```googlesql
     CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT_ID.mv_tutorial.wikipedia_daily_traffic_mv');
     ```
 
 4.  **Query the base table or the materialized view** . Even when a dashboard or analyst queries the base table directly, [smart tuning](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#smart_tuning) automatically rewrites eligible aggregation queries to read from `wikipedia_daily_traffic_mv` :
 
-    ```
+    ```googlesql
     SELECT
      TIMESTAMP_TRUNC(datehour, DAY) AS view_date,
      wiki,
@@ -204,7 +204,7 @@ When you ingest continuous updates into BigQuery using the [BigQuery Storage Wri
 
 1.  **Create a CDC-enabled base table** with a 15-minute `max_staleness` interval, and insert sample rows:
 
-    ```
+    ```googlesql
     CREATE TABLE `PROJECT_ID.mv_tutorial.order_events` (
      order_id STRING,
      customer_id STRING,
@@ -238,7 +238,7 @@ When you ingest continuous updates into BigQuery using the [BigQuery Storage Wri
 
 2.  **Create a materialized view over the CDC base table** with `max_staleness` set to `INTERVAL 30 MINUTE` (twice the base table's 15-minute staleness):
 
-    ```
+    ```googlesql
     CREATE MATERIALIZED VIEW `PROJECT_ID.mv_tutorial.daily_order_revenue_mv`
     PARTITION BY order_date
     CLUSTER BY order_status
@@ -261,7 +261,7 @@ When you ingest continuous updates into BigQuery using the [BigQuery Storage Wri
 
 3.  **Query the materialized view directly and verify execution** . Smart tuning isn't supported for materialized views over tables with active CDC, so your queries must reference the materialized view directly:
 
-    ```
+    ```googlesql
     SELECT
      order_date,
      order_status,
@@ -279,7 +279,7 @@ When you ingest continuous updates into BigQuery using the [BigQuery Storage Wri
 
 To avoid incurring ongoing storage or background refresh charges for the resources created in this tutorial, drop the materialized views and base tables when you finish testing:
 
-```
+```googlesql
 DROP MATERIALIZED VIEW IF EXISTS `PROJECT_ID.mv_tutorial.wikipedia_daily_traffic_mv`;
 DROP TABLE IF EXISTS `PROJECT_ID.mv_tutorial.wiki_pageviews`;
 DROP MATERIALIZED VIEW IF EXISTS `PROJECT_ID.mv_tutorial.daily_order_revenue_mv`;

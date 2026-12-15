@@ -80,7 +80,7 @@ To create a reservation, use the [`CREATE RESERVATION` DDL statement](https://do
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     OPTIONS (
@@ -306,7 +306,7 @@ To update the reservation-based fairness on a project, you need the `bigquery.co
 
 For more information about updating the default configuration of a project, see [Manage configuration settings](https://docs.cloud.google.com/bigquery/docs/default-configuration#required_permissions) .
 
-```
+```googlesql
 ALTER PROJECT `PROJECT_NAME` SET OPTIONS (
     `region-LOCATION.enable_reservation_based_fairness`= true);
 ```
@@ -404,7 +404,7 @@ To create a predictable reservation, use the [`CREATE RESERVATION` DDL statement
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     OPTIONS (
@@ -569,7 +569,7 @@ Use the `ALTER PROJECT SET OPTIONS` statement:
 
 - To enable or update the feature for a list of reservations:
 
-  ```
+  ```sql
   ALTER PROJECT `ADMIN_PROJECT_ID`
   SET OPTIONS (
     `region-LOCATION.preflight_fluid_autoscaling_reservations` = ["RESERVATION_NAME"]);
@@ -577,7 +577,7 @@ Use the `ALTER PROJECT SET OPTIONS` statement:
 
 - To disable the feature for all reservations in a region:
 
-  ```
+  ```sql
   ALTER PROJECT `ADMIN_PROJECT_ID`
   SET OPTIONS (
     `region-LOCATION.preflight_fluid_autoscaling_reservations` = NULL);
@@ -627,7 +627,7 @@ To change the size of a reservation, use the [`ALTER RESERVATION SET OPTIONS` da
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     SET OPTIONS (
@@ -752,7 +752,7 @@ Query the `ignore_idle_slots` column of the [`INFORMATION_SCHEMA.RESERVATIONS_BY
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       reservation_name,
       ignore_idle_slots
@@ -832,7 +832,7 @@ To delete a reservation, use the [`DROP RESERVATION` DDL statement](https://docs
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`;
     ```
@@ -981,7 +981,7 @@ Replace the following:
 
 - `FILE_NAME` : the file that contains the policy in JSON format. The format should follow the [IAM policy structure](https://docs.cloud.google.com/iam/docs/allow-policies#structure) for allow policies. For example:
 
-  ```
+  ```json
   {
     "bindings": [
       {
@@ -1040,7 +1040,7 @@ To create a reservation group, use the `CREATE RESERVATION_GROUP` data definitio
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE RESERVATION_GROUP
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_GROUP_NAME`;
     ```
@@ -1188,7 +1188,7 @@ To update the reservation and set the reservation group, use the [`ALTER RESERVA
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     SET OPTIONS (
@@ -1306,7 +1306,7 @@ To remove the reservation from the reservation group, use the [`ALTER RESERVATIO
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER RESERVATION
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME`
     SET OPTIONS (
@@ -1367,7 +1367,7 @@ To delete an empty reservation group, use the `DROP RESERVATION_GROUP` DDL state
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP RESERVATION_GROUP
       `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_GROUP_NAME`;
     ```

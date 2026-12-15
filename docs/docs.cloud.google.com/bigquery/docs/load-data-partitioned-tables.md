@@ -14,13 +14,13 @@ BigQuery lets you load batch data or write query results directly into a specifi
 
 You can load data to a specific partition by using the [`bq load`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_load) command with a partition decorator. The following example appends data into the `20160501` (May 1, 2016) partition of an existing table, assuming the table is already partitioned by date:
 
-```
+```bash
 bq load --source_format=CSV 'my_dataset.my_table$20160501' data.csv
 ```
 
 You can also write the results of a query to a specific partition:
 
-```
+```bash
 bq query \
   --use_legacy_sql=false  \
   --destination_table='my_table$20160501' \

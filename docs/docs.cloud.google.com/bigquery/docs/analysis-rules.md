@@ -36,7 +36,7 @@ A view that includes this analysis rule must include the [aggregation threshold 
 
 You can define an aggregation threshold analysis rule for a view in a [data clean room](https://docs.cloud.google.com/bigquery/docs/data-clean-rooms) or with the `CREATE VIEW` statement:
 
-```
+```googlesql
 CREATE OR REPLACE VIEW VIEW_NAME
   OPTIONS (
     privacy_policy= '''{
@@ -87,7 +87,7 @@ Example:
 
 In the following example, an aggregation threshold analysis rule is created on a view called `ExamView` . `ExamView` references a table called [`ExamTable`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#example-tables) :
 
-```
+```googlesql
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
   privacy_policy= '{"aggregation_threshold_policy": {"threshold": 3, "privacy_unit_column": "last_name"}}'
@@ -101,7 +101,7 @@ To review the `privacy_policy` syntax for `CREATE VIEW` , see the `OPTIONS` list
 
 You can change the aggregation threshold analysis rule for a view in a [data clean room](https://docs.cloud.google.com/bigquery/docs/data-clean-rooms) or with the `ALTER VIEW` statement:
 
-```
+```googlesql
 ALTER VIEW VIEW_NAME
 SET OPTIONS (
   privacy_policy= '''{
@@ -119,7 +119,7 @@ Example:
 
 In the following example, an aggregation threshold analysis rule is updated on a view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) .
 
-```
+```googlesql
 ALTER VIEW mydataset.ExamView
 SET OPTIONS (
   privacy_policy= '{"aggregation_threshold_policy": {"threshold": 50, "privacy_unit_column": "last_name"}}'
@@ -136,7 +136,7 @@ Example:
 
 In the following example, an aggregation threshold analysis rule is queried on a view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) :
 
-```
+```googlesql
 SELECT WITH AGGREGATION_THRESHOLD
   test_id, COUNT(DISTINCT last_name) AS student_count
 FROM mydataset.ExamView
@@ -174,7 +174,7 @@ A view that includes this analysis rule must include the [differential privacy p
 
 You can define a differential privacy analysis rule for a view in a [data clean room](https://docs.cloud.google.com/bigquery/docs/data-clean-rooms) or with the `CREATE VIEW` statement:
 
-```
+```googlesql
 CREATE OR REPLACE VIEW VIEW_NAME
   OPTIONS (
     privacy_policy= '''{
@@ -231,7 +231,7 @@ Example:
 
 In the following example, a differential privacy analysis rule is created on a view called `ExamView` . `ExamView` references a table called [`ExamTable`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#example-tables) :
 
-```
+```googlesql
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
   privacy_policy= '{"differential_privacy_policy": {"privacy_unit_column": "last_name", "max_epsilon_per_query": 1000.0, "epsilon_budget": 10000.1, "delta_per_query": 0.01, "delta_budget": 0.1, "max_groups_contributed": 2}}'
@@ -250,7 +250,7 @@ To review the `privacy_policy` syntax for `CREATE VIEW` , see the `OPTIONS` list
 
 You can change the differential privacy analysis rule for a view in a [data clean room](https://docs.cloud.google.com/bigquery/docs/data-clean-rooms) or with the `ALTER VIEW` statement:
 
-```
+```googlesql
 ALTER VIEW VIEW_NAME
 SET OPTIONS (
   privacy_policy= '''{
@@ -274,7 +274,7 @@ Example:
 
 In the following example, a differential privacy analysis rule is updated on a view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#dp_define_privacy_view) .
 
-```
+```googlesql
 ALTER VIEW mydataset.ExamView
 SET OPTIONS(
   privacy_policy= '{"differential_privacy_policy": {"privacy_unit_column": "last_name", "max_epsilon_per_query": 0.01, "epsilon_budget": 1000.0, "delta_per_query": 0.05, "delta_budget": 0.1, "max_groups_contributed": 2}}'
@@ -298,7 +298,7 @@ Example:
 
 In the following example, a differential privacy analysis rule is queried on a view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) . The differentially private data should be successfully returned from `ExamView` because `epsilon` , `delta` , and `max_groups_contributed` all satisfy the conditions of the differential analysis rule in `ExamView` .
 
-```
+```googlesql
 -- Query an analysis rule enforced view called ExamView.
 SELECT
   WITH DIFFERENTIAL_PRIVACY
@@ -327,7 +327,7 @@ Example:
 
 In the following query, the query is blocked with an error because `epsilon` in the `DIFFERENTIAL_PRIVACY` clause is higher than `max_epsilon_per_query` in [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) :
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -341,7 +341,7 @@ AS ( SELECT * FROM mydataset.ExamTable );
 
 After you've created your view, briefly wait, and then run the following query:
 
-```
+```googlesql
 -- Error: Epsilon is too high: 1e+20, policy for table mydataset.
 -- ExamView allows max 10.01
 SELECT
@@ -363,7 +363,7 @@ Example:
 
 Run the following query three times. On the third time, the query is blocked because the total epsilon used is `30` , but `epsilon_budget` in [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) only allows `25.6` :
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -377,7 +377,7 @@ AS ( SELECT * FROM mydataset.ExamTable );
 
 After you've created your view, briefly wait, and then run the following query three times:
 
-```
+```googlesql
 -- Error after three query runs: Privacy budget is not sufficient for
 -- table 'mydataset.ExamView' in this query.
 
@@ -402,7 +402,7 @@ A view that includes this analysis rule must only include the [join restriction 
 
 You can define a list overlap analysis rule for a view in a [data clean room](https://docs.cloud.google.com/bigquery/docs/data-clean-rooms) or with the `CREATE VIEW` statement:
 
-```
+```googlesql
 CREATE OR REPLACE VIEW VIEW_NAME
   OPTIONS (
     privacy_policy= '''{
@@ -433,7 +433,7 @@ Example:
 
 In the following example, a list overlap analysis rule is created on a view called `ExamView` . `ExamView` references a table called [`ExamTable`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#example-tables) :
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -446,7 +446,7 @@ AS ( SELECT * FROM mydataset.ExamTable );
 
 You can change the list overlap analysis rule for a view with a [data clean room](https://docs.cloud.google.com/bigquery/docs/data-clean-rooms) or with the `ALTER VIEW` statement:
 
-```
+```googlesql
 ALTER VIEW VIEW_NAME
 SET OPTIONS (
   privacy_policy= '''{
@@ -464,7 +464,7 @@ Example:
 
 In the following example, a list overlap analysis rule is updated on a view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_list_overlap_view) .
 
-```
+```googlesql
 ALTER VIEW mydataset.ExamView
 SET OPTIONS(
   privacy_policy= '{"join_restriction_policy": {"join_condition": "JOIN_ALL", "join_allowed_columns": ["test_id", "test_score"]}}'
@@ -485,7 +485,7 @@ Example:
 
 In the following query, a view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_list_overlap_view) is joined with a table called [`StudentTable`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#example-tables) . Because the view contains the `JOIN_ANY` list overlap analysis rule, at least one overlapping row from `ExamView` and `StudentTable` is required. Because there is at least one overlap, the query runs successfully.
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -516,7 +516,7 @@ Example:
 
 In the following example, a join operation is attempted on a view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_list_overlap_view) and a table called [`StudentTable`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#example-tables) , but the query fails. The failure occurs because the `ExamView` list overlap analysis rule requires joining on all columns present in the join restriction policy. Because the table called [`StudentTable`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#example-tables) doesn't contain these columns, not all rows overlap and an error is produced.
 
-```
+```googlesql
 -- Create a view that includes ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -538,7 +538,7 @@ Example:
 
 In the following example, a join restriction policy is used in an aggregation threshold analysis rule:
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -551,7 +551,7 @@ AS ( SELECT * FROM mydataset.ExamTable );
 
 You can block a join operation if it doesn't include at least one required column. To do this include the following parts in your list overlap analysis rule:
 
-```
+```googlesql
 "join_restriction_policy": {
   "join_condition": "JOIN_ANY",
   "join_allowed_columns": ["column_name", ...]
@@ -562,7 +562,7 @@ Example:
 
 In the following query, the query is blocked with an error because the query does not contain any join operations on the `test_score` or `test_id` column in [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) and [`StudentTable`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#example-tables) :
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -582,13 +582,13 @@ To get the preceding query to run, in the `USING` clause, replace `last_name` wi
 
 If the query must have a join operation, you can block the query if no join operation is present by using one of the following list overlap analysis rules:
 
-```
+```googlesql
 "join_restriction_policy": {
   "join_condition": "JOIN_NOT_REQUIRED"
 }
 ```
 
-```
+```googlesql
 "join_restriction_policy": {
   "join_condition": "JOIN_NOT_REQUIRED",
   "join_allowed_columns": []
@@ -599,7 +599,7 @@ Example:
 
 In the following query, the query is blocked because there is no join operation with [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) in the query:
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -617,7 +617,7 @@ FROM mydataset.ExamView;
 
 If the query must have a join operation and the join operation must have at least one required column, include the following parts in your list overlap analysis rule:
 
-```
+```googlesql
 "join_restriction_policy": {
   "join_condition": "JOIN_NOT_REQUIRED",
   "join_allowed_columns": ["column_name", ...]
@@ -628,7 +628,7 @@ Example:
 
 In the following query, the query is blocked because the join operation does not include a column in the [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) `join_allowed_columns` array:
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -647,7 +647,7 @@ To get the preceding query to run, in the `USING` clause, replace `last_name` wi
 
 You can block all join operations. To do this, only include the following parts in your list overlap analysis rule:
 
-```
+```googlesql
 "join_restriction_policy": {
   "join_condition": "JOIN_BLOCKED",
 }
@@ -657,7 +657,7 @@ Example:
 
 In the following query, the query is blocked because there is a join operation with a view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) :
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -676,7 +676,7 @@ To get the preceding query to run, remove the `INNER JOIN` operation.
 
 You can block an inner join operation if it doesn't include all required columns. To do this, include the following parts in your list overlap analysis rule:
 
-```
+```googlesql
 "join_restriction_policy": {
   "join_condition": "JOIN_ALL",
   "join_allowed_columns": ["column_name", ...]
@@ -687,7 +687,7 @@ Example:
 
 In the following query, the query is blocked with an error because the query does not include `test_score` in the join operation with the view called [`ExamView`](https://docs.cloud.google.com/bigquery/docs/analysis-rules#define_privacy_view) :
 
-```
+```googlesql
 -- Create a view that includes a table called ExamTable.
 CREATE OR REPLACE VIEW mydataset.ExamView
 OPTIONS(
@@ -709,7 +709,7 @@ Several examples in this document reference two tables called `ExamTable` and `S
 
 To test the examples in this document, first add the following sample tables to your project:
 
-```
+```googlesql
 -- Create a table called ExamTable.
 CREATE OR REPLACE TABLE mydataset.ExamTable AS (
   SELECT "Hansen" AS last_name, "P91" AS test_id, 510 AS test_score UNION ALL

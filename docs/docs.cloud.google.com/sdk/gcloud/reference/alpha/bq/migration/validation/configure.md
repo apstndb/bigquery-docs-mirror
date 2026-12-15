@@ -28,13 +28,13 @@ EXAMPLES
 
 To generate configuration files under `./validation_config` for the tables in the Teradata metadata archive `dwh-migration-teradata-metadata.zip` , migrated to the BigQuery dataset `my_dataset` , run:
 
-```
+```bash
 gcloud alpha bq migration validation configure --metadata=dwh-migration-teradata-metadata.zip --target-dataset=my_dataset --output=validation_config
 ```
 
 To generate configuration files for the tables of the `sales` schema from the `tables.yaml` mapping files under `./translation_output` , overwriting any existing files under `./validation_config` , run:
 
-```
+```bash
 gcloud alpha bq migration validation configure --tables-yaml=translation_output --schemas=sales --output=validation_config --force
 ```
 

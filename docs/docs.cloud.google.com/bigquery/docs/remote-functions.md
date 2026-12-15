@@ -139,7 +139,7 @@ JSON encoding in HTTP request and response follows [the existing BigQuery JSON e
 
 The following sample Python code implements adding all the integer arguments of the remote function. It handles a request with the arguments for batched invocations and returns all the results in a response.
 
-```
+```python
 import functions_framework
 
 from flask import jsonify
@@ -170,7 +170,7 @@ Assuming that the function is deployed in the project `my_gcf_project` in region
 
 The following sample Python code implements a web service, which can be built and deployed to Cloud Run for the same functionality.
 
-```
+```python
 import os
 
 from flask import Flask, request, jsonify
@@ -205,7 +205,7 @@ Assuming that the Cloud Run service is deployed in the project `my_gcf_project` 
 
 The following Python example implements a different route path `/subtract_list` (see [custom URL path limitations](https://docs.cloud.google.com/bigquery/docs/remote-functions#custom-path-limitations) ) in the previously deployed web service:
 
-```
+```python
 @app.route("/subtract_list", methods=['POST'])
 def batch_subtract():
   """
@@ -275,7 +275,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -298,7 +298,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -321,7 +321,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -636,7 +636,7 @@ Run the following [`CREATE FUNCTION`](https://docs.cloud.google.com/bigquery/doc
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE FUNCTION PROJECT_ID.DATASET_ID.remote_add(x INT64, y INT64) RETURNS INT64
     REMOTE WITH CONNECTION PROJECT_ID.LOCATION.CONNECTION_NAME
     OPTIONS (
@@ -666,7 +666,7 @@ You can specify `user_defined_context` in `OPTIONS` as a form of key-value pairs
 
 The following examples create two remote functions to encrypt and decrypt `BYTES` data using the same endpoint.
 
-```
+```googlesql
 CREATE FUNCTION `PROJECT_ID.DATASET_ID`.encrypt(x BYTES)
 RETURNS BYTES
 REMOTE WITH CONNECTION `PROJECT_ID.LOCATION.CONNECTION_NAME`
@@ -698,7 +698,7 @@ You can use a remote function in a query just like a [user defined function](htt
 
 For example, you can use the `remote_add` function in the example query:
 
-```
+```googlesql
 SELECT
   val,
   `PROJECT_ID.DATASET_ID`.remote_add(val, 2)

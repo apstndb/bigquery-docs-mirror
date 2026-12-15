@@ -89,7 +89,7 @@ You can enable the *require partition filter* by setting the `require_partition_
 
 In a command-line environment, use the [`bq mk --table` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) with the `@connection` decorator to specify the connection to use at the end of the `--external_table_definition` parameter. To enable the require partition filter, use `--require_partition_filter` .
 
-```
+```bash
 bq mk 
 
     --table 
@@ -321,7 +321,7 @@ Replace the following:
 
 Use the [`bq mk --table` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) with the `@connection` decorator to specify the connection to use at the end of the `--external_table_definition` parameter. Use `--require_partition_filter` to enable the require partition filter. The following example creates an Iceberg external table named `TABLE` with require partition filter enabled:
 
-```
+```bash
 bq mk \
     --table \
     --external_table_definition=ICEBERG=URI@projects/CONNECTION_PROJECT_ID/locations/CONNECTION_REGION/connections/CONNECTION_ID \
@@ -368,7 +368,7 @@ For example:
 
 To update `mypartitionedtable` in `mydataset` in your default project, enter:
 
-```
+```bash
 bq update --require_partition_filter PROJECT_ID:DATASET.TABLE
 ```
 

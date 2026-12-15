@@ -44,13 +44,13 @@ Enable the necessary APIs, configure your Oracle database, and grant Identity an
 
     - [Grant `CREATE SESSION` system privileges](https://docs.oracle.com/cd/B13789_01/server.101/b10759/statements_9013.htm) to allow the user to establish a database session:
 
-      ```
+      ```sql
       GRANT CREATE SESSION TO USER_NAME;
       ```
 
     - Grant `SELECT` -only privileges on the tables or views that you intend to query:
 
-      ```
+      ```sql
       GRANT SELECT ON SCHEMA_NAME.TABLE_NAME TO USER_NAME;
       ```
 
@@ -119,7 +119,7 @@ You can connect BigQuery to Oracle in the Google Cloud console or the bq command
 
 Use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) with the `--connection` flag:
 
-```
+```bash
 bq mk --connection \
   --location=LOCATION \
   --project_id=PROJECT_ID \

@@ -67,7 +67,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for parameters of a routine in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.PARAMETERS;
 
@@ -81,7 +81,7 @@ SELECT * FROM region-us.INFORMATION_SCHEMA.PARAMETERS;
 
 To run the query against a dataset in a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`DATASET_ID`.INFORMATION_SCHEMA.PARAMETERS
 ```
 
@@ -94,7 +94,7 @@ For example, `example-project.mydataset.INFORMATION_SCHEMA.JOBS_BY_PROJECT` .
 
 The following example retrieves all parameters from the `INFORMATION_SCHEMA.PARAMETERS` view. The metadata returned is for routines in `mydataset` in your default project — `myproject` .
 
-```
+```googlesql
 SELECT
   * EXCEPT(is_typed)
 FROM

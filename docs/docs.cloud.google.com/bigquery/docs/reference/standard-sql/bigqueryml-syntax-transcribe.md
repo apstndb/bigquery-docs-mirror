@@ -63,7 +63,7 @@ This section contains information about known issues.
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 
@@ -75,7 +75,7 @@ To iterate through inference calls until all rows are successfully processed, yo
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```bash
 INVALID_ARGUMENT: The audio file cannot be processed in time.
 ```
 
@@ -103,7 +103,7 @@ The following example transcribes the audio files represented by the `audio` tab
 
 Create the model:
 
-```
+```sql
 # Create model
 CREATE OR REPLACE MODEL
 `myproject.mydataset.transcribe_model`
@@ -114,7 +114,7 @@ speech_recognizer = 'projects/project_number/locations/recognizer_location/recog
 
 Transcribe the audio files without overriding the recognizer's default configuration:
 
-```
+```sql
 SELECT *
 FROM ML.TRANSCRIBE(
   MODEL `myproject.mydataset.transcribe_model`,
@@ -124,7 +124,7 @@ FROM ML.TRANSCRIBE(
 
 Transcribe the audio files and override the recognizer's default configuration:
 
-```
+```sql
 SELECT *
 FROM ML.TRANSCRIBE(
   MODEL `myproject.mydataset.transcribe_model`,
@@ -135,7 +135,7 @@ FROM ML.TRANSCRIBE(
 
 The result is similar to the following:
 
-```
+```bash
 transcripts | ml_transcribe_result | ml_transcribe_status | uri | ... |
 ------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | --------
 OK Google stream stranger things from Netflix to my TV. Okay, stranger things from Netflix playing on t v smart home and it's just... | {"metadata":{"total_billed_duration":{"seconds":56}},"results":[{"alternatives":[{"confidence":0.738729,"transcript"... | | gs://mybucket/audio_files |

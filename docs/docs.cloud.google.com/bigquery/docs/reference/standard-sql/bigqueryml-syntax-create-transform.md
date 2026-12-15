@@ -94,7 +94,7 @@ If these columns are returned by `query_statement` , you must reference them in 
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = 'TRANSFORM_ONLY'
 ```
 
@@ -114,7 +114,7 @@ The following examples show how to create and use transform-only models.
 
 The following example creates a model named `transform_model` in `mydataset` in your default project. The model transforms several columns from the BigQuery public table `bigquery-public-data.ml_datasets.penguins` :
 
-```
+```sql
 CREATE MODEL `mydataset.transform_model`
   TRANSFORM(
     species,
@@ -136,7 +136,7 @@ AS (
 
 The following example creates a model named `mymodel` in `mydataset` in your default project. The model is trained on data that is preprocessed by using a transform-only model:
 
-```
+```sql
 CREATE MODEL `mydataset.mymodel`
 OPTIONS
   ( MODEL_TYPE = 'LINEAR_REG',

@@ -16,7 +16,7 @@ This reference contains the statements that are part of the GoogleSQL procedural
 
 ## `DECLARE`
 
-```
+```sql
 DECLARE variable_name[, ...] [variable_type] [DEFAULT expression];
 ```
 
@@ -42,25 +42,25 @@ GoogleSQL also supports [system variables](https://docs.cloud.google.com/bigquer
 
 The following example initializes the variable `x` as an `INT64` with the value `NULL` .
 
-```
+```sql
 DECLARE x INT64;
 ```
 
 The following example initializes the variable `d` as a `DATE` object with the value of the current date.
 
-```
+```sql
 DECLARE d DATE DEFAULT CURRENT_DATE();
 ```
 
 The following example initializes the variables `x` , `y` , and `z` as `INT64` with the value 0.
 
-```
+```sql
 DECLARE x, y, z INT64 DEFAULT 0;
 ```
 
 The following example declares a variable named `item` corresponding to an arbitrary item in the `schema1.products` table. The type of `item` is inferred from the table schema.
 
-```
+```sql
 DECLARE item DEFAULT (SELECT item FROM schema1.products LIMIT 1);
 ```
 
@@ -68,11 +68,11 @@ DECLARE item DEFAULT (SELECT item FROM schema1.products LIMIT 1);
 
 **Syntax**
 
-```
+```sql
 SET variable_name = expression;
 ```
 
-```
+```sql
 SET (variable_name[, ...]) = (expression[, ...]);
 ```
 
@@ -86,19 +86,19 @@ The `SET` statement may appear anywhere within a multi-statement query.
 
 The following example sets the variable `x` to have the value 5.
 
-```
+```sql
 SET x = 5;
 ```
 
 The following example sets the variable `a` to have the value 4, `b` to have the value 'foo', and the variable `c` to have the value `false` .
 
-```
+```sql
 SET (a, b, c) = (1 + 3, 'foo', false);
 ```
 
 The following example assigns the result of a query to multiple variables. First, it declares two variables, `target_word` and `corpus_count` ; next, it assigns the results of a [`SELECT AS STRUCT` query](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#select_as_struct) to the two variables. The result of the query is a single row containing a `STRUCT` with two fields; the first element is assigned to the first variable, and the second element is assigned to the second variable.
 
-```
+```sql
 DECLARE target_word STRING DEFAULT 'methinks';
 DECLARE corpus_count, word_count INT64;
 
@@ -115,7 +115,7 @@ SELECT
 
 This statement list outputs the following string:
 
-```
+```googlesql
 Found 151 occurrences of "methinks" across 38 Shakespeare works
 ```
 
@@ -123,7 +123,7 @@ Found 151 occurrences of "methinks" across 38 Shakespeare works
 
 **Syntax**
 
-```
+```googlesql
 EXECUTE IMMEDIATE sql_expression [ INTO variable[, ...] ] [ USING identifier[, ...] ];
 
 sql_expression:
@@ -163,7 +163,7 @@ You can include these placeholders in the `query_statement` for identifiers refe
 
 - `?` : The value for this placeholder is bound to an identifier in the `USING` clause by index.
 
-  ```
+  ```googlesql
   DECLARE y INT64;
   -- y = 1 * (3 + 2) = 5
   EXECUTE IMMEDIATE "SELECT ? * (? + 2)" INTO y USING 1, 3;
@@ -171,7 +171,7 @@ You can include these placeholders in the `query_statement` for identifiers refe
 
 - `@identifier` : The value for this placeholder is bound to an identifier in the `USING` clause by name. This syntax is identical to the query parameter syntax.
 
-  ```
+  ```googlesql
   DECLARE y INT64;
   -- y = 1 * (3 + 2) = 5
   EXECUTE IMMEDIATE "SELECT @a * (@b + 2)" INTO y USING 1 as a, 3 as b;
@@ -191,7 +191,7 @@ Here are some additional notes about the behavior of the `EXECUTE IMMEDIATE` sta
 
 In this example, we create a table of books and populate it with data. Note the different ways that you can reference variables, save values to variables, and use expressions.
 
-```
+```googlesql
 -- Create some variables.
 DECLARE book_name STRING DEFAULT 'Ulysses';
 DECLARE book_year INT64 DEFAULT 1922;
@@ -240,7 +240,7 @@ EXECUTE IMMEDIATE "SELECT MIN(publish_date) FROM Books LIMIT 1" INTO first_date;
 
 **Syntax**
 
-```
+```sql
 BEGIN
   sql_statement_list
 END;
@@ -262,7 +262,7 @@ You can use a label with this statement. To learn more, see [Labels](https://doc
 
 The following example declares a variable `x` with the default value 10; then, it initiates a block, in which a variable `y` is assigned the value of `x` , which is 10, and returns this value; next, the `END` statement ends the block, ending the scope of variable `y` ; finally, it returns the value of `x` .
 
-```
+```sql
 DECLARE x INT64 DEFAULT 10;
 BEGIN
   DECLARE y INT64;
@@ -276,7 +276,7 @@ SELECT x;
 
 **Syntax**
 
-```
+```sql
 BEGIN
   sql_statement_list
 EXCEPTION WHEN ERROR THEN
@@ -340,7 +340,7 @@ To handle exceptions that are thrown (and not handled) by an exception handler i
 
 The following shows how to use an outer block with a separate exception handler:
 
-```
+```sql
 BEGIN
   BEGIN
     ...
@@ -360,7 +360,7 @@ You can use a label with this statement. To learn more, see [Labels](https://doc
 
 In this example, when the division by zero error occurs, instead of stopping the entire multi-statement query, GoogleSQL stops `schema1.proc1()` and `schema1.proc2()` and execute the `SELECT` statement in the exception handler.
 
-```
+```sql
 CREATE OR REPLACE PROCEDURE schema1.proc1() BEGIN
   SELECT 1/0;
 END;
@@ -393,7 +393,7 @@ When the exception handler runs, the variables will have the following values:
 
 **Syntax**
 
-```
+```sql
 CASE
   WHEN boolean_expression THEN sql_statement_list
   [...]
@@ -413,7 +413,7 @@ Executes the `THEN sql_statement_list` where the boolean expression is true, or 
 
 In this example, a search if conducted for the `target_product_ID` in the `products_a` table. If the ID isn't found there, a search is conducted for the ID in the `products_b` table. If the ID isn't found there, the statement in the `ELSE` block is executed.
 
-```
+```sql
 DECLARE target_product_id INT64 DEFAULT 103;
 CASE
   WHEN
@@ -431,7 +431,7 @@ END CASE;
 
 **Syntax**
 
-```
+```sql
 CASE search_expression
   WHEN expression THEN sql_statement_list
   [...]
@@ -451,7 +451,7 @@ Executes the first `sql_statement_list` where the search expression is matches a
 
 The following example uses the product ID as the search expression. If the ID is `1` , `'Product one'` is returned. If the ID is `2` , `'Product two'` is returned. If the ID is anything else, `Invalid product` is returned.
 
-```
+```sql
 DECLARE product_id INT64 DEFAULT 1;
 CASE product_id
   WHEN 1 THEN
@@ -467,7 +467,7 @@ END CASE;
 
 **Syntax**
 
-```
+```sql
 IF condition THEN [sql_statement_list]
   [ELSEIF condition THEN [sql_statement_list]]
   [...]
@@ -489,7 +489,7 @@ There is a maximum nesting level of 50 for blocks and conditional statements suc
 
 The following example declares a INT64 variable `target_product_id` with a default value of 103; then, it checks whether the table `schema.products` contains a row with the `product_id` column matches the value of `target_product_id` ; if so, it outputs a string stating that the product has been found, along with the value of `default_product_id` ; if not, it outputs a string stating that the product hasn't been found, also with the value of `default_product_id` .
 
-```
+```sql
 DECLARE target_product_id INT64 DEFAULT 103;
 IF EXISTS(SELECT 1 FROM schema.products
            WHERE product_id = target_product_id) THEN
@@ -505,7 +505,7 @@ END IF;
 
 The following example leaves the `THEN` statement list empty to do nothing when the condition is met:
 
-```
+```sql
 DECLARE target_product_id INT64 DEFAULT 103;
 IF target_product_id IS NULL THEN
   -- Do nothing.
@@ -518,38 +518,38 @@ END IF;
 
 **Syntax**
 
-```
+```sql
 label_name: BEGIN
   block_statement_list
 END [label_name];
 ```
 
-```
+```sql
 label_name: LOOP
   loop_statement_list
 END LOOP [label_name];
 ```
 
-```
+```sql
 label_name: WHILE condition DO
   loop_statement_list
 END WHILE [label_name];
 ```
 
-```
+```sql
 label_name: FOR variable IN query DO
   loop_statement_list
 END FOR [label_name];
 ```
 
-```
+```sql
 label_name: REPEAT
   loop_statement_list
   UNTIL boolean_condition
 END REPEAT [label_name];
 ```
 
-```
+```sql
 block_statement_list:
   { statement | break_statement_with_label }[, ...]
 
@@ -592,7 +592,7 @@ A BREAK or CONTINUE statement with a label provides an unconditional jump to the
 
 You can only reference a block or loop while inside of it.
 
-```
+```sql
 label_1: BEGIN
   SELECT 1;
   BREAK label_1;
@@ -600,7 +600,7 @@ label_1: BEGIN
 END;
 ```
 
-```
+```sql
 label_1: LOOP
   BREAK label_1;
 END LOOP label_1;
@@ -612,7 +612,7 @@ END WHILE;
 
 Repeated label names are allowed in non-overlapping parts of the multi-statement query. This works:
 
-```
+```sql
 label_1: BEGIN
   BREAK label_1;
 END;
@@ -628,7 +628,7 @@ END;
 
 A loop or block may not repeat a label name used in an enclosing loop or block. This throws an error:
 
-```
+```sql
 label_1: BEGIN
    label_1: BEGIN -- Error
      BREAK label_1;
@@ -638,7 +638,7 @@ END;
 
 A label and variable can have same name. This works:
 
-```
+```sql
 label_1: BEGIN
    DECLARE label_1 INT64;
    BREAK label_1;
@@ -647,13 +647,13 @@ END;
 
 The `END` keyword terminating a block or loop may specify a label name, but this is optional. These both work:
 
-```
+```sql
 label_1: BEGIN
   BREAK label_1;
 END label_1;
 ```
 
-```
+```sql
 label_1: BEGIN
   BREAK label_1;
 END;
@@ -661,7 +661,7 @@ END;
 
 You can't have a label at the end of a block or loop if there isn't a label at the beginning of the block or loop. This throws an error:
 
-```
+```sql
 BEGIN
   BREAK label_1;
 END label_1;
@@ -669,7 +669,7 @@ END label_1;
 
 In this example, the `BREAK` and `CONTINUE` statements target the outer `label_1: LOOP` , rather than the inner `WHILE x < 1 DO` loop:
 
-```
+```sql
 label_1: LOOP
   WHILE x < 1 DO
     IF y < 1 THEN
@@ -682,7 +682,7 @@ END LOOP label_1
 
 A `BREAK` , `LEAVE` , or `CONTINUE` , or `ITERATE` statement that specifies a label that doesn't exist throws an error:
 
-```
+```sql
 WHILE x < 1 DO
   BREAK label_1; -- Error
 END WHILE;
@@ -690,7 +690,7 @@ END WHILE;
 
 Exiting a block from within the exception handler section is allowed:
 
-```
+```sql
 label_1: BEGIN
   SELECT 1;
   EXCEPTION WHEN ERROR THEN
@@ -701,7 +701,7 @@ END;
 
 `CONTINUE` can't be used with a block label. This throws an error:
 
-```
+```sql
 label_1: BEGIN
   SELECT 1;
   CONTINUE label_1; -- Error
@@ -715,7 +715,7 @@ END;
 
 **Syntax**
 
-```
+```sql
 LOOP
   sql_statement_list
 END LOOP;
@@ -733,7 +733,7 @@ You can use a label with this statement. To learn more, see [Labels](https://doc
 
 The following example declares a variable `x` with the default value 0; then, it uses the `LOOP` statement to create a loop that executes until the variable `x` is greater than or equal to 10; after the loop exits, the example outputs the value of `x` .
 
-```
+```sql
 DECLARE x INT64 DEFAULT 0;
 LOOP
   SET x = x + 1;
@@ -746,7 +746,7 @@ SELECT x;
 
 This example outputs the following:
 
-```
+```googlesql
 /*----+
  | x  |
  +----+
@@ -758,7 +758,7 @@ This example outputs the following:
 
 **Syntax**
 
-```
+```sql
 REPEAT
   sql_statement_list
   UNTIL boolean_condition
@@ -777,7 +777,7 @@ You can use a label with this statement. To learn more, see [Labels](https://doc
 
 The following example declares a variable `x` with the default value `0` ; then, it uses the `REPEAT` statement to create a loop that executes until the variable `x` is greater than or equal to `3` .
 
-```
+```sql
 DECLARE x INT64 DEFAULT 0;
 
 REPEAT
@@ -789,7 +789,7 @@ END REPEAT;
 
 This example outputs the following:
 
-```
+```googlesql
 /*---+
  | x |
  +---+
@@ -813,7 +813,7 @@ This example outputs the following:
 
 **Syntax**
 
-```
+```sql
 WHILE boolean_expression DO
   sql_statement_list
 END WHILE;
@@ -833,7 +833,7 @@ You can use a label with this statement. To learn more, see [Labels](https://doc
 
 **Syntax**
 
-```
+```sql
 BREAK;
 ```
 
@@ -849,7 +849,7 @@ You can use a label with this statement. To learn more, see [Labels](https://doc
 
 The following example declares two variables, `heads` and `heads_count` ; next, it initiates a loop, which assigns a random boolean value to `heads` , then checks to see whether `heads` is true; if so, it outputs "Heads!" and increments `heads_count` ; if not, it outputs "Tails!" and exits the loop; finally, it outputs a string stating how many times the "coin flip" resulted in "heads."
 
-```
+```sql
 DECLARE heads BOOL;
 DECLARE heads_count INT64 DEFAULT 0;
 LOOP
@@ -873,7 +873,7 @@ Synonym for [`BREAK`](https://docs.cloud.google.com/bigquery/docs/reference/stan
 
 **Syntax**
 
-```
+```sql
 CONTINUE;
 ```
 
@@ -889,7 +889,7 @@ You can use a label with this statement. To learn more, see [Labels](https://doc
 
 The following example declares two variables, `heads` and `heads_count` ; next, it initiates a loop, which assigns a random boolean value to `heads` , then checks to see whether `heads` is true; if so, it outputs "Heads!", increments `heads_count` , and restarts the loop, skipping any remaining statements; if not, it outputs "Tails!" and exits the loop; finally, it outputs a string stating how many times the "coin flip" resulted in "heads."
 
-```
+```sql
 DECLARE heads BOOL;
 DECLARE heads_count INT64 DEFAULT 0;
 LOOP
@@ -913,7 +913,7 @@ Synonym for [`CONTINUE`](https://docs.cloud.google.com/bigquery/docs/reference/s
 
 **Syntax**
 
-```
+```sql
 FOR loop_variable_name IN (table_expression)
 DO
   sql_expression_list
@@ -932,7 +932,7 @@ You can use a label with this statement. To learn more, see [Labels](https://doc
 
 **Example**
 
-```
+```sql
 FOR record IN
   (SELECT word, word_count
    FROM bigquery-public-data.samples.shakespeare
@@ -948,7 +948,7 @@ END FOR;
 
 **Syntax**
 
-```
+```sql
 BEGIN [TRANSACTION];
 ```
 
@@ -964,7 +964,7 @@ For more information about transactions in BigQuery, see [Multi-statement transa
 
 The following example performs a transaction that selects rows from an existing table into a temporary table, deletes those rows from the original table, and merges the temporary table into another table.
 
-```
+```sql
 BEGIN TRANSACTION;
 
 -- Create a temporary table of new arrivals from warehouse #1
@@ -993,7 +993,7 @@ COMMIT TRANSACTION;
 
 **Syntax**
 
-```
+```sql
 COMMIT [TRANSACTION];
 ```
 
@@ -1005,7 +1005,7 @@ For more information about transactions in BigQuery, see [Multi-statement transa
 
 **Example**
 
-```
+```sql
 BEGIN TRANSACTION;
 
 -- SQL statements for the transaction go here.
@@ -1017,7 +1017,7 @@ COMMIT TRANSACTION;
 
 **Syntax**
 
-```
+```sql
 ROLLBACK [TRANSACTION];
 ```
 
@@ -1031,7 +1031,7 @@ For more information about transactions in BigQuery, see [Multi-statement transa
 
 The following example rolls back a transaction if an error occurs during the transaction. To illustrate the logic, the example triggers a divide-by-zero error after inserting a row into a table. After these statements run, the table is unaffected.
 
-```
+```sql
 BEGIN
 
   BEGIN TRANSACTION;
@@ -1052,7 +1052,7 @@ END;
 
 **Syntax**
 
-```
+```sql
 RAISE [USING MESSAGE = message];
 ```
 
@@ -1084,7 +1084,7 @@ If the `RAISE` statement isn't contained within the `BEGIN` section of a `BEGIN.
 
 **Syntax**
 
-```
+```sql
 CALL procedure_name (procedure_argument[, …])
 ```
 
@@ -1102,7 +1102,7 @@ The maximum depth of procedure calls is 50 frames.
 
 The following example declares a variable `retCode` . Then, it calls the procedure `updateSomeTables` in the schema `mySchema` , passing the arguments `'someAccountId'` and `retCode` . Finally, it returns the value of `retCode` .
 
-```
+```sql
 DECLARE retCode INT64;
 -- Procedure signature: (IN account_id STRING, OUT retCode INT64)
 CALL mySchema.UpdateSomeTables('someAccountId', retCode);

@@ -246,7 +246,7 @@ Parameterized verified queries significantly enhance the power and flexibility o
 
 An expert, such as a data analyst, defines a verified query by using a template question—for example, "What were the sales for `@product` in `@region` ?" Then, the expert creates or modifies the verified query using SQL parameters, as the following example shows:
 
-```
+```googlesql
 SELECT * FROM sales WHERE region = @region AND product = @product
 ```
 
@@ -299,7 +299,7 @@ The following instructions use a sample verified query to configure with paramet
 
 3.  Click **Generate SQL** . The SQL looks like the following example:
 
-    ```
+    ```sql
        SELECT
            SUM(stock) AS total_stock
        FROM
@@ -797,7 +797,7 @@ Agent observability is disabled by default. An administrator can enable it for y
 
 1.  Create an observability setting:
 
-    ```
+    ```bash
     gcloud gemini gibq-observability-settings create SETTING_NAME \
       --conversational-analytics-setting-metrics-enabled \
       --conversational-analytics-setting-traces-enabled \
@@ -812,7 +812,7 @@ Agent observability is disabled by default. An administrator can enable it for y
 
 2.  Bind the observability setting to your project:
 
-    ```
+    ```bash
     gcloud gemini gibq-observability-settings setting-bindings create BINDING_NAME \
       --gibq-observability-setting=SETTING_NAME \
       --target=projects/PROJECT_ID \
@@ -828,7 +828,7 @@ Agent observability is disabled by default. An administrator can enable it for y
 
 1.  Create an observability setting:
 
-    ```
+    ```bash
     curl -X POST \
         -H "Authorization: Bearer $(gcloud auth print-access-token)" \
         -H "x-goog-user-project: PROJECT_ID" \
@@ -849,7 +849,7 @@ Agent observability is disabled by default. An administrator can enable it for y
 
 2.  Bind the observability setting to your project:
 
-    ```
+    ```bash
     curl -X POST \
         -H "Authorization: Bearer $(gcloud auth print-access-token)" \
         -H "x-goog-user-project: PROJECT_ID" \
@@ -921,7 +921,7 @@ To retain your trace data, do the following:
 
 2.  Find the location of your `_Trace` bucket:
 
-    ```
+    ```bash
     gcloud observability buckets list --location=- --project=PROJECT_ID
     ```
 
@@ -931,7 +931,7 @@ To retain your trace data, do the following:
 
 3.  Create a [linked dataset](https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction#linked_datasets) in your BigQuery project that points to your `_Trace` bucket:
 
-    ```
+    ```bash
     gcloud observability buckets datasets links create \
         projects/PROJECT_ID/locations/LOCATION/buckets/_Trace/datasets/Spans/links/LINK_NAME \
         --dataset=Spans \
@@ -948,7 +948,7 @@ To retain your trace data, do the following:
 
 4.  Create a [standard dataset](https://docs.cloud.google.com/bigquery/docs/datasets#create-dataset) in which to store your historical traces. The following command sets the [default partition expiration](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables#partition-expiration) to 90 days (7,776,000 seconds):
 
-    ```
+    ```bash
     bq --location=LOCATION mk \
         --dataset \
         --default_partition_expiration=7776000 \
@@ -960,7 +960,7 @@ To retain your trace data, do the following:
 
 5.  Create an empty partitioned table in your storage dataset with the same schema as the linked dataset. Partitioning by date helps you manage data retention and query costs. To create the table, run the following query in the SQL editor:
 
-    ```
+    ```sql
     CREATE TABLE `PROJECT_ID.STORAGE_DATASET.TABLE_NAME`
     PARTITION BY DATE(start_time)
     AS
@@ -973,7 +973,7 @@ To retain your trace data, do the following:
 
 6.  Create a [scheduled query](https://docs.cloud.google.com/bigquery/docs/scheduling-queries) to copy daily trace data from the linked dataset to your archive table. The following query copies data from the previous day:
 
-    ```
+    ```sql
     INSERT INTO `PROJECT_ID.STORAGE_DATASET.TABLE_NAME`
     SELECT *
     FROM `PROJECT_ID.LINK_NAME._AllSpans`
@@ -988,7 +988,7 @@ For more information, read about how to [find and explore traces](https://docs.c
 
 To turn off observability for your data agents, update your observability setting:
 
-```
+```bash
 gcloud gemini gibq-observability-settings update SETTING_NAME \
     --no-conversational-analytics-setting-metrics-enabled \
     --no-conversational-analytics-setting-traces-enabled \

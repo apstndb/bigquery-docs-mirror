@@ -54,7 +54,7 @@ Replace the following:
 
 The following example retrieves all columns from the `INFORMATION_SCHEMA.PROJECT_OPTIONS_CHANGES` view.
 
-```
+```googlesql
 SELECT
   *
 FROM

@@ -36,6 +36,8 @@ The predefined BigQuery roles that provide the required permissions are as follo
 
 Use GoogleSQL, the bq command-line tool, or the BigQuery API to create a table clone.
 
+You can't create a clone of a view, materialized view, or external table, and you can't use a clone operation to append data to an existing table. A clone also excludes data in write-optimized storage or time travel, and you can't clone a table's data from further back than the dataset's [time travel](https://docs.cloud.google.com/bigquery/docs/time-travel) window. For more information, see [table clone limitations](https://docs.cloud.google.com/bigquery/docs/table-clones-intro#limitations) .
+
 ### SQL
 
 To clone a table, use the [CREATE TABLE CLONE](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_clone_statement) statement.
@@ -44,7 +46,7 @@ To clone a table, use the [CREATE TABLE CLONE](https://docs.cloud.google.com/big
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE
     myproject.myDataset_backup.myTableClone
     CLONE myproject.myDataset.myTable;
@@ -64,7 +66,7 @@ Replace the following:
 
 Use a [`bq cp`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_cp) command with the `--clone` flag:
 
-```
+```bash
 bq cp --clone --no_clobber project1:myDataset.myTable PROJECT:DATASET.CLONE_NAME
 ```
 
@@ -78,7 +80,7 @@ The `--no_clobber` flag is required.
 
 If you are creating a clone in the same project as the base table, you can skip specifying a project, as shown following:
 
-```
+```bash
 bq cp --clone --no_clobber myDataset.myTable DATASET.CLONE_NAME
 ```
 
@@ -104,7 +106,7 @@ Call the [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/r
 </tr>
 <tr class="even">
 <td>Request body</td>
-<td><pre data-fenced=""><code>{
+<td><pre class="json"><code>{
   &quot;configuration&quot;: {
     &quot;copy&quot;: {
       &quot;sourceTables&quot;: [

@@ -45,7 +45,7 @@ This section discusses some of the highlights of GoogleSQL compared to legacy SQ
 
 Some of the GoogleSQL examples on this page make use of a [`WITH` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#with_clause) , which enables extraction or reuse of named subqueries. For example:
 
-```
+```googlesql
 #GoogleSQL
 WITH T AS (
   SELECT x FROM UNNEST([1, 2, 3, 4]) AS x
@@ -56,7 +56,7 @@ FROM T;
 
 This query defines a named subquery `T` that contains `x` values of 1, 2, 3, and 4. It selects `x` values from `T` and divides them by the sum of all `x` values in `T` . This query is equivalent to a query where the contents of `T` are inline:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   x / (SELECT SUM(x)
@@ -66,7 +66,7 @@ FROM (SELECT x FROM UNNEST([1, 2, 3, 4]) AS x);
 
 As another example, consider this query, which uses multiple named subqueries:
 
-```
+```googlesql
 #GoogleSQL
 WITH T AS (
   SELECT x FROM UNNEST([1, 2, 3, 4]) AS x
@@ -85,7 +85,7 @@ FROM TPlusOneTimesTwo;
 
 This query defines a sequence of transformations of the original data, followed by a `SELECT` statement over `TPlusOneTimesTwo` . This query is equivalent to the following query, which inlines the computations:
 
-```
+```googlesql
 #GoogleSQL
 SELECT (x + 1) * 2 AS z
 FROM (SELECT x FROM UNNEST([1, 2, 3, 4]) AS x);
@@ -97,7 +97,7 @@ For more information, see [`WITH` clause](https://docs.cloud.google.com/bigquery
 
 GoogleSQL supports [user-defined SQL functions](https://docs.cloud.google.com/bigquery/docs/user-defined-functions#sql-udf-structure) . You can use user-defined SQL functions to define common expressions and then reference them from the query. For example:
 
-```
+```googlesql
 #GoogleSQL
 -- Computes the harmonic mean of the elements in 'arr'.
 -- The harmonic mean of x_1, x_2, ..., x_n can be expressed as:
@@ -121,7 +121,7 @@ This query defines a SQL function named `HarmonicMean` and then applies it to th
 
 GoogleSQL supports subqueries in the `SELECT` list, `WHERE` clause, and anywhere else in the query that expects an expression. For example, consider the following GoogleSQL query that computes the fraction of warm days in Seattle in 2015:
 
-```
+```googlesql
 #GoogleSQL
 WITH SeattleWeather AS (
   SELECT *
@@ -140,7 +140,7 @@ The Seattle weather station has an ID of `'994014'` . The query computes the num
 
 In GoogleSQL, subqueries can reference correlated columns; that is, columns that originate from the outer query. For example, consider the following GoogleSQL query:
 
-```
+```googlesql
 #GoogleSQL
 WITH WashingtonStations AS (
   SELECT weather.stn AS station_id, ANY_VALUE(station.name) AS name
@@ -165,7 +165,7 @@ This query computes the names of weather stations in Washington state and the nu
 
 `ARRAY` and `STRUCT` are powerful concepts in GoogleSQL. As an example that uses both, consider the following query, which computes the top two articles for each day in the HackerNews dataset:
 
-```
+```googlesql
 #GoogleSQL
 WITH TitlesAndScores AS (
   SELECT
@@ -219,7 +219,7 @@ For more information see:
 
 GoogleSQL has a [stricter range of valid `TIMESTAMP` values](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#timestamp_type) than legacy SQL does. In GoogleSQL, valid `TIMESTAMP` values are in the range of `0001-01-01 00:00:00.000000` to `9999-12-31 23:59:59.999999` . For example, you can select the minimum and maximum `TIMESTAMP` values using GoogleSQL:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   min_timestamp,
@@ -237,7 +237,7 @@ This query returns `-62135596800000000` as `min_unix_micros` and `25340230079999
 
 If you select a column that contains timestamp values outside of this range, you receive an error:
 
-```
+```googlesql
 #GoogleSQL
 SELECT timestamp_column_with_invalid_values
 FROM MyTableWithInvalidTimestamps;
@@ -245,7 +245,7 @@ FROM MyTableWithInvalidTimestamps;
 
 This query returns the following error:
 
-```
+```googlesql
 Cannot return an invalid timestamp value of -8446744073709551617
 microseconds relative to the Unix epoch. The range of valid
 timestamp values is [0001-01-1 00:00:00, 9999-12-31 23:59:59.999999]
@@ -253,7 +253,7 @@ timestamp values is [0001-01-1 00:00:00, 9999-12-31 23:59:59.999999]
 
 To correct the error, one option is to define and use a [user-defined function](https://docs.cloud.google.com/bigquery/docs/user-defined-functions) to filter the invalid timestamps:
 
-```
+```googlesql
 #GoogleSQL
 CREATE TEMP FUNCTION TimestampIsValid(t TIMESTAMP) AS (
   t >= TIMESTAMP('0001-01-01 00:00:00') AND
@@ -267,7 +267,7 @@ WHERE TimestampIsValid(timestamp_column_with_invalid_values);
 
 Another option to correct the error is to use the [`SAFE_CAST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conversion_functions#safe_casting) function with the timestamp column. For example:
 
-```
+```googlesql
 #GoogleSQL
 SELECT SAFE_CAST(timestamp_column_with_invalid_values AS STRING) AS timestamp_string
 FROM MyTableWithInvalidTimestamps;
@@ -291,7 +291,7 @@ The following legacy SQL coercions are not supported in GoogleSQL and need to be
 
 For example, the following legacy SQL query uses implicit coercions:
 
-```
+```googlesql
 #legacySQL
 SELECT
   1 + true as boolean_int_coercion,
@@ -300,7 +300,7 @@ SELECT
 
 In GoogleSQL, this query is invalid. To achieve the same result, you must use explicit casting:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   1 + SAFE_CAST(true AS INT64) as boolean_coercion,
@@ -315,7 +315,7 @@ While GoogleSQL and legacy SQL syntaxes are similar, there are some crucial diff
 
 In legacy SQL, you escape reserved keywords and identifiers that contain invalid characters such as a space or hyphen `-` using square brackets `[]` . In GoogleSQL, you escape such keywords and identifiers using backticks `` ` `` . For example:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   word,
@@ -328,7 +328,7 @@ GROUP BY word;
 
 Legacy SQL allows reserved keywords in some places that GoogleSQL does not. For example, the following query fails due to a `Syntax error` using standard SQL:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   COUNT(*) AS rows
@@ -338,7 +338,7 @@ FROM
 
 To fix the error, escape the alias `rows` using backticks:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   COUNT(*) AS `rows`
@@ -423,7 +423,7 @@ In legacy SQL, to query a table with a project-qualified name, you can use eithe
 
 Example legacy SQL query:
 
-```
+```googlesql
 #legacySQL
 SELECT
   word
@@ -434,7 +434,7 @@ LIMIT 1;
 
 The GoogleSQL equivalent is:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   word
@@ -465,14 +465,14 @@ The equivalent of a partition decorator in GoogleSQL is a filter on the partitio
 
 For example, consider a legacy SQL query using a `table` partitioned over the `_PARTITIONTIME` pseudocolumn:
 
-```
+```googlesql
 #legacySQL
 SELECT * FROM dataset.table$20160501;
 ```
 
 The GoogleSQL equivalent is:
 
-```
+```googlesql
 #GoogleSQL
 SELECT * FROM dataset.table
 WHERE _PARTITIONTIME=TIMESTAMP('2016-05-01');
@@ -492,7 +492,7 @@ These functions are not supported in GoogleSQL, but they can be migrated using a
 
 For example, consider the following legacy SQL query, which counts the number of rows across 2010 and 2011 in the National Oceanic and Atmospheric Administration GSOD (global summary of the day) tables:
 
-```
+```googlesql
 #legacySQL
 SELECT COUNT(*)
 FROM TABLE_QUERY([bigquery-public-data:noaa_gsod],
@@ -501,7 +501,7 @@ FROM TABLE_QUERY([bigquery-public-data:noaa_gsod],
 
 An equivalent query using GoogleSQL is:
 
-```
+```googlesql
 #GoogleSQL
 SELECT COUNT(*)
 FROM `bigquery-public-data.noaa_gsod.*`
@@ -516,7 +516,7 @@ In legacy SQL, the comma operator `,` has the non-standard meaning of [`UNION AL
 
 For example, consider the following legacy SQL query:
 
-```
+```googlesql
 #legacySQL
 SELECT
   x,
@@ -528,7 +528,7 @@ FROM
 
 This is equivalent to the GoogleSQL query:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   x,
@@ -540,21 +540,21 @@ FROM
 
 Legacy SQL associates columns by name instead of by position. To get the same behavior in GoogleSQL, use `UNION ALL BY NAME` . For example, the following query shows a translation where the column names and order are swapped:
 
-```
+```googlesql
 #legacySQL
 SELECT * FROM (SELECT 1 AS A, 2 as B), (SELECT 3 AS B, 4 as A);
 ```
 
 The GoogleSQL equivalent will look like:
 
-```
+```googlesql
 #GoogleSQL
 SELECT * FROM (SELECT 1 AS A, 2 as B) UNION ALL BY NAME (SELECT 3 AS B, 4 as A);
 ```
 
 Where the result in both cases will be:
 
-```
+```googlesql
 +---+---+
 | A | B |
 +---+---+
@@ -569,7 +569,7 @@ You cannot query a logical view defined with legacy SQL using GoogleSQL, and con
 
 As an example, suppose that view `V` is defined using legacy SQL as:
 
-```
+```googlesql
 #legacySQL
 SELECT *, UTC_USEC_TO_DAY(timestamp_col) AS day
 FROM MyTable;
@@ -577,7 +577,7 @@ FROM MyTable;
 
 Suppose that view `W` is defined using legacy SQL as:
 
-```
+```googlesql
 #legacySQL
 SELECT user, action, day
 FROM V;
@@ -585,7 +585,7 @@ FROM V;
 
 Suppose that you execute the following legacy SQL query daily, but you want to migrate it to use GoogleSQL instead:
 
-```
+```googlesql
 #legacySQL
 SELECT EXACT_COUNT_DISTINCT(user), action, day
 FROM W
@@ -596,7 +596,7 @@ One possible migration path is to create new views using different names. The st
 
 Create a view named `V2` using GoogleSQL with the following contents:
 
-```
+```googlesql
 #GoogleSQL
 SELECT *, EXTRACT(DAY FROM timestamp_col) AS day
 FROM MyTable;
@@ -604,7 +604,7 @@ FROM MyTable;
 
 Create a view named `W2` using GoogleSQL with the following contents:
 
-```
+```googlesql
 #GoogleSQL
 SELECT user, action, day
 FROM V2;
@@ -612,7 +612,7 @@ FROM V2;
 
 Change your query that executes daily to use GoogleSQL and refer to `W2` instead:
 
-```
+```googlesql
 #GoogleSQL
 SELECT COUNT(DISTINCT user), action, day
 FROM W2
@@ -726,7 +726,7 @@ GoogleSQL supports `NULL` array elements, but raises an error if there is a `NUL
 
 Using legacy SQL, you can "dot" into a nested repeated field without needing to consider where the repetition occurs. In GoogleSQL, attempting to "dot" into a nested repeated field results in an error. For example:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url,
@@ -745,7 +745,7 @@ ARRAY<STRUCT<action STRING, html_url STRING, page_name STRING, ...>>
 
 To correct the error and return an array of `page_name` s in the result, use an `ARRAY` subquery instead. For example:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url,
@@ -761,7 +761,7 @@ For more information about arrays and `ARRAY` subqueries, see [Working with arra
 
 Using legacy SQL, you can filter repeated fields directly using a `WHERE` clause. In GoogleSQL, you can express similar logic with a `JOIN` comma operator followed by a filter. For example, consider the following legacy SQL query:
 
-```
+```googlesql
 #legacySQL
 SELECT
   payload.pages.title
@@ -772,7 +772,7 @@ WHERE payload.pages.page_name IN ('db_jobskill', 'Profession');
 
 This query returns all `title` s of pages for which the `page_name` is either `db_jobskill` or `Profession` . You can express a similar query in GoogleSQL as:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   page.title
@@ -784,7 +784,7 @@ WHERE page.page_name IN ('db_jobskill', 'Profession');
 
 One difference between the preceding legacy SQL and GoogleSQL queries is that if you unset the **Flatten Results** option and execute the legacy SQL query, `payload.pages.title` is `REPEATED` in the query result. To achieve the same semantics in GoogleSQL and return an array for the `title` column, use an `ARRAY` subquery instead:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   title
@@ -805,7 +805,7 @@ For more information about arrays, see [Working with arrays](https://docs.cloud.
 
 Legacy SQL preserves the structure of nested leaf fields in the `SELECT` list when the **Flatten Results** option is unset, whereas GoogleSQL does not. For example, consider the following legacy SQL query:
 
-```
+```googlesql
 #legacySQL
 SELECT
   repository.url,
@@ -817,7 +817,7 @@ LIMIT 5;
 
 This query returns `url` and `has_downloads` within a record named `repository` when **Flatten Results** is unset. Now consider the following GoogleSQL query:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url,
@@ -829,7 +829,7 @@ LIMIT 5;
 
 This query returns `url` and `has_downloads` as top-level columns; they are not part of a `repository` record or struct. To return them as part of a struct, use the `STRUCT` operator:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   STRUCT(
@@ -844,7 +844,7 @@ LIMIT 5;
 
 GoogleSQL does not have a `FLATTEN` function as in legacy SQL, but you can achieve similar semantics using the `JOIN` (comma) operator. For example, consider the following legacy SQL query:
 
-```
+```googlesql
 #legacySQL
 SELECT
   repository.url,
@@ -856,7 +856,7 @@ LIMIT 5;
 
 You can express a similar query in GoogleSQL as follows:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url,
@@ -869,7 +869,7 @@ LIMIT 5;
 
 Or, equivalently, use `JOIN` rather than the comma `,` operator:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url,
@@ -883,7 +883,7 @@ LIMIT 5;
 
 One important difference is that the legacy SQL query returns a row where `payload.pages.page_name` is `NULL` if `payload.pages` is empty. The standard SQL query, however, does not return a row if `payload.pages` is empty. To achieve exactly the same semantics, use a `LEFT JOIN` or `LEFT OUTER JOIN` . For example:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url,
@@ -901,7 +901,7 @@ For more information about arrays, see [Working with arrays](https://docs.cloud.
 
 The `OMIT IF` clause from legacy SQL lets you filter rows based on a condition that can apply to repeated fields. In GoogleSQL, you can model an `OMIT IF` clause with an `EXISTS` clause, `IN` clause, or simple filter. For example, consider the following legacy SQL query:
 
-```
+```googlesql
 #legacySQL
 SELECT
   repository.url,
@@ -914,7 +914,7 @@ OMIT RECORD IF
 
 The analogous GoogleSQL query is:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url
@@ -930,7 +930,7 @@ Here the `EXISTS` clause evaluates to `true` if there is at least one element of
 
 Alternatively, suppose that the legacy SQL query uses `IN` :
 
-```
+```googlesql
 #legacySQL
 SELECT
   repository.url,
@@ -942,7 +942,7 @@ OMIT RECORD IF NOT
 
 In GoogleSQL, you can express the query using an `EXISTS` clause with `IN` :
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url
@@ -955,7 +955,7 @@ WHERE EXISTS (
 
 Consider the following legacy SQL query that filters records with 80 or fewer pages:
 
-```
+```googlesql
 #legacySQL
 SELECT
   repository.url,
@@ -967,7 +967,7 @@ OMIT RECORD IF
 
 In this case, you can use a filter with `ARRAY_LENGTH` in GoogleSQL:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url
@@ -997,7 +997,7 @@ Some functions in legacy SQL return `NULL` for invalid input, potentially maskin
 
 Queries executed using GoogleSQL preserve any nesting and repetition of the columns in the result, and the **Flatten Results** option has no effect. To return top-level columns for nested fields, use the `.*` operator on struct columns. For example:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.*
@@ -1008,7 +1008,7 @@ LIMIT 5;
 
 To return top-level columns for repeated nested fields ( `ARRAY` s of `STRUCT` s), use a `JOIN` to take the cross product of the table's rows and the elements of the repeated nested field. For example:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   repository.url,
@@ -1026,7 +1026,7 @@ For more information about arrays and `ARRAY` subqueries, see [Working with arra
 
 Legacy SQL does not comply with the SQL standard in its handling of `NULL` with `NOT IN` conditions, whereas GoogleSQL does. Consider the following legacy SQL query, which finds the number of words that don't appear in the GitHub sample table as locations:
 
-```
+```googlesql
 #legacySQL
 SELECT COUNT(*)
 FROM [bigquery-public-data.samples.shakespeare]
@@ -1038,7 +1038,7 @@ WHERE word NOT IN (
 
 This query returns 163,716 as the count, indicating that there are 163,716 words that don't appear as locations in the GitHub table. Now consider the following GoogleSQL query:
 
-```
+```googlesql
 #GoogleSQL
 SELECT COUNT(*)
 FROM `bigquery-public-data.samples.shakespeare`
@@ -1050,7 +1050,7 @@ WHERE word NOT IN (
 
 This query returns 0 as the count. The difference is due to the semantics of `NOT IN` with GoogleSQL, which returns `NULL` if any value on the right hand side is `NULL` . To achieve the same results as with the legacy SQL query, use a `WHERE` clause to exclude the `NULL` values:
 
-```
+```googlesql
 #GoogleSQL
 SELECT COUNT(*)
 FROM `bigquery-public-data.samples.shakespeare`
@@ -1063,7 +1063,7 @@ WHERE word NOT IN (
 
 This query returns 163,716 as the count. Alternatively, use a `NOT EXISTS` condition:
 
-```
+```googlesql
 #GoogleSQL
 SELECT COUNT(*)
 FROM `bigquery-public-data.samples.shakespeare` AS t
@@ -1086,7 +1086,7 @@ With GoogleSQL, you use `CREATE TEMPORARY FUNCTION` as part of the query body ra
 
 Consider the following GoogleSQL query:
 
-```
+```googlesql
 #GoogleSQL
 -- Computes the harmonic mean of the elements in 'arr'.
 -- The harmonic mean of x_1, x_2, ..., x_n can be expressed as:
@@ -1116,7 +1116,7 @@ For more information about user-defined functions, see the [User-defined functio
 
 In legacy SQL, JavaScript functions operate on rows from a table. In standard SQL, as in the preceding example, JavaScript functions operate on values. To pass a row value to a JavaScript function using GoogleSQL, define a function that takes a struct of the same row type as the table. For example:
 
-```
+```googlesql
 #GoogleSQL
 -- Takes a struct of x, y, and z and returns a struct with a new field foo.
 CREATE TEMPORARY FUNCTION AddField(s STRUCT<x FLOAT64, y BOOL, z STRING>)
@@ -1154,7 +1154,7 @@ The legacy SQL `TABLE_DATE_RANGE` functions work on tables that conform to a spe
 
 For example, the following legacy SQL query finds the average temperature from a set of daily tables that contain Seattle area weather data:
 
-```
+```googlesql
 #legacySQL
 SELECT
   ROUND(AVG(TemperatureF),1) AS AVG_TEMP_F
@@ -1166,7 +1166,7 @@ FROM
 
 In GoogleSQL, an equivalent query uses a table wildcard and the `BETWEEN` clause.
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   ROUND(AVG(TemperatureF),1) AS AVG_TEMP_F
@@ -1186,7 +1186,7 @@ This function is equivalent to `TABLE_DATE_RANGE` , except that it fails with an
 
 Consider the same query as in the previous example, with the `TABLE_DATE_RANGE_STRICT` function:
 
-```
+```googlesql
 #legacySQL
 SELECT
   ROUND(AVG(TemperatureF),1) AS AVG_TEMP_F
@@ -1200,7 +1200,7 @@ To make an equivalent GoogleSQL query with error handling, the query should be s
 
 Translated query using [`WITH` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql#composability_using_with_clauses) and conditional `ERROR` :
 
-```
+```googlesql
 #GoogleSQL
 WITH MissingTables AS (
   SELECT
@@ -1228,7 +1228,7 @@ FROM MissingTables
 
 And using [BigQuery Scripting (procedural SQL)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language) :
 
-```
+```googlesql
 #GoogleSQL
 BEGIN
   DECLARE missing_suffixes STRING;
@@ -1269,7 +1269,7 @@ The legacy SQL `TABLE_QUERY` function lets you find table names based on pattern
 
 When migrating from legacy SQL to GoogleSQL, move the filter to the `WHERE` clause. For example, the following query finds the maximum temperatures across all years that end in the number `0` :
 
-```
+```googlesql
 #legacySQL
 SELECT
   max,
@@ -1287,7 +1287,7 @@ ORDER BY
 
 In GoogleSQL, an equivalent query uses a table wildcard and places the regular expression function, `REGEXP_CONTAINS` , in the `WHERE` clause:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   max,
@@ -1309,7 +1309,7 @@ In the legacy SQL `TABLE_QUERY(dataset, expr)` function, the second parameter is
 
 For example, the following legacy SQL query uses the entire table name in a regular expression to find the maximum temperatures across all years that end in the number `0` :
 
-```
+```googlesql
 #legacySQL
 SELECT
   max,
@@ -1328,7 +1328,7 @@ In GoogleSQL, an equivalent query can use the entire table name or only a part o
 
 However, longer prefixes perform better than empty prefixes, so the following example uses a longer prefix, which means that the value of `_TABLE_SUFFIX` is only part of the table name.
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   max,
@@ -1348,7 +1348,7 @@ ORDER BY
 
 In legacy SQL, you can query the [`__PARTITIONS_SUMMARY__` meta-table](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables#get_partition_metadata) to get partition metadata for a specific table.
 
-```
+```googlesql
 #legacySQL
 SELECT
   partition_id,
@@ -1367,7 +1367,7 @@ In GoogleSQL, you can query the [`INFORMATION_SCHEMA.PARTITIONS`](https://docs.c
 
 To migrate a query that uses `__PARTITIONS_SUMMARY__` and keep the output schema and error handling consistent, use the following GoogleSQL query:
 
-```
+```googlesql
 #GoogleSQL
 SELECT
   IF(partition_id IS NOT NULL, partition_id, ERROR('Table is not partitioned')) AS partition_id,

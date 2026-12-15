@@ -90,7 +90,7 @@ For example, the ERA5-Land dataset provides daily climate variable statistics an
 
 ### SQL
 
-```
+```googlesql
 WITH SimplifiedCountries AS (
   SELECT
     ST_SIMPLIFY(geometry, 10000) AS simplified_geometry,

@@ -73,7 +73,7 @@ You can transfer a subset of partitions from your Hive tables by providing a cus
 
 The following is an example of the filter JSON file structure:
 
-```
+```json
 {
   "filters": [
     {
@@ -154,7 +154,7 @@ To configure permissions for a Hive Metastore transfer, do the steps in the foll
 
 3.  If you are using a service account, grant the service agent the `roles/iam.serviceAccountTokenCreator` role with the following command:
 
-    ```
+    ```bash
     gcloud iam service-accounts add-iam-policy-binding
     SERVICE_ACCOUNT --member
     serviceAccount:service-PROJECT_NUMBER@gcp-sa-bigquerydatatransfer.iam.gserviceaccount.com --role
@@ -256,7 +256,7 @@ Select one of the following options:
 
 To schedule Hive Metastore transfer, enter the `bq mk` command and supply the transfer creation flag `--transfer_config` :
 
-```
+```bash
 bq mk --transfer_config
   --data_source=hadoop display_name='TRANSFER_NAME'
   --service_account_name='SERVICE_ACCOUNT'
@@ -320,7 +320,7 @@ Before using this automation script, do the following:
 
 2.  To authenticate with Google Cloud so `gsutil` can upload files to Cloud Storage, run the following command:
 
-    ```
+    ```bash
     gcloud auth login
     ```
 
@@ -328,7 +328,7 @@ Before using this automation script, do the following:
 
 1.  Save the following script to a local file. This script is designed to be configured and executed by a `cron` daemon to automate the extraction and upload process of metadata output.
 
-    ```
+    ```bash
     #!/bin/bash
 
     # Exit immediately if a command exits with a non-zero status.
@@ -670,7 +670,7 @@ Run the API request with the following information:
 
 `curl` command:
 
-```
+```bash
 curl -X GET 
 
   "https://bigquerydatatransfer.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/transferConfigs/CONFIG_ID/transferResources" 
@@ -694,13 +694,13 @@ To get the status of a specific table or partition, use the [`projects.locations
 
 Run the API request with the following information:
 
-```
+```json
 GET https://bigquerydatatransfer.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/transferConfigs/CONFIG_ID/transferResources/RESOURCE_ID
 ```
 
 `curl` command:
 
-```
+```bash
 curl -X GET 
 
   "https://bigquerydatatransfer.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/transferConfigs/CONFIG_ID/transferResources/RESOURCE_ID" 

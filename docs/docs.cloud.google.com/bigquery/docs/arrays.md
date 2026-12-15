@@ -16,7 +16,7 @@ You can combine arrays using functions like `ARRAY_CONCAT()` , and convert array
 
 Consider the following table called `Sequences` . This table contains the column `some_numbers` of the `ARRAY` data type.
 
-```
+```googlesql
 WITH
   Sequences AS (
     SELECT [0, 1, 1, 2, 3, 5] AS some_numbers UNION ALL
@@ -36,7 +36,7 @@ SELECT * FROM Sequences;
 
 To access array elements in the `some_numbers` column, specify which type of indexing you want to use: either [`index`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#array_subscript_operator) or [`OFFSET(index)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#array_subscript_operator) for zero-based indexes, or [`ORDINAL(index)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#array_subscript_operator) for one-based indexes:
 
-```
+```googlesql
 SELECT
   some_numbers,
   some_numbers[0] AS index_0,
@@ -57,7 +57,7 @@ FROM Sequences;
 
 To access the first or last element in an array, use the [`ARRAY_FIRST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#array_first) or [`ARRAY_LAST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#array_last) function:
 
-```
+```googlesql
 SELECT
   some_numbers,
   ARRAY_FIRST(some_numbers) AS first_element,
@@ -75,7 +75,7 @@ FROM Sequences;
 
 With the `ARRAY_FIRST` and `ARRAY_LAST` functions, if an array is empty, the function produces an error:
 
-```
+```googlesql
 WITH
   Sequences AS (
     SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
@@ -94,7 +94,7 @@ FROM Sequences;
 
 To handle empty arrays when accessing first and last elements, you can use the [`ARRAY_LENGTH`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#array_length) function within a `SAFE_OFFSET` of `-1` . The query returns `NULL` values for any empty arrays instead of an error:
 
-```
+```googlesql
 SELECT
   some_numbers,
   some_numbers[SAFE_OFFSET(ARRAY_LENGTH(some_numbers) - 1)] AS last_element
@@ -115,7 +115,7 @@ FROM Sequences;
 
 The [`ARRAY_LENGTH`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#array_length) function returns the length of an array.
 
-```
+```googlesql
 WITH Sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
    UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -141,7 +141,7 @@ Because `UNNEST` destroys the order of the `ARRAY` elements, you may wish to res
 
 **Example**
 
-```
+```googlesql
 SELECT *
 FROM UNNEST(['foo', 'bar', 'baz', 'qux', 'corge', 'garply', 'waldo', 'fred'])
   AS element
@@ -170,7 +170,7 @@ With a [correlated](https://docs.cloud.google.com/bigquery/docs/reference/standa
 
 The following example uses [`UNNEST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#unnest_operator) to return a row for each element in the array column. Because of the `INNER JOIN` , the `id` column contains the `id` values for the row in `Sequences` that contains each number.
 
-```
+```googlesql
 WITH
   Sequences AS (
     SELECT 1 AS id, [0, 1, 1, 2, 3, 5] AS some_numbers
@@ -202,7 +202,7 @@ INNER JOIN UNNEST(Sequences.some_numbers) AS flattened_numbers;
 
 Note that for correlated joins the `UNNEST` operator is optional and the `INNER JOIN` can be expressed as a `CROSS JOIN` or a comma cross join. Using the comma cross join shorthand notation, the previous example is consolidated as follows:
 
-```
+```googlesql
 WITH
   Sequences AS (
     SELECT 1 AS id, [0, 1, 1, 2, 3, 5] AS some_numbers
@@ -239,7 +239,7 @@ If a table contains an `ARRAY` of `STRUCT` s, you can [flatten the `ARRAY`](http
 
 The following example uses `UNNEST` with `INNER JOIN` to flatten an `ARRAY` of `STRUCT` s.
 
-```
+```googlesql
 WITH
   Races AS (
     SELECT
@@ -281,7 +281,7 @@ You can find specific information from repeated fields. For example, the followi
 
 **Example**
 
-```
+```googlesql
 WITH
   Races AS (
     SELECT
@@ -318,7 +318,7 @@ FROM Races;
 
 You can also get information from nested repeated fields. For example, the following statement returns the runner who had the fastest lap in an 800M race.
 
-```
+```googlesql
 WITH
   Races AS (
     SELECT
@@ -353,7 +353,7 @@ FROM Races;
 
 Notice that the preceding query uses the comma operator ( `,` ) to perform a cross join and flatten the array. This is equivalent to using an explicit `CROSS JOIN` , or the following example which uses an explicit `INNER JOIN` :
 
-```
+```googlesql
 WITH
   Races AS (
     SELECT "800M" AS race,
@@ -387,7 +387,7 @@ FROM Races;
 
 Flattening arrays with `INNER JOIN` excludes rows that have empty or `NULL` arrays. If you want to include these rows, use `LEFT JOIN` .
 
-```
+```googlesql
 WITH
   Races AS (
     SELECT
@@ -439,7 +439,7 @@ A common task when working with arrays is turning a subquery result into an arra
 
 For example, consider the following operation on the `Sequences` table:
 
-```
+```googlesql
 WITH Sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
   UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -468,7 +468,7 @@ The following example uses a `WHERE` clause in the `ARRAY()` operator's subquery
 
 > **Note:** In the following examples, the resulting rows are not ordered.
 
-```
+```googlesql
 WITH Sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
    UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -492,7 +492,7 @@ Notice that the third row contains an empty array, because the elements in the c
 
 You can also filter arrays by using `SELECT DISTINCT` to return only unique elements within an array.
 
-```
+```googlesql
 WITH Sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers)
 SELECT ARRAY(SELECT DISTINCT x
@@ -508,7 +508,7 @@ FROM Sequences;
 
 You can also filter rows of arrays by using the [`IN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators#in_operators) keyword. This keyword filters rows containing arrays by determining if a specific value matches an element in the array.
 
-```
+```googlesql
 WITH Sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
    UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -542,7 +542,7 @@ To scan an array for a specific value, use the `IN` operator with `UNNEST` .
 
 The following example returns `true` if the array contains the number 2.
 
-```
+```googlesql
 SELECT 2 IN UNNEST([0, 1, 1, 2, 3, 5]) AS contains_value;
 
 /*----------------+
@@ -558,7 +558,7 @@ To return the rows of a table where the array column contains a specific value, 
 
 The following example returns the `id` value for the rows where the array column contains the value 2.
 
-```
+```googlesql
 WITH Sequences AS
   (SELECT 1 AS id, [0, 1, 1, 2, 3, 5] AS some_numbers
    UNION ALL SELECT 2 AS id, [2, 4, 8, 16, 32] AS some_numbers
@@ -584,7 +584,7 @@ To scan an array for values that match a condition, use `UNNEST` to return a tab
 
 The following example returns the `id` value for the rows where the array column contains values greater than 5.
 
-```
+```googlesql
 WITH
   Sequences AS (
     SELECT 1 AS id, [0, 1, 1, 2, 3, 5] AS some_numbers
@@ -613,7 +613,7 @@ To search an array of `STRUCT` values for a field whose value matches a conditio
 
 The following example returns the rows where the array column contains a `STRUCT` whose field `b` has a value greater than 3.
 
-```
+```googlesql
 WITH
   Sequences AS (
     SELECT 1 AS id, [STRUCT(0 AS a, 1 AS b)] AS some_numbers
@@ -638,7 +638,7 @@ WHERE EXISTS(SELECT 1 FROM UNNEST(some_numbers) WHERE b > 3);
 
 With GoogleSQL, you can aggregate values into an array using `ARRAY_AGG()` .
 
-```
+```googlesql
 WITH Fruits AS
   (SELECT "apple" AS fruit
    UNION ALL SELECT "pear" AS fruit
@@ -655,7 +655,7 @@ FROM Fruits;
 
 The array returned by `ARRAY_AGG()` is in an arbitrary order, since the order in which the function concatenates values isn't guaranteed. To order the array elements, use `ORDER BY` :
 
-```
+```googlesql
 WITH Fruits AS
   (SELECT "apple" AS fruit
    UNION ALL SELECT "pear" AS fruit
@@ -672,7 +672,7 @@ FROM Fruits;
 
 You can also apply aggregate functions such as `SUM()` to the elements in an array. For example, the following query returns the sum of array elements for each row of the `Sequences` table.
 
-```
+```googlesql
 WITH Sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
    UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -693,7 +693,7 @@ FROM Sequences AS s;
 
 GoogleSQL also supports an aggregate function, `ARRAY_CONCAT_AGG()` , which concatenates the elements of an array column across rows.
 
-```
+```googlesql
 WITH Aggregates AS
   (SELECT [1,2] AS numbers
    UNION ALL SELECT [3,4] AS numbers
@@ -718,7 +718,7 @@ The second argument is the separator that the function will insert between input
 
 Example:
 
-```
+```googlesql
 WITH Words AS
   (SELECT ["Hello", "World"] AS greeting)
 SELECT ARRAY_TO_STRING(greeting, " ") AS greetings
@@ -739,7 +739,7 @@ The optional third argument takes the place of `NULL` values in the input array.
 
 Example:
 
-```
+```googlesql
 SELECT
   ARRAY_TO_STRING(arr, ".", "N") AS non_empty_string,
   ARRAY_TO_STRING(arr, ".", "") AS empty_string,
@@ -757,7 +757,7 @@ FROM (SELECT ["a", NULL, "b", NULL, "c", NULL] AS arr);
 
 In some cases, you might want to combine multiple arrays into a single array. You can accomplish this using the `ARRAY_CONCAT()` function.
 
-```
+```googlesql
 SELECT ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) AS count_to_six;
 
 /*--------------------------------------------------+
@@ -771,7 +771,7 @@ SELECT ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) AS count_to_six;
 
 Consider the following table called `arrays_table` . The first column in the table is an array of integers and the second column contains two nested arrays of integers.
 
-```
+```googlesql
 WITH arrays_table AS (
   SELECT
     [1, 2] AS regular_array,
@@ -792,7 +792,7 @@ SELECT * FROM arrays_table;
 
 You can update arrays in a table by using the `UPDATE` statement. The following example inserts the number 5 into the `regular_array` column, and inserts the elements from the `first_array` field of the `nested_arrays` column into the `second_array` field:
 
-```
+```googlesql
 UPDATE
   arrays_table
 SET
@@ -816,7 +816,7 @@ Given two arrays of equal size, you can merge them into a single array consistin
 
 You can zip arrays with `UNNEST` and `WITH OFFSET` . In this example, each value pair is stored as a `STRUCT` in an array.
 
-```
+```googlesql
 WITH
   Combinations AS (
     SELECT
@@ -849,7 +849,7 @@ You can use input arrays of different lengths as long as the first array is equa
 
 To get a zipped array that includes all the elements even when the input arrays are different lengths, change `LEAST` to `GREATEST` . Elements of either array that have no associated element in the other array will be paired with `NULL` .
 
-```
+```googlesql
 WITH
   Combinations AS (
     SELECT
@@ -883,7 +883,7 @@ SELECT
 
 GoogleSQL doesn't support building [arrays of arrays](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#array_type) directly. Instead, you must create an array of structs, with each struct containing a field of type `ARRAY` . To illustrate this, consider the following `Points` table:
 
-```
+```googlesql
 /*----------+
  | point    |
  +----------+
@@ -897,7 +897,7 @@ GoogleSQL doesn't support building [arrays of arrays](https://docs.cloud.google.
 
 Now, let's say you wanted to create an array consisting of each `point` in the `Points` table. To accomplish this, wrap the array returned from each row in a `STRUCT` , as shown below.
 
-```
+```googlesql
 WITH Points AS
   (SELECT [1, 5] AS point
    UNION ALL SELECT [2, 8] AS point

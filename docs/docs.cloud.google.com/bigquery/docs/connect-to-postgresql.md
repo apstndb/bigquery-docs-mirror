@@ -39,7 +39,7 @@ Enable the necessary APIs, configure your PostgreSQL database, and grant Identit
 
 3.  In your PostgreSQL database, create a dedicated database user with `SELECT` privileges on the tables or schema that you intend to query:
 
-    ```
+    ```sql
     CREATE USER USER_NAME WITH PASSWORD 'PASSWORD';
     GRANT USAGE ON SCHEMA SCHEMA_NAME TO USER_NAME;
     GRANT SELECT ON ALL TABLES IN SCHEMA SCHEMA_NAME TO USER_NAME;
@@ -110,7 +110,7 @@ You can connect BigQuery to PostgreSQL in the Google Cloud console or the bq com
 
 Use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) with the `--connection` flag:
 
-```
+```bash
 bq mk --connection \
   --location=LOCATION \
   --project_id=PROJECT_ID \

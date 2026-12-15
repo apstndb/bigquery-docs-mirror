@@ -10,11 +10,9 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature may not be available when using reservations that are created with certain BigQuery editions. For more information about which features are enabled in each edition, see [Introduction to BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
 
-BigQuery supports [data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking) at the column level. You can use data masking to selectively obscure column data for user groups, while still allowing them access to the column. Data masking functionality is built on top of [column-level access control](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) , so you should familiarize yourself with that feature before you proceed.
+Dynamic data masking in BigQuery lets you selectively obscure sensitive column data for specific user groups while still letting those users query the column. Built on top of [column-level access control](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro) , data masking lets you configure tiered visibility—such as full access, masked values, or no access—for different roles without modifying underlying queries. For example, you can grant an accounting team full access to raw tax identifiers while displaying masked values to data analysts.
 
-When you use data masking in combination with column-level access control, you can configure a range of access to column data, from full access to no access, based on the needs of different user groups. For example, for tax ID data, you might want to grant your accounting group full access, your analyst group masked access, and your sales group no access.
-
-This document describes using policy tags for data masking. As an alternative, you can use [data governance tags](https://docs.cloud.google.com/bigquery/docs/tags#data-governance-tags) , which are Resource Manager tags used for data masking and column-level access control.
+This document focuses on configuring data masking by using policy tags. Alternatively, you can use [data governance tags](https://docs.cloud.google.com/bigquery/docs/tags#data-governance-tags) based on Resource Manager tags.
 
 > **Note:** The `datacatalog.googleapis.com` API must remain enabled to create and manage the Data Catalog policy tags and taxonomies used for data masking and column-level security. Although Data Catalog metadata search and catalog features are deprecated and transitioning to Knowledge Catalog, the Policy Tag Manager service (taxonomies and policy tags), its `datacatalog.googleapis.com` API methods and audit logs, and the `roles/datacatalog` Identity and Access Management (IAM) roles aren't deprecated.
 
@@ -502,13 +500,13 @@ Partially compatible. You can call the [`SEARCH`](https://docs.cloud.google.com/
 
 When you call the `SEARCH` function on columns that have data masking applied, you must use search criteria compatible with your level of access. For example, if you have Masked Reader access with a Hash (SHA-256) data masking rule, you would use the hash value in your `SEARCH` clause, similar to the following:
 
-```
+```googlesql
 SELECT * FROM myDataset.Customers WHERE SEARCH(Email, "sg172y34shw94fujaweu");
 ```
 
 If you have Fine-Grained Reader access, you would use the actual column value in your `SEARCH` clause, similar to the following:
 
-```
+```googlesql
 SELECT * FROM myDataset.Customers WHERE SEARCH(Email, "jane.doe@example.com");
 ```
 

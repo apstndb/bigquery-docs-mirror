@@ -65,7 +65,7 @@ Replace the following:
 
 For example:
 
-```
+```googlesql
 -- Returns metadata for views in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.MATERIALIZED_VIEWS;
 
@@ -81,7 +81,7 @@ The following example retrieves all the unhealthy materialized views from the `I
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA.MATERIALIZED_VIEWS` ; for example, `` `myproject`.mydataset.INFORMATION_SCHEMA.MATERIALIZED_VIEWS `` .
 
-```
+```googlesql
 SELECT
   table_name, last_refresh_status
 FROM
@@ -109,7 +109,7 @@ The following example retrieves the `last_refresh_time` and `refresh_watermark` 
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format: `` `  ``` project_id ```  `.  ``` dataset `` .INFORMATION_SCHEMA.MATERIALIZED_VIEWS` ; for example, `` `myproject`.mydataset.INFORMATION_SCHEMA.MATERIALIZED_VIEWS `` .
 
-```
+```googlesql
 SELECT
   table_name, last_refresh_time, refresh_watermark
 FROM

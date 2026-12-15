@@ -85,7 +85,7 @@ Query the [`INFORMATION_SCHEMA.SCHEMATA_OPTIONS` view](https://docs.cloud.google
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -454,7 +454,7 @@ Query the [`INFORMATION_SCHEMA.JOB_BY_*` views](https://docs.cloud.google.com/bi
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       query,
       labels
@@ -511,7 +511,7 @@ Query the [`INFORMATION_SCHEMA.RESERVATIONS` views](https://docs.cloud.google.co
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       reservation_name,
       labels
@@ -532,7 +532,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq show`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) command to view the reservation labels.
 
-```
+```bash
 bq show --format=prettyjson --reservation=true --location=LOCATION RESERVATION_NAME
 ```
 

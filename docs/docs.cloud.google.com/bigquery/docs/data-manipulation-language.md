@@ -40,7 +40,7 @@ The following sections describe the different types of DML statements and how yo
 
 Use the `INSERT` statement to add new rows to an existing table. The following example inserts new rows into the table `dataset.Inventory` with explicitly specified values.
 
-```
+```googlesql
 INSERT dataset.Inventory (product, quantity)
 VALUES('whole milk', 10),
       ('almond milk', 20),
@@ -69,7 +69,7 @@ For more information about INSERT statements, see [`INSERT` statement](https://d
 
 Use the `DELETE` statement to delete rows in a table. The following example deletes all rows in the table `dataset.Inventory` that have the `quantity` value `0` .
 
-```
+```googlesql
 DELETE dataset.Inventory
 WHERE quantity = 0
 
@@ -91,7 +91,7 @@ To delete all rows in a table, use the `TRUNCATE TABLE` statement instead. For m
 
 Use the `TRUNCATE` statement to remove all rows from a table, but leave the table metadata intact, including table schema, description, and labels. The following example removes all rows from the table `dataset.Inventory` .
 
-```
+```googlesql
 TRUNCATE dataset.Inventory
 ```
 
@@ -101,7 +101,7 @@ To delete specific rows in a table, use the `DELETE` statement instead. For more
 
 Use the `UPDATE` statement to update existing rows in a table. The `UPDATE` statement must also include the `WHERE` keyword to specify a condition. The following example reduces the `quantity` value of rows by 10 for products that contain the string `milk` .
 
-```
+```googlesql
 UPDATE dataset.Inventory
 SET quantity = quantity - 10,
 WHERE product LIKE '%milk%'
@@ -182,7 +182,7 @@ To enable fine-grained DML, set the [`enable_fine_grained_mutations` table optio
 
 To create a new table with fine-grained DML, use the [`CREATE TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) :
 
-```
+```googlesql
 CREATE TABLE mydataset.mytable (
   product STRING,
   inventory INT64)
@@ -191,14 +191,14 @@ OPTIONS(enable_fine_grained_mutations = TRUE);
 
 To alter an existing table with fine-grained DML, use the [`ALTER TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 SET OPTIONS(enable_fine_grained_mutations = TRUE);
 ```
 
 To alter all existing tables in a dataset with fine-grained DML, use the [`ALTER TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) :
 
-```
+```googlesql
 FOR record IN
  (SELECT CONCAT(table_schema, '.', table_name) AS table_path
  FROM mydataset.INFORMATION_SCHEMA.TABLES)
@@ -212,7 +212,7 @@ After the `enable_fine_grained_mutations` option is set to `TRUE` , mutating DML
 
 To determine if a table has been enabled with fine-grained DML, query the [`INFORMATION_SCHEMA.TABLES` view](https://docs.cloud.google.com/bigquery/docs/information-schema-tables) . The following example checks which tables within a dataset have been enabled with this feature:
 
-```
+```googlesql
 SELECT
   table_schema AS datasetId,
   table_name AS tableId,
@@ -227,7 +227,7 @@ Replace `DATASET_NAME` with the name of the dataset in which to check if any tab
 
 To disable fine-grained DML from an existing table, use the [`ALTER TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) .
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 SET OPTIONS(enable_fine_grained_mutations = FALSE);
 ```
@@ -268,7 +268,7 @@ The timing of offloaded garbage collection tasks is determined by the frequency 
 
 To identify offloaded fine-grained DML deleted data processing jobs, query the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) :
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -306,7 +306,7 @@ For best performance, Google recommends the following patterns:
 
 - If you often update rows where one or more columns fall within a narrow range of values, consider using [clustered tables](https://docs.cloud.google.com/bigquery/docs/clustered-tables) . Clustering ensures that changes are limited to specific sets of blocks, reducing the amount of data that needs to be read and written. The following is an example of an `UPDATE` statement that filters on a range of column values:
 
-  ```
+  ```googlesql
   UPDATE mydataset.mytable
   SET string_col = 'some string'
   WHERE id BETWEEN 54 AND 75;
@@ -314,7 +314,7 @@ For best performance, Google recommends the following patterns:
 
   Here is a similar example that filters on a small list of column values:
 
-  ```
+  ```googlesql
   UPDATE mydataset.mytable
   SET string_col = 'some string'
   WHERE id IN (54, 57, 60);

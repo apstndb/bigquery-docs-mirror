@@ -41,7 +41,7 @@ To send a federated query to SAP Datasphere from a GoogleSQL query, use the [EXT
 
 The following example is a federated query that joins a table in SAP Datasphere named `ORDERS` and a table in BigQuery named `mydataset.customers` .
 
-```
+```googlesql
 SELECT c.customer_id, c.name, rq.first_order_date
 FROM mydataset.customers AS c
 LEFT OUTER JOIN EXTERNAL_QUERY(
@@ -57,7 +57,7 @@ GROUP BY c.customer_id, c.name, rq.first_order_date;
 
 The following examples use the [EXTERNAL_QUERY function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions#external_query) to retrieve database metadata from the `SYS` schema in SAP Datasphere.
 
-```
+```googlesql
 -- List all views in a schema.
 SELECT * FROM EXTERNAL_QUERY(
   'connection_id',
@@ -65,7 +65,7 @@ SELECT * FROM EXTERNAL_QUERY(
      WHERE SCHEMA_NAME = 'MY_SCHEMA'''');
 ```
 
-```
+```googlesql
 -- List all columns in a view.
 SELECT * FROM EXTERNAL_QUERY(
   'connection_id',

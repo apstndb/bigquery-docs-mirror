@@ -93,7 +93,7 @@ Install the BigQuery extensions and then use them to explore and analyze your da
 
 2.  Set the environment variables to connect to your BigQuery project:
 
-    ```
+    ```bash
     export BIGQUERY_PROJECT="PROJECT_ID"
     ```
 
@@ -108,19 +108,19 @@ Install the BigQuery extensions and then use them to explore and analyze your da
 
     - Optional: install the BigQuery Data Analytics extension:
 
-      ```
+      ```bash
       gemini extensions install https://github.com/gemini-cli-extensions/bigquery-data-analytics
       ```
 
     - Optional: install the BigQuery conversational analytics extension:
 
-      ```
+      ```bash
       gemini extensions install https://github.com/gemini-cli-extensions/bigquery-conversational-analytics
       ```
 
 4.  Start the Gemini CLI in interactive mode to explore and analyze your data:
 
-    ```
+    ```bash
     gemini
     ```
 

@@ -68,7 +68,7 @@ To configure the `default_location` setting at the organization level, follow th
 
 3.  To configure the `default_location` setting, enter the following DDL statement into the query editor:
 
-    ```
+    ```googlesql
     ALTER ORGANIZATION
       SET OPTIONS (
       `default_location` = 'LOCATION'
@@ -79,7 +79,7 @@ To configure the `default_location` setting at the organization level, follow th
 
 4.  Alternatively, to remove the `default_location` setting at the organization level, enter the following DDL statement into the query editor:
 
-    ```
+    ```googlesql
     ALTER ORGANIZATION
       SET OPTIONS (
       `default_location` = NULL
@@ -92,7 +92,7 @@ To configure the `default_location` setting at the organization level, follow th
 
 To configure the `default_location` setting at the organization level, enter the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--use_legacy_sql` flag set to `false` , and supply the following DDL statement as the query parameter:
 
-```
+```googlesql
 ALTER ORGANIZATION
   SET OPTIONS (
   `default_location` = 'LOCATION'
@@ -103,7 +103,7 @@ Replace `LOCATION` with a BigQuery [region or multi-region location](https://doc
 
 Alternatively, to remove the `default_location` setting at the organization level, enter the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--use_legacy_sql` flag set to `false` , and supply the following DDL statement as the query parameter:
 
-```
+```googlesql
 ALTER ORGANIZATION
   SET OPTIONS (
   `default_location` = NULL
@@ -132,7 +132,7 @@ To configure the `default_location` setting at the project level, follow these s
 
 3.  To configure the `default_location` setting, enter the following DDL statement into the query editor:
 
-    ```
+    ```googlesql
     ALTER PROJECT PROJECT_ID
       SET OPTIONS (
       `default_location` = 'LOCATION'
@@ -147,7 +147,7 @@ To configure the `default_location` setting at the project level, follow these s
 
 4.  Alternatively, to remove the `default_location` setting at the project level, enter the following DDL statement into the query editor:
 
-    ```
+    ```googlesql
     ALTER PROJECT PROJECT_ID
       SET OPTIONS (
       `default_location` = NULL
@@ -162,7 +162,7 @@ To configure the `default_location` setting at the project level, follow these s
 
 To configure the `default_location` setting at the project level, enter the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--use_legacy_sql` flag set to `false` , and supply the following DDL statement as the query parameter:
 
-```
+```googlesql
 ALTER PROJECT PROJECT_ID
   SET OPTIONS (
   `default_location` = 'LOCATION'
@@ -176,7 +176,7 @@ Replace the following:
 
 Alternatively, to remove the `default_location` setting at the project level, enter the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--use_legacy_sql` flag set to `false` , and supply the following DDL statement as the query parameter:
 
-```
+```googlesql
 ALTER PROJECT PROJECT_ID
   SET OPTIONS (
   `default_location` = NULL
@@ -224,7 +224,7 @@ To configure regional organization settings, follow these steps:
 
 3.  To configure the regional organization settings, enter the following DDL statement into the query editor:
 
-    ```
+    ```googlesql
     ALTER ORGANIZATION
       SET OPTIONS (
       `region-REGION.default_time_zone`= 'America/Chicago',
@@ -243,7 +243,7 @@ To configure regional organization settings, follow these steps:
 
 4.  Alternatively, to remove the regional organization settings, enter the following DDL statement into the query editor:
 
-    ```
+    ```googlesql
     ALTER ORGANIZATION
       SET OPTIONS (
       `region-REGION.default_time_zone` = NULL,
@@ -260,7 +260,7 @@ To configure regional organization settings, follow these steps:
 
 To configure the regional organization settings, enter the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--use_legacy_sql` flag set to `false` , and supply the following DDL statement as the query parameter:
 
-```
+```googlesql
 ALTER ORGANIZATION
   SET OPTIONS (
   `region-REGION.default_time_zone`= 'America/Chicago',
@@ -279,7 +279,7 @@ Replace the following:
 
 Alternatively, to remove the regional organization settings, enter the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--use_legacy_sql` flag set to `false` , and supply the following DDL statement as the query parameter:
 
-```
+```googlesql
 ALTER ORGANIZATION
   SET OPTIONS (
   `region-REGION.default_time_zone` = NULL,
@@ -325,7 +325,7 @@ To configure regional project settings, follow these steps:
 
 3.  To configure the regional project settings, enter the following DDL statement into the query editor:
 
-    ```
+    ```googlesql
     ALTER PROJECT PROJECT_ID
      SET OPTIONS (
      `region-REGION.default_time_zone` = 'America/Los_Angeles',
@@ -348,7 +348,7 @@ To configure regional project settings, follow these steps:
 
 4.  Alternatively, to remove the regional project settings, enter the following DDL statement into the query editor:
 
-    ```
+    ```googlesql
     ALTER PROJECT PROJECT_ID
       SET OPTIONS (
       `region-REGION.default_time_zone` = NULL,
@@ -368,7 +368,7 @@ To configure regional project settings, follow these steps:
 
 To configure the regional project settings, enter the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--use_legacy_sql` flag set to `false` , and supply the following DDL statement as the query parameter:
 
-```
+```googlesql
 ALTER PROJECT PROJECT_ID
   SET OPTIONS (
   `region-REGION.default_time_zone` = 'America/Los_Angeles',
@@ -391,7 +391,7 @@ Replace the following:
 
 Alternatively, to remove the regional project settings, enter the [`bq query` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) with the `--use_legacy_sql` flag set to `false` , and supply the following DDL statement as the query parameter:
 
-```
+```googlesql
 ALTER PROJECT PROJECT_ID
   SET OPTIONS (
   `region-REGION.default_time_zone` = NULL,
@@ -427,13 +427,13 @@ Use the following query examples to retrieve your project and organization setti
 
 To view all global organization settings, run the following query:
 
-```
+```googlesql
 SELECT * FROM INFORMATION_SCHEMA.ORGANIZATION_OPTIONS;
 ```
 
 To view only the `default_location` organization setting, run the following query:
 
-```
+```googlesql
 SELECT
     option_value
 FROM INFORMATION_SCHEMA.ORGANIZATION_OPTIONS
@@ -442,13 +442,13 @@ WHERE option_name = 'default_location'
 
 To view all effective global configurations for your default project, run the following query:
 
-```
+```googlesql
 SELECT * FROM INFORMATION_SCHEMA.EFFECTIVE_PROJECT_OPTIONS;
 ```
 
 To view only the effective `default_location` setting for your default project, run the following query:
 
-```
+```googlesql
 SELECT
     option_value
 FROM INFORMATION_SCHEMA.EFFECTIVE_PROJECT_OPTIONS
@@ -457,13 +457,13 @@ WHERE option_name = 'default_location'
 
 To view all global configurations for your default project, run the following query:
 
-```
+```googlesql
 SELECT * FROM INFORMATION_SCHEMA.PROJECT_OPTIONS;
 ```
 
 To view only the `default_location` setting for your default project, run the following query:
 
-```
+```googlesql
 SELECT
     option_value
 FROM INFORMATION_SCHEMA.PROJECT_OPTIONS
@@ -474,19 +474,19 @@ WHERE option_name = 'default_location'
 
 To view the configurations under an organization in the `us` region, run the following query:
 
-```
+```googlesql
 SELECT * FROM region-us.INFORMATION_SCHEMA.ORGANIZATION_OPTIONS;
 ```
 
 To view the effective configurations under your default project in the `us` region, run the following query:
 
-```
+```googlesql
 SELECT * FROM region-us.INFORMATION_SCHEMA.EFFECTIVE_PROJECT_OPTIONS;
 ```
 
 To view the configurations under your default project in the `us` region, run the following query:
 
-```
+```googlesql
 SELECT * FROM region-us.INFORMATION_SCHEMA.PROJECT_OPTIONS;
 ```
 

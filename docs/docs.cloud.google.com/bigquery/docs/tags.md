@@ -181,7 +181,7 @@ Use the [`CREATE SCHEMA` statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SCHEMA PROJECT_ID.DATASET_ID
     OPTIONS (
       tags = [('TAG_KEY_1', 'TAG_VALUE_1'), ('TAG_KEY_2', 'TAG_VALUE_2')];)
@@ -204,7 +204,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq mk --dataset` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) with the `--add_tags` flag:
 
-```
+```bash
 bq mk --dataset \
     --add_tags=TAG \
     PROJECT_ID:DATASET_ID
@@ -389,7 +389,7 @@ The following example overwrites all tags for an existing dataset.
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER SCHEMA PROJECT_ID.DATASET_ID
     SET OPTIONS (
       tags = [('TAG_KEY_1', 'TAG_VALUE_1'), ('TAG_KEY_2', 'TAG_VALUE_2')];)
@@ -415,7 +415,7 @@ The following example uses the `+=` operator to attach tags to a dataset without
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER SCHEMA PROJECT_ID.DATASET_ID
     SET OPTIONS (
       tags += [('TAG_KEY_1', 'TAG_VALUE_1'), ('TAG_KEY_2', 'TAG_VALUE_2')];)
@@ -439,7 +439,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) with the `--add_tags` flag:
 
-```
+```bash
 bq update \
     --add_tags=TAG \
     PROJECT_ID:DATASET_ID
@@ -611,7 +611,7 @@ The following example detaches tags from a dataset using the `-=` operator. To d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE PROJECT_ID.DATASET_ID.TABLE_ID
     SET OPTIONS (
       tags -= [('TAG_KEY_1', 'TAG_VALUE_1'), ('TAG_KEY_2', 'TAG_VALUE_2')];)
@@ -635,7 +635,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) with the `--remove_tags` flag:
 
-```
+```bash
 bq update \
     --remove_tags=REMOVED_TAG \
     PROJECT_ID:DATASET_ID
@@ -649,7 +649,7 @@ Replace the following:
 
 Alternatively, if you want to remove *all* tags from a dataset, use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) with the `--clear_all_tags` flag:
 
-```
+```bash
 bq update \
     --clear_all_tags
     PROJECT_ID:DATASET_ID
@@ -732,7 +732,7 @@ Use the [`CREATE TABLE` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE PROJECT_ID.DATASET_ID.TABLE_ID
     OPTIONS (
       tags = [('TAG_KEY_1', 'TAG_VALUE_1'), ('TAG_KEY_2', 'TAG_VALUE_2')];)
@@ -756,7 +756,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq mk --table` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) with the `--add_tags` flag:
 
-```
+```bash
 bq mk --table \
     --schema=SCHEMA \
     --add_tags=TAG \
@@ -953,7 +953,7 @@ The following example overwrites all tags for an existing table.
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE PROJECT_ID.DATASET_ID.TABLE_ID
     SET OPTIONS (
       tags = [('TAG_KEY_1', 'TAG_VALUE_1'), ('TAG_KEY_2', 'TAG_VALUE_2')];)
@@ -979,7 +979,7 @@ The following example uses the `+=` operator to attach a tag to a table without 
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE PROJECT_ID.DATASET_ID.TABLE_ID
     SET OPTIONS (
       tags += [('TAG_KEY_1', 'TAG_VALUE_1'), ('TAG_KEY_2', 'TAG_VALUE_2')];)
@@ -1003,7 +1003,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) with the `--add_tags` flag:
 
-```
+```bash
 bq update \
     --add_tags=TAG \
     PROJECT_ID:DATASET_ID.TABLE_ID
@@ -1063,7 +1063,7 @@ You can list tags that are attached directly to a table. This process doesn't li
 
 Use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) and look for the `tags` column. If there are no tags on the table, the `tags` column isn't displayed.
 
-```
+```bash
 bq show \
     PROJECT_ID:DATASET_ID.TABLE_ID
 ```
@@ -1180,7 +1180,7 @@ The following example detaches tags from a table using the `-=` operator. To det
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE PROJECT_ID.DATASET_ID.TABLE_ID
     SET OPTIONS (
       tags -= [('TAG_KEY_1', 'TAG_VALUE_1'), ('TAG_KEY_2', 'TAG_VALUE_2')];)
@@ -1204,7 +1204,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 To remove some tags from a table, use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) with the `--remove_tags` flag:
 
-```
+```bash
 bq update \
     --remove_tags=TAG_KEYS \
     PROJECT_ID:DATASET_ID.TABLE_ID
@@ -1219,7 +1219,7 @@ Replace the following:
 
 To remove all tags from a table, use the [`bq update` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) with the `--clear_all_tags` flag:
 
-```
+```bash
 bq update \
     --clear_all_tags \
     PROJECT_ID:DATASET_ID.TABLE_ID
@@ -1331,7 +1331,7 @@ To create and manage data governance tags in the Google Cloud console, you can u
 
 3.  To [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the gcloud CLI, run the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -1399,7 +1399,7 @@ To create a key for a data governance tag, set the `purpose` field to `DATA_GOVE
 
 To create a tag key for data governance, use the [`google_tags_tag_key`](https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/resources/tags_tag_key) resource in the `google-beta` provider and set the `purpose` argument to `DATA_GOVERNANCE` :
 
-```
+```terraform
 resource "google_tags_tag_key" "dg_key" {
   provider   = google-beta
   parent     = "projects/PROJECT_ID"
@@ -1487,7 +1487,7 @@ Each Terraform configuration file must have its own directory (also called a *ro
 
 1.  Send a `POST` request to the `tagKeys` endpoint:
 
-    ```
+    ```bash
     curl --request POST \
       "https://cloudresourcemanager.googleapis.com/v3/tagKeys" \
       --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -1546,7 +1546,7 @@ To add one or more values to a tag key, follow these steps.
 
 To create a tag value, use the [`google_tags_tag_value`](https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/resources/tags_tag_value) resource in the `google-beta` provider:
 
-```
+```terraform
 resource "google_tags_tag_value" "dg_value" {
   provider   = google-beta
   parent     = "tagKeys/${google_tags_tag_key.dg_key.name}"
@@ -1632,7 +1632,7 @@ Each Terraform configuration file must have its own directory (also called a *ro
 
 1.  Get the namespaced name for the tag key:
 
-    ```
+    ```bash
     curl --request GET \
         "https://cloudresourcemanager.googleapis.com/v3/tagKeys/namespaced?name=PROJECT_ID/TAG_KEY" \
         --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -1643,7 +1643,7 @@ Each Terraform configuration file must have its own directory (also called a *ro
 
 2.  Send a `POST` request to the `tagValues` endpoint with the tag key name:
 
-    ```
+    ```bash
     curl --request POST \
       "https://cloudresourcemanager.googleapis.com/v3/tagValues" \
       --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -1685,7 +1685,7 @@ Replace the following:
 
 To create a child tag value, use the tag value resource name of the parent (for example, `tagValues/123456789012` ) in the `parent` field:
 
-```
+```bash
 curl --request POST \
   "https://cloudresourcemanager.googleapis.com/v3/tagValues" \
   --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -1710,7 +1710,7 @@ Attach the data governance tags that you created to the BigQuery columns that yo
 
 To attach data governance tags when creating a table, use the [`CREATE TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement. Specify the tag by setting the `data_governance_tags` option on the column.
 
-```
+```sql
 CREATE TABLE PROJECT_ID.DATASET_ID.TABLE_ID (
   COLUMN_NAME INT64 OPTIONS (data_governance_tags=[("PROJECT_ID/TAG_KEY", "TAG_VALUE")])
 );
@@ -1729,7 +1729,7 @@ Replace the following:
 
 To attach data governance tags to a column in an existing table, use the [`ALTER TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) statement to set the `data_governance_tags` option on the column.
 
-```
+```sql
 ALTER TABLE PROJECT_ID.DATASET_ID.TABLE_ID
 ALTER COLUMN COLUMN_NAME SET OPTIONS (data_governance_tags=[("PROJECT_ID/TAG_KEY", "TAG_VALUE")]);
 ```
@@ -1769,7 +1769,7 @@ ALTER COLUMN COLUMN_NAME SET OPTIONS (data_governance_tags=[("PROJECT_ID/TAG_KEY
 
 2.  Edit the schema file to add the `dataGovernanceTagsInfo` object to the column. For example:
 
-    ```
+    ```json
     [
       {
         "description": "my sensitive column",
@@ -1809,7 +1809,7 @@ To attach data governance tags to a column when creating a table, use the [`goog
 
 The following example creates a table and attaches a data governance tag to a column:
 
-```
+```terraform
 resource "google_bigquery_table" "table" {
   provider   = google-beta
   dataset_id = "DATASET_ID"
@@ -1970,7 +1970,7 @@ To create a data policy that references a data governance tag, use the [`google_
 
 The following example creates a data masking policy that uses a predefined `SHA256` masking routine:
 
-```
+```terraform
 resource "google_bigquery_datapolicyv2_data_policy" "mask_policy" {
   provider         = google-beta
   location         = "LOCATION"
@@ -2002,7 +2002,7 @@ Replace the following:
 
 To create a raw data access policy, set `data_policy_type` to `RAW_DATA_ACCESS_POLICY` :
 
-```
+```terraform
 resource "google_bigquery_datapolicyv2_data_policy" "raw_policy" {
   provider         = google-beta
   location         = "LOCATION"
@@ -2096,7 +2096,7 @@ Create a data policy that uses a predefined `SHA256` masking rule, or create a r
 
 To create a data policy with a predefined `SHA256` masking rule, send a `POST` request to the `dataPolicies` endpoint:
 
-```
+```bash
 curl --request POST \
     "https://bigquerydatapolicy.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION/dataPolicies" \
     --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -2119,7 +2119,7 @@ Replace the following:
 
 To create a raw data access policy, set the `dataPolicyType` to `RAW_DATA_ACCESS_POLICY` :
 
-```
+```bash
 curl --request POST \
     "https://bigquerydatapolicy.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION/dataPolicies" \
     --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -2137,7 +2137,7 @@ Update an existing data policy to grant access to additional users.
 
 1.  To add users by directly updating a policy, first get the current policy and its `etag` :
 
-    ```
+    ```bash
     curl --request GET \
         "https://bigquerydatapolicy.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION/dataPolicies/POLICY_ID" \
         --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -2148,7 +2148,7 @@ Update an existing data policy to grant access to additional users.
 
 2.  Send a `PATCH` request with the updated list of grantees and the `etag` from the previous step:
 
-    ```
+    ```bash
     curl -X PATCH \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       -H "Content-Type: application/json" \
@@ -2163,7 +2163,7 @@ Update an existing data policy to grant access to additional users.
 
     Alternatively, use the `addGrantees` method to add users to a policy:
 
-    ```
+    ```bash
     curl -X POST \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       -H "Content-Type: application/json" \
@@ -2175,7 +2175,7 @@ Update an existing data policy to grant access to additional users.
 
 3.  To remove users from a policy, use the `removeGrantees` method:
 
-    ```
+    ```bash
     curl -X POST \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       -H "Content-Type: application/json" \
@@ -2191,7 +2191,7 @@ Update an existing data policy to grant access to additional users.
 
 To delete a data policy, send a `DELETE` request to the `dataPolicies` endpoint:
 
-```
+```bash
 curl --request DELETE \
 "https://bigquerydatapolicy.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION/dataPolicies/POLICY_ID" \
 --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -2206,7 +2206,7 @@ curl --request DELETE \
 
 To list data policies that reference a tag key, send a `GET` request to the `dataPolicies` endpoint with a `filter` parameter:
 
-```
+```bash
 curl --request GET \
 "https://bigquerydatapolicy.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION/dataPolicies?filter=dataGovernanceTag:PROJECT_ID/TAG_KEY" \
 --header "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -2225,7 +2225,7 @@ To view data governance tags attached to top-level columns, query the [`INFORMAT
 
 The following query returns the data governance tags attached to top-level columns in a table:
 
-```
+```googlesql
 SELECT
   table_name,
   column_name,
@@ -2240,7 +2240,7 @@ WHERE
 
 The following query returns the data governance tags attached to both top-level columns and nested fields within `STRUCT` (or `RECORD` ) columns in a table:
 
-```
+```googlesql
 SELECT
   table_name,
   column_name,

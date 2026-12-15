@@ -417,7 +417,7 @@ You can find failed translations by going to the **Translation details** page in
 
 To ensure the most accurate translation, you can enter the data definition language (DDL) statements for any tables used in a query prior to the query itself. For example, if you want to translate the Amazon Redshift query `select table1.field1, table2.field1 from table1, table2 where table1.id = table2.id;` , enter the following SQL statements into the interactive SQL translator:
 
-```
+```sql
 create table schema1.table1 (id int, field1 int, field2 varchar(16));
 create table schema1.table2 (id int, field1 varchar(30), field2 date);
 

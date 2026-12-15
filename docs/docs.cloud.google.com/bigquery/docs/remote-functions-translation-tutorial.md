@@ -287,7 +287,7 @@ To use the Cloud Run functions function that translates text into Spanish with a
 
 2.  In the query editor, enter the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE FUNCTION `remote_function_test.translate_text`(x STRING)
     RETURNS
     STRING
@@ -314,7 +314,7 @@ After you create your remote function, test it to make sure that it is linked to
 
 1.  In the BigQuery query editor, enter the following query, and then click **Run** .
 
-    ```
+    ```googlesql
     SELECT
       remote_function_test.translate_text('This new feature is fantastic!')
         AS translated_text;
@@ -332,7 +332,7 @@ After you create your remote function, test it to make sure that it is linked to
 
 2.  Optional: To test the remote function on a public dataset, enter the following query, and then click **Run** . To limit the results returned, use the `LIMIT` clause.
 
-    ```
+    ```googlesql
     SELECT
         text,
         remote_function_test.translate_text(text) AS translated_text

@@ -68,7 +68,7 @@ When you finish the tasks that are described in this document, you can avoid con
 
 1.  Grant roles to your user account. Run the following command once for each of the following IAM roles: `roles/bigquery.dataEditor, roles/resourcemanager.projectIamAdmin`
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE
     ```
 
@@ -82,7 +82,7 @@ When you finish the tasks that are described in this document, you can avoid con
 
 To store the tables and graph that you create in the following examples, [create a dataset](https://docs.cloud.google.com/bigquery/docs/datasets) . The following query creates a dataset called `graph_search` :
 
-```
+```googlesql
 CREATE SCHEMA IF NOT EXISTS graph_search;
 ```
 
@@ -95,7 +95,7 @@ The following tables contain information about people and accounts, and the rela
 
 To create these tables, run the following [`CREATE TABLE` statements](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) :
 
-```
+```googlesql
 CREATE OR REPLACE TABLE graph_search.Person (
   id               INT64,
   name             STRING,
@@ -148,7 +148,7 @@ In this tutorial we use the `embeddinggemma-300m` model because it runs in BigQu
 
 The following queries insert some sample data into your tables. The [`INSERT` statements](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#insert_statement) omit the embedding columns and BigQuery populates them automatically.
 
-```
+```googlesql
 INSERT INTO graph_search.Account
   (id, create_time, is_blocked, description)
 VALUES
@@ -184,7 +184,7 @@ VALUES
 
 The following query uses the [`CREATE PROPERTY GRAPH` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_create_graph) to create a graph called `FinGraph` in the `graph_search` dataset. The `Account` and `Person` tables are the node tables. The `AccountTransferAccount` and `PersonOwnAccount` tables are the edge tables, which represent relationships between the node tables.
 
-```
+```googlesql
 CREATE OR REPLACE PROPERTY GRAPH graph_search.FinGraph
 NODE TABLES (graph_search.Account, graph_search.Person)
 EDGE TABLES (
@@ -203,7 +203,7 @@ EDGE TABLES (
 
 The following queries show who owns accounts for leisure travel and vacation. The first query uses a [`DECLARE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#declare) to create a variable called `similar_account` . The variable is initialized in the `DEFAULT` clause with a call to `AI.SEARCH` that find accounts whose descriptions are most semantically similar to `accounts for leisure travel and vacation` . The query sets the `top_k` argument to `2` in the call to `AI.SEARCH` to limit the number of results. The second query is a graph query that returns the account owner's name along with the account description.
 
-```
+```googlesql
 DECLARE similar_account DEFAULT ((
 SELECT ARRAY_AGG(base.id)
 FROM
@@ -235,7 +235,7 @@ The result is similar to the following:
 
 The following queries show who made account transfers related to food payments. The first query uses the `AI.SEARCH` function to populate a variable called `food_transfers` . This variable holds the order number of transfers whose associated note is most semantically similar to `food` . The query sets the `top_k` argument to `2` in the call to `AI.SEARCH` to limit the number of results. The second query is a graph query that returns the account owner's name along with the transfer note.
 
-```
+```googlesql
 DECLARE food_transfers DEFAULT ((
 SELECT ARRAY_AGG(base.order_number)
 FROM

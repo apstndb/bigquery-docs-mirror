@@ -133,7 +133,7 @@ BigQuery provides a list of available [public datasets](https://docs.cloud.googl
 
 1.  To read the BigQuery table, use the following code snippet in your Databricks notebook.
 
-    ```
+    ```python
     table = "bigquery-public-data.samples.shakespeare"
     df = spark.read.format("bigquery").option("table",table).load()
     df.createOrReplaceTempView("shakespeare")
@@ -143,7 +143,7 @@ BigQuery provides a list of available [public datasets](https://docs.cloud.googl
 
     You can now query your BigQuery table through the Apache Spark DataFrame ( `df` ). For example, use the following to show the first three rows of the dataframe:
 
-    ```
+    ```python
     df.show(3)
     ```
 
@@ -153,7 +153,7 @@ BigQuery provides a list of available [public datasets](https://docs.cloud.googl
 
     The following SQL query allows you to visualize the word count in Shakespeare after running the previous cell that creates the temporary view.
 
-    ```
+    ```googlesql
     %sql
     SELECT word, SUM(word_count) AS word_count FROM words GROUP BY word ORDER BY word_count DESC LIMIT 12
     ```
@@ -168,7 +168,7 @@ BigQuery provides a list of available [public datasets](https://docs.cloud.googl
 
     The following example uses Scala, the `query()` API, and the public Shakespeare dataset in BigQuery to calculate the five most common words in Shakespeare's works. Before you run the code, you must first create an empty dataset in BigQuery called `mdataset` that the code can reference. For more information, see [Writing data to BigQuery](https://docs.cloud.google.com/bigquery/docs/connect-databricks#writing-data-to-bigquery) .
 
-    ```
+    ```scala
     %scala
     // public dataset
     val table = "bigquery-public-data.samples.shakespeare"
@@ -202,7 +202,7 @@ BigQuery tables exist in [datasets](https://docs.cloud.google.com/bigquery/docs/
 
 3.  In the Databricks Python notebook, create an Apache Spark dataframe from a Python list with three string entries using the following code snippet:
 
-    ```
+    ```python
     from pyspark.sql.types import StringType
     mylist = ["Google", "Databricks", "better together"]
 
@@ -211,7 +211,7 @@ BigQuery tables exist in [datasets](https://docs.cloud.google.com/bigquery/docs/
 
 4.  Add another cell to your notebook that writes the Apache Spark dataframe from the previous step to the BigQuery table `myTable` in the dataset `together` . The table is either created or overwritten. Use the bucket name that you specified earlier.
 
-    ```
+    ```python
     bucket = YOUR_BUCKET_NAME
     table = "together.myTable"
 
@@ -224,7 +224,7 @@ BigQuery tables exist in [datasets](https://docs.cloud.google.com/bigquery/docs/
 
 5.  To verify that you have successfully written the data, query and display your BigQuery table through the Apache Spark DataFrame ( `df` ):
 
-    ```
+    ```python
     display(spark.read.format("bigquery").option("table", table).load)
     ```
 

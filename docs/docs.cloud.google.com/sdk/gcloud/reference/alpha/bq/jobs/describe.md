@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command displays details for job named `my-query-job`
 
-```
+```bash
 gcloud alpha bq jobs describe my-query-job
 ```
 

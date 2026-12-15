@@ -80,7 +80,7 @@ The following example retrieves weight information from `mymodel` in `mydataset`
 
 The query returns the weights associated with each one-hot encoded category for the input column `input_col` .
 
-```
+```sql
 SELECT
   *
 FROM
@@ -96,7 +96,7 @@ The following example retrieves weight information from `mymodel` in `mydataset`
 
 The query retrieves standardized weights, which assume all features have a mean of `0` and a standard deviation of `1.0` .
 
-```
+```sql
 SELECT
   *
 FROM

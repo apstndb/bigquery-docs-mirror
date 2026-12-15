@@ -102,7 +102,7 @@ Examine the dataset and identify which columns to use as training data for the l
 
 2.  In the query editor, run the following GoogleSQL query:
 
-    ```
+    ```googlesql
     SELECT
     age,
     workclass,
@@ -187,7 +187,7 @@ Run the query that prepares the sample data:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE VIEW
     `census.input_data` AS
     SELECT
@@ -209,7 +209,7 @@ Run the query that prepares the sample data:
 
 3.  View the sample data:
 
-    ```
+    ```googlesql
     SELECT * FROM `census.input_data`;
     ```
 
@@ -278,7 +278,7 @@ Run the query that creates your logistic regression model:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL
     `census.census_model`
     OPTIONS
@@ -375,7 +375,7 @@ Run the `ML.EVALUATE` query:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     SELECT
     *
     FROM
@@ -444,7 +444,7 @@ Run the `ML.PREDICT` query:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     SELECT
     *
     FROM
@@ -513,7 +513,7 @@ Run the `ML.EXPLAIN_PREDICT` query:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     SELECT
     *
     FROM
@@ -546,7 +546,7 @@ Get global explanations for the model:
 
 2.  In the query editor, run the following query to get global explanations:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM

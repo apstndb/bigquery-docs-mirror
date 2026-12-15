@@ -147,7 +147,7 @@ To give the `snapshot-bot` service account the permissions that it needs to take
 
 2.  Enter the following [`bq add-iam-policy-binding`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_add-iam-policy-binding) command:
 
-    ```
+    ```bash
     bq add-iam-policy-binding \
     --member=serviceAccount:snapshot-bot@PROJECT.iam.gserviceaccount.com \
     --role=roles/bigquery.dataEditor DATASET.TABLE
@@ -197,7 +197,7 @@ These roles provide the permissions that the `snapshot-bot` service account need
 
 This section describes how to write a [multi-statement query](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries) that creates a [table snapshot](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro) of the `DATASET `` . `` TABLE` table by using the [`CREATE SNAPSHOT TABLE` DDL statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_snapshot_table_statement) . The snapshot is saved in the `BACKUP` dataset and it expires after one day.
 
-```
+```googlesql
 -- Declare variables
 DECLARE snapshot_name STRING;
 DECLARE expiration TIMESTAMP;
@@ -231,7 +231,7 @@ EXECUTE IMMEDIATE query;
 
 2.  Enter the following [`bq query`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) command:
 
-    ```
+    ```googlesql
     bq query --use_legacy_sql=false --display_name="Monthly snapshots of the TABLE table" \
     --location="us" --schedule="1 of month 05:00" \
     --project_id=PROJECT \
@@ -261,7 +261,7 @@ The query is currently scheduled to run using your credentials. Update your sche
 
 1.  Run the [`bq ls`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_ls) command to get the identity of the scheduled query job:
 
-    ```
+    ```googlesql
     bq ls --transfer_config=true --transfer_location=us
     ```
 
@@ -273,7 +273,7 @@ The query is currently scheduled to run using your credentials. Update your sche
 
 2.  Using the identifier in the **`name`** field, run the following [`bq update`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_update) command:
 
-    ```
+    ```googlesql
     bq update --transfer_config --update_credentials \
     --service_account_name=snapshot-bot@PROJECT.iam.gserviceaccount.com \
     projects/12345/locations/us/transferConfigs/12345

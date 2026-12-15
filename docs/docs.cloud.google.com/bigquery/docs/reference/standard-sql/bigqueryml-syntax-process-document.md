@@ -59,7 +59,7 @@ For quick links to update the quotas for specific Document AI API metrics, see [
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 
@@ -83,7 +83,7 @@ The following example uses the [invoice parser](https://docs.cloud.google.com/do
 
 Create the model:
 
-```
+```googlesql
 CREATE OR REPLACE MODEL `myproject.mydataset.invoice_parser`
 REMOTE WITH CONNECTION `myproject.myregion.myconnection`
 OPTIONS (remote_service_type = 'cloud_ai_document_v1',
@@ -94,7 +94,7 @@ OPTIONS (remote_service_type = 'cloud_ai_document_v1',
 
 Process the documents:
 
-```
+```sql
 SELECT *
 FROM ML.PROCESS_DOCUMENT(
   MODEL `myproject.mydataset.invoice_parser`,
@@ -104,7 +104,7 @@ FROM ML.PROCESS_DOCUMENT(
 
 The result is similar to the following:
 
-```
+```bash
 ml_process_document_result | ml_process_document_status | invoice_type | currency | ... |
 ------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | --------
 {"entities":[{"confidence":1,"id":"0","mentionText":"10 105,93 10,59","pageAnchor":{"pageRefs":[{"boundingPoly":{"normalizedVertices":[{"x":0.40452111,"y":0.67199326},{"x":0.74776918,"y":0.67199326},{"x":0.74776918,"y":0.68208581},{"x":0.40452111,"y":0.68208581}]}}]},"properties":[{"confidence":0.66... | | | USD |

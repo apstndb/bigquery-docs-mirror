@@ -247,6 +247,7 @@ Supported code assets inside pipelines include:
 - Notebooks
 - Data preparations
 - Tables and Views (SQLX tasks)
+- [Property graphs](https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs) ( [Preview](https://cloud.google.com/products#product-launch-stages) )
 
 ### Task naming conventions
 
@@ -571,6 +572,24 @@ The following example configuration shows you how to add an overview and generic
 
 8.  Click **Run** to run the data quality test as part of your pipeline sequence.
 
+### Property graph
+
+This feature is in [Preview](https://cloud.google.com/products#product-launch-stages) .
+
+1.  Click **Add task** , and then select **Property graph** .
+
+2.  In the **Create graph** pane, enter a name for the property graph.
+
+3.  Click **Create** .
+
+4.  In the task details pane, select the **Graph Source** tab and click **Open in Editor** (or click **Open** in the task details action bar) to open `definitions/graph.yaml` .
+
+5.  Configure nodes, edges, and measures in `definitions/graph.yaml` .
+
+    For more information about configuring property graphs in pipelines, see [Create pipeline property graphs](https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs) .
+
+6.  To compile and run the property graph DDL in your pipeline, click **Run** .
+
 ## Edit a pipeline task
 
 To edit a pipeline task, follow these steps:
@@ -689,7 +708,7 @@ To run a pipeline manually, compile the default workspace and use the compilatio
 
     Run the API request with the following information:
 
-    ```
+    ```bash
     curl -X POST \
        -H "Authorization: Bearer $(gcloud auth print-access-token)" \
        -H "Content-Type: application/json" \
@@ -711,7 +730,7 @@ To run a pipeline manually, compile the default workspace and use the compilatio
 
     Run the API request with the following information:
 
-    ```
+    ```bash
     curl -X POST \
        -H "Authorization: Bearer $(gcloud auth print-access-token)" \
        -H "Content-Type: application/json" \

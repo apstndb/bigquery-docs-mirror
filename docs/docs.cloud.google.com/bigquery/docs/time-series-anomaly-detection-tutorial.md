@@ -94,7 +94,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -102,7 +102,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -125,7 +125,7 @@ The new table has daily data from August 11, 2009 to January 31, 2022.
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     CREATE TABLE `bqml_tutorial.seattle_air_quality_daily`
     AS
     WITH
@@ -172,7 +172,7 @@ Create a multivariate time series model, using the data from `bqml_tutorial.seat
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.arimax_model`
       OPTIONS (
         model_type = 'ARIMA_PLUS_XREG',
@@ -201,7 +201,7 @@ Run anomaly detection against the historical data that you used to train the mod
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -235,7 +235,7 @@ Run anomaly detection on the new data that you generate.
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM

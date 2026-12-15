@@ -65,7 +65,7 @@ Replace the following:
 
 The following query shows the coverage and storage size of all AI indexes in `my_project.my_dataset` :
 
-```
+```googlesql
 SELECT
   table_name,
   index_name,

@@ -158,7 +158,7 @@ The following examples demonstrate how to use `AI.GENERATE_TABLE` .
 
 The following example shows a request that provides a SQL schema to format the model's response. It specifies a description in the `OPTIONS` clause for the `weight` field to indicate that the result should be given in kilograms.
 
-```
+```googlesql
 SELECT
   address,
   age,
@@ -194,7 +194,7 @@ The results look similar to the following:
 
 The following example shows how to create and populate an `image_description` column by analyzing a product image that is stored as an `ObjectRef` value in a standard table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE
   `mydataset.products`
 AS
@@ -216,7 +216,7 @@ AI.GENERATE_TABLE( MODEL `mydataset.gemini`,
 
 The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket, and then uses the `AI.GENERATE_TABLE` function to generate structured descriptions for matching images:
 
-```
+```googlesql
 CREATE OR REPLACE EXTERNAL TABLE mydataset.product_images
   WITH CONNECTION DEFAULT OPTIONS (
     object_metadata = 'SIMPLE',
@@ -249,7 +249,7 @@ FROM
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and uses the `AI.GENERATE_TABLE` function to extract structured columns for each file:
 
-```
+```googlesql
 SELECT
   uri,
   file_name,
@@ -309,7 +309,7 @@ This section contains information about known issues.
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 

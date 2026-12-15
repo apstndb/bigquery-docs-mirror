@@ -50,7 +50,7 @@ A notebook is made up of cells that you can edit. The following types of cells a
 
   You can refer to Python variables in expressions or use BigQuery DataFrames as tables in your query by enclosing the variable name in braces ( `{ }` ):
 
-  ```
+  ```googlesql
   # Refer to the Python variable my_threshold in a SQL expression.
   SELECT * FROM my_dataset.my_table WHERE x > {my_threshold};
 

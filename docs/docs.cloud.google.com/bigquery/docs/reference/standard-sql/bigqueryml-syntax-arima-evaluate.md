@@ -92,7 +92,7 @@ When the `non_seasonal_d` value is not `1` , `has_drift` is set to `FALSE` by de
 
 The following example retrieves the evaluation metrics of the best model from the model `mydataset.mymodel` in your default project:
 
-```
+```sql
 SELECT
   *
 FROM

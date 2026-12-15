@@ -122,7 +122,7 @@ Go to the **Analytics Hub API** page and enable the API for your Google Cloud pr
 
 Run the [`gcloud services enable` command](https://docs.cloud.google.com/sdk/gcloud/reference/services/enable) :
 
-```
+```bash
 gcloud services enable analyticshub.googleapis.com
 ```
 
@@ -177,7 +177,7 @@ Use the [`projects.locations.dataExchanges.create` method](https://docs.cloud.go
 
 The following example shows how to call the `projects.locations.dataExchanges.create` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/dataExchanges?dataExchangeId=CLEAN_ROOM_ID -d \
   '{
     "displayName": "CLEAN_ROOM_NAME",
@@ -222,7 +222,7 @@ Use the [`projects.locations.dataExchanges.patch` method](https://docs.cloud.goo
 
 The following example shows how to call the `projects.locations.dataExchanges.patch` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X PATCH https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID?updateMask=UPDATEMASK -d \
 '{
   "displayName": "CLEAN_ROOM_NAME",
@@ -268,7 +268,7 @@ Use the [`projects.locations.dataExchanges.delete` method](https://docs.cloud.go
 
 The following example shows how to call the `projects.locations.dataExchanges.delete` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X DELETE https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID
 ```
 
@@ -308,7 +308,7 @@ Use the [`projects.locations.dataExchanges.setIamPolicy` method](https://docs.cl
 
 The following example shows how to call the `projects.locations.dataExchanges.setIamPolicy` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID:setIamPolicy -d \
 '{
   "policy": {
@@ -360,7 +360,7 @@ Use the [`projects.locations.dataExchanges.setIamPolicy` method](https://docs.cl
 
 The following example shows how to call the `projects.locations.dataExchanges.setIamPolicy` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID:setIamPolicy -d \
 '{
   "policy": {
@@ -456,7 +456,7 @@ Use the [`projects.locations.dataExchanges.listings.create` method](https://docs
 
 The following example shows how to call the `projects.locations.dataExchanges.listings.create` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -H 'x-goog-user-project:DCR_PROJECT_ID' -X POST https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/listings?listingId=LISTING_ID -d \
   '{"bigqueryDataset":{"dataset":"projects/PROJECT_ID/datasets/DATASET_ID","selectedResources":[{"table":"projects/PROJECT_ID/datasets/DATASET_ID/tables/VIEW_ID"}]},"displayName":"LISTING_NAME"}'
 ```
@@ -506,7 +506,7 @@ Use the [`projects.locations.dataExchanges.listings.patch` method](https://docs.
 
 The following example shows how to call the `projects.locations.dataExchanges.listings.patch` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -H 'x-goog-user-project:DCR_PROJECT_ID' -X PATCH https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/listings/LISTING_ID?updateMask=displayName -d \
 '{"displayName":"LISTING_NAME"}'
 ```
@@ -541,7 +541,7 @@ Use the [`projects.locations.dataExchanges.listings.delete` method](https://docs
 
 The following example shows how to call the `projects.locations.dataExchanges.listings.delete` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -H 'x-goog-user-project:DCR_PROJECT_ID' -X DELETE https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID/listings/LISTING_ID
 ```
 
@@ -601,17 +601,19 @@ Subscribing to a data clean room gives you query access to the data in the listi
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
 
-3.  Select **Sharing (Analytics Hub)** . A discovery page opens.
+3.  In the **Explorer** pane, click **Add data** .
 
-4.  To display the data clean rooms that you have access to, in the filters list, select **Clean rooms** .
+4.  Select **Sharing (Analytics Hub)** . A discovery page opens.
 
-5.  Click the data clean room that you want to subscribe to. A description page of the data clean room opens. On this page, you can also see if the provider has enabled subscriber email logging.
+5.  To display the data clean rooms that you have access to, in the filters list, select **Clean rooms** .
 
-6.  Click **Subscribe** .
+6.  Click the data clean room that you want to subscribe to. A description page of the data clean room opens. On this page, you can also see if the provider has enabled subscriber email logging.
 
-7.  Select the destination project for the subscription and click **Subscribe** .
+7.  Click **Subscribe** .
+
+8.  Select the destination project for the subscription and click **Subscribe** .
 
 ### API
 
@@ -619,7 +621,7 @@ Use the [`projects.locations.dataExchanges.subscribe` method](https://docs.cloud
 
 The following example shows how to call the `projects.locations.dataExchanges.subscribe` method using the `curl` command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://analyticshub.googleapis.com/v1/projects/DCR_PROJECT_ID/locations/LOCATION/dataExchanges/CLEAN_ROOM_ID:subscribe  --data '{"destination":"projects/SUBSCRIBER_PROJECT_ID/locations/LOCATION","subscription":"SUBSCRIPTION"}'
 ```
 
@@ -712,15 +714,17 @@ To find all the data clean rooms that you have access to, do the following:
 
   1.  In the Google Cloud console, go to the **BigQuery** page.
 
-  2.  In the **Data** pane, click **Add data** .
+  2.  In the left pane, click **Explorer** .
 
-  3.  Select **Sharing (Analytics Hub)** . A discovery page opens.
+  3.  In the **Explorer** pane, click **Add data** .
 
-  4.  To display the data clean rooms that you have access to, in the filters list, select **Clean rooms** .
+  4.  Select **Sharing (Analytics Hub)** . A discovery page opens.
+
+  5.  To display the data clean rooms that you have access to, in the filters list, select **Clean rooms** .
 
 To find all the linked datasets created by data clean rooms in your project, run the following command in a command-line environment:
 
-```
+```bash
 PROJECT=PROJECT_ID; \
 for dataset in $(bq ls --project_id $PROJECT | tail +3); \
 do [ "$(bq show -d --project_id $PROJECT $dataset | grep -E LINKED)" ] \

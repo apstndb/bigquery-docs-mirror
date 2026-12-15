@@ -177,7 +177,7 @@ To better understand the behavior of AI functions that you call in BigQuery, you
 
     For example, you can use a query similar to the following:
 
-    ```
+    ```googlesql
     SELECT *
     FROM `my_project.my_dataset.request_response_logging`
     WHERE JSON_VALUE(full_request, '$.labels.bigquery_job_id_prefix') = 'bquxjob_123456...';

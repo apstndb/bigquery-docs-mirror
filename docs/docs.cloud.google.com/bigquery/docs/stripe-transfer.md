@@ -142,7 +142,7 @@ Add Stripe data into BigQuery by setting up a transfer configuration using one o
 
 Enter the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) and supply the transfer creation flag `--transfer_config` :
 
-```
+```bash
 bq mk
     --transfer_config
     --project_id=PROJECT_ID
@@ -172,7 +172,7 @@ Where:
 
 For example, the following command creates a Stripe data transfer in the default project with all the required parameters:
 
-```
+```bash
 bq mk \
       --transfer_config \
       --target_dataset=mydataset \

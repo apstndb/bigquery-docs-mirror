@@ -46,7 +46,7 @@ Go to the **Analytics Hub API** page and enable the Analytics Hub API for your G
 
 Enable the Analytics Hub API by using the [`gcloud services enable` command](https://docs.cloud.google.com/sdk/gcloud/reference/services/enable) :
 
-```
+```bash
 gcloud services enable analyticshub.googleapis.com
 ```
 

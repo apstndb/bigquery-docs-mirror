@@ -14,7 +14,7 @@ Searching indexed data in BigQuery lets you improve query performance while mini
 
 The following table called `Logs` is used to show different ways of using the `SEARCH` function. This example table is quite small, but in practice the performance gains you get with `SEARCH` improve with the size of the table.
 
-```
+```googlesql
 CREATE TABLE my_dataset.Logs (Level STRING, Source STRING, Message STRING)
 AS (
   SELECT 'INFO' as Level, '65.177.8.234' as Source, 'Entry Foo-Bar created' as Message
@@ -45,7 +45,7 @@ The table looks like the following:
 
 Create a search index on the `Logs` table using the default text analyzer:
 
-```
+```googlesql
 CREATE SEARCH INDEX my_index ON my_dataset.Logs(ALL COLUMNS);
 ```
 
@@ -59,7 +59,7 @@ The `SEARCH` function provides tokenized search on data. `SEARCH` is designed to
 
 The following query searches across all columns of the `Logs` table for the value `bar` and returns the rows that contain this value, regardless of capitalization. Since the search index uses the default text analyzer, you don't need to specify it in the `SEARCH` function.
 
-```
+```googlesql
 SELECT * FROM my_dataset.Logs WHERE SEARCH(Logs, 'bar');
 ```
 
@@ -76,7 +76,7 @@ SELECT * FROM my_dataset.Logs WHERE SEARCH(Logs, 'bar');
 
 The following query searches across all columns of the `Logs` table for the value `` `94.60.64.181` `` and returns the rows that contain this value. The backticks allow for an exact search, which is why the last row of the `Logs` table which contains `181.94.60.64` is omitted.
 
-```
+```googlesql
 SELECT * FROM my_dataset.Logs WHERE SEARCH(Logs, '`94.60.64.181`');
 ```
 
@@ -93,7 +93,7 @@ SELECT * FROM my_dataset.Logs WHERE SEARCH(Logs, '`94.60.64.181`');
 
 `SEARCH` makes it easy to specify a subset of columns within which to search for data. The following query searches the `Message` column of the `Logs` table for the value `94.60.64.181` and returns the rows that contain this value.
 
-```
+```googlesql
 SELECT * FROM my_dataset.Logs WHERE SEARCH(Message, '`94.60.64.181`');
 ```
 
@@ -107,7 +107,7 @@ SELECT * FROM my_dataset.Logs WHERE SEARCH(Message, '`94.60.64.181`');
 
 The following query searches both the `Source` and `Message` columns of the `Logs` table. It returns the rows that contain the value `94.60.64.181` from either column.
 
-```
+```googlesql
 SELECT * FROM my_dataset.Logs WHERE SEARCH((Source, Message), '`94.60.64.181`');
 ```
 
@@ -124,7 +124,7 @@ SELECT * FROM my_dataset.Logs WHERE SEARCH((Source, Message), '`94.60.64.181`');
 
 If a table has many columns and you want to search most of them, it may be easier to specify only the columns to exclude from the search. The following query searches across all columns of the `Logs` table except for the `Message` column. It returns the rows of any columns other than `Message` that contains the value `94.60.64.181` .
 
-```
+```googlesql
 SELECT *
 FROM my_dataset.Logs
 WHERE SEARCH(
@@ -143,7 +143,7 @@ WHERE SEARCH(
 
 The following example creates a table called `contact_info` with an index that uses the `NO_OP_ANALYZER` [text analyzer](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/text-analysis) :
 
-```
+```googlesql
 CREATE TABLE my_dataset.contact_info (name STRING, email STRING)
 AS (
   SELECT 'Kim Lee' AS name, 'kim.lee@example.com' AS email
@@ -168,7 +168,7 @@ OPTIONS (analyzer = 'NO_OP_ANALYZER');
 
 The following query searches for `Kim` in the `name` column and `kim` in the `email` column. Since the search index doesn't use the default text analyzer, you must pass the name of the analyzer to the `SEARCH` function.
 
-```
+```googlesql
 SELECT
   name,
   SEARCH(name, 'Kim', analyzer=>'NO_OP_ANALYZER') AS name_Kim,
@@ -196,7 +196,7 @@ The `LOG_ANALYZER` and `PATTERN_ANALYZER` [text analyzers](https://docs.cloud.go
 
 The following example creates a table called `complex_table` with an index that uses the `LOG_ANALYZER` text analyzer. It uses a JSON-formatted string to configure the analyzer options:
 
-```
+```googlesql
 CREATE TABLE dataset.complex_table(
   a STRING,
   my_struct STRUCT<string_field STRING, int_field INT64>,
@@ -312,12 +312,12 @@ For example, suppose you have the following indexed table called `dataset.person
 
 The following queries are eligible for optimization:
 
-```
+```googlesql
 SELECT * FROM dataset.person_data
 WHERE SAFE.STRING(json_column.email) = 'cloudysanfrancisco@gmail.com';
 ```
 
-```
+```googlesql
 SELECT * FROM dataset.person_data
 WHERE JSON_VALUE(string_column, '$.job') IN ('doctor', 'lawyer', 'teacher');
 ```
@@ -330,7 +330,7 @@ BigQuery supports search index optimization for queries that use the [`JSON_FLAT
 
 For example, suppose you have a table called `dataset.logs` with a `JSON` column `json_payload` . The following query is eligible for optimization:
 
-```
+```googlesql
 SELECT json_payload
 FROM dataset.logs
 WHERE EXISTS(
@@ -402,7 +402,7 @@ You can also see search index usage for multiple jobs in a region in the followi
 
 The following query shows information about index usage for all search index optimizable queries in the past 7 days:
 
-```
+```googlesql
 SELECT
   job_id, search_statistics.index_usage_mode, index_unused_reason.code, index_unused_reason.base_table.table_id, index_unused_reason.index_name
 FROM
@@ -434,7 +434,7 @@ Searching works best when your search has few results. Make your searches as spe
 
 Queries that use `SEARCH` , `=` , `IN` , `LIKE` or `STARTS_WITH` on a very large [partitioned](https://docs.cloud.google.com/bigquery/docs/partitioned-tables) table can be optimized when you use an `ORDER BY` clause on the partitioned field and a `LIMIT` clause. For queries that don't contain the `SEARCH` function, you can use the [other operators and functions](https://docs.cloud.google.com/bigquery/docs/search#operator_and_function_optimization) to take advantage of the optimization. The optimization is applied whether or not the table is indexed. This works well if you're searching for a common term. For example, suppose the `Logs` table created earlier is partitioned on an additional `DATE` type column called `day` . The following query is optimized:
 
-```
+```googlesql
 SELECT
   Level, Source, Message
 FROM

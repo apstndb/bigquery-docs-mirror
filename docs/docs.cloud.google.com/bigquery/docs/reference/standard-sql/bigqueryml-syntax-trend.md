@@ -65,7 +65,7 @@ ML.TREND(
 
 The following example demonstrates how to find the trend component for total website visits over time from publicly available Google Analytics 360 data:
 
-```
+```googlesql
 WITH DailyVisits AS (
   SELECT
     PARSE_TIMESTAMP('%Y%m%d', date) AS visit_timestamp,

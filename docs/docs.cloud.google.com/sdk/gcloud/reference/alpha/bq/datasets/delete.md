@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command deletes a dataset with ID `my-dataset`
 
-```
+```bash
 gcloud alpha bq datasets delete my-dataset
 ```
 

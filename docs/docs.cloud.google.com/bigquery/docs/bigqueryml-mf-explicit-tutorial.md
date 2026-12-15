@@ -100,7 +100,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -108,7 +108,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -141,7 +141,7 @@ Follow these steps to upload the `movielens1m` data using the [bq command-line t
 
 2.  Upload the ratings data into the `ratings` table. On the command line, paste in the following query and hit `Enter` :
 
-    ```
+    ```bash
     curl -O 'http://files.grouplens.org/datasets/movielens/ml-1m.zip'
     unzip ml-1m.zip
     sed 's/::/,/g' ml-1m/ratings.dat > ratings.csv
@@ -151,7 +151,7 @@ Follow these steps to upload the `movielens1m` data using the [bq command-line t
 
 3.  Upload the movie data into the `movies` table. On the command line, paste in the following query and hit `Enter` :
 
-    ```
+    ```bash
     sed 's/::/@/g' ml-1m/movies.dat > movie_titles.csv
     bq load --source_format=CSV --field_delimiter=@ \
     bqml_tutorial.movies movie_titles.csv \
@@ -239,7 +239,7 @@ Follow these steps to create the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.mf_explicit`
     OPTIONS (
       MODEL_TYPE = 'matrix_factorization',
@@ -352,7 +352,7 @@ Use the `ML.EVALUATE` function to evaluate the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
     *
     FROM
@@ -424,7 +424,7 @@ Use the `ML.RECOMMEND` function to get predicted ratings:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
     *
     FROM
@@ -502,7 +502,7 @@ Follow these steps to generate recommendations:
 
 2.  Write the predicted ratings to a table. In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.recommend`
     AS
     SELECT
@@ -513,7 +513,7 @@ Follow these steps to generate recommendations:
 
 3.  Join the predicted ratings with the movie information, and select the top five results per user. In the query editor, paste in the following query and click **Run** :
 
-```
+```googlesql
 SELECT
     user_id,
     ARRAY_AGG(STRUCT(movie_title, genre, predicted_rating) ORDER BY predicted_rating DESC LIMIT 5)

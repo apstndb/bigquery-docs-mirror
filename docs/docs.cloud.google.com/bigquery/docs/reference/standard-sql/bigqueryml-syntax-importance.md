@@ -49,7 +49,7 @@ You must have the `bigquery.models.create` and `bigquery.models.getData` [Identi
 
 This example retrieves feature importance from `mymodel` in `mydataset` . The dataset is in your default project.
 
-```
+```sql
 SELECT
   *
 FROM

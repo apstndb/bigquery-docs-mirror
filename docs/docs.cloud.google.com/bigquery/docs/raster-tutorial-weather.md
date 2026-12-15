@@ -75,7 +75,7 @@ To find the dataset used for this tutorial, follow these steps:
 
 Each row in the `era5_climate_tutorial.climate` table contains metadata for a raster image that has climate data for a particular day. Run the following query to extract the raster ID of the raster image for January 1, 2025:
 
-```
+```googlesql
 SELECT
   assets.image.href
 FROM
@@ -90,7 +90,7 @@ The result is `ee://ECMWF/ERA5_LAND/DAILY_AGGR/20250101` . In the next section, 
 
 Run the following query to compute the average temperature of each country on January 1, 2025 using the [`ST_REGIONSTATS` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_regionstats) :
 
-```
+```googlesql
 WITH SimplifiedCountries AS (
   SELECT
     ST_SIMPLIFY(geometry, 10000) AS simplified_geometry,
@@ -158,7 +158,7 @@ To run the query, do the following:
 
 2.  In the query window, enter the following GoogleSQL query. If you opened Geo Viz from your query results, this field is already populated with your query.
 
-    ```
+    ```googlesql
     WITH SimplifiedCountries AS (
       SELECT
         ST_SIMPLIFY(geometry, 10000) AS simplified_geometry,

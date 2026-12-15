@@ -105,7 +105,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -113,7 +113,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -137,7 +137,7 @@ Follow these steps to create the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.liquor_forecast`
       OPTIONS (
         MODEL_TYPE = 'ARIMA_PLUS',
@@ -175,7 +175,7 @@ Follow these steps to forecast data with the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       ML.FORECAST(
@@ -204,7 +204,7 @@ Follow these steps to create the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.liquor_forecast_hierarchical`
       OPTIONS (
         MODEL_TYPE = 'ARIMA_PLUS',
@@ -241,7 +241,7 @@ Follow these steps to forecast data with the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM

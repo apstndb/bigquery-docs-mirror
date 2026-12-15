@@ -55,7 +55,7 @@ See [Cloud AI service functions quotas and limits](https://docs.cloud.google.com
 
 The following example calls the `ML.BAG_OF_WORDS` function on an input column `f` , with no unknown terms:
 
-```
+```sql
 WITH ExampleTable AS (
   SELECT 1 AS id, ['a', 'b', 'b', 'c'] AS f
   UNION ALL
@@ -82,7 +82,7 @@ Notice that there is no index `0` in the result, as there are no unknown terms.
 
 The following example calls the `ML.BAG_OF_WORDS` function on an input column `f` :
 
-```
+```sql
 WITH ExampleTable AS (
   SELECT 1 AS id, ['a', 'b', 'b', 'b', 'c', 'c', 'c', 'c', 'd', 'd'] AS f
   UNION ALL
@@ -110,7 +110,7 @@ Notice that the values for `b` and `d` are not returned as they appear in only o
 
 The following example calls the `ML.BAG_OF_WORDS` function with a lower value of `top_k` :
 
-```
+```sql
 WITH ExampleTable AS (
   SELECT 1 AS id, ['a', 'b', 'b', 'c'] AS f
   UNION ALL
@@ -138,7 +138,7 @@ Notice how the value for `b` is not returned since we specify we want the top tw
 
 The following example contains two terms with the same frequency. One of the terms is excluded from the results due to the alphabetical order.
 
-```
+```sql
 WITH ExampleData AS (
   SELECT 1 AS id, ['a', 'b', 'b', 'c', 'd', 'd', 'd'] as f
   UNION ALL

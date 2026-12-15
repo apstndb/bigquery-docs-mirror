@@ -140,7 +140,7 @@ BigQuery has fewer but wider data types than Teradata, which requires BigQuery t
 
 Where Teradata uses Gaussian and Banker algorithms to round numerics, use the [`ROUND_HALF_EVEN` `RoundingMode`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/RoundingMode) in BigQuery:
 
-```
+```sql
 round(CAST(2.5 as Numeric),0, 'ROUND_HALF_EVEN')
 ```
 
@@ -464,7 +464,7 @@ The following table maps Teradata math functions to their BigQuery equivalents. 
 
 Where Teradata uses Gaussian and Banker algorithms to round numerics, use the [`ROUND_HALF_EVEN` `RoundingMode`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/RoundingMode) in BigQuery:
 
-```
+```sql
 -- Teradata syntax
 round(3.45,1)
 

@@ -38,7 +38,7 @@ If a refresh is delayed and the active snapshot reaches the `max_staleness` limi
 
 The `SNAPSHOT` TVF has the following syntax:
 
-```
+```sql
 SNAPSHOT(
   TABLE TABLE_NAME,
   max_staleness => INTERVAL MAX_STALENESS_INTERVAL
@@ -76,7 +76,7 @@ The following examples show several use cases for stream-to-table joins with con
 
 The following example enriches an incoming stream of user watch events with profile attributes from a slowly changing `user_profiles` dimension table, including `NULL` values for unmatched stream events:
 
-```
+```sql
 INSERT INTO `my_project.analytics.enriched_watch_events` (
   event_time,
   user_id,
@@ -102,7 +102,7 @@ LEFT OUTER JOIN
 
 The following example enriches a real-time orders stream with two dimension tables (products and stores), applying a filter on the active product catalog before joining:
 
-```
+```sql
 INSERT INTO `my_project.analytics.enriched_orders` (
   order_id,
   order_ts,
@@ -138,7 +138,7 @@ INNER JOIN
 
 The following example combines a stream-to-table join with a `TUMBLE` windowed aggregation to compute per-campaign unique user click metrics every five minutes:
 
-```
+```sql
 INSERT INTO `my_project.analytics.campaign_5m_metrics` (
   window_start,
   window_end,

@@ -115,7 +115,7 @@ In addition to the basic structure changes described earlier, there are addition
 
 For the previous example of filtering all the "CREATE TABLE AS SELECT" DDL jobs, the query over the old logs to count the number of jobs might look like this:
 
-```
+```sql
   #standardSQL
   SELECT COUNT(*)
   FROM
@@ -126,7 +126,7 @@ For the previous example of filtering all the "CREATE TABLE AS SELECT" DDL jobs,
 
 The same query over the new logs might look like this:
 
-```
+```sql
   SELECT
     COUNT(*)
   FROM
@@ -140,7 +140,7 @@ The same query over the new logs might look like this:
 
 Old query:
 
-```
+```sql
   #standardSQL
   SELECT
     TIMESTAMP_TRUNC(protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.job.jobStatistics.endTime, HOUR) AS time_window,
@@ -155,7 +155,7 @@ Old query:
 
 New query:
 
-```
+```sql
   SELECT
     TIMESTAMP_TRUNC(TIMESTAMP(JSON_EXTRACT_SCALAR(protopayload_auditlog.metadataJson,
           "$.jobChange.job.jobStats.endTime")), HOUR) AS time_window,

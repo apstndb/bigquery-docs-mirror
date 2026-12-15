@@ -151,7 +151,7 @@ Replace the following:
 
 The following example displays the user who has made the latest assignment update to a particular assignment within a specified date.
 
-```
+```googlesql
 SELECT
   user_email,
   change_timestamp,
@@ -181,7 +181,7 @@ The result is similar to the following:
 
 The following example displays all of the active assignments of a reservation at a certain point in time.
 
-```
+```googlesql
 SELECT
     reservation_name,
     assignee_id,
@@ -217,7 +217,7 @@ The result is similar to the following:
 
 To display the assignments that were active when a certain job was executed, use the following example.
 
-```
+```googlesql
 SELECT
     reservation_name,
     assignee_id,

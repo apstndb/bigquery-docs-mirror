@@ -123,7 +123,7 @@ Add Mailchimp data into BigQuery by setting up a transfer configuration using on
 
 Enter the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) and supply the transfer creation flag `--transfer_config` :
 
-```
+```bash
 bq mk
     --transfer_config
     --project_id=PROJECT_ID
@@ -151,7 +151,7 @@ Replace the following:
 
 The following command creates a Mailchimp data transfer in the default project.
 
-```
+```bash
 bq mk
         --transfer_config
         --target_dataset=mydataset

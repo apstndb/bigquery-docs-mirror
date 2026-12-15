@@ -46,7 +46,7 @@ To create an AWS IAM policy, use the AWS console or Terraform:
 
 3.  Click **JSON** and paste the following into the editor:
 
-    ```
+    ```json
     {
      "Version": "2012-10-17",
      "Statement": [
@@ -88,7 +88,7 @@ To create an AWS IAM policy, use the AWS console or Terraform:
 
 Your policy is created with an Amazon Resource Name (ARN) in the following format:
 
-```
+```bash
 arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
 ```
 
@@ -101,7 +101,7 @@ Replace the following:
 
 To create an AWS IAM policy, use the [`aws iam create-policy` command](https://docs.aws.amazon.com/cli/latest/reference/iam/create-policy.html) :
 
-```
+```bash
 aws iam create-policy \
    --policy-name POLICY_NAME \
    --policy-document '{
@@ -140,7 +140,7 @@ Replace the following:
 
 Your policy is created with an Amazon Resource Name (ARN) in the following format:
 
-```
+```bash
 arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
 ```
 
@@ -153,7 +153,7 @@ Replace the following:
 
 Add the following to your Terraform config to attach a policy to an Amazon S3 bucket resource:
 
-```
+```json
 resource "aws_iam_policy" "bigquery-omni-connection-policy" {
     name = "bigquery-omni-connection-policy"
 
@@ -220,7 +220,7 @@ To create an AWS IAM role, use the AWS console or Terraform:
 
 Use the following command to create an IAM role and assign the policy to the role created:
 
-```
+```bash
 aws iam create-role \
    --role-name bigquery-omni-connection \
    --max-session-duration 43200 \
@@ -247,7 +247,7 @@ aws iam create-role \
 
 Add the following to your Terraform config to create an IAM role and assign the policy to the role created:
 
-```
+```terraform
 resource "aws_iam_role" "bigquery-omni-connection-role" {
     name                 = "bigquery-omni-connection"
     max_session_duration = 43200
@@ -285,7 +285,7 @@ resource "aws_iam_role" "bigquery-omni-connection-role" {
 
 Then, attach the policy to the role:
 
-```
+```bash
 aws iam attach-role-policy \
     --role-name bigquery-omni-connection \
     --policy-arn arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
@@ -306,19 +306,21 @@ To connect to your Amazon S3 bucket, use the Google Cloud console, the bq comman
 
 1.  Go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
+
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
-3.  In the **Filter By** pane, in the **Data Source Type** section, select **Storage/Data Lakes** .
+4.  In the **Filter By** pane, in the **Data Source Type** section, select **Storage/Data Lakes** .
 
     Alternatively, in the **Search for data sources** field, you can enter `aws` or `Amazon S3` .
 
-4.  In the **Featured data sources** section, click **Amazon S3** .
+5.  In the **Featured data sources** section, click **Amazon S3** .
 
-5.  Click the **Amazon S3 Omni: BigQuery Federation** solution card.
+6.  Click the **Amazon S3 Omni: BigQuery Federation** solution card.
 
-6.  In the **External data source** pane, enter the following information:
+7.  In the **External data source** pane, enter the following information:
 
     - For **Connection type** , select **BigLake on AWS (via BigQuery Omni)** .
 
@@ -332,15 +334,15 @@ To connect to your Amazon S3 bucket, use the Google Cloud console, the bq comman
 
     - For **AWS role id** , enter the full IAM role ID that you created in this format:
 
-      ```
+      ```bash
       arn:aws:iam::AWS_ACCOUNT_ID:role/ROLE_NAME
       ```
 
-7.  Click **Create connection** .
+8.  Click **Create connection** .
 
-8.  Click **Go to connection** .
+9.  Click **Go to connection** .
 
-9.  In the **Connection info** pane, copy the **BigQuery Google identity** . This is a Google principal that is specific to each connection. Example:
+10. In the **Connection info** pane, copy the **BigQuery Google identity** . This is a Google principal that is specific to each connection. Example:
 
     ```
       BigQuery Google identity: IDENTITY_ID
@@ -348,7 +350,7 @@ To connect to your Amazon S3 bucket, use the Google Cloud console, the bq comman
 
 ### Terraform
 
-```
+```terraform
 resource "google_bigquery_connection" "connection" {
     connection_id = "bigquery-omni-aws-connection"
     friendly_name = "bigquery-omni-aws-connection"
@@ -374,7 +376,7 @@ Replace the following:
 
 ### bq
 
-```
+```bash
 bq mk --connection --connection_type='AWS' \
 --iam_role_id=arn:aws:iam::AWS_ACCOUNT_ID:role/ROLE_NAME \
 --location=AWS_LOCATION \
@@ -488,7 +490,7 @@ To add a trust relationship, use the AWS console or Terraform:
 
 5.  Select **Trust Relationships** and click **Edit trust relationship** . Replace the policy content with the following:
 
-    ```
+    ```json
     {
       "Version": "2012-10-17",
       "Statement": [
@@ -516,7 +518,7 @@ To add a trust relationship, use the AWS console or Terraform:
 
 To create a trust relationship with the BigQuery connection, use the [`aws iam update-assume-role-policy` command](https://docs.aws.amazon.com/cli/latest/reference/iam/update-assume-role-policy.html) :
 
-```
+```bash
 aws iam update-assume-role-policy \
     --role-name bigquery-omni-connection \
     --policy-document '{
@@ -565,7 +567,7 @@ Replace the following:
 
 Update the `aws_iam_role` resource in the Terraform configuration to add a trust relationship:
 
-```
+```terraform
 resource "aws_iam_role" "bigquery-omni-connection-role" {
       name                 = "bigquery-omni-connection"
       max_session_duration = 43200

@@ -59,14 +59,14 @@ To create a search index, you need the [`bigquery.tables.createIndex` IAM permis
 
   - A search index is not used in the following query:
 
-  ```
+  ```googlesql
   DELETE FROM my_dataset.indexed_table
   WHERE SEARCH(user_id, '123');
   ```
 
   - A search index can be used in the following query:
 
-  ```
+  ```googlesql
   DELETE FROM my_dataset.other_table
   WHERE
     user_id IN (

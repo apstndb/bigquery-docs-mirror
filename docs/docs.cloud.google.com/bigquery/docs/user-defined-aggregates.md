@@ -22,7 +22,7 @@ To create a persistent UDAF, use the [`CREATE AGGREGATE FUNCTION` statement](htt
 
 For example, the following query creates a persistent UDAF that's called `ScaledAverage` :
 
-```
+```googlesql
 CREATE AGGREGATE FUNCTION myproject.mydataset.ScaledAverage(
   dividend FLOAT64,
   divisor FLOAT64)
@@ -40,7 +40,7 @@ To create a temporary UDAF, use the [`CREATE AGGREGATE FUNCTION` statement](http
 
 For example, the following query creates a temporary UDAF that's called `ScaledAverage` :
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION ScaledAverage(
   dividend FLOAT64,
   divisor FLOAT64)
@@ -60,7 +60,7 @@ A non-aggregate function parameter is a scalar function parameter with a constan
 
 For example, the following function contains an aggregate parameter that's called `dividend` , and a non-aggregate parameter called `divisor` :
 
-```
+```googlesql
 -- Create the function.
 CREATE TEMP AGGREGATE FUNCTION ScaledSum(
   dividend FLOAT64,
@@ -77,7 +77,7 @@ In the body of a SQL UDAF, any references to BigQuery entities, such as tables o
 
 For example, consider the following statement:
 
-```
+```googlesql
 CREATE AGGREGATE FUNCTION project1.dataset_a.ScaledAverage(
   dividend FLOAT64,
   divisor FLOAT64)
@@ -89,7 +89,7 @@ AS (
 
 If you run the preceding statement in the `project1` project, the statement succeeds because `my_table` exists in `project1` . However, if you run the preceding statement from a different project, the statement fails. To correct the error, include the project ID in the table reference:
 
-```
+```googlesql
 CREATE AGGREGATE FUNCTION project1.dataset_a.ScaledAverage(
   dividend FLOAT64,
   divisor FLOAT64)
@@ -101,7 +101,7 @@ AS (
 
 You can also reference an entity in a different project or dataset from the one where you create the function:
 
-```
+```googlesql
 CREATE AGGREGATE FUNCTION project1.dataset_a.ScaledAverage(
   dividend FLOAT64,
   divisor FLOAT64)
@@ -131,7 +131,7 @@ To create a persistent UDAF, use the [`CREATE AGGREGATE FUNCTION` statement](htt
 
 The following query creates a persistent JavaScript UDAF that's called `SumPositive` :
 
-```
+```googlesql
 CREATE OR REPLACE AGGREGATE FUNCTION my_project.my_dataset.SumPositive(x FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -174,7 +174,7 @@ To create a temporary UDAF, use the [`CREATE AGGREGATE FUNCTION` statement](http
 
 The following query creates a temporary JavaScript UDAF that's called `SumPositive` :
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION SumPositive(x FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -219,7 +219,7 @@ A non-aggregate function parameter is a scalar function parameter with a constan
 
 In the following example, the JavaScript UDAF contains an aggregate parameter called `s` and a non-aggregate parameter called `delimiter` :
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION JsStringAgg(
   s STRING,
   delimiter STRING NOT AGGREGATE)
@@ -264,13 +264,13 @@ BigQuery must serialize any object returned by the `initialState` function or th
 
 The following return values are serializable:
 
-```
+```javascript
 export function initialState() {
   return {a: "", b: 3, c: null, d: {x: 23} }
 }
 ```
 
-```
+```javascript
 export function initialState() {
   return {value: 2.3};
 }
@@ -278,7 +278,7 @@ export function initialState() {
 
 The following return values are not serializable:
 
-```
+```javascript
 export function initialState() {
   return {
     value: function() {return 6;}
@@ -286,7 +286,7 @@ export function initialState() {
 }
 ```
 
-```
+```javascript
 export function initialState() {
   return 2.3;
 }
@@ -296,7 +296,7 @@ If you want to work with non-serializable aggregation states, the JavaScript UDA
 
 In the following example, an external library calculates sums by using an interface:
 
-```
+```javascript
 export class SumAggregator {
  constructor() {
    this.sum = 0;
@@ -312,7 +312,7 @@ export class SumAggregator {
 
 The following query doesn't execute because the `SumAggregator` class object is not BigQuery-serializable, due to the presence of functions inside of the class.
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION F(x FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -356,7 +356,7 @@ SELECT F(x) AS results FROM UNNEST([1,2,3,4]) AS x;
 
 If you add the `serialize` and `deserialize` functions to the preceding query, the query runs because the `SumAggregator` class object is converted to an object that is BigQuery-serializable and then back to a `SumAggregator` class object again.
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION F(x FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -425,7 +425,7 @@ Don't use global variables to store aggregation state. Instead, limit aggregatio
 
 In the following query, the `SumOfPrimes` function calculates a sum, but only prime numbers are included in the calculation. In the JavaScript function body, there are two global variables, `primes` and `maxTested` , that are initialized first. In addition, there is a custom function called `isPrime` that checks if a number is prime.
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION SumOfPrimes(x INT64)
 RETURNS INT64
 LANGUAGE js
@@ -494,7 +494,7 @@ You can extend your JavaScript UDAFs with the `library` option in the `OPTIONS` 
 
 In the following example, code in `bar.js` is available to any code in the function body of the JavaScript UDAF:
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION JsAggFn(x FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -583,7 +583,7 @@ You can call a persistent UDAF in the same way that you call a built-in aggregat
 
 In the following example, the query calls a persistent UDAF that's called `WeightedAverage` :
 
-```
+```googlesql
 SELECT my_project.my_dataset.WeightedAverage(item, weight, 2) AS weighted_average
 FROM (
   SELECT 1 AS item, 2.45 AS weight UNION ALL
@@ -594,7 +594,7 @@ FROM (
 
 A table with the following results is produced:
 
-```
+```googlesql
 /*------------------*
  | weighted_average |
  +------------------+
@@ -610,7 +610,7 @@ The temporary function must be included in a [multi-statement query](https://doc
 
 In the following example, the query calls a temporary UDAF that's called `WeightedAverage` :
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION WeightedAverage(...)
 
 -- Temporary UDAF function call
@@ -624,7 +624,7 @@ FROM (
 
 A table with the following results is produced:
 
-```
+```googlesql
 /*------------------*
  | weighted_average |
  +------------------+
@@ -640,7 +640,7 @@ When neither the `IGNORE NULLS` nor `RESPECT NULLS` argument is provided, the de
 
 The following example illustrates the default `NULL` behavior, the `IGNORE NULLS` behavior, and the `RESPECT NULLS` behavior:
 
-```
+```googlesql
 CREATE TEMP AGGREGATE FUNCTION SumPositive(x FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -695,7 +695,7 @@ To delete a persistent UDAF, use the [`DROP FUNCTION` statement](https://docs.cl
 
 In the following example, the query deletes a persistent UDAF that's called `WeightedAverage` :
 
-```
+```googlesql
 DROP FUNCTION IF EXISTS my_project.my_dataset.WeightedAverage;
 ```
 
@@ -705,7 +705,7 @@ To delete a temporary UDAF, use the [`DROP FUNCTION` statement](https://docs.clo
 
 In the following example, the query deletes a temporary UDAF that's called `WeightedAverage` :
 
-```
+```googlesql
 DROP FUNCTION IF EXISTS WeightedAverage;
 ```
 
@@ -723,13 +723,13 @@ If you want to improve the performance of your queries, consider the following:
 
   The following query is less efficient because it filters the input by using `x > 0` in the UDAF call:
 
-  ```
+  ```googlesql
   SELECT JsFunc(x) FROM t;
   ```
 
   The following query is more efficient because it prefilters the input by using `WHERE x > 0` before the UDAF is called:
 
-  ```
+  ```googlesql
   SELECT JsFunc(x) FROM t WHERE x > 0;
   ```
 
@@ -737,13 +737,13 @@ If you want to improve the performance of your queries, consider the following:
 
   The following query is less efficient because it implements a UDAF:
 
-  ```
+  ```googlesql
   SELECT SumSquare(x) FROM t;
   ```
 
   The following query is more efficient because it implements a built-in function that produces the same results as the previous query:
 
-  ```
+  ```googlesql
   SELECT SUM(x*x) FROM t;
   ```
 
@@ -753,7 +753,7 @@ If you want to improve the performance of your queries, consider the following:
 
   The following query is not efficient because the `aggregate` function uses an unbounded amount of memory when the number of rows processed gets large.
 
-  ```
+  ```javascript
   export function initialState() {
     return {rows: []};
   }
@@ -773,7 +773,7 @@ If you want to improve the performance of your queries, consider the following:
 
 - The use of the `ORDER BY` clause in a JavaScript UDAF function call is unsupported.
 
-  ```
+  ```googlesql
   SELECT MyUdaf(x ORDER BY y) FROM t; -- Error: ORDER BY is unsupported.
   ```
 

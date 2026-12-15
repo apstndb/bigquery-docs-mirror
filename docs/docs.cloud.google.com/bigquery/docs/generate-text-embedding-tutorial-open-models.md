@@ -115,7 +115,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -123,7 +123,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -139,7 +139,7 @@ Create a remote model that represents a hosted Agent Platform model:
 
 2.  In the query editor, run the following statement:
 
-```
+```sql
 CREATE OR REPLACE MODEL `bqml_tutorial.qwen3_embedding_model`
   REMOTE WITH CONNECTION DEFAULT
   OPTIONS (
@@ -157,7 +157,7 @@ Perform text embedding on [IMDB](https://www.imdb.com/) movie reviews by using t
 
 2.  In the query editor, enter the following statement to perform text embedding on five movie reviews:
 
-    ```
+    ```sql
     SELECT
       *
     FROM
@@ -185,7 +185,7 @@ Perform text embedding on [IMDB](https://www.imdb.com/) movie reviews by using t
 
 If you choose not to [delete your project as recommended](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding-tutorial-open-models#clean_up) , you must undeploy the Qwen3 embedding model in Agent Platform to avoid continued billing for it. BigQuery automatically undeploys the model after a specified period of idleness (6.5 hours by default). Alternatively, you can immediately undeploy the model by using the [`ALTER MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-alter-model) , as shown in the following example:
 
-```
+```sql
 ALTER MODEL `bqml_tutorial.qwen3_embedding_model`
 SET OPTIONS (deploy_model = false);
 ```

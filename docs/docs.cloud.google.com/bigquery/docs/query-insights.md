@@ -107,7 +107,7 @@ For any query that has performance regression issues, performance insights are a
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       `bigquery-public-data`.persistent_udfs.job_url(
         project_id || ':us.' || job_id) AS job_url,
@@ -245,7 +245,7 @@ Use the **Execution graph** tab in BigQuery Studio to find which stage of the qu
 
 The following query joins repository information with file information. Skew can occur if some repositories have vastly more files than others.
 
-```
+```googlesql
 SELECT r.repo_name, COUNT(f.path) AS file_count
 FROM `bigquery-public-data.github_repos.sample_repos` AS r
 JOIN `bigquery-public-data.github_repos.sample_files` AS f
@@ -258,7 +258,7 @@ The join key is `repo_name` . In the `sample_repos` table, `repo_name` is expect
 
 To confirm if data skew exists, analyze the distribution of the join key in the larger table ( `sample_files` in this case). Run the following query to assess the distribution of `repo_name` :
 
-```
+```googlesql
 SELECT repo_name, COUNT(*) AS occurrences
 FROM `bigquery-public-data.github_repos.sample_files`
 GROUP BY repo_name
@@ -267,7 +267,7 @@ ORDER BY occurrences DESC
 
 For very large tables, use the [`APPROX_TOP_COUNT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/approximate_aggregate_functions#approx_top_count) function to efficiently estimate the most frequent values.
 
-```
+```googlesql
 SELECT APPROX_TOP_COUNT(repo_name, 100)
 FROM `bigquery-public-data.github_repos.sample_files`
 ```
@@ -284,7 +284,7 @@ You can use the following strategies to address partition skew:
 
   **Example** : Isolating a frequently used key.
 
-  ```
+  ```googlesql
   -- Query for the skewed key
   SELECT r.repo_name, COUNT(f.path) AS file_count
   FROM `bigquery-public-data.github_repos.sample_repos` AS r

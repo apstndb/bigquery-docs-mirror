@@ -37,7 +37,7 @@ ML.MAX_ABS_SCALER(numerical_expression) OVER()
 
 The following example scales a set of numerical expressions to have values between `-1` and `1` :
 
-```
+```sql
 SELECT f, ML.MAX_ABS_SCALER(f) OVER () AS output
 FROM
   UNNEST([NULL, -3, 1, 2, 3, 4, 5]) AS f

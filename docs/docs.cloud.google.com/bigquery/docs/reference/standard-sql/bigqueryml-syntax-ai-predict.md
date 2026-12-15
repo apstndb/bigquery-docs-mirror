@@ -18,7 +18,7 @@ This document describes the `AI.PREDICT` function, which uses a pre-trained foun
 
 ## Syntax
 
-```
+```googlesql
 AI.PREDICT(
   { TABLE TRAINING_TABLE | (TRAINING_QUERY)  },
   { TABLE PREDICTION_TABLE | (PREDICTION_QUERY)  }
@@ -60,7 +60,7 @@ The following examples show how to use the `AI.PREDICT` function for regression 
 
 The following query uses `AI.PREDICT` to perform regression to predict the body mass of penguins:
 
-```
+```googlesql
 WITH prepared_data AS (
   SELECT
     *,
@@ -92,7 +92,7 @@ The result is similar to the following:
 
 The following query uses `AI.PREDICT` to perform regression with the TabFM model. `n_ensembles` is set to `8` to predict the body mass of penguins using the `body_mass_g` numerical column:
 
-```
+```googlesql
 WITH
   prepared_data AS (
     SELECT
@@ -173,7 +173,7 @@ The result is similar to the following:
 
 You can compute regression metrics for the predictions using the [`ML.METRICS` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-metrics) :
 
-```
+```googlesql
 WITH prepared_data AS (
   SELECT
     *,
@@ -213,7 +213,7 @@ The result is similar to the following:
 
 The following query uses `AI.PREDICT` to perform classification to predict the sex of a penguin:
 
-```
+```googlesql
 WITH prepared_data AS (
   SELECT
     *,

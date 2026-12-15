@@ -112,7 +112,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -120,7 +120,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -138,7 +138,7 @@ To create the text embedding model, follow these steps:
 
 2.  To create the model, paste this command into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.embedding_model`
       REMOTE WITH CONNECTION DEFAULT
       OPTIONS (ENDPOINT = 'text-embedding-005');
@@ -158,7 +158,7 @@ For alternative text embedding generation methods in BigQuery, see the [Embed te
 
 To generate text embeddings, paste this command into the query editor, and then click **Run** :
 
-```
+```googlesql
 CREATE OR REPLACE TABLE bqml_tutorial.embeddings AS
   SELECT * FROM AI.GENERATE_EMBEDDING(
     MODEL bqml_tutorial.embedding_model,
@@ -183,7 +183,7 @@ To create and verify the vector index, follow these steps:
 
 1.  To create the vector index, paste this command into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE VECTOR INDEX my_index
     ON `bqml_tutorial.embeddings`(embedding)
     OPTIONS(index_type = 'IVF',
@@ -197,7 +197,7 @@ To create and verify the vector index, follow these steps:
 
 2.  To verify that the index is ready to be used, paste this command into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT table_name, index_name, index_status,
     coverage_percentage, last_refresh_time, disable_reason
     FROM `PROJECT_ID.bqml_tutorial.INFORMATION_SCHEMA.VECTOR_INDEXES`;
@@ -219,7 +219,7 @@ The model you use to generate the embeddings in this query must be the same as t
 
 To perform a text similarity search, paste this command into the query editor, and then click **Run** :
 
-```
+```googlesql
 SELECT query.query, base.publication_number, base.title, base.abstract
   FROM VECTOR_SEARCH(
     TABLE bqml_tutorial.embeddings, 'embedding',
@@ -250,7 +250,7 @@ The output is similar to the following:
 
 To create a remote model that represents a hosted Agent Platform text generation model, paste this command into the query editor, and then click **Run** :
 
-```
+```googlesql
 CREATE OR REPLACE MODEL bqml_tutorial.text_model
     REMOTE WITH CONNECTION DEFAULT
     OPTIONS (ENDPOINT = 'gemini-2.5-flash');
@@ -264,7 +264,7 @@ Feed the search results as prompts to generate text with the [`AI.GENERATE_TEXT`
 
 To augment the vector search results, paste this command into the query editor, and then click **Run** :
 
-```
+```googlesql
 SELECT result AS generated, prompt
   FROM AI.GENERATE_TEXT(
     MODEL bqml_tutorial.text_model,

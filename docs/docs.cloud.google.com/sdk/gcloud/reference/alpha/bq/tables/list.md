@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command list all tables the specified dataset
 
-```
+```bash
 gcloud alpha bq tables list --dataset my-dataset
 ```
 

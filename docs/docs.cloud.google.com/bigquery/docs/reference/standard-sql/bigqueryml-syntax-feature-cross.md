@@ -36,7 +36,7 @@ ML.FEATURE_CROSS(struct_categorical_features [, degree])
 
 The following example crosses three features:
 
-```
+```sql
 SELECT
   ML.FEATURE_CROSS(STRUCT('a' AS f1, 'b' AS f2, 'c' AS f3)) AS output;
 ```

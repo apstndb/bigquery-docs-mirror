@@ -85,7 +85,7 @@ The following examples demonstrate the use of the `ML.CONFUSION_MATRIX` function
 
 The following example returns the confusion matrix for a logistic regression model named `mydataset.mymodel` in your default project:
 
-```
+```sql
 SELECT
   *
 FROM
@@ -101,7 +101,7 @@ FROM
 
 The following example returns the confusion matrix for a logistic regression model named `mydataset.mymodel` in your default project:
 
-```
+```sql
 SELECT
   *
 FROM

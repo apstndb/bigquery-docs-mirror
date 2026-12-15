@@ -85,7 +85,7 @@ For a list of available regions, see [Dataset locations](https://docs.cloud.goog
 
 The following example calculates the per minute breakdown of total failed requests for all tables in the project's organization in the last 30 minutes, split by error code:
 
-```
+```googlesql
 SELECT
   start_timestamp,
   stream_type,
@@ -125,7 +125,7 @@ The result is similar to the following:
 
 The following example calculates a per minute breakdown of successful and failed append requests in the project's organization, split into error code categories. This query could be used to populate a dashboard.
 
-```
+```googlesql
 SELECT
   start_timestamp,
   SUM(total_requests) AS total_requests,
@@ -174,7 +174,7 @@ The result is similar to the following:
 
 The following example returns the BigQuery Storage Write API (gRPC) ingestion statistics for the 10 tables in the project's organization with the most incoming traffic:
 
-```
+```googlesql
 SELECT
   project_id,
   dataset_id,

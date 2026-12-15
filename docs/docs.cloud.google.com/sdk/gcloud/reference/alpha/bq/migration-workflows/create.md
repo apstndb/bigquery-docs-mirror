@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a migration workflow in EU synchronously based on a config file, run:
 
-```
+```bash
 gcloud alpha bq migration-workflows create --location=EU --config-file=config_file.yaml --no-async
 ```
 
@@ -49,10 +49,10 @@ NOTES
 
 This command is currently in alpha and might change without notice. If this command fails with API permission errors despite specifying the correct project, you might be trying to access an API with an invitation-only early access allowlist. These variants are also available:
 
-```
+```bash
 gcloud bq migration-workflows create
 ```
 
-```
+```bash
 gcloud beta bq migration-workflows create
 ```

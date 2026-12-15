@@ -66,7 +66,7 @@ The following code sample shows how to use `curl` to call the `execute_sql_reado
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://bigquery.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

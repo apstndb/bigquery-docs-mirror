@@ -356,7 +356,7 @@ The `INFORMATION_SCHEMA.TABLE_STORAGE` view contains information about current t
 
 To determine the reason a table was deleted, query the `INFORMATION_SCHEMA.TABLE_STORAGE` view:
 
-```
+```sql
 SELECT
   table_name,
   deleted,

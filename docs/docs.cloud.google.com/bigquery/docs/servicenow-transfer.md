@@ -185,7 +185,7 @@ Add ServiceNow data into BigQuery by setting up a transfer configuration using o
 
 Enter the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) command and supply the transfer creation flag, `--transfer_config` :
 
-```
+```bash
 bq mk
     --transfer_config
     --project_id=PROJECT_ID
@@ -301,7 +301,7 @@ Replace the following:
 
   For example, the following command creates a ServiceNow data transfer in the default project with all the required parameters:
 
-  ```
+  ```bash
     bq mk
       --transfer_config
       --target_dataset=mydataset
@@ -317,7 +317,7 @@ Replace the following:
 
   The following command creates an incremental ServiceNow data transfer in the default project, and uses the `UPSERT` write mode.
 
-  ```
+  ```bash
     bq mk
         --transfer_config
         --target_dataset=mydataset

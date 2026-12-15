@@ -23,27 +23,29 @@ The following are key differences between Lakehouse and standard BigQuery resour
 
 1.  Go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
 
-3.  Click the **Google Cloud Storage** data source card.
+3.  In the **Explorer** pane, click **Add data** .
 
-4.  Under **Access external data in place** , click the **GCS data files** card.
+4.  Click the **Google Cloud Storage** data source card.
 
-5.  For **GCS bucket source or file path** , select your Cloud Storage bucket.
+5.  Under **Access external data in place** , click the **GCS data files** card.
 
-6.  For **File format** , select **Parquet** .
+6.  For **GCS bucket source or file path** , select your Cloud Storage bucket.
 
-7.  For **Table name** , enter a name for your table.
+7.  For **File format** , select **Parquet** .
 
-8.  For **Project** , select your project.
+8.  For **Table name** , enter a name for your table.
 
-9.  For **Catalog ID** , select your existing Lakehouse catalog for the bucket, or create one if it doesn't exist yet.
+9.  For **Project** , select your project.
 
-10. For **Namespace ID** , select an existing Lakehouse namespace, or create a new one. Namespace IDs can only contain letters, numbers, and underscores.
+10. For **Catalog ID** , select your existing Lakehouse catalog for the bucket, or create one if it doesn't exist yet.
 
-11. (Optional) For **Schema** , define field names and data types for your new table.
+11. For **Namespace ID** , select an existing Lakehouse namespace, or create a new one. Namespace IDs can only contain letters, numbers, and underscores.
 
-12. Click **Create table** .
+12. (Optional) For **Schema** , define field names and data types for your new table.
+
+13. Click **Create table** .
 
 Your Lakehouse table is now visible in BigQuery and can be queried and modified like a standard BigQuery table.
 
@@ -53,13 +55,15 @@ Instead of creating a table containing data, you can create an empty Lakehouse t
 
 1.  Go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
 
-3.  Click the **Google Cloud Storage** data source card.
+3.  In the **Explorer** pane, click **Add data** .
 
-4.  Under **Access external data in place** , click the **External or legacy catalogs** card.
+4.  Click the **Google Cloud Storage** data source card.
 
-5.  For **Select catalog source** , select the catalog source.
+5.  Under **Access external data in place** , click the **External or legacy catalogs** card.
+
+6.  For **Select catalog source** , select the catalog source.
 
     - If you selected **Hive Metastore** , do the following:
       1.  For **Region** , select a region for your new Lakehouse catalog.
@@ -72,7 +76,7 @@ Instead of creating a table containing data, you can create an empty Lakehouse t
       3.  Click **Continue** .
       4.  For **Catalog configuration** , enter the remote catalog details, authentication method, and refresh interval.
 
-6.  Click **Create** .
+7.  Click **Create** .
 
 ## Access cross-cloud data
 

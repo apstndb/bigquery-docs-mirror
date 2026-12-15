@@ -68,7 +68,7 @@ The following examples show how to use `ML.WEIGHTS` with and without the `standa
 
 The following example retrieves weight information from `mymodel` in `mydataset` . The dataset is in your default project. It returns the weights that are associated with each one-hot encoded category for the input column `input_col` .
 
-```
+```sql
 SELECT
   category,
   weight
@@ -88,7 +88,7 @@ This command uses the [`UNNEST`](https://docs.cloud.google.com/bigquery/docs/ref
 
 The following example retrieves weight information from `mymodel` in `mydataset` . The dataset is in your default project. It retrieves standardized weights, which assume all features have a mean of `0` and a standard deviation of `1` .
 
-```
+```sql
 SELECT
   *
 FROM

@@ -21,13 +21,13 @@ For more information about supported SQL statements and functions for exportable
 
 The following is the syntax of `EXPORT MODEL` for a regular model that is not generated from BigQuery ML hyperparameter tuning.
 
-```
+```sql
 EXPORT MODEL MODEL_NAME [OPTIONS(URI = STRING_VALUE)]
 ```
 
 - `MODEL_NAME` is the name of the BigQuery ML model you're exporting. If you are exporting a model in another project, you must specify the project, dataset, and model in the following format, including backticks:
 
-  ```
+  ```sql
   `PROJECT.DATASET.MODEL`
   ```
 
@@ -39,19 +39,19 @@ EXPORT MODEL MODEL_NAME [OPTIONS(URI = STRING_VALUE)]
 
 - `STRING_VALUE` is the [URI of a Cloud Storage](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage#gcs-uri) bucket where the model is exported. This option is required for the `EXPORT MODEL` statement. For example:
 
-  ```
+  ```sql
   URI = 'gs://bucket/path/to/saved_model/'
   ```
 
 For a model that is generated from BigQuery ML hyperparameter tuning, `EXPORT MODEL` can also export an individual trial to a destination URI. For example:
 
-```
+```sql
 EXPORT MODEL MODEL_NAME [OPTIONS(URI = STRING_VALUE [, TRIAL_ID = INT_VALUE])]
 ```
 
 - `INT_VALUE` is the numeric ID of the exporting trial. For example:
 
-  ````
+  ```` googlesql
   ```sql
   TRIAL_ID = 12
   ```

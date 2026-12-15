@@ -103,7 +103,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -111,7 +111,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -129,7 +129,7 @@ Follow these steps to create the table:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.taxi_tip_input`
     AS
     SELECT * EXCEPT (tip_amount), tip_amount AS label
@@ -150,7 +150,7 @@ Follow these steps to create the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.baseline_taxi_tip_model`
       OPTIONS (
         MODEL_TYPE = 'LINEAR_REG'
@@ -174,7 +174,7 @@ Follow these steps to evaluate the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       ML.EVALUATE(MODEL `bqml_tutorial.baseline_taxi_tip_model`);
@@ -214,7 +214,7 @@ Follow these steps to create the model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.hp_taxi_tip_model`
       OPTIONS (
         MODEL_TYPE = 'LINEAR_REG',
@@ -240,7 +240,7 @@ Follow these steps to get trial information:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       ML.TRIAL_INFO(MODEL `bqml_tutorial.hp_taxi_tip_model`)
@@ -273,7 +273,7 @@ Follow these steps to evaluate the model trials:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       ML.EVALUATE(MODEL `bqml_tutorial.hp_taxi_tip_model`)
@@ -310,7 +310,7 @@ Follow these steps to get predictions:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       ML.PREDICT(

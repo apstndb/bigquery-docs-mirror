@@ -33,7 +33,7 @@ The following query returns the metadata for all active continuous queries. The 
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     SELECT
       start_time,
       job_id,
@@ -66,7 +66,7 @@ Return reservation assignment details for continuous queries:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     SELECT
       reservation.reservation_name,
       reservation.slot_capacity
@@ -98,7 +98,7 @@ Return slot consumption information for continuous queries:
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     SELECT
       jobs.period_start,
       reservation.reservation_name,

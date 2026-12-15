@@ -45,7 +45,7 @@ ML.ARIMA_COEFFICIENTS(
 
 The following example retrieves the model coefficients information from the model `mydataset.mymodel` in your default project:
 
-```
+```sql
 SELECT
   *
 FROM

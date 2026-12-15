@@ -10,13 +10,9 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature may not be available when using reservations that are created with certain BigQuery editions. For more information about which features are enabled in each edition, see [Introduction to BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
 
-BigQuery provides fine-grained access to sensitive columns using either *policy tags* (based on Data Catalog) or *data governance tags* (based on Resource Manager tags). Using these classification methods, you can create policies that check, at query time, whether a user has proper access. For example, a policy can enforce access checks such as:
+Column-level access control in BigQuery lets you restrict access to sensitive table columns based on user identity and group membership. By classifying columns using either *policy tags* (managed through Data Catalog) or [data governance tags](https://docs.cloud.google.com/bigquery/docs/tags#data-governance-tags) (managed through Resource Manager), you can enforce fine-grained access policies at query time. For example, you can require users to belong to an authorized group to view columns that contain sensitive identifiers such as Social Security numbers.
 
-- You must be in `group:high-access` to see the columns containing `TYPE_SSN` .
-
-To enhance column-level access control, you can optionally use [dynamic data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro) . Data masking lets you mask sensitive data by substituting null, default, or hashed content in place of the column's actual value.
-
-This document describes using policy tags for column-level access control. As an alternative, you can use [data governance tags](https://docs.cloud.google.com/bigquery/docs/tags#data-governance-tags) , which are Resource Manager tags used for column-level access control and data masking.
+You can also combine column-level access control with [dynamic data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro) to obscure sensitive data values for unauthorized users instead of blocking access entirely. This document focuses on configuring column-level security with policy tags.
 
 > **Note:** The `datacatalog.googleapis.com` API must remain enabled to create and manage the Data Catalog policy tags and taxonomies used for data masking and column-level security. Although Data Catalog metadata search and catalog features are deprecated and transitioning to Knowledge Catalog, the Policy Tag Manager service (taxonomies and policy tags), its `datacatalog.googleapis.com` API methods and audit logs, and the `roles/datacatalog` Identity and Access Management (IAM) roles aren't deprecated.
 
@@ -70,7 +66,7 @@ To set up column level security, a data steward, who has the [appropriate permis
 
     Alternatively, you can set the policy tag using the `bq update` command. The `names` field of `policyTags` includes the ID of the **High** policy tag, `projects/ `` project-id `` /locations/ `` location `` /taxonomies/ `` taxonomy-id `` /policyTags/ `` policytag-id` :
 
-    ```
+    ```googlesql
     [
      ...
      {
@@ -217,7 +213,7 @@ If a user has dataset access but does not have the Data Catalog Fine-Grained Rea
 
 - Modify the query to exclude the columns that the user cannot access. For example, if the user does not have access to the `ssn` column, but does have access to the remaining columns, the user can run the following query:
 
-  ```
+  ```googlesql
   SELECT * EXCEPT (ssn) FROM ...
   ```
 
@@ -277,7 +273,7 @@ Specifically, policy tags are implicitly removed in the following situations:
 
   For example, if you write query results to a table by specifying the `--destination_table` flag, any existing policy tags are removed from the table, unless you use the `--destination_schema` flag to specify a schema with policy tags. The following example shows how to use `--destination_schema` .
 
-  ```
+  ```bash
   bq query --destination_table mydataset.mytable2 \
     --use_legacy_sql=false --destination_schema=schema.json \
     'SELECT * FROM mydataset.mytable1'

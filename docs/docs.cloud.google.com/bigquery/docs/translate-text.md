@@ -66,7 +66,7 @@ For more information, see [BigQuery pricing](https://cloud.google.com/bigquery/p
 
 1.  Grant roles to your user account. Run the following command once for each of the following IAM roles: `roles/bigquery.dataEditor, roles/bigquery.jobUser, roles/cloudtranslate.user`
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE
     ```
 
@@ -119,7 +119,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -127,7 +127,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -143,7 +143,7 @@ Use the [`CREATE TABLE` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.customer_feedback` AS (
       SELECT
         *
@@ -167,7 +167,7 @@ Use the [`AI.TRANSLATE` function](https://docs.cloud.google.com/bigquery/docs/re
 
 2.  In the query editor, run the following statement to translate the feedback into English:
 
-    ```
+    ```googlesql
     SELECT
       feedback_id,
       feedback_text,
@@ -208,7 +208,7 @@ When you process text from multiple regions, you might want to record the detect
 
 2.  In the query editor, run the following statement to extract the detected language code, translated text, and status for each row:
 
-    ```
+    ```googlesql
     WITH
       translations AS (
         SELECT
@@ -264,7 +264,7 @@ For text that contains informal language, slang, or complex sentiment, such as c
 
 2.  In the query editor, run the following statement to translate five English movie reviews from a public dataset into Spanish ( `es` ):
 
-    ```
+    ```googlesql
     SELECT
       review,
       AI.TRANSLATE(
@@ -334,7 +334,7 @@ If you want to reuse the project, delete the dataset that you created for this t
 
 - Delete the `bqml_tutorial` dataset and the `customer_feedback` table:
 
-```
+```bash
 bq rm --dataset --recursive bqml_tutorial
 ```
 

@@ -55,7 +55,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for the table snapshots in the specified dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.TABLE_SNAPSHOTS;
 
@@ -67,7 +67,7 @@ SELECT * FROM `region-us`.INFORMATION_SCHEMA.TABLE_SNAPSHOTS;
 
 The following query retrieves metadata for the table snapshots in the `mydataset` dataset. In this example, it displays the table snapshot `myproject.mydataset.mytablesnapshot` , which was taken from the base table `myproject.mydataset.mytable` on May 14, 2021, at 12 PM UTC.
 
-```
+```googlesql
 SELECT *
 FROM
   `myproject`.mydataset.INFORMATION_SCHEMA.TABLE_SNAPSHOTS;

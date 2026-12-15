@@ -91,19 +91,19 @@ If you didn't select import-export routes while configuring the peering connecti
 
 2.  In the terminal, download the Cloud SQL Auth Proxy:
 
-    ```
+    ```bash
     wget https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v2.26.2/cloud-sql-proxy.linux.amd64 -O cloud-sql-proxy
     ```
 
 3.  Update the permissions for the downloaded file:
 
-    ```
+    ```bash
     chmod +x cloud-sql-proxy
     ```
 
 4.  Run the Cloud SQL Auth Proxy:
 
-    ```
+    ```bash
     ./cloud-sql-proxy --address 0.0.0.0 --port PORT NAME &
     ```
 
@@ -141,7 +141,7 @@ To create the network attachment in the BigQuery Data Transfer Service connector
 
 1.  Verify that the VM with the Cloud SQL Auth Proxy can connect to the Cloud SQL instance:
 
-    ```
+    ```bash
     mysql -u USERNAME -p -h IP_ADDRESS
     ```
 

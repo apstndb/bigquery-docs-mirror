@@ -42,7 +42,7 @@ For more information, read about [access control for Agent Search](https://docs.
 
 ## Syntax
 
-```
+```googlesql
 AI.RANK(
   { TABLE table_name | (query_statement) },
   column_to_rank,
@@ -86,7 +86,7 @@ The following examples use the publicly available `bigquery-public-data.bbc_news
 
 The following query returns the five articles whose `title` column best answers a search query about the housing market:
 
-```
+```googlesql
 SELECT rank, score, title
 FROM AI.RANK(
   TABLE `bigquery-public-data.bbc_news.fulltext`,
@@ -122,7 +122,7 @@ When the query describes a subject, a short column such as a title or summary us
 
 The following query passes a query statement instead of a table, so that only articles in the `business` category are ranked. It ranks `body` because the query asks about circumstances that article headlines rarely state:
 
-```
+```googlesql
 SELECT rank, score, title
 FROM AI.RANK(
   (
@@ -154,7 +154,7 @@ Filtering before ranking is a good way to control cost because `AI.RANK` ranks e
 
 `AI.RANK` is most useful as the second stage of a two-stage search: an inexpensive step selects candidates, and `AI.RANK` reorders them. The following query finds the 50 articles most similar to a given article by comparing the precomputed `body_embedded` vectors, and then ranks those candidates by how well their `body` text answers a question:
 
-```
+```googlesql
 SELECT rank, score, title
 FROM AI.RANK(
   (

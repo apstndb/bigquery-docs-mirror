@@ -35,7 +35,7 @@ The following example shows how to run a query in one project that accesses a ta
 
 Suppose you have a project `query_project` running jobs in the `us-central1` region, and you want to run a query that accesses a table `data_project.dataset.my_table` located in the `europe-west1` region:
 
-```
+```googlesql
 SET @@location='us-central1';
 SELECT
   *
@@ -48,7 +48,7 @@ To allow this global query to execute successfully, the following configuration 
 
 1.  You need to enable execution of global queries in the project ( `query_project` ) in the region running a global query ( `us-central1` ):
 
-    ```
+    ```googlesql
     ALTER PROJECT `query_project`
     SET OPTIONS (
     `region-us-central1.enable_global_queries_execution` = TRUE
@@ -57,7 +57,7 @@ To allow this global query to execute successfully, the following configuration 
 
 2.  You need to enable copying data by global queries from the project containing the data ( `data_project` ) for its region ( `europe-west1` ):
 
-    ```
+    ```googlesql
     ALTER PROJECT `data_project`
     SET OPTIONS (
     `region-europe-west1.enable_global_queries_data_access` = TRUE
@@ -82,7 +82,7 @@ To run a global query, you write a SQL query as you would if your data was in a 
 
 The following example runs as a global query that unions tables from two different datasets stored in two different locations:
 
-```
+```googlesql
 SELECT id, tr_date, product_id, price FROM us_dataset.transactions
 UNION ALL
 SELECT id, tr_date, product_id, price FROM europe_dataset.transactions
@@ -122,7 +122,7 @@ To use data that resides in different locations, it must be replicated to one lo
 
 BigQuery tries to minimize the amount of data transferred between regions. Consider the following example:
 
-```
+```googlesql
 SET @@location = 'EU';
 SELECT
   t1.col1, t2.col2
@@ -162,7 +162,7 @@ In [Cloud Audit Logs](https://docs.cloud.google.com/bigquery/docs/reference/audi
 
 To find all remote child jobs associated with a parent global query, you can query audit logs using [Log Analytics](https://docs.cloud.google.com/logging/docs/log-analytics) or an exported log sink dataset:
 
-```
+```googlesql
 SELECT
   timestamp,
   proto_payload.audit_log.resource_name AS resource_name,
@@ -191,7 +191,7 @@ You can query the [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigq
 
 To find all global queries executed in a primary region and see which remote regions were referenced, query the `INFORMATION_SCHEMA.JOBS` view in the primary region:
 
-```
+```googlesql
 SELECT
   job_id,
   creation_time,
@@ -210,7 +210,7 @@ Replace `REGION` with the region where the global query was executed, such as `u
 
 To find all remote child jobs associated with a parent global query, query the `INFORMATION_SCHEMA.JOBS` view in the remote region:
 
-```
+```googlesql
 SELECT
   job_id,
   project_id,
@@ -238,7 +238,7 @@ To disable global queries for your project or organization, use the [`ALTER PROJ
 
 The following example shows how to disable global queries at the project level:
 
-```
+```googlesql
 ALTER PROJECT PROJECT_ID
 SET OPTIONS (
   `region-REGION.enable_global_queries_execution` = false,

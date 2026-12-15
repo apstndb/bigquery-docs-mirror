@@ -153,31 +153,31 @@ In addition to the system variables shown previously, you can use `EXCEPTION` sy
 
 You don't create system variables, but you can override the default value for some of them:
 
-```
+```sql
 SET @@dataset_project_id = 'MyProject';
 ```
 
 The following example overrides the maximum staleness interval for subsequent queries in the session to 10 minutes:
 
-```
+```sql
 SET @@max_staleness_override = INTERVAL 10 MINUTE;
 ```
 
 To force queries to return the freshest, fully up-to-date results and apply pending modifications at query run time:
 
-```
+```sql
 SET @@max_staleness_override = INTERVAL 0 SECOND;
 ```
 
 To reset the staleness override back to the table-level settings, set `@@max_staleness_override` to `NULL` :
 
-```
+```sql
 SET @@max_staleness_override = NULL;
 ```
 
 The following query returns the default time zone:
 
-```
+```sql
 SELECT @@time_zone AS default_time_zone;
 ```
 
@@ -191,19 +191,19 @@ SELECT @@time_zone AS default_time_zone;
 
 You can use system variables with DDL and DML queries. For example, here are a few ways to use the system variable `@@time_zone` when creating and updating a table:
 
-```
+```sql
 BEGIN
   CREATE TEMP TABLE MyTempTable
   AS SELECT @@time_zone AS default_time_zone;
 END;
 ```
 
-```
+```sql
 CREATE OR REPLACE TABLE MyDataset.MyTable(default_time_zone STRING)
   OPTIONS (description = @@time_zone);
 ```
 
-```
+```sql
 UPDATE MyDataset.MyTable
 SET default_time_zone = @@time_zone
 WHERE TRUE;
@@ -211,7 +211,7 @@ WHERE TRUE;
 
 There are some places where system variables can't be used in DDL and DML queries. For example, you can't use a system variable as a project name, dataset, or table name. The following query produces an error when you include the `@@dataset_id` system variable in a table path:
 
-```
+```sql
 BEGIN
   CREATE TEMP TABLE @@dataset_id.MyTempTable (id STRING);
 END;

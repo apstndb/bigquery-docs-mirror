@@ -12,7 +12,7 @@ This document describes the `AI.EVALUATE` function, which lets you evaluate [Tim
 
 For example, suppose you have tables that contain data about car rentals each day. The following query returns statistics about how well the model predicts car rentals in the current year based on the previous year:
 
-```
+```googlesql
 SELECT *
 FROM
   AI.EVALUATE(
@@ -189,7 +189,7 @@ The following examples show how to use the `AI.EVALUATE` function.
 
 The following example evaluates historical bike trips against actual bike trips for a single time series:
 
-```
+```googlesql
 WITH
   citibike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, COUNT(*) AS num_trips
@@ -219,7 +219,7 @@ The result is similar to the following:
 
 The following example evaluates historical bike trips against actual bike trips for multiple time series:
 
-```
+```googlesql
 WITH
   citibike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*) AS num_trips
@@ -240,7 +240,7 @@ FROM
 
 The following query evaluates the performance of TabFM regression to predict a penguin's mass:
 
-```
+```googlesql
 WITH prepared_data AS (
   SELECT
     *,
@@ -271,7 +271,7 @@ The result is similar to the following:
 
 The following query evaluates the performance of TabFM regression to predict a penguin's mass with the number of ensembles set to `8` :
 
-```
+```googlesql
 WITH prepared_data AS (
   SELECT
     *,
@@ -305,7 +305,7 @@ The result is similar to the following:
 
 The following query evaluates the performance of TabFM classification to predict a penguin's sex:
 
-```
+```googlesql
 WITH prepared_data AS (
   SELECT
     *,

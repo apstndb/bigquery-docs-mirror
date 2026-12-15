@@ -53,7 +53,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = 'TENSORFLOW_LITE'
 ```
 
@@ -65,7 +65,7 @@ Specifies the model type. This option is required.
 
 **Syntax**
 
-```
+```sql
 MODEL_PATH = string_value
 ```
 
@@ -81,7 +81,7 @@ BigQuery ML imports the model from Cloud Storage by using the credentials of the
 
 **Example**
 
-```
+```sql
 MODEL_PATH = 'gs://bucket/path/to/tflite_model/*'
 ```
 
@@ -99,7 +99,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -139,7 +139,7 @@ Imported TensorFlow Lite models have the following limitations:
 
 The following example imports a TensorFlow Lite model into BigQuery as a BigQuery ML model. The example assumes that there is an existing TensorFlow Lite model located at `gs://bucket/path/to/tflite_model/*` .
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
  OPTIONS(MODEL_TYPE='TENSORFLOW_LITE',
          MODEL_PATH="gs://bucket/path/to/tflite_model/*")

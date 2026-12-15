@@ -18,7 +18,7 @@ The `AI.SCORE` function is commonly used with the `ORDER BY` clause and works we
 
 For example, you can use the `AI.SCORE` function to triage customer feedback:
 
-```
+```googlesql
 SELECT
   feedback,
   AI.SCORE(('On a scale from 1 to 10, rate how urgent this feedback is: ', feedback)) AS score
@@ -45,7 +45,7 @@ This function passes your input to a Gemini model and incurs charges in Gemini E
 
 ## Syntax
 
-```
+```googlesql
 AI.SCORE(
   [ prompt => ] PROMPT
   [, connection_id => 'CONNECTION' ]
@@ -82,7 +82,7 @@ AI.SCORE(
 
 - `ENDPOINT` : a `STRING` value that specifies the Agent Platform endpoint to use for the model. You can specify any [generally available](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#generally_available_models) or [preview](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#preview_models) Gemini model. If you specify the model name, BigQuery ML automatically identifies and uses the full endpoint of the model. If you don't specify an `ENDPOINT` value, BigQuery ML dynamically chooses a model based on your query to have the best cost to quality tradeoff for the task. You can also specify the [global endpoint](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#use_the_global_endpoint) :
 
-  ```
+  ```bash
   https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/GEMINI_ENDPOINT
   ```
 
@@ -131,7 +131,7 @@ The following examples show how to use the `AI.SCORE` function to assign ratings
 
 The following query uses the `AI.SCORE` function to assign ratings based on movie reviews of 'The English Patient', alongside the ratings that the human reviewers gave. It returns the top 10 highest AI rated reviews.
 
-```
+```googlesql
 SELECT
   AI.SCORE((
     """
@@ -164,7 +164,7 @@ The result is similar to the following:
 
 The following query builds on the previous example by using the `AI.IF` function to filter the results to reviews that mention at least one of the film's main characters:
 
-```
+```googlesql
 SELECT
   AI.SCORE((
     """
@@ -187,7 +187,7 @@ LIMIT 10;
 
 The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket. Then, it uses the `AI.SCORE` function to rate the images on a scale of 1 to 10 based on how fun they look for a pet, and returns the top 5 most fun looking items:
 
-```
+```googlesql
 -- Create a dataset
 CREATE SCHEMA IF NOT EXISTS cymbal_pets;
 
@@ -214,7 +214,7 @@ LIMIT 5;
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and returns the top 5 highest-scored items:
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
@@ -236,7 +236,7 @@ LIMIT 5;
 
 The following query rates reviews but sets `max_error_ratio` to `0.05` , meaning the query fails if more than 5% of rows return an error during inference:
 
-```
+```googlesql
 SELECT
   AI.SCORE((
     """

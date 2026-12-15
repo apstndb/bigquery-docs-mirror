@@ -68,13 +68,13 @@ Replace the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.SESSIONS_BY_PROJECT
 ```
 
 For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.SESSIONS_BY_PROJECT `` . The following example lists all users or service accounts that created sessions for a given project within the last day:
 
-```
+```googlesql
 SELECT
   DISTINCT(user_email) AS user
 FROM

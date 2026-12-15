@@ -75,7 +75,7 @@ The following examples show how to use the `ML.RECOMMEND` function.
 
 The following example generates predicted ratings for every user-item pair in the inputs of `mymodel` because there is no input data specified.
 
-```
+```sql
 SELECT
   *
 FROM
@@ -86,7 +86,7 @@ FROM
 
 The following example generates predicted ratings for each user-item row in `mydataset.mytable` assuming that `mydataset.mymodel` was trained using the user column `user` and item column `item` .
 
-```
+```sql
 SELECT
   *
 FROM

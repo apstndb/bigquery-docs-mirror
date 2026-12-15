@@ -18,7 +18,7 @@ Use cases include the following:
 
 The function works by creating embeddings for the inputs, and then determining the cosine similarity between the embeddings. The function works by sending a request to a [stable Gemini Enterprise Agent Platform embedding model](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions#latest-stable) or a [built-in embedding model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-similarity#choose_a_model) in BigQuery, and then returning that model's response.
 
-```
+```googlesql
 # Returns 0.9166 because 'happy' and 'glad' are synonyms.
 SELECT AI.SIMILARITY('happy', 'glad', endpoint => 'text-embedding-005');
 ```
@@ -41,7 +41,7 @@ When you analyze image data, the content must be in one of the supported image f
 
 ### Text embedding
 
-```
+```googlesql
 AI.SIMILARITY(
   content1 => 'CONTENT1',
   content2 => 'CONTENT2',
@@ -101,7 +101,7 @@ AI.SIMILARITY(
 
 ### Multimodal embedding
 
-```
+```googlesql
 AI.SIMILARITY(
   content1 => 'CONTENT1',
   content2 => 'CONTENT2',
@@ -181,7 +181,7 @@ The following examples demonstrate how to use the `AI.SIMILARITY` function.
 
 The following example uses the named `model` parameter to call the built-in model `embeddinggemma-300m` and returns the similarity between two string literals:
 
-```
+```googlesql
 SELECT
   AI.SIMILARITY(
     'How to bake a cake',
@@ -204,7 +204,7 @@ The result is similar to the following:
 
 The following example queries publicly available BBC news articles and shows the top five articles most related to downward trends in the housing market:
 
-```
+```googlesql
 SELECT
   title,
   body,
@@ -233,7 +233,7 @@ The result is similar to the following:
 
 The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket. Then, it queries the table for images for those that are similar to the text "aquarium device." The results include images of products for maintaining water and air quality in an aquarium.
 
-```
+```googlesql
 # Create a dataset
 CREATE SCHEMA IF NOT EXISTS cymbal_pets;
 
@@ -260,7 +260,7 @@ LIMIT 3;
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and compares each file to the text `'aquarium device'` :
 
-```
+```googlesql
 SELECT
   uri,
   JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,

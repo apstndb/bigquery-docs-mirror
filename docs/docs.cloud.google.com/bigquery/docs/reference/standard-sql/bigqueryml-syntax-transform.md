@@ -49,7 +49,7 @@ The following example returns feature data that has been preprocessed by using t
 
 Create the model that contains the `TRANSFORM` clause:
 
-```
+```sql
 CREATE OR REPLACE MODEL `mydataset.mymodel`
   TRANSFORM(
     species,
@@ -70,7 +70,7 @@ AS (
 
 Return feature data preprocessed by the model's `TRANSFORM` clause:
 
-```
+```sql
 SELECT
   *
 FROM

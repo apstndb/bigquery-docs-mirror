@@ -57,13 +57,13 @@ You might also be able to get the required permissions through [custom roles](ht
 
 To create a dataset called `my_dataset` for this tutorial, run the following query.
 
-```
+```googlesql
 CREATE SCHEMA my_dataset OPTIONS (location = 'LOCATION');
 ```
 
 Next, create a table called `customer_feedback` that contains sample customer reviews for a device:
 
-```
+```googlesql
 CREATE TABLE my_dataset.customer_feedback AS (
   SELECT
     *
@@ -91,7 +91,7 @@ It can be helpful to extract the overall sentiment expressed in text to support 
 
 The following query shows how to use the `AI.CLASSIFY` function to classify reviews from the `customer_feedback` table as *positive* , *negative* , or *neutral* :
 
-```
+```googlesql
 SELECT
   review_id,
   review_text,
@@ -153,7 +153,7 @@ If an overall sentiment such as *positive* or *negative* isn't sufficient for yo
 
 The following example shows how to use the `AI.SCORE` function to rate user sentiment from 1 to 10 based on how favorable each review in the `customer_feedback` table is toward price, customer service, and quality. The function returns the custom value -1 in cases where an aspect isn't mentioned in the review so that you can filter these out later.
 
-```
+```googlesql
 SELECT
   review_id,
   review_text,
@@ -198,7 +198,7 @@ The result looks similar to the following:
 
 In addition to positive or negative sentiment, you can classify text based on specific emotions that you select. This is useful when you want to gain a better understanding of user responses, or to flag highly emotional feedback for review.
 
-```
+```googlesql
 SELECT
   review_id,
   review_text,
@@ -265,7 +265,7 @@ You can use the `AI.CLASSIFY` function to group reviews into predefined topics. 
 
 The following example shows how to classify customer feedback into various types such as *billing issue* or *account access* and then count how many reviews belong to each category:
 
-```
+```googlesql
 SELECT
   AI.CLASSIFY(
     review_text,
@@ -301,7 +301,7 @@ You can use the `AI.SCORE` function to assess how semantically similar two piece
 
 The following query finds reviews that discuss difficulty setting up the product:
 
-```
+```googlesql
 SELECT
   review_id,
   review_text,
@@ -336,7 +336,7 @@ Even though the first review in the output is more positive, it specifically men
 
 You can also use the `AI.IF` function to find reviews that relate to text:
 
-```
+```googlesql
 SELECT
   review_id,
   review_text
@@ -352,7 +352,7 @@ WHERE
 
 It can be helpful to combine these functions in a single query. For example, the following query first filters reviews for negative sentiment, and then classifies them by the type of frustration:
 
-```
+```googlesql
 SELECT
   review_id,
   review_text,
@@ -370,7 +370,7 @@ WHERE
 
 To keep your queries readable, you can reuse your prompt logic by creating [user-defined functions](https://docs.cloud.google.com/bigquery/docs/user-defined-functions) . The following query creates a function to detect negative sentiment by calling `AI.IF` with a custom prompt. Then, it calls that function to filter by negative review.
 
-```
+```googlesql
 CREATE OR REPLACE FUNCTION my_dataset.is_negative_sentiment(review_text STRING)
 RETURNS BOOL
 AS (
@@ -408,7 +408,7 @@ To delete the project:
 
 To delete the dataset and all resources that it contains, including all tables and functions, run the following query:
 
-```
+```googlesql
 DROP SCHEMA my_dataset CASCADE;
 ```
 

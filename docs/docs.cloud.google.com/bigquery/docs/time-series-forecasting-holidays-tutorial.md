@@ -94,7 +94,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -102,7 +102,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -118,7 +118,7 @@ Aggregate the Wikipedia page view data for the [Google I/O](https://en.wikipedia
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.googleio_page_views`
     AS
     SELECT
@@ -142,7 +142,7 @@ Create a model that forecasts daily page views for the Wikipedia "Google I/O" pa
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.forecast_googleio`
       OPTIONS (
         model_type = 'ARIMA_PLUS',
@@ -168,7 +168,7 @@ After you create the model using built-in holidays, join the original data from 
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     SELECT
       original.date,
       original.views AS original_views,
@@ -220,7 +220,7 @@ As you can see in [Google I/O history](https://en.wikipedia.org/wiki/Google_I/O#
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.forecast_googleio_with_custom_holiday`
       OPTIONS (
         model_type = 'ARIMA_PLUS',
@@ -267,7 +267,7 @@ After you create the model using custom holidays, join the original data from th
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     SELECT
       original.date,
       original.views AS original_views,
@@ -312,7 +312,7 @@ Inspect the list of holidays that were taken into account during modeling by usi
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     SELECT *
     FROM
       ML.HOLIDAY_INFO(
@@ -331,7 +331,7 @@ Evaluate the effects of the custom holidays on the forecasted results by using t
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     SELECT
       time_series_timestamp,
       holiday_effect_GoogleIO,
@@ -358,7 +358,7 @@ Use the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/ref
 
 2.  In the SQL editor pane, run the following SQL statement:
 
-    ```
+    ```googlesql
     SELECT
       "original" AS model_type,
       *

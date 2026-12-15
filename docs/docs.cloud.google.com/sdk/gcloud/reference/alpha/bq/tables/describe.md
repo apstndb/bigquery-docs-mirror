@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command fetches details about a table with ID `my-table`
 
-```
+```bash
 gcloud alpha bq tables describe my-table
 ```
 

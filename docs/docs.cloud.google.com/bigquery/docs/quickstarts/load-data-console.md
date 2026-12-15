@@ -124,7 +124,7 @@ Next, query the table.
 
 2.  In the query editor, paste the following query. This query retrieves the top five names for babies born in the US that were assigned male at birth in 2024.  
 
-    ```
+    ```googlesql
       SELECT
         name,
         count

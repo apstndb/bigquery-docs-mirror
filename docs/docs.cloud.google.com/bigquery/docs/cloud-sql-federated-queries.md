@@ -52,7 +52,7 @@ Select one of the following options to run the federated query:
 
 2.  In the query editor, enter your query:
 
-    ```
+    ```googlesql
     SELECT c.customer_id, c.name, rq.first_order_date
     FROM mydataset.customers AS c
     LEFT OUTER JOIN EXTERNAL_QUERY(
@@ -79,7 +79,7 @@ Select one of the following options to run the federated query:
 
 3.  Run the [`bq query`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) command with the `--use_legacy_sql=false` flag:
 
-    ```
+    ```bash
     bq query \
         --use_legacy_sql=false \
         'SELECT c.customer_id, c.name, rq.first_order_date
@@ -104,13 +104,13 @@ The example query includes 3 parts:
 
 You can use the `EXTERNAL_QUERY()` function to query `INFORMATION_SCHEMA` views to access database metadata, such as listing all tables in the database or showing table schemas. The following example `INFORMATION_SCHEMA` queries work in both MySQL and PostgreSQL. You can learn more from [MySQL information_schema tables](https://dev.mysql.com/doc/refman/8.4/en/information-schema-introduction.html) and [PostgreSQL information_schema tables](https://www.postgresql.org/docs/current/information-schema.html) .
 
-```
+```googlesql
 -- List all tables in a database.
 SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID",
 "SELECT * FROM information_schema.tables;");
 ```
 
-```
+```googlesql
 -- List all columns in a table.
 SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID",
 "SELECT * FROM information_schema.columns WHERE table_name='x';");
@@ -122,7 +122,7 @@ Replace `CONNECTION_ID` with the ID of your BigQuery connection.
 
 When you run a federated query against Cloud SQL, BigQuery annotates the query with a comment similar to the following:
 
-```
+```sql
 /* Federated query from BigQuery. Project ID: PROJECT_ID, BigQuery Job ID: JOB_ID. */
 ```
 
@@ -141,7 +141,7 @@ If you monitor logs for query usage on a MySQL or PostgreSQL database, the annot
 
     If there are records available for BigQuery federated queries, a list of records similar to the following appears in **Query results** :
 
-    ```
+    ```sql
     YYYY-MM-DD hh:mm:ss.millis UTC [3210064]: [4-1]
     db=DATABASE, user=USER_ACCOUNT
     STATEMENT: SELECT 1 FROM (SELECT FROM company_name_table) t;
@@ -215,7 +215,7 @@ To resolve this issue, verify the following prerequisites:
 
 2.  Verify that the BigQuery Connection service agent has been granted the Cloud SQL Client ( `roles/cloudsql.client` ) role. The service agent email is formatted as:
 
-    ```
+    ```sql
     service-PROJECT_NUMBER@gcp-sa-bigqueryconnection.iam.gserviceaccount.com
     ```
 
@@ -237,7 +237,7 @@ This error occurs for database user accounts configured with [caching_sha2_passw
 
 If your Cloud SQL instance runs MySQL version 8.0 or earlier, you can change the authentication plugin for the user account used by BigQuery. Run the following command on the Cloud SQL instance:
 
-```
+```sql
 ALTER USER 'USERNAME'@'%' IDENTIFIED WITH mysql_native_password BY 'PASSWORD';
 ```
 

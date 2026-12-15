@@ -193,7 +193,7 @@ The following example predicts an outcome and returns the following columns:
 - `column1`
 - `column2`
 
-```
+```sql
 SELECT
   *
 FROM
@@ -213,7 +213,7 @@ The following example creates two models and then compares their output:
 
 1.  Create the first model:
 
-    ```
+    ```sql
     CREATE MODEL
       `mydataset.mymodel1`
     OPTIONS
@@ -229,7 +229,7 @@ The following example creates two models and then compares their output:
 
 2.  Create the second model:
 
-    ```
+    ```sql
     CREATE MODEL
       `mydataset.mymodel2`
     OPTIONS
@@ -245,7 +245,7 @@ The following example creates two models and then compares their output:
 
 3.  Compare the output of the two models:
 
-    ```
+    ```sql
     SELECT
       label,
       predicted_label1,
@@ -265,7 +265,7 @@ The following example creates two models and then compares their output:
 
 The following example runs prediction with input data and a custom threshold of `0.55` :
 
-```
+```sql
 SELECT
   *
 FROM
@@ -284,7 +284,7 @@ FROM
 
 The following query predicts outcomes using an imported TensorFlow model. The `input_data` table contains inputs in the schema expected by `my_model` . See [the `CREATE MODEL` statement for TensorFlow models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow) for more information.
 
-```
+```sql
 SELECT *
 FROM ML.PREDICT(MODEL `my_project.my_dataset.my_model`,
   (SELECT * FROM input_data))
@@ -302,7 +302,7 @@ The following examples show different ways you can use the `ML.PREDICT` function
 
 The following example uses the `ML.DECODE_IMAGE` function directly in the `ML.PREDICT` function. It returns the inference results for all images in the object table, for a model with an input field of `input` and an output field of `feature` :
 
-```
+```googlesql
 SELECT * FROM
 ML.PREDICT(
   MODEL `my_dataset.vision_model`,
@@ -315,7 +315,7 @@ ML.PREDICT(
 
 The following example uses the `ML.DECODE_IMAGE` function directly in the `ML.PREDICT` function, and uses the `ML.CONVERT_COLOR_SPACE` function in the `ML.PREDICT` function to convert the image color space from `RBG` to `YIQ` . It also shows how to use object table fields to filter the objects included in inference. It returns the inference results for all JPG images in the object table, for a model with an input field of `input` and an output field of `feature` :
 
-```
+```googlesql
 SELECT * FROM
   ML.PREDICT(
     MODEL `my_dataset.vision_model`,
@@ -331,7 +331,7 @@ The following example uses results from `ML.DECODE_IMAGE` that have been written
 
 Create the decoded images table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE `my_dataset.decoded_images`
   AS (SELECT ML.DECODE_IMAGE(data) AS decoded_image
   FROM `my_dataset.object_table`);
@@ -339,7 +339,7 @@ CREATE OR REPLACE TABLE `my_dataset.decoded_images`
 
 Run inference on the decoded images table:
 
-```
+```googlesql
 SELECT * FROM
 ML.PREDICT(
   MODEL`my_dataset.vision_model`,
@@ -354,7 +354,7 @@ The following example uses results from `ML.DECODE_IMAGE` that have been written
 
 Create the table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE `my_dataset.decoded_images`
   AS (SELECT ML.RESIZE_IMAGE(ML.DECODE_IMAGE(data) 480, 480, FALSE) AS decoded_image
   FROM `my_dataset.object_table`);
@@ -362,7 +362,7 @@ CREATE OR REPLACE TABLE `my_dataset.decoded_images`
 
 Run inference on the decoded images table:
 
-```
+```googlesql
 SELECT * FROM
 ML.PREDICT(
   MODEL `my_dataset.vision_model`,
@@ -375,7 +375,7 @@ ML.PREDICT(
 
 The following example uses the `ML.DECODE_IMAGE` function directly in the `ML.PREDICT` function. In this example, the model has an output field of `embeddings` and two input fields: one that expects an image, `f_img` , and one that expects a string, `f_txt` . The image input comes from the object table and the string input comes from a standard BigQuery table that is joined with the object table by using the `uri` column.
 
-```
+```googlesql
 SELECT * FROM
   ML.PREDICT(
     MODEL `my_dataset.mixed_model`,
@@ -391,7 +391,7 @@ SELECT * FROM
 
 The following example trains a model using the [`TRANSFORM` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create#transform) :
 
-```
+```sql
 CREATE MODEL `mydataset.mymodel`
   TRANSFORM(f1 + f2 as c, label)
   OPTIONS(...)
@@ -400,7 +400,7 @@ AS SELECT f1, f2, f3, label FROM t;
 
 Because the `f3` column doesn't appear in the `TRANSFORM` clause, the following prediction query omits that column in the `QUERY_STATEMENT` :
 
-```
+```sql
 SELECT * FROM ML.PREDICT(
   MODEL `mydataset.mymodel`, (SELECT f1, f2 FROM t1));
 ```
@@ -411,7 +411,7 @@ If `f3` is provided in the `SELECT` statement, it isn't used for calculating pre
 
 The following example runs prediction against a previously built autoencoder model, where the input was 4 dimensional (4 input columns) and the dimensionality reduction had 2 dimensions (2 output columns):
 
-```
+```sql
 SELECT * FROM ML.PREDICT(
   MODEL `mydataset.mymodel`, (SELECT f1, f2, f3, f4 FROM t1));
 ```

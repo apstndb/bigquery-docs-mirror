@@ -69,7 +69,7 @@ Google recommends consuming logs in the newer format. For more information, see 
 
 The following example shows an abbreviated log entry for a failed operation:
 
-```
+```json
 {
   "protoPayload": {
     "@type": "type.googleapis.com/google.cloud.audit.AuditLog",

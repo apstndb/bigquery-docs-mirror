@@ -36,7 +36,7 @@ Cached tokens count toward the input token quotas.
 
 If you use the Google Cloud CLI, the Cloud Quotas API client libraries, or Terraform to manage token quotas programmatically, enable the Cloud Quotas API ( `cloudquotas.googleapis.com` ) on your Google Cloud project:
 
-```
+```bash
 gcloud services enable cloudquotas.googleapis.com --project=PROJECT_ID
 ```
 
@@ -91,7 +91,7 @@ When you manage token quotas with the gcloud CLI, specify `bigquery.googleapis.c
 
 1.  Optional: To list the BigQuery generative AI token quotas and their current values, use [`gcloud quotas info list`](https://docs.cloud.google.com/sdk/gcloud/reference/quotas/info/list) :
 
-    ```
+    ```bash
     gcloud quotas info list \
         --service=bigquery.googleapis.com \
         --project=PROJECT_ID \
@@ -100,7 +100,7 @@ When you manage token quotas with the gcloud CLI, specify `bigquery.googleapis.c
 
 2.  To create or update quota preferences for your daily token limits, use [`gcloud quotas preferences update`](https://docs.cloud.google.com/sdk/gcloud/reference/quotas/preferences/update) . The following example checks whether a quota preference already exists for each quota (for example, if it was previously modified in the Google Cloud console) and updates or creates the preference:
 
-    ```
+    ```bash
     PROJECT_ID="PROJECT_ID"
 
     for ITEM in \
@@ -139,7 +139,7 @@ When you manage token quotas with the gcloud CLI, specify `bigquery.googleapis.c
 
 3.  To verify the status of your quota preferences, use [`gcloud quotas preferences list`](https://docs.cloud.google.com/sdk/gcloud/reference/quotas/preferences/list) :
 
-    ```
+    ```bash
     gcloud quotas preferences list \
         --project=PROJECT_ID \
         --filter="quotaId:GenAiInputTokensPerDay OR quotaId:GenAiOutputTokensPerDay"
@@ -158,13 +158,13 @@ When you manage token quotas with the Cloud Quotas client library for Python, sp
 
 1.  Install the Cloud Quotas client library for Python:
 
-    ```
+    ```bash
     pip install --user google-cloud-quotas
     ```
 
 2.  To check for existing quota preference resources and create or update your daily token limits, run the following Python script:
 
-    ```
+    ```python
     from google.cloud import cloudquotas_v1
 
     PROJECT_ID = "PROJECT_ID"
@@ -230,7 +230,7 @@ When you manage token quotas with Terraform, specify `bigquery.googleapis.com` a
 
 1.  Check whether quota preferences already exist on your project. Cloud Quotas allows only one preference resource per quota on a project. If a quota was previously modified in the Google Cloud console or another tool, you must use its existing preference ID:
 
-    ```
+    ```bash
     gcloud quotas preferences list \
         --project=PROJECT_ID \
         --filter="quotaId:GenAiInputTokensPerDay OR quotaId:GenAiOutputTokensPerDay" \
@@ -239,7 +239,7 @@ When you manage token quotas with Terraform, specify `bigquery.googleapis.com` a
 
 2.  To configure your daily token limits in your Terraform configuration (for example, `main.tf` ), use the [`google_cloud_quotas_quota_preference`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_quotas_quota_preference) resource:
 
-    ```
+    ```terraform
     terraform {
       required_providers {
         google = {
@@ -312,7 +312,7 @@ When you manage token quotas with Terraform, specify `bigquery.googleapis.com` a
 
 3.  Initialize and apply your Terraform configuration:
 
-    ```
+    ```bash
     terraform init
     terraform apply
     ```

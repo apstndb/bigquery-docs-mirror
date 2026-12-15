@@ -682,7 +682,7 @@ A translation configuration file defines the path to the source files, the outpu
 
 The following example shows a translation configuration YAML file for a Teradata to BigQuery translation:
 
-```
+```bash
 tasks:
   translation_task:
     type: Teradata2BigQuery_Translation
@@ -703,7 +703,7 @@ tasks:
 
 The following example shows a translation configuration JSON file for a Teradata to BigQuery translation:
 
-```
+```bash
 {
   "tasks": {
     "translation_task": {
@@ -747,25 +747,25 @@ Use one of the following command-line tools to submit and manage your translatio
 
 To create a translation job and run the workflow, use the following command:
 
-```
+```bash
 gcloud bq migration-workflows create --location=LOCATION --config-file=CONFIG_FILE
 ```
 
 To create and run the workflow and return immediately with a link to the workflow, add the `--async` flag:
 
-```
+```bash
 gcloud bq migration-workflows create --location=LOCATION --config-file=CONFIG_FILE --async
 ```
 
 To list your translation jobs, use the following command:
 
-```
+```bash
 gcloud bq migration-workflows list --location=LOCATION
 ```
 
 To see the details of a specific translation job, use the following command:
 
-```
+```bash
 gcloud bq migration-workflows describe projects/PROJECT_ID/locations/LOCATION/workflows/WORKFLOW_ID
 ```
 
@@ -780,25 +780,25 @@ Replace the following:
 
 To run the translation job, use the following command:
 
-```
+```bash
 bq mk --migration_workflow --location=LOCATION --config_file=CONFIG_FILE
 ```
 
 To list all your translation jobs, use the following command:
 
-```
+```bash
 bq ls --migration_workflow --location=LOCATION
 ```
 
 To view details about a specific translation job, use the following command:
 
-```
+```bash
 bq show --migration_workflow projects/PROJECT_ID/locations/LOCATION/workflows/WORKFLOW_ID
 ```
 
 To remove a translation job from the list, use the following command:
 
-```
+```bash
 bq rm --migration_workflow projects/PROJECT_ID/locations/LOCATION/workflows/WORKFLOW_ID
 ```
 

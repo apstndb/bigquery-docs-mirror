@@ -105,7 +105,7 @@ The geography functions are grouped into the following categories based on their
 
 ## `S2_CELLIDFROMPOINT`
 
-```
+```googlesql
 S2_CELLIDFROMPOINT(point_geography[, level => cell_level])
 ```
 
@@ -132,7 +132,7 @@ This is advanced functionality for interoperability with systems utilizing the [
 
 **Example**
 
-```
+```googlesql
 WITH data AS (
   SELECT 1 AS id, ST_GEOGPOINT(-122, 47) AS geo
   UNION ALL
@@ -158,7 +158,7 @@ FROM data;
 
 ## `S2_COVERINGCELLIDS`
 
-```
+```googlesql
 S2_COVERINGCELLIDS(
     geography
     [, min_level => cell_level]
@@ -187,7 +187,7 @@ This is advanced functionality for interoperability with systems utilizing the [
 
 **Example**
 
-```
+```googlesql
 WITH data AS (
   SELECT 1 AS id, ST_GEOGPOINT(-122, 47) AS geo
   UNION ALL
@@ -210,7 +210,7 @@ FROM data;
 
 ## `ST_ANGLE`
 
-```
+```googlesql
 ST_ANGLE(point_geography_1, point_geography_2, point_geography_3)
 ```
 
@@ -232,7 +232,7 @@ Takes three point `GEOGRAPHY` values, which represent two intersecting lines. Re
 
 **Example**
 
-```
+```googlesql
 WITH geos AS (
   SELECT 1 id, ST_GEOGPOINT(1, 0) geo1, ST_GEOGPOINT(0, 0) geo2, ST_GEOGPOINT(0, 1) geo3 UNION ALL
   SELECT 2 id, ST_GEOGPOINT(0, 0), ST_GEOGPOINT(1, 0), ST_GEOGPOINT(0, 1) UNION ALL
@@ -260,7 +260,7 @@ SELECT ST_ANGLE(geo1,geo2,geo3) AS angle FROM geos ORDER BY id;
 
 ## `ST_AREA`
 
-```
+```googlesql
 ST_AREA(geography_expression[, use_spheroid])
 ```
 
@@ -280,7 +280,7 @@ The `use_spheroid` parameter currently only supports the value `FALSE` . The def
 
 ## `ST_ASBINARY`
 
-```
+```googlesql
 ST_ASBINARY(geography_expression)
 ```
 
@@ -296,7 +296,7 @@ See [`ST_GEOGFROMWKB`](https://docs.cloud.google.com/bigquery/docs/reference/sta
 
 ## `ST_ASGEOJSON`
 
-```
+```googlesql
 ST_ASGEOJSON(geography_expression)
 ```
 
@@ -314,7 +314,7 @@ See [`ST_GEOGFROMGEOJSON`](https://docs.cloud.google.com/bigquery/docs/reference
 
 ## `ST_ASTEXT`
 
-```
+```googlesql
 ST_ASTEXT(geography_expression)
 ```
 
@@ -330,7 +330,7 @@ See [`ST_GEOGFROMTEXT`](https://docs.cloud.google.com/bigquery/docs/reference/st
 
 ## `ST_AZIMUTH`
 
-```
+```googlesql
 ST_AZIMUTH(point_geography_1, point_geography_2)
 ```
 
@@ -357,7 +357,7 @@ The positive angle is measured clockwise on the surface of a sphere. For example
 
 **Example**
 
-```
+```googlesql
 WITH geos AS (
   SELECT 1 id, ST_GEOGPOINT(1, 0) AS geo1, ST_GEOGPOINT(0, 0) AS geo2 UNION ALL
   SELECT 2, ST_GEOGPOINT(0, 0), ST_GEOGPOINT(1, 0) UNION ALL
@@ -386,7 +386,7 @@ SELECT ST_AZIMUTH(geo1, geo2) AS azimuth FROM geos ORDER BY id;
 
 ## `ST_BOUNDARY`
 
-```
+```googlesql
 ST_BOUNDARY(geography_expression)
 ```
 
@@ -406,7 +406,7 @@ The boundary of each component of a `GEOGRAPHY` is defined as follows:
 
 ## `ST_BOUNDINGBOX`
 
-```
+```googlesql
 ST_BOUNDINGBOX(geography_expression)
 ```
 
@@ -432,7 +432,7 @@ Bounding box parts:
 
 **Example**
 
-```
+```googlesql
 WITH data AS (
   SELECT 1 id, ST_GEOGFROMTEXT('POLYGON((-125 48, -124 46, -117 46, -117 49, -125 48))') g
   UNION ALL
@@ -459,7 +459,7 @@ See [`ST_EXTENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard
 
 ## `ST_BUFFER`
 
-```
+```googlesql
 ST_BUFFER(
     geography,
     buffer_radius
@@ -488,7 +488,7 @@ Polygon `GEOGRAPHY`
 
 The following example shows the result of `ST_BUFFER` on a point. A buffered point is an approximated circle. When `num_seg_quarter_circle = 2` , there are two line segments in a quarter circle, and therefore the buffered circle has eight sides and [`ST_NUMPOINTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_numpoints) returns nine vertices. When `num_seg_quarter_circle = 8` , there are eight line segments in a quarter circle, and therefore the buffered circle has thirty-two sides and [`ST_NUMPOINTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_numpoints) returns thirty-three vertices.
 
-```
+```googlesql
 SELECT
   -- num_seg_quarter_circle=2
   ST_NUMPOINTS(ST_BUFFER(ST_GEOGFROMTEXT('POINT(1 2)'), 50, 2)) AS eight_sides,
@@ -504,7 +504,7 @@ SELECT
 
 ## `ST_BUFFERWITHTOLERANCE`
 
-```
+```googlesql
 ST_BUFFERWITHTOLERANCE(
     geography,
     buffer_radius,
@@ -531,7 +531,7 @@ Polygon `GEOGRAPHY`
 
 The following example shows the results of `ST_BUFFERWITHTOLERANCE` on a point, given two different values for tolerance but with the same buffer radius of `100` . A buffered point is an approximated circle. When `tolerance_meters=25` , the tolerance is a large percentage of the buffer radius, and therefore only five segments are used to approximate a circle around the input point. When `tolerance_meters=1` , the tolerance is a much smaller percentage of the buffer radius, and therefore twenty-four edges are used to approximate a circle around the input point.
 
-```
+```googlesql
 SELECT
   -- tolerance_meters=25, or 25% of the buffer radius.
   ST_NumPoints(ST_BUFFERWITHTOLERANCE(ST_GEOGFROMTEXT('POINT(1 2)'), 100, 25)) AS five_sides,
@@ -547,7 +547,7 @@ SELECT
 
 ## `ST_CENTROID`
 
-```
+```googlesql
 ST_CENTROID(geography_expression)
 ```
 
@@ -573,7 +573,7 @@ Point `GEOGRAPHY`
 
 ## `ST_CENTROID_AGG`
 
-```
+```googlesql
 ST_CENTROID_AGG(geography [ WHERE where_expression ])
 ```
 
@@ -595,7 +595,7 @@ Point `GEOGRAPHY`
 
 The following queries compute the aggregate centroid over a set of `GEOGRAPHY` values. The input to the first query contains only points, and therefore each value contribute to the aggregate centroid. Also notice that `ST_CENTROID_AGG` is *not* equivalent to calling `ST_CENTROID` on the result of `ST_UNION_AGG` ; duplicates are removed by the union, unlike `ST_CENTROID_AGG` . The input to the second query has mixed dimensions, and only values with the highest dimension in the set, the lines, affect the aggregate centroid.
 
-```
+```googlesql
 SELECT ST_CENTROID_AGG(points) AS st_centroid_agg,
 ST_CENTROID(ST_UNION_AGG(points)) AS centroid_of_union
 FROM UNNEST([ST_GEOGPOINT(1, 5),
@@ -610,7 +610,7 @@ FROM UNNEST([ST_GEOGPOINT(1, 5),
  +---------------------------+-------------------*/
 ```
 
-```
+```googlesql
 SELECT ST_CENTROID_AGG(points) AS st_centroid_agg
 FROM UNNEST([ST_GEOGPOINT(50, 26),
              ST_GEOGPOINT(34, 33.3),
@@ -626,7 +626,7 @@ FROM UNNEST([ST_GEOGPOINT(50, 26),
 
 ## `ST_CLOSESTPOINT`
 
-```
+```googlesql
 ST_CLOSESTPOINT(geography_1, geography_2[, use_spheroid])
 ```
 
@@ -646,7 +646,7 @@ Point `GEOGRAPHY`
 
 ## `ST_CLUSTERDBSCAN`
 
-```
+```googlesql
 ST_CLUSTERDBSCAN(geography_column, epsilon, minimum_geographies)
 OVER over_clause
 
@@ -691,7 +691,7 @@ The DBSCAN algorithm identifies high-density clusters of data and marks outliers
 
 This example performs DBSCAN clustering with a radius of 100,000 meters with a `minimum_geographies` argument of 1. The geographies being analyzed are a mixture of points, lines, and polygons.
 
-```
+```googlesql
 WITH Geos as
   (SELECT 1 as row_id, ST_GEOGFROMTEXT('POINT EMPTY') as geo UNION ALL
     SELECT 2, ST_GEOGFROMTEXT('MULTIPOINT(1 1, 2 2, 4 4, 5 2)') UNION ALL
@@ -714,7 +714,7 @@ Geos ORDER BY row_id
 
 ## `ST_CONTAINS`
 
-```
+```googlesql
 ST_CONTAINS(geography_1, geography_2)
 ```
 
@@ -732,7 +732,7 @@ Returns `TRUE` if no point of `geography_2` is outside `geography_1` , and the i
 
 The following query tests whether the polygon `POLYGON((1 1, 20 1, 10 20, 1 1))` contains each of the three points `(0, 0)` , `(1, 1)` , and `(10, 10)` , which lie on the exterior, the boundary, and the interior of the polygon respectively.
 
-```
+```googlesql
 SELECT
   ST_GEOGPOINT(i, i) AS p,
   ST_CONTAINS(ST_GEOGFROMTEXT('POLYGON((1 1, 20 1, 10 20, 1 1))'),
@@ -750,7 +750,7 @@ FROM UNNEST([0, 1, 10]) AS i;
 
 ## `ST_CONVEXHULL`
 
-```
+```googlesql
 ST_CONVEXHULL(geography_expression)
 ```
 
@@ -773,7 +773,7 @@ In most cases, the convex hull consists of a single polygon. Notable edge cases 
 
 The convex hull returned by `ST_CONVEXHULL` can be a point, linestring, or a polygon, depending on the input.
 
-```
+```googlesql
 WITH Geographies AS
  (SELECT ST_GEOGFROMTEXT('POINT(1 1)') AS g UNION ALL
   SELECT ST_GEOGFROMTEXT('LINESTRING(1 1, 2 2)') AS g UNION ALL
@@ -794,7 +794,7 @@ FROM Geographies;
 
 ## `ST_COVEREDBY`
 
-```
+```googlesql
 ST_COVEREDBY(geography_1, geography_2)
 ```
 
@@ -810,7 +810,7 @@ Given two `GEOGRAPHY` s `a` and `b` , `ST_COVEREDBY(a, b)` returns the same resu
 
 ## `ST_COVERS`
 
-```
+```googlesql
 ST_COVERS(geography_1, geography_2)
 ```
 
@@ -826,7 +826,7 @@ Returns `FALSE` if `geography_1` or `geography_2` is empty. Returns `TRUE` if no
 
 The following query tests whether the polygon `POLYGON((1 1, 20 1, 10 20, 1 1))` covers each of the three points `(0, 0)` , `(1, 1)` , and `(10, 10)` , which lie on the exterior, the boundary, and the interior of the polygon respectively.
 
-```
+```googlesql
 SELECT
   ST_GEOGPOINT(i, i) AS p,
   ST_COVERS(ST_GEOGFROMTEXT('POLYGON((1 1, 20 1, 10 20, 1 1))'),
@@ -844,7 +844,7 @@ FROM UNNEST([0, 1, 10]) AS i;
 
 ## `ST_DIFFERENCE`
 
-```
+```googlesql
 ST_DIFFERENCE(geography_1, geography_2)
 ```
 
@@ -866,7 +866,7 @@ The underlying geometric objects that a GoogleSQL `GEOGRAPHY` represents corresp
 
 The following query illustrates the difference between `geog1` , a larger polygon `POLYGON((0 0, 10 0, 10 10, 0 0))` and `geog2` , a smaller polygon `POLYGON((4 2, 6 2, 8 6, 4 2))` that intersects with `geog1` . The result is `geog1` with a hole where `geog2` intersects with it.
 
-```
+```googlesql
 SELECT
   ST_DIFFERENCE(
       ST_GEOGFROMTEXT('POLYGON((0 0, 10 0, 10 10, 0 0))'),
@@ -882,7 +882,7 @@ SELECT
 
 ## `ST_DIMENSION`
 
-```
+```googlesql
 ST_DIMENSION(geography_expression)
 ```
 
@@ -904,7 +904,7 @@ If the input `GEOGRAPHY` is empty, `ST_DIMENSION` returns `-1` .
 
 ## `ST_DISJOINT`
 
-```
+```googlesql
 ST_DISJOINT(geography_1, geography_2)
 ```
 
@@ -920,7 +920,7 @@ Returns `TRUE` if the intersection of `geography_1` and `geography_2` is empty, 
 
 ## `ST_DISTANCE`
 
-```
+```googlesql
 ST_DISTANCE(geography_1, geography_2[, use_spheroid])
 ```
 
@@ -938,7 +938,7 @@ The optional `use_spheroid` parameter determines how this function measures dist
 
 ## `ST_DUMP`
 
-```
+```googlesql
 ST_DUMP(geography[, dimension])
 ```
 
@@ -956,7 +956,7 @@ If `dimension` is provided, the function only returns `GEOGRAPHY` s of the corre
 
 The following example shows how `ST_DUMP` returns the simple geographies within a complex geography.
 
-```
+```googlesql
 WITH example AS (
   SELECT ST_GEOGFROMTEXT('POINT(0 0)') AS geography
   UNION ALL
@@ -980,7 +980,7 @@ FROM example
 
 The following example shows how `ST_DUMP` with the dimension argument only returns simple geographies of the given dimension.
 
-```
+```googlesql
 WITH example AS (
   SELECT ST_GEOGFROMTEXT('GEOMETRYCOLLECTION(POINT(0 0), LINESTRING(1 2, 2 1))') AS geography)
 SELECT
@@ -998,7 +998,7 @@ FROM example
 
 ## `ST_DWITHIN`
 
-```
+```googlesql
 ST_DWITHIN(geography_1, geography_2, distance[, use_spheroid])
 ```
 
@@ -1016,7 +1016,7 @@ The `use_spheroid` parameter currently only supports the value `FALSE` . The def
 
 ## `ST_ENDPOINT`
 
-```
+```googlesql
 ST_ENDPOINT(linestring_geography)
 ```
 
@@ -1030,7 +1030,7 @@ Point `GEOGRAPHY`
 
 **Example**
 
-```
+```googlesql
 SELECT ST_ENDPOINT(ST_GEOGFROMTEXT('LINESTRING(1 1, 2 1, 3 2, 3 3)')) last
 
 /*--------------+
@@ -1042,7 +1042,7 @@ SELECT ST_ENDPOINT(ST_GEOGFROMTEXT('LINESTRING(1 1, 2 1, 3 2, 3 3)')) last
 
 ## `ST_EQUALS`
 
-```
+```googlesql
 ST_EQUALS(geography_1, geography_2)
 ```
 
@@ -1070,7 +1070,7 @@ As long as they still represent the same geometric structure, two `GEOGRAPHY` va
 
 ## `ST_EXTENT`
 
-```
+```googlesql
 ST_EXTENT(geography_expression [ WHERE where_expression ])
 ```
 
@@ -1097,7 +1097,7 @@ Bounding box parts:
 
 **Example**
 
-```
+```googlesql
 WITH data AS (
   SELECT 1 id, ST_GEOGFROMTEXT('POLYGON((-125 48, -124 46, -117 46, -117 49, -125 48))') g
   UNION ALL
@@ -1119,7 +1119,7 @@ FROM data
 
 ## `ST_EXTERIORRING`
 
-```
+```googlesql
 ST_EXTERIORRING(polygon_geography)
 ```
 
@@ -1138,7 +1138,7 @@ Returns a linestring geography that corresponds to the outermost ring of a polyg
 
 **Examples**
 
-```
+```googlesql
 WITH geo as
  (SELECT ST_GEOGFROMTEXT('POLYGON((0 0, 1 4, 2 2, 0 0))') AS g UNION ALL
   SELECT ST_GEOGFROMTEXT('''POLYGON((1 1, 1 10, 5 10, 5 1, 1 1),
@@ -1155,7 +1155,7 @@ SELECT ST_EXTERIORRING(g) AS ring FROM geo;
 
 ## `ST_GEOGFROM`
 
-```
+```googlesql
 ST_GEOGFROM(expression)
 ```
 
@@ -1181,7 +1181,7 @@ If `expression` is `NULL` , the output is `NULL` .
 
 This takes a WKT-formatted string and returns a `GEOGRAPHY` polygon:
 
-```
+```googlesql
 SELECT ST_GEOGFROM('POLYGON((0 0, 0 2, 2 2, 2 0, 0 0))') AS WKT_format;
 
 /*------------------------------------+
@@ -1193,7 +1193,7 @@ SELECT ST_GEOGFROM('POLYGON((0 0, 0 2, 2 2, 2 0, 0 0))') AS WKT_format;
 
 This takes a WKB-formatted hexadecimal-encoded string and returns a `GEOGRAPHY` point:
 
-```
+```googlesql
 SELECT ST_GEOGFROM(FROM_HEX('010100000000000000000000400000000000001040')) AS WKB_format;
 
 /*----------------+
@@ -1205,7 +1205,7 @@ SELECT ST_GEOGFROM(FROM_HEX('010100000000000000000000400000000000001040')) AS WK
 
 This takes WKB-formatted bytes and returns a `GEOGRAPHY` point:
 
-```
+```googlesql
 SELECT ST_GEOGFROM('010100000000000000000000400000000000001040') AS WKB_format;
 
 /*----------------+
@@ -1217,7 +1217,7 @@ SELECT ST_GEOGFROM('010100000000000000000000400000000000001040') AS WKB_format;
 
 This takes a GeoJSON-formatted string and returns a `GEOGRAPHY` polygon:
 
-```
+```googlesql
 SELECT ST_GEOGFROM(
   '{ "type": "Polygon", "coordinates": [ [ [2, 0], [2, 2], [1, 2], [0, 2], [0, 0], [2, 0] ] ] }'
 ) AS GEOJSON_format;
@@ -1231,7 +1231,7 @@ SELECT ST_GEOGFROM(
 
 ## `ST_GEOGFROMGEOJSON`
 
-```
+```googlesql
 ST_GEOGFROMGEOJSON(
   geojson_string
   [, make_valid => constant_expression ]
@@ -1264,7 +1264,7 @@ The JSON input is subject to the following constraints:
 
 ## `ST_GEOGFROMTEXT`
 
-```
+```googlesql
 ST_GEOGFROMTEXT(
   wkt_string
   [ , oriented => value ]
@@ -1303,7 +1303,7 @@ To format `GEOGRAPHY` value as WKT, use [`ST_ASTEXT`](https://docs.cloud.google.
 
 The following query reads the WKT string `POLYGON((0 0, 0 2, 2 2, 0 2, 0 0))` both as a non-oriented polygon and as an oriented polygon, and checks whether each result contains the point `(1, 1)` .
 
-```
+```googlesql
 WITH polygon AS (SELECT 'POLYGON((0 0, 0 2, 2 2, 2 0, 0 0))' AS p)
 SELECT
   ST_CONTAINS(ST_GEOGFROMTEXT(p), ST_GEOGPOINT(1, 1)) AS fromtext_default,
@@ -1320,7 +1320,7 @@ FROM polygon;
 
 The following query converts a WKT string with an invalid polygon to `GEOGRAPHY` . The WKT string violates two properties of a valid polygon - the loop describing the polygon isn't closed, and it contains self-intersection. With the `make_valid` option, `ST_GEOGFROMTEXT` successfully converts it to a multipolygon shape.
 
-```
+```googlesql
 WITH data AS (
   SELECT 'POLYGON((0 -1, 2 1, 2 -1, 0 1))' wkt)
 SELECT
@@ -1337,7 +1337,7 @@ FROM data
 
 ## `ST_GEOGFROMWKB`
 
-```
+```googlesql
 ST_GEOGFROMWKB(
   wkb_bytes_expression
   [ , oriented => value ]
@@ -1346,7 +1346,7 @@ ST_GEOGFROMWKB(
 )
 ```
 
-```
+```googlesql
 ST_GEOGFROMWKB(
   wkb_hex_string_expression
   [, oriented => value ]
@@ -1391,7 +1391,7 @@ To format `GEOGRAPHY` as WKB, use [`ST_ASBINARY`](https://docs.cloud.google.com/
 
 The following query reads the hex-encoded WKB data containing `LINESTRING(1 1, 3 2)` and uses it with planar and geodesic semantics. When planar is used, the function approximates the planar input line using line that contains a chain of geodesic segments.
 
-```
+```googlesql
 WITH wkb_data AS (
   SELECT '010200000002000000feffffffffffef3f000000000000f03f01000000000008400000000000000040' geo
 )
@@ -1409,7 +1409,7 @@ FROM wkb_data
 
 ## `ST_GEOGPOINT`
 
-```
+```googlesql
 ST_GEOGPOINT(longitude, latitude)
 ```
 
@@ -1430,7 +1430,7 @@ Point `GEOGRAPHY`
 
 ## `ST_GEOGPOINTFROMGEOHASH`
 
-```
+```googlesql
 ST_GEOGPOINTFROMGEOHASH(geohash)
 ```
 
@@ -1444,7 +1444,7 @@ Point `GEOGRAPHY`
 
 ## `ST_GEOHASH`
 
-```
+```googlesql
 ST_GEOHASH(geography_expression[, maxchars])
 ```
 
@@ -1463,7 +1463,7 @@ Takes a single-point `GEOGRAPHY` and returns a [GeoHash](https://en.wikipedia.or
 
 Returns a GeoHash of the Seattle Center with 10 characters of precision.
 
-```
+```googlesql
 SELECT ST_GEOHASH(ST_GEOGPOINT(-122.35, 47.62), 10) geohash
 
 /*--------------+
@@ -1475,7 +1475,7 @@ SELECT ST_GEOHASH(ST_GEOGPOINT(-122.35, 47.62), 10) geohash
 
 ## `ST_GEOMETRYTYPE`
 
-```
+```googlesql
 ST_GEOMETRYTYPE(geography_expression)
 ```
 
@@ -1501,7 +1501,7 @@ Returns the [Open Geospatial Consortium](https://www.ogc.org/standards/sfa) (OGC
 
 The following example shows how `ST_GEOMETRYTYPE` takes geographies and returns the names of their OGC geometry types.
 
-```
+```googlesql
 WITH example AS(
   SELECT ST_GEOGFROMTEXT('POINT(0 1)') AS geography
   UNION ALL
@@ -1527,7 +1527,7 @@ FROM example;
 
 ## `ST_HAUSDORFFDISTANCE`
 
-```
+```googlesql
 ST_HAUSDORFFDISTANCE(
   geography_1,
   geography_2
@@ -1563,7 +1563,7 @@ If an input geography is `NULL` , the function returns `NULL` .
 
 The following query gets the Hausdorff distance between `geo1` and `geo2` :
 
-```
+```googlesql
 WITH data AS (
   SELECT
     ST_GEOGFROMTEXT('LINESTRING(20 70, 70 60, 10 70, 70 70)') AS geo1,
@@ -1581,7 +1581,7 @@ FROM data;
 
 The following query gets the Hausdorff distance between `geo2` and `geo1` :
 
-```
+```googlesql
 WITH data AS (
   SELECT
     ST_GEOGFROMTEXT('LINESTRING(20 70, 70 60, 10 70, 70 70)') AS geo1,
@@ -1599,7 +1599,7 @@ FROM data;
 
 The following query gets the largest Hausdorff distance between ( `geo1` and `geo2` ) and ( `geo2` and `geo1` ):
 
-```
+```googlesql
 WITH data AS (
   SELECT
     ST_GEOGFROMTEXT('LINESTRING(20 70, 70 60, 10 70, 70 70)') AS geo1,
@@ -1617,7 +1617,7 @@ FROM data;
 
 The following query produces the same results as the previous query because `ST_HAUSDORFFDISTANCE` uses `directed=>FALSE` by default.
 
-```
+```googlesql
 WITH data AS (
   SELECT
     ST_GEOGFROMTEXT('LINESTRING(20 70, 70 60, 10 70, 70 70)') AS geo1,
@@ -1629,7 +1629,7 @@ FROM data;
 
 ## `ST_HAUSDORFFDWITHIN`
 
-```
+```googlesql
 ST_HAUSDORFFDWITHIN(
   geography_1,
   geography_2,
@@ -1668,7 +1668,7 @@ If an input geography is `NULL` , the function returns `NULL` .
 
 The following example checks whether the Hausdorff distance between the first and second geographies is less than or equal to 100,000 meters.
 
-```
+```googlesql
 SELECT
   ST_HAUSDORFFDWITHIN(
     ST_GEOGFROMTEXT('LINESTRING(10 1, 20 1)'),
@@ -1684,7 +1684,7 @@ SELECT
 
 ## `ST_INTERIORRINGS`
 
-```
+```googlesql
 ST_INTERIORRINGS(polygon_geography)
 ```
 
@@ -1703,7 +1703,7 @@ Returns an array of linestring geographies that corresponds to the interior ring
 
 **Examples**
 
-```
+```googlesql
 WITH geo AS (
   SELECT ST_GEOGFROMTEXT('POLYGON((0 0, 1 1, 1 2, 0 0))') AS g UNION ALL
   SELECT ST_GEOGFROMTEXT('POLYGON((1 1, 1 10, 5 10, 5 1, 1 1), (2 2, 3 4, 2 4, 2 2))') UNION ALL
@@ -1725,7 +1725,7 @@ SELECT ST_INTERIORRINGS(g) AS rings FROM geo;
 
 ## `ST_INTERSECTION`
 
-```
+```googlesql
 ST_INTERSECTION(geography_1, geography_2)
 ```
 
@@ -1743,7 +1743,7 @@ See [ST_INTERSECTS](https://docs.cloud.google.com/bigquery/docs/reference/standa
 
 ## `ST_INTERSECTS`
 
-```
+```googlesql
 ST_INTERSECTS(geography_1, geography_2)
 ```
 
@@ -1759,7 +1759,7 @@ If `ST_INTERSECTS` returns `TRUE` , it implies that [`ST_DISJOINT`](https://docs
 
 ## `ST_INTERSECTSBOX`
 
-```
+```googlesql
 ST_INTERSECTSBOX(geography, lng1, lat1, lng2, lat2)
 ```
 
@@ -1784,7 +1784,7 @@ The input arguments are subject to the following constraints:
 
 **Example**
 
-```
+```googlesql
 SELECT p, ST_INTERSECTSBOX(p, -90, 0, 90, 20) AS box1,
        ST_INTERSECTSBOX(p, 90, 0, -90, 20) AS box2
 FROM UNNEST([ST_GEOGPOINT(10, 10), ST_GEOGPOINT(170, 10),
@@ -1801,7 +1801,7 @@ FROM UNNEST([ST_GEOGPOINT(10, 10), ST_GEOGPOINT(170, 10),
 
 ## `ST_ISCLOSED`
 
-```
+```googlesql
 ST_ISCLOSED(geography_expression)
 ```
 
@@ -1822,7 +1822,7 @@ An empty `GEOGRAPHY` isn't closed.
 
 **Example**
 
-```
+```googlesql
 WITH example AS(
   SELECT ST_GEOGFROMTEXT('POINT(5 0)') AS geography
   UNION ALL
@@ -1851,7 +1851,7 @@ FROM example;
 
 ## `ST_ISCOLLECTION`
 
-```
+```googlesql
 ST_ISCOLLECTION(geography_expression)
 ```
 
@@ -1867,7 +1867,7 @@ An empty `GEOGRAPHY` isn't a collection.
 
 ## `ST_ISEMPTY`
 
-```
+```googlesql
 ST_ISEMPTY(geography_expression)
 ```
 
@@ -1883,7 +1883,7 @@ Returns `TRUE` if the given `GEOGRAPHY` is empty; that is, the `GEOGRAPHY` doesn
 
 ## `ST_ISRING`
 
-```
+```googlesql
 ST_ISRING(geography_expression)
 ```
 
@@ -1899,7 +1899,7 @@ An empty `GEOGRAPHY` isn't a ring.
 
 ## `ST_LENGTH`
 
-```
+```googlesql
 ST_LENGTH(geography_expression[, use_spheroid])
 ```
 
@@ -1919,7 +1919,7 @@ The `use_spheroid` parameter currently only supports the value `FALSE` . The def
 
 ## `ST_LINEINTERPOLATEPOINT`
 
-```
+```googlesql
 ST_LINEINTERPOLATEPOINT(linestring_geography, fraction)
 ```
 
@@ -1946,7 +1946,7 @@ Gets a point at a specific fraction in a linestring `GEOGRAPHY` value.
 
 The following query returns a few points on a linestring. Notice that the midpoint of the linestring `LINESTRING(1 1, 5 5)` is slightly different from `POINT(3 3)` because the `GEOGRAPHY` type uses geodesic line segments.
 
-```
+```googlesql
 WITH fractions AS (
     SELECT 0 AS fraction UNION ALL
     SELECT 0.5 UNION ALL
@@ -1971,7 +1971,7 @@ FROM fractions
 
 ## `ST_LINELOCATEPOINT`
 
-```
+```googlesql
 ST_LINELOCATEPOINT(linestring_geography, point_geography)
 ```
 
@@ -1998,7 +1998,7 @@ Details:
 
 **Examples**
 
-```
+```googlesql
 WITH geos AS (
     SELECT ST_GEOGPOINT(0, 0) AS point UNION ALL
     SELECT ST_GEOGPOINT(1, 0) UNION ALL
@@ -2033,7 +2033,7 @@ FROM geos
 
 ## `ST_LINESUBSTRING`
 
-```
+```googlesql
 ST_LINESUBSTRING(linestring_geography, start_fraction, end_fraction);
 ```
 
@@ -2062,7 +2062,7 @@ If `start_fraction` and `end_fraction` are equal, a linestring with only one poi
 
 The following query returns the second half of the linestring:
 
-```
+```googlesql
 WITH data AS (
   SELECT ST_GEOGFROMTEXT('LINESTRING(20 70, 70 60, 10 70, 70 70)') AS geo1
 )
@@ -2078,7 +2078,7 @@ FROM data;
 
 The following query returns a linestring that only contains one point:
 
-```
+```googlesql
 WITH data AS (
   SELECT ST_GEOGFROMTEXT('LINESTRING(20 70, 70 60, 10 70, 70 70)') AS geo1
 )
@@ -2094,11 +2094,11 @@ FROM data;
 
 ## `ST_MAKELINE`
 
-```
+```googlesql
 ST_MAKELINE(geography_1, geography_2)
 ```
 
-```
+```googlesql
 ST_MAKELINE(array_of_geography)
 ```
 
@@ -2129,7 +2129,7 @@ Every edge must span strictly less than 180 degrees.
 
 The following example constructs different types of `GEOGRAPHY` s:
 
-```
+```googlesql
 WITH segments AS (
     SELECT 1 AS id, [ST_GEOGPOINT(1, 2), ST_GEOGPOINT(2, 3)] AS geos
     UNION ALL
@@ -2161,7 +2161,7 @@ FROM segments;
 
 ## `ST_MAKEPOLYGON`
 
-```
+```googlesql
 ST_MAKEPOLYGON(polygon_shell[, array_of_polygon_holes])
 ```
 
@@ -2200,7 +2200,7 @@ Each polygon ring divides the sphere into two regions. The first input linesting
 
 ## `ST_MAKEPOLYGONORIENTED`
 
-```
+```googlesql
 ST_MAKEPOLYGONORIENTED(array_of_geography)
 ```
 
@@ -2234,7 +2234,7 @@ Every edge must span strictly less than 180 degrees.
 
 ## `ST_MAXDISTANCE`
 
-```
+```googlesql
 ST_MAXDISTANCE(geography_1, geography_2[, use_spheroid])
 ```
 
@@ -2252,7 +2252,7 @@ The `use_spheroid` parameter currently only supports the value `FALSE` . The def
 
 ## `ST_NPOINTS`
 
-```
+```googlesql
 ST_NPOINTS(geography_expression)
 ```
 
@@ -2262,7 +2262,7 @@ An alias of [ST_NUMPOINTS](https://docs.cloud.google.com/bigquery/docs/reference
 
 ## `ST_NUMGEOMETRIES`
 
-```
+```googlesql
 ST_NUMGEOMETRIES(geography_expression)
 ```
 
@@ -2278,7 +2278,7 @@ Returns the number of geometries in the input `GEOGRAPHY` . For a single point, 
 
 The following example computes `ST_NUMGEOMETRIES` for a single point geography, two collections, and an empty geography.
 
-```
+```googlesql
 WITH example AS(
   SELECT ST_GEOGFROMTEXT('POINT(5 0)') AS geography
   UNION ALL
@@ -2304,7 +2304,7 @@ FROM example;
 
 ## `ST_NUMPOINTS`
 
-```
+```googlesql
 ST_NUMPOINTS(geography_expression)
 ```
 
@@ -2320,7 +2320,7 @@ Returns the number of vertices in the input `GEOGRAPHY` . This includes the numb
 
 ## `ST_PERIMETER`
 
-```
+```googlesql
 ST_PERIMETER(geography_expression[, use_spheroid])
 ```
 
@@ -2340,7 +2340,7 @@ The `use_spheroid` parameter currently only supports the value `FALSE` . The def
 
 ## `ST_POINTN`
 
-```
+```googlesql
 ST_POINTN(linestring_geography, index)
 ```
 
@@ -2356,7 +2356,7 @@ Point `GEOGRAPHY`
 
 The following example uses `ST_POINTN` , [`ST_STARTPOINT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_startpoint) and [`ST_ENDPOINT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions#st_endpoint) to extract points from a linestring.
 
-```
+```googlesql
 WITH linestring AS (
     SELECT ST_GEOGFROMTEXT('LINESTRING(1 1, 2 1, 3 2, 3 3)') g
 )
@@ -2373,7 +2373,7 @@ FROM linestring;
 
 ## `ST_REGIONSTATS`
 
-```
+```googlesql
 ST_REGIONSTATS(
     geography,
     raster_id
@@ -2420,7 +2420,7 @@ For more information about raster data and how to call this function, see [Work 
 
 **Return type**
 
-```
+```googlesql
 STRUCT<
   count ,
   min FLOAT64,
@@ -2456,7 +2456,7 @@ If no valid pixels intersect `geography` , then the function returns 0 for all s
 
 ## `ST_SIMPLIFY`
 
-```
+```googlesql
 ST_SIMPLIFY(geography, tolerance_meters)
 ```
 
@@ -2483,7 +2483,7 @@ For `ST_SIMPLIFY` to have any effect, `tolerance_meters` must be non-zero.
 
 The following example shows how `ST_SIMPLIFY` simplifies the input line `GEOGRAPHY` by removing intermediate vertices.
 
-```
+```googlesql
 WITH example AS
  (SELECT ST_GEOGFROMTEXT('LINESTRING(0 0, 0.05 0, 0.1 0, 0.15 0, 2 0)') AS line)
 SELECT
@@ -2500,7 +2500,7 @@ FROM example;
 
 The following example illustrates how the result of `ST_SIMPLIFY` can have a lower dimension than the original shape.
 
-```
+```googlesql
 WITH example AS
  (SELECT
     ST_GEOGFROMTEXT('POLYGON((0 0, 0.1 0, 0.1 0.1, 0 0))') AS polygon,
@@ -2523,7 +2523,7 @@ FROM example
 
 ## `ST_SNAPTOGRID`
 
-```
+```googlesql
 ST_SNAPTOGRID(geography_expression, grid_size)
 ```
 
@@ -2541,7 +2541,7 @@ Arbitrary grid sizes aren't supported. The `grid_size` parameter is rounded so t
 
 ## `ST_STARTPOINT`
 
-```
+```googlesql
 ST_STARTPOINT(linestring_geography)
 ```
 
@@ -2555,7 +2555,7 @@ Point `GEOGRAPHY`
 
 **Example**
 
-```
+```googlesql
 SELECT ST_STARTPOINT(ST_GEOGFROMTEXT('LINESTRING(1 1, 2 1, 3 2, 3 3)')) first
 
 /*--------------+
@@ -2567,7 +2567,7 @@ SELECT ST_STARTPOINT(ST_GEOGFROMTEXT('LINESTRING(1 1, 2 1, 3 2, 3 3)')) first
 
 ## `ST_TOUCHES`
 
-```
+```googlesql
 ST_TOUCHES(geography_1, geography_2)
 ```
 
@@ -2584,11 +2584,11 @@ Returns `TRUE` provided the following two conditions are satisfied:
 
 ## `ST_UNION`
 
-```
+```googlesql
 ST_UNION(geography_1, geography_2)
 ```
 
-```
+```googlesql
 ST_UNION(array_of_geography)
 ```
 
@@ -2608,7 +2608,7 @@ See [`ST_UNION_AGG`](https://docs.cloud.google.com/bigquery/docs/reference/stand
 
 **Example**
 
-```
+```googlesql
 SELECT ST_UNION(
   ST_GEOGFROMTEXT('LINESTRING(-122.12 47.67, -122.19 47.69)'),
   ST_GEOGFROMTEXT('LINESTRING(-122.12 47.67, -100.19 47.69)')
@@ -2623,7 +2623,7 @@ SELECT ST_UNION(
 
 ## `ST_UNION_AGG`
 
-```
+```googlesql
 ST_UNION_AGG(geography [ WHERE where_expression ])
 ```
 
@@ -2641,7 +2641,7 @@ See [`ST_UNION`](https://docs.cloud.google.com/bigquery/docs/reference/standard-
 
 **Example**
 
-```
+```googlesql
 SELECT ST_UNION_AGG(items) AS results
 FROM UNNEST([
   ST_GEOGFROMTEXT('LINESTRING(-122.12 47.67, -122.19 47.69)'),
@@ -2657,7 +2657,7 @@ FROM UNNEST([
 
 ## `ST_WITHIN`
 
-```
+```googlesql
 ST_WITHIN(geography_1, geography_2)
 ```
 
@@ -2673,7 +2673,7 @@ Given two geographies `a` and `b` , `ST_WITHIN(a, b)` returns the same result as
 
 ## `ST_X`
 
-```
+```googlesql
 ST_X(point_geography_expression)
 ```
 
@@ -2691,7 +2691,7 @@ For any input `GEOGRAPHY` that isn't a single point, including an empty `GEOGRAP
 
 The following example uses `ST_X` and `ST_Y` to extract coordinates from single-point geographies.
 
-```
+```googlesql
 WITH points AS
    (SELECT ST_GEOGPOINT(i, i + 1) AS p FROM UNNEST([0, 5, 12]) AS i)
  SELECT
@@ -2711,7 +2711,7 @@ FROM points;
 
 ## `ST_Y`
 
-```
+```googlesql
 ST_Y(point_geography_expression)
 ```
 

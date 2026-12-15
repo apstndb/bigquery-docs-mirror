@@ -19,7 +19,7 @@ GoogleSQL for BigQuery supports the following bit functions.
 
 ## `BIT_COUNT`
 
-```
+```googlesql
 BIT_COUNT(expression)
 ```
 
@@ -35,7 +35,7 @@ Returns the number of bits that are set in the input `expression` . For signed i
 
 **Example**
 
-```
+```googlesql
 SELECT a, BIT_COUNT(a) AS a_bits, FORMAT("%T", b) as b, BIT_COUNT(b) AS b_bits
 FROM UNNEST([
   STRUCT(0 AS a, b'' AS b), (0, b'\x00'), (5, b'\x05'), (8, b'\x00\x08'),

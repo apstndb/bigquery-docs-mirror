@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command deletes a table with ID `my-table`
 
-```
+```bash
 gcloud alpha bq tables delete my-table
 ```
 

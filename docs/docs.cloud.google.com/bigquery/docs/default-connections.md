@@ -99,7 +99,7 @@ Set the default Cloud resource connection for the project by using the [`ALTER P
 
 The following example sets the default connection for the project:
 
-```
+```googlesql
 ALTER PROJECT PROJECT_ID
   SET OPTIONS (
     `region-REGION.default_cloud_resource_connection_id` = CONNECTION_ID);
@@ -142,7 +142,7 @@ The following examples show how to create external tables by specifying `WITH CO
 
 The following SQL expression creates a [Cloud Storage BigLake table](https://docs.cloud.google.com/bigquery/docs/create-cloud-storage-table-biglake) with a default connection:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME
 WITH CONNECTION DEFAULT
 OPTIONS (
@@ -154,7 +154,7 @@ OPTIONS (
 
 The following SQL expression creates an [object table](https://docs.cloud.google.com/bigquery/docs/object-tables) with a default connection:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME
 WITH CONNECTION DEFAULT
 OPTIONS (
@@ -166,7 +166,7 @@ OPTIONS (
 
 The following SQL expression creates an [Iceberg managed table](https://docs.cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery#create-iceberg-tables) with a default connection:
 
-```
+```googlesql
 CREATE TABLE `myproject.tpch_clustered.nation` (
   n_nationkey integer,
   n_name string,
@@ -188,7 +188,7 @@ The following examples show how to create remote models by specifying `REMOTE WI
 
 The following SQL expression creates a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) with a default connection:
 
-```
+```googlesql
 CREATE OR REPLACE MODEL `mydataset.flash_model`
   REMOTE WITH CONNECTION DEFAULT
   OPTIONS(ENDPOINT = 'gemini-3.5-flash');
@@ -198,7 +198,7 @@ CREATE OR REPLACE MODEL `mydataset.flash_model`
 
 The following SQL expression creates a [remote model over a Cloud AI service](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service) with a default connection:
 
-```
+```googlesql
 CREATE MODEL `project_id.mydataset.mymodel`
 REMOTE WITH CONNECTION DEFAULT
  OPTIONS(REMOTE_SERVICE_TYPE = 'CLOUD_AI_VISION_V1')
@@ -208,7 +208,7 @@ REMOTE WITH CONNECTION DEFAULT
 
 The following SQL expression creates a [remote model with an HTTPS endpoint](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https) and a default connection:
 
-```
+```googlesql
 CREATE MODEL `project_id.mydataset.mymodel`
  INPUT(f1 INT64, f2 FLOAT64, f3 STRING, f4 ARRAY)
  OUTPUT(out1 INT64, out2 INT64)

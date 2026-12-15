@@ -55,7 +55,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for search indexes in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.SEARCH_INDEX_COLUMNS;
 ```
@@ -64,7 +64,7 @@ SELECT * FROM myDataset.INFORMATION_SCHEMA.SEARCH_INDEX_COLUMNS;
 
 The following example creates a search index on all columns of `my_table` .
 
-```
+```googlesql
 CREATE TABLE dataset.my_table(
   a STRING,
   b INT64,
@@ -79,7 +79,7 @@ ON dataset.my_table(ALL COLUMNS);
 
 The following query extracts information on which fields are indexed. The `index_field_path` indicates which field of a column is indexed. This differs from the `index_column_name` only in the case of a `STRUCT` , where the full path to the indexed field is given. In this example, column `c` contains an `ARRAY<STRING>` field `e` and another `STRUCT` called `f` which contains a `STRING` field `g` , each of which is indexed.
 
-```
+```googlesql
 SELECT table_name, index_name, index_column_name, index_field_path
 FROM my_project.dataset.INFORMATION_SCHEMA.SEARCH_INDEX_COLUMNS
 ```
@@ -98,7 +98,7 @@ The result is similar to the following:
 
 The following query joins the `INFORMATION_SCHEMA.SEARCH_INDEX_COLUMNS` view with the `INFORMATION_SCHEMA.SEARCH_INDEXES` and `INFORMATION_SCHEMA.COLUMNS` views to include the search index status and the data type of each column:
 
-```
+```googlesql
 SELECT
   index_columns_view.index_catalog AS project_name,
   index_columns_view.index_SCHEMA AS dataset_name,

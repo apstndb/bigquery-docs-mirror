@@ -194,7 +194,7 @@ Replace the following:
 
 The following example shows per-second autoscaling of `YOUR_RESERVATION_ID` across all jobs:
 
-```
+```googlesql
 SELECT s.start_time, s.autoscale_current_slots
 FROM `region-us.INFORMATION_SCHEMA.RESERVATIONS_TIMELINE` m
 JOIN m.per_second_details s
@@ -223,7 +223,7 @@ The result is similar to the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.JOBS_TIMELINE_BY_ORGANIZATION
 ```
 
@@ -231,7 +231,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.JOBS_TIMELINE_BY_ORGA
 
 The following example shows per-second slot usage from projects assigned to `YOUR_RESERVATION_ID` across all jobs:
 
-```
+```googlesql
 SELECT
   jobs.period_start,
   SUM(jobs.period_slot_ms) / 1000 AS period_slot_seconds,
@@ -274,7 +274,7 @@ The result is similar to the following:
 
 The following example shows per-second slot usage for each reservation in the last day:
 
-```
+```googlesql
 SELECT
   jobs.period_start,
   res.reservation_id,

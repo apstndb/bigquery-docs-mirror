@@ -92,7 +92,7 @@ The configuration of your Cloud Storage bucket and its connection with BigQuery 
 
 You can implement these best practices by creating your bucket with the following command:
 
-```
+```bash
 gcloud storage buckets create gs://BUCKET_NAME \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -158,7 +158,7 @@ To create an Iceberg managed table, select one of the following methods:
 
 ### SQL
 
-```
+```googlesql
 CREATE TABLE [PROJECT_ID.]DATASET_ID.TABLE_NAME (
 COLUMN DATA_TYPE[, ...]
 )
@@ -182,7 +182,7 @@ Replace the following:
 
 ### bq
 
-```
+```bash
 bq --project_id=PROJECT_ID mk \
     --table \
     --file_format=PARQUET \
@@ -209,7 +209,7 @@ Replace the following:
 
 Call the [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert) ' method with a defined [table resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables) , similar to the following:
 
-```
+```json
 {
 "tableReference": {
   "tableId": "TABLE_NAME"
@@ -254,7 +254,7 @@ See the following for tool-specific examples of batch loads into Iceberg managed
 
 ### SQL
 
-```
+```googlesql
 LOAD DATA INTO MANAGED_TABLE_NAME
 FROM FILES (
 uris=['STORAGE_URI'],
@@ -269,7 +269,7 @@ Replace the following:
 
 ### bq
 
-```
+```bash
 bq load \
   --source_format=FILE_FORMAT \
   MANAGED_TABLE \
@@ -318,7 +318,7 @@ To create an Iceberg managed table metadata snapshot, follow these steps:
 
 The following example creates a scheduled query named `My Scheduled Snapshot Refresh Query` using the DDL statement `EXPORT TABLE METADATA FROM mydataset.test` . The DDL statement runs every 24 hours.
 
-```
+```bash
 bq query \
     --use_legacy_sql=false \
     --display_name='My Scheduled Snapshot Refresh Query' \
@@ -330,7 +330,7 @@ bq query \
 
 After you refresh the Iceberg managed table metadata snapshot you can find the snapshot in the [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data#gcs-uri) that the Iceberg managed table was originally created in. The `/data` folder contains the Parquet file data shards, and the `/metadata` folder contains the Iceberg managed table metadata snapshot.
 
-```
+```googlesql
 SELECT
   table_name,
   REGEXP_EXTRACT(ddl, r"storage_uri\s*=\s*\"([^\"]+)\"") AS storage_uri
@@ -344,7 +344,7 @@ Note that `mydataset` and `table_name` are placeholders for your actual dataset 
 
 The following sample sets up your environment to use Spark SQL with Spark, and then executes a query to fetch data from a specified Iceberg managed table.
 
-```
+```bash
 spark-sql \
   --packages org.apache.iceberg:iceberg-spark-runtime-ICEBERG_VERSION_NUMBER \
   --conf spark.sql.catalog.CATALOG_NAME=org.apache.iceberg.spark.SparkCatalog \

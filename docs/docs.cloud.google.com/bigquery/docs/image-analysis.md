@@ -148,7 +148,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -156,7 +156,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -172,7 +172,7 @@ Create an object table over the movie poster images in the public Cloud Storage 
 
 2.  In the query editor, run the following query to create the object table:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE `bqml_tutorial.movie_posters`
       WITH CONNECTION DEFAULT
       OPTIONS (
@@ -189,7 +189,7 @@ Create a remote model that represents an Agent Platform `gemini-2.5-flash` model
 
 2.  In the query editor, run the following query to create the remote model:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.gemini-vision`
       REMOTE WITH CONNECTION DEFAULT
       OPTIONS (ENDPOINT = 'gemini-2.5-flash');
@@ -205,7 +205,7 @@ Use the remote model to analyze the movie posters and determine what movie each 
 
 2.  In the query editor, run the following query to analyze the movie poster images:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE
       `bqml_tutorial.movie_posters_results` AS (
       SELECT
@@ -220,7 +220,7 @@ Use the remote model to analyze the movie posters and determine what movie each 
 
 3.  In the query editor, run the following statement to view the table data:
 
-    ```
+    ```googlesql
     SELECT * FROM `bqml_tutorial.movie_posters_results`;
     ```
 
@@ -261,7 +261,7 @@ To make the movie title and year data easier to read, format the data returned b
 
 2.  In the query editor, run the following query to format the data:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE
       `bqml_tutorial.movie_posters_results_formatted` AS (
       SELECT
@@ -274,7 +274,7 @@ To make the movie title and year data easier to read, format the data returned b
 
 3.  In the query editor, run the following statement to view the table data:
 
-    ```
+    ```googlesql
     SELECT * FROM `bqml_tutorial.movie_posters_results_formatted`;
     ```
 
@@ -321,7 +321,7 @@ If you want to reuse the project, then delete the resources that you created for
 
 Delete the entire `bqml_tutorial` dataset and all its contents by running the following SQL command:
 
-```
+```googlesql
 DROP SCHEMA IF EXISTS `bqml_tutorial` CASCADE;
 ```
 

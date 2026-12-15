@@ -103,7 +103,7 @@ Create a BigQuery dataset to contain your resources:
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -149,7 +149,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -172,7 +172,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -195,7 +195,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -523,7 +523,7 @@ Failure to grant the permission results in a `Permission denied` error.
 
 Create a remote model with a [`REMOTE_SERVICE_TYPE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service#remote_service_type) of `CLOUD_AI_DOCUMENT_V1` :
 
-```
+```googlesql
 CREATE OR REPLACE MODEL
 `PROJECT_ID.DATASET_ID.MODEL_NAME`
 REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
@@ -561,7 +561,7 @@ To see the model output columns, click **Go to model** in the query result after
 
 Process all the documents with the `ML.PROCESS_DOCUMENT` :
 
-```
+```googlesql
 SELECT *
 FROM ML.PROCESS_DOCUMENT(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -580,7 +580,7 @@ Replace the following:
 
 Alternatively, process some of the documents with the `ML.PROCESS_DOCUMENT` :
 
-```
+```googlesql
 SELECT *
 FROM ML.PROCESS_DOCUMENT(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -609,7 +609,7 @@ Replace the following:
 
 The following example uses the [expense parser](https://docs.cloud.google.com/document-ai/docs/processors-list#processor_expense-parser) to process the documents represented by the `documents` table:
 
-```
+```googlesql
 SELECT *
 FROM ML.PROCESS_DOCUMENT(
   MODEL `myproject.mydataset.expense_parser`,
@@ -623,7 +623,7 @@ This query returns the parsed expense reports, including the currency, total amo
 
 The following example shows how to filter the object table to choose which documents to process, and then write the results to a new table:
 
-```
+```googlesql
 CREATE TABLE `myproject.mydataset.expense_details`
 AS
 SELECT uri, content_type, receipt_date, purchase_time, total_amount, currency

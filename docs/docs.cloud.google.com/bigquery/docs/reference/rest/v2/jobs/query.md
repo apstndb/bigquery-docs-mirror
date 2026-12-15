@@ -648,7 +648,7 @@ Contains options specific to Arrow Serialization.
 
 ## CompressionCodec
 
-Compression codec's supported by Arrow.
+Compression codecs supported by Arrow.
 
 | Enums                     |                                                                          |
 |---------------------------|--------------------------------------------------------------------------|
@@ -658,7 +658,7 @@ Compression codec's supported by Arrow.
 
 ## PicosTimestampPrecision
 
-The precision of the timestamp value in the Avro message. This precision is only applied to the column(s) with the `TIMESTAMP_PICOS` type.
+The precision of the timestamp value in the Arrow message. This precision is only applied to the column(s) with the `TIMESTAMP_PICOS` type.
 
 | Enums                                   |                                                                                                                                                                   |
 |-----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|

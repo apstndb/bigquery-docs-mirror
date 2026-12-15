@@ -50,7 +50,7 @@ The following queries analyze data from the products and product issues report.
 
 The following SQL sample query provides the number of products, products with issues, and issues by day.
 
-```
+```googlesql
 SELECT
   _PARTITIONDATE AS date,
   COUNT(*) AS num_products,
@@ -70,7 +70,7 @@ ORDER BY
 
 The following SQL sample query provides the number of products that are not approved for display, separated by region and reporting context. Disapproval can result from the reporting context being [excluded](https://support.google.com/merchants/answer/6324486) or because of an issue with the product.
 
-```
+```googlesql
 SELECT
   _PARTITIONDATE AS date,
   statuses.region as disapproved_region,
@@ -92,7 +92,7 @@ ORDER BY
 
 The following SQL sample query retrieves the number of products with disapproved issues, separated by region.
 
-```
+```googlesql
 SELECT
   _PARTITIONDATE AS date,
   disapproved_region,

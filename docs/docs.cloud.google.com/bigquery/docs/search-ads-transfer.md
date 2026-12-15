@@ -128,7 +128,7 @@ To create a data transfer for Search Ads 360 reporting, you need either your Sea
 
         The following is an example **Custom Floodlight Variable** entry that specifies two custom Floodlight variables:
 
-        ```
+        ```bash
         [{
         "id": "1234",
         "cfv_field_name": "raw_event_conversion_metrics",
@@ -151,7 +151,7 @@ To create a data transfer for Search Ads 360 reporting, you need either your Sea
 
         The following is an example **Custom Columns** entry that specifies two custom columns:
 
-        ```
+        ```bash
         [{
           "id": "1234",
           "destination_table_name": ["Conversion"],
@@ -196,7 +196,7 @@ The following flags are optional:
 - `--project_id` : Specifies which project to use. If the flag is not specified, the default project is used.
 - `--service_account_name` : Specifies a service account to use for Search Ads 360 transfer authentication instead of your user account.
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=PROJECT_ID \
@@ -242,7 +242,7 @@ Where:
 
 For example, the following command creates a Search Ads 360 data transfer named `My Transfer` using Customer ID `6828088731` and target dataset `mydataset` . The transfer also specifies a custom floodlight variable. The data transfer is created in the default project:
 
-```
+```bash
 bq mk \
 --transfer_config \
 --target_dataset=mydataset \
@@ -402,7 +402,7 @@ If you query your tables directly instead of using the auto-generated views, you
 
 The following sample query analyzes Search Ads 360 campaign performance for the past 30 days.
 
-```
+```googlesql
 SELECT
   c.customer_id,
   c.campaign_name,
@@ -435,7 +435,7 @@ Replace the following:
 
 The following sample query analyzes keywords by campaign, ad group, and keyword status.
 
-```
+```googlesql
 SELECT
     c.campaign_status AS CampaignStatus,
     a.ad_group_status AS AdGroupStatus,
@@ -486,7 +486,7 @@ Entities in the new Search Ads 360, such as customers, campaigns, and ad groups,
 
 The following query makes use of ID mapping tables to aggregate per-campaign metrics across tables from previous and new Search Ads 360 data transfers in the new ID space.
 
-```
+```googlesql
 SELECT CustomerID, CampaignID, Sum(Clicks), Sum(Cost) FROM
 (SELECT
   cs.customer_id AS CustomerID,
@@ -527,7 +527,7 @@ Replace the following:
 
 The following query makes use of ID mapping tables to aggregate per-campaign metrics across tables from previous and new Search Ads 360 data transfers in the old ID space.
 
-```
+```googlesql
 SELECT CustomerID, CampaignID, Sum(Clicks), Sum(Cost) FROM
 (SELECT
   customer_id_mapping.legacy_id AS CustomerID,
@@ -576,7 +576,7 @@ To prevent this potential issue without affecting existing workflows, consider t
 
 - Set up a separate project for the BigQuery Data Transfer Service. A cross project table join might look like the following:
 
-  ```
+  ```googlesql
   #standardSQL
     select count(a.item1)
     from (select item1, item2 from project-A.data_set_a.table_name_a) a

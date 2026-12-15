@@ -62,7 +62,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for datasets in a region.
 SELECT * FROM region-us.INFORMATION_SCHEMA.SCHEMATA;
 ```
@@ -71,13 +71,13 @@ SELECT * FROM region-us.INFORMATION_SCHEMA.SCHEMATA;
 
 To run the query against a project other than your default project, add the project ID to the dataset in the following format:
 
-```
+```bash
 `PROJECT_ID`.INFORMATION_SCHEMA.SCHEMATA
 ```
 
 for example, `` `myproject`.INFORMATION_SCHEMA.SCHEMATA `` .
 
-```
+```googlesql
 SELECT
   * EXCEPT (schema_owner)
 FROM

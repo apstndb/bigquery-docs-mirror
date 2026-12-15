@@ -38,7 +38,7 @@ In the Google Cloud console, each session is assigned to an editor tab.
 
 Open the [Cloud Shell](https://console.cloud.google.com/bigquery?cloudshell=true) and enter the following [`bq query`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) command:
 
-```
+```bash
 bq query \
 --nouse_legacy_sql \
 --create_session
@@ -57,7 +57,7 @@ Your session ID is returned with the results of the query.
 
 Call the [`jobs.query`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) method with the following parameters:
 
-```
+```json
 {
   "query": "SQL_STATEMENT",
   "createSession": true,
@@ -72,7 +72,7 @@ where:
 
 The response body is similar to the following:
 
-```
+```json
 {
   "jobReference": {
     "projectId": "myProject",
@@ -88,7 +88,7 @@ The response body is similar to the following:
 
 ## Run a query in a session
 
-After you create a session, you can run queries in that session:
+After you create a session, you can run queries in that session. You can't run concurrent queries within a session, and a session terminates automatically after 24 hours of inactivity or seven days after creation. For more information, see [session limitations](https://docs.cloud.google.com/bigquery/docs/sessions-intro#limitations) .
 
 ### Console
 
@@ -102,7 +102,7 @@ After you create a session, you can run queries in that session:
 
 Open the [Cloud Shell](https://console.cloud.google.com/bigquery?cloudshell=true) and enter the following [`bq query`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_query) command:
 
-```
+```bash
 bq query \
 --nouse_legacy_sql \
 --session_id=SESSION_ID \
@@ -131,7 +131,7 @@ After you've added the session ID to `.bigqueryrc` , you can omit the `--session
 
 Call the [`jobs.query`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) method with the following parameters:
 
-```
+```json
 {
   "query": "SQL_STATEMENT",
   "connectionProperties": [{
@@ -172,7 +172,7 @@ Do the following to terminate your session:
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CALL BQ.ABORT_SESSION();
     ```
 
@@ -186,7 +186,7 @@ You can terminate a session using its ID. You don't need to be in the session to
 
 [Get the session ID](https://docs.cloud.google.com/bigquery/docs/sessions#get-id) , and then run the following statement:
 
-```
+```googlesql
 CALL BQ.ABORT_SESSION(SESSION_ID);
 ```
 
@@ -267,7 +267,7 @@ To get a list of your three most recent sessions including the active and termin
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       session_id,
       MAX(creation_time) AS last_modified_time
@@ -334,7 +334,7 @@ To view historical data for a specific session, first [get your session ID](http
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -356,7 +356,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following returns the history for a session that has the session ID `CgwKCmZhbGl1LXRlc3QQARokMDAzYjI0` . You can replace this session ID with your own.
 
-```
+```googlesql
 SELECT
   creation_time, query
 FROM

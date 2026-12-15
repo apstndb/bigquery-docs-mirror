@@ -73,7 +73,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```googlesql
 `[PROJECT_ID].[LOCATION].[CONNECTION_ID]`
 ```
 
@@ -97,7 +97,7 @@ If you are using the remote model to analyze unstructured data from an [object t
 
 **Example**
 
-```
+```googlesql
 `myproject.us.my_connection`
 ```
 
@@ -121,7 +121,7 @@ A `STRING` value that contains the model name of an Agent Platform Gemini model 
 
 For [supported Gemini models](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#supported_models) , you can specify the [global endpoint](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#use_the_global_endpoint) , as shown in the following example:
 
-```
+```bash
 https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/google/models/gemini-2.0-flash-001
 ```
 
@@ -209,7 +209,7 @@ A positive `FLOAT64` value. The default value is `1.0` .
 
 **Syntax**
 
-```
+```sql
 DATA_SPLIT_METHOD = { 'AUTO_SPLIT' | 'RANDOM' | 'CUSTOM' | 'SEQ' | 'NO_SPLIT' }
 ```
 

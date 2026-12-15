@@ -107,7 +107,7 @@ You can create a permanent external table by running the [`CREATE EXTERNAL TABLE
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE DATASET.NEW_TABLE
     OPTIONS (
       format = 'CLOUD_BIGTABLE',
@@ -128,7 +128,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 A statement to create an external Bigtable table might look similar to the following:
 
-```
+```sql
 CREATE EXTERNAL TABLE mydataset.BigtableTable
 OPTIONS (
   format = 'CLOUD_BIGTABLE',
@@ -155,7 +155,7 @@ You create a table in the bq command-line tool using the [`bq mk` command](https
 
 1.  Use the `bq mk` command to create a permanent table.
 
-    ```
+    ```bash
     bq mk \
     --external_table_definition=DEFINITION_FILE \
     DATASET.TABLE
@@ -304,7 +304,7 @@ alice  | female        | 30         | alice@gmail.com
 
 Using the default schema, a GoogleSQL query to count the number of male users over 30 is:
 
-```
+```googlesql
 SELECT
   COUNT(1)
 FROM
@@ -320,7 +320,7 @@ Querying the data is less challenging if `gender` and `age` are exposed as sub- 
 
 After exposing the columns as sub-fields, the GoogleSQL query to count the number of male users over 30 is:
 
-```
+```googlesql
 SELECT
   COUNT(1)
 FROM
@@ -332,7 +332,7 @@ WHERE
 
 Notice how `gender` and `age` are referenced directly as fields. The JSON configuration for this setup is:
 
-```
+```json
 "bigtableOptions": {
     "readRowkeyAsString": "true",
     "columnFamilies": [

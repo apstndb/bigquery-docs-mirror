@@ -23,7 +23,7 @@ GoogleSQL for BigQuery supports the following security functions.
 
 > **Note:** To provide feedback or request support for this feature, send an email to <bigquery-sql-preview-support@googlegroups.com> .
 
-```
+```googlesql
 SECURE_CONTEXT(key)
 ```
 
@@ -41,7 +41,7 @@ Returns the value of a request-scoped secure context parameter provided at query
 
 - **Passing secure context in query requests** : Pass secure context parameters in the `secureContext` field of the BigQuery [`jobs.query`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) request payload, or in `configuration.query.secureContext` for [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert) . For example, the following `jobs.query` payload passes two parameters:
 
-  ```
+  ```json
   {
     "query": "SELECT * FROM my_dataset.sales_view",
     "useLegacySql": false,
@@ -118,7 +118,7 @@ Returns the value of a request-scoped secure context parameter provided at query
 
 The following example creates a logical view `my_dataset.sales_view` that filters rows using the `SECURE_CONTEXT` function:
 
-```
+```googlesql
 CREATE OR REPLACE VIEW my_dataset.sales_view AS
 WITH
   Orders AS (
@@ -138,7 +138,7 @@ WHERE department = SECURE_CONTEXT('user_dept');
 
 The following example queries `my_dataset.sales_view` when the API request payload contains `secureContext: {"secureParameterEntries": {"user_dept": "Sales"}}` . The view evaluates `SECURE_CONTEXT('user_dept')` as `'Sales'` :
 
-```
+```googlesql
 SELECT * FROM my_dataset.sales_view;
 
 /*----------+------------+--------+
@@ -151,7 +151,7 @@ SELECT * FROM my_dataset.sales_view;
 
 The following example filters rows against multiple allowed values by passing `"[\"US\", \"EU\"]"` for `allowed_regions` in `secureContext.secureParameterEntries` . The query parses the regions in the view by using the [`JSON_VALUE_ARRAY` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#json_value_array) :
 
-```
+```googlesql
 CREATE OR REPLACE VIEW my_dataset.regional_sales_view AS
 WITH
   RegionalOrders AS (
@@ -169,7 +169,7 @@ FROM RegionalOrders
 WHERE region IN UNNEST(JSON_VALUE_ARRAY(SECURE_CONTEXT('allowed_regions')));
 ```
 
-```
+```googlesql
 SELECT * FROM my_dataset.regional_sales_view;
 
 /*----------+--------+--------+
@@ -182,7 +182,7 @@ SELECT * FROM my_dataset.regional_sales_view;
 
 ## `SESSION_USER`
 
-```
+```googlesql
 SESSION_USER()
 ```
 
@@ -196,7 +196,7 @@ For first-party users, returns the email address of the user that's running the 
 
 **Example**
 
-```
+```googlesql
 SELECT SESSION_USER() as user;
 
 /*----------------------+

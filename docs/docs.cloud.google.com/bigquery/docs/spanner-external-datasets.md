@@ -68,7 +68,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -91,7 +91,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -114,7 +114,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -462,7 +462,7 @@ Use the [`CREATE EXTERNAL SCHEMA` data definition language (DDL) statement](http
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL SCHEMA DATASET_NAME
       OPTIONS (
         external_source = 'SPANNER_EXTERNAL_SOURCE',
@@ -492,7 +492,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 In a command-line environment, create an external dataset by using the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) :
 
-```
+```bash
 bq --location=LOCATION mk --dataset \
     --external_source SPANNER_EXTERNAL_SOURCE \
     DATASET_NAME
@@ -500,7 +500,7 @@ bq --location=LOCATION mk --dataset \
 
 Alternatively, create with a connection:
 
-```
+```bash
 bq --location=LOCATION mk --dataset \
     --external_source SPANNER_EXTERNAL_SOURCE \
     --connection_id PROJECT_ID.LOCATION.CONNECTION_NAME \
@@ -653,7 +653,7 @@ Before you proceed, you must create the underlying Spanner external dataset usin
 
 You can create non-incremental materialized views that reference [Spanner external dataset tables](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets) by using the `allow_non_incremental_definition` option. The following example uses a base Spanner external dataset table:
 
-```
+```googlesql
 /*
   You must create the spanner_external_dataset with a CLOUD_RESOURCE connection.
 */

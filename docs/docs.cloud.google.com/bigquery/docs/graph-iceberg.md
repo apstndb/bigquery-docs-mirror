@@ -16,7 +16,7 @@ Before you begin, set up your environment and enable the required APIs.
 
 1.  Set your project and region, and enable the APIs:
 
-    ```
+    ```bash
     export PROJECT_ID="your-gcp-project-id"
     export REGION="us-east4"
 
@@ -31,7 +31,7 @@ Before you begin, set up your environment and enable the required APIs.
 
 2.  Create a Python virtual environment for the loader:
 
-    ```
+    ```bash
     python3 -m venv iceberg-venv
     source iceberg-venv/bin/activate
     pip install --quiet "pyiceberg[pyarrow]"
@@ -43,7 +43,7 @@ Set up an open Apache Iceberg REST catalog endpoint backed by a Cloud Storage bu
 
 1.  Create the bucket and catalog:
 
-    ```
+    ```bash
     export GCS_BUCKET="gs://${PROJECT_ID}-xcloud-lake"
     export GCS_CATALOG="gcs_lake"
 
@@ -60,7 +60,7 @@ Set up an open Apache Iceberg REST catalog endpoint backed by a Cloud Storage bu
 
 2.  Save the following Python script as `load_gcs.py` to seed the tables:
 
-    ```
+    ```python
     import subprocess, pyarrow as pa
     from pyiceberg.catalog.rest import RestCatalog
     from pyiceberg.schema import Schema
@@ -136,13 +136,13 @@ Set up an open Apache Iceberg REST catalog endpoint backed by a Cloud Storage bu
 
 3.  Run the script to load the tables:
 
-    ```
+    ```bash
     python load_gcs.py
     ```
 
 4.  Verify the tables from BigQuery:
 
-    ```
+    ```bash
     bq --location="$REGION" query --use_legacy_sql=false \
       'SELECT customer_id, name, region
        FROM `'"$PROJECT_ID"'.gcs_lake.retail.customers`
@@ -155,7 +155,7 @@ Surface a Databricks Unity Catalog into BigQuery through an open borderless Lake
 
 1.  In your Databricks SQL editor, create the products and suppliers tables:
 
-    ```
+    ```sql
     CREATE SCHEMA IF NOT EXISTS `<CATALOG>`.retail;
 
     CREATE OR REPLACE TABLE `<CATALOG>`.retail.suppliers (
@@ -184,7 +184,7 @@ Surface a Databricks Unity Catalog into BigQuery through an open borderless Lake
 
 2.  Grant read access to your service principal:
 
-    ```
+    ```sql
     GRANT USE CATALOG ON CATALOG `<CATALOG>` TO `<SP_APPLICATION_ID>`;
     GRANT USE SCHEMA, SELECT, EXTERNAL USE SCHEMA
       ON SCHEMA `<CATALOG>`.retail
@@ -193,7 +193,7 @@ Surface a Databricks Unity Catalog into BigQuery through an open borderless Lake
 
 3.  Store the credentials in Secret Manager:
 
-    ```
+    ```bash
     export CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER="https://secretmanager.${REGION}.rep.googleapis.com/"
 
     printf '{"client_id":"<SP_CLIENT_ID>","client_secret":"<SP_CLIENT_SECRET>"}' \
@@ -205,7 +205,7 @@ Surface a Databricks Unity Catalog into BigQuery through an open borderless Lake
 
 4.  Create the federated catalog:
 
-    ```
+    ```bash
     export DBX_HOST="<your-workspace-host-without-https>"
     export UC_CATALOG="<CATALOG>"
 
@@ -222,7 +222,7 @@ Surface a Databricks Unity Catalog into BigQuery through an open borderless Lake
 
 5.  Grant the BigLake service account access to the secret:
 
-    ```
+    ```bash
     export BLIRC_SA="<paste-the-blirc-...-service-account-from-the-output>"
     export CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER="https://secretmanager.${REGION}.rep.googleapis.com/"
 
@@ -235,7 +235,7 @@ Surface a Databricks Unity Catalog into BigQuery through an open borderless Lake
 
 6.  Verify the sync:
 
-    ```
+    ```bash
     bq --location="$REGION" ls dbx_fed_catalog.retail
 
     bq --location="$REGION" query --use_legacy_sql=false \
@@ -250,13 +250,13 @@ Create a graph whose node and edge tables span both clouds.
 
 1.  Create a dataset in your region:
 
-    ```
+    ```bash
     bq --location="$REGION" mk --dataset "${PROJECT_ID}:xcloud_graph"
     ```
 
 2.  Create the graph:
 
-    ```
+    ```sql
     CREATE OR REPLACE PROPERTY GRAPH `PROJECT_ID.xcloud_graph.retail_xcloud`
     NODE TABLES (
       `PROJECT_ID.gcs_lake.retail.customers` AS Customer
@@ -305,7 +305,7 @@ Traverse the graph to query relationships across both clouds.
 
 1.  Run a query that traverses relationships living on both clouds:
 
-    ```
+    ```sql
     GRAPH `PROJECT_ID.xcloud_graph.retail_xcloud`
     MATCH (c:Customer)-[:PLACED]->
           (o:OrderNode)-[:CONTAINS_ITEM]->
@@ -326,7 +326,7 @@ Traverse the graph to query relationships across both clouds.
 
 2.  Run a query to find which countries supply each customer:
 
-    ```
+    ```sql
     GRAPH `PROJECT_ID.xcloud_graph.retail_xcloud`
     MATCH (c:Customer)-[:PLACED]->
           (:OrderNode)-[:CONTAINS_ITEM]->
@@ -345,19 +345,19 @@ To avoid ongoing charges, remove the resources that you created.
 
 1.  Delete the graph dataset:
 
-    ```
+    ```bash
     bq rm -r -f -d "${PROJECT_ID}:xcloud_graph"
     ```
 
 2.  Delete the federated catalog:
 
-    ```
+    ```bash
     gcloud biglake iceberg catalogs delete dbx_fed_catalog --project="$PROJECT_ID"
     ```
 
 3.  Save the following script as `drop_gcs.py` to drop the GCS tables and namespace:
 
-    ```
+    ```python
     import subprocess, os
     from pyiceberg.catalog.rest import RestCatalog
 
@@ -382,26 +382,26 @@ To avoid ongoing charges, remove the resources that you created.
 
 4.  Run the script:
 
-    ```
+    ```bash
     python drop_gcs.py
     ```
 
 5.  Delete the Cloud Storage catalog:
 
-    ```
+    ```bash
     gcloud biglake iceberg catalogs delete "$GCS_CATALOG" --project="$PROJECT_ID"
     ```
 
 6.  Delete the secret:
 
-    ```
+    ```bash
     export CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER="https://secretmanager.${REGION}.rep.googleapis.com/"
     gcloud secrets delete dbx-fed-sp --project="$PROJECT_ID" --location="$REGION"
     ```
 
 7.  Delete the bucket:
 
-    ```
+    ```bash
     gcloud storage rm -r "$GCS_BUCKET"
     ```
 

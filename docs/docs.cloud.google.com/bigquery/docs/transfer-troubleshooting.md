@@ -87,7 +87,7 @@ Error: `Error 400: DTS service agent needs iam.serviceAccounts.getAccessToken pe
 
 **Resolution:** Grant the Service Account Token Creator role ( `roles/iam.serviceAccountTokenCreator` ) to the DTS service agent on the specific service account it needs to impersonate.
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding service_account \
 --member serviceAccount:service-destination_project_number@gcp-sa-bigquerydatatransfer.iam.gserviceaccount.com \
 --role roles/iam.serviceAccountTokenCreator
@@ -141,7 +141,7 @@ Error: `BigQuery Data Transfer Service has not been used in project <project_id>
 
 If the service account is not shown, or it does not have the BigQuery Data Transfer Service service agent role granted, grant the predefined role in the Google Cloud console or by running the following Google Cloud CLI command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding PROJECT_NUMBER \
 --member serviceAccount:service-PROJECT_NUMBER@gcp-sa-bigquerydatatransfer.iam.gserviceaccount.com \
 --role roles/bigquerydatatransfer.serviceAgent
@@ -200,7 +200,7 @@ If the **Disable Cross-Project Service Account Usage** policy is enforced, you c
 1.  Identify the service accounts associated with the project using the Google Cloud console, by navigating to **IAM & Admin** \> **Service Accounts** . This view displays all service accounts for the current project.
 2.  Disable the policy in the project where the service accounts are located using the following command. To disable this policy, the user must be an [Organization Policy Administrator](https://docs.cloud.google.com/iam/docs/roles-permissions/orgpolicy#orgpolicy.policyAdmin) . Only the Organization Administrator can grant a user this role.
 
-```
+```bash
 gcloud resource-manager org-policies disable-enforce iam.disableCrossProjectServiceAccountUsage --project=[PROJECT-ID]
 ```
 
@@ -258,7 +258,7 @@ Transfer runs are not triggered immediately after an event is received. It might
 
 If no messages are published, check if Pub/Sub notification is correctly configured for Cloud Storage. You may use the following Google Cloud CLI command to check the notification configurations associated with your bucket:
 
-```
+```bash
 gcloud storage buckets notifications list gs://BUCKET_NAME
 ```
 

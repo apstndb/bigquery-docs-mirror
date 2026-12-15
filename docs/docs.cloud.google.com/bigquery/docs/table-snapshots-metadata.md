@@ -67,7 +67,7 @@ To see metadata for a table snapshot, query the [`INFORMATION_SCHEMA.TABLE_SNAPS
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       *
     FROM
@@ -90,7 +90,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Enter the following command in the Cloud Shell:
 
-```
+```bash
 bq show \
 --format=prettyjson \
 PROJECT_ID:DATASET_NAME.SNAPSHOT_NAME
@@ -104,7 +104,7 @@ Replace the following:
 
 The output is similar to the following:
 
-```
+```json
 {
   "creationTime": "1593194331936",
    ...

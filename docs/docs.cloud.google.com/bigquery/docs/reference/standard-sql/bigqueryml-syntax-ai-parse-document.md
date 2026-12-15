@@ -22,7 +22,7 @@ The `AI.PARSE_DOCUMENT` function uses the [Document AI layout parser](https://do
 
 The following query shows how to parse a document stored in a Cloud Storage bucket:
 
-```
+```googlesql
 SELECT
   AI.PARSE_DOCUMENT(
     'gs://cloud-samples-data/documentai/SampleDocuments/OCR_PROCESSOR/Winnie_the_Pooh_3_Pages.pdf'
@@ -46,7 +46,7 @@ The `AI.PARSE_DOCUMENT` function supports the [file formats](https://docs.cloud.
 
 ## Syntax
 
-```
+```googlesql
 AI.PARSE_DOCUMENT(
   [ document => ] DOCUMENT
   [, connection_id => 'CONNECTION_ID' ]
@@ -116,7 +116,7 @@ The `AI.PARSE_DOCUMENT` function returns a `JSON` object with the following fiel
 
 The following example shows truncated `layout-v1` output:
 
-```
+```json
 {
   "metadata": {
     "schema": "layout-v1"
@@ -142,7 +142,7 @@ The following example shows truncated `layout-v1` output:
 
 The following example shows truncated `raw-docai` output:
 
-```
+```json
 {
   "metadata": {
     "schema": "raw-docai"
@@ -180,7 +180,7 @@ The following example shows truncated `raw-docai` output:
 
 The following example shows the output when processing fails:
 
-```
+```json
 {
   "metadata": {
     "schema": "layout-v1"
@@ -203,7 +203,7 @@ The following examples show how to use the `AI.PARSE_DOCUMENT` function.
 
 The following query parses a single Cloud Storage PDF file using the default `layout-v1` schema:
 
-```
+```googlesql
 SELECT
   AI.PARSE_DOCUMENT(
     'gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/documents/crittercuisine_5000_user_manual.pdf'
@@ -214,7 +214,7 @@ SELECT
 
 The following query uses the [`OBJ.LIST` table function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objlist) to parse every PDF file under a Cloud Storage prefix:
 
-```
+```googlesql
 SELECT
   uri,
   AI.PARSE_DOCUMENT(ref) AS parsed_doc
@@ -228,7 +228,7 @@ FROM
 
 The following query returns the full Document AI layout tree by specifying the `raw-docai` schema in the `options` argument:
 
-```
+```googlesql
 SELECT
   AI.PARSE_DOCUMENT(
     'gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/documents/crittercuisine_5000_user_manual.pdf',
@@ -240,7 +240,7 @@ SELECT
 
 The following query unnests the parsed blocks so that each layout element is returned as a separate row with its ID, type, page number, and content:
 
-```
+```googlesql
 SELECT
   INT64(block.id) AS block_id,
   JSON_VALUE(block.type) AS block_type,
@@ -274,7 +274,7 @@ The output is similar to the following:
 
 The following query parses documents using the `raw-docai` schema and passes the result to `AI.CHUNK_DOCUMENT` to produce semantic chunks:
 
-```
+```googlesql
 SELECT
   uri,
   chunk_id,

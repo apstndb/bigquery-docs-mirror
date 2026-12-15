@@ -232,7 +232,7 @@ Replace the following:
 
 To retrieve storage information for tables in the specified project's parent folder, run the following query:
 
-```
+```googlesql
 SELECT * FROM `myProject`.`region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_BY_FOLDER;
 ```
 
@@ -240,7 +240,7 @@ SELECT * FROM `myProject`.`region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_BY_FO
 
 The following query shows which projects in a folder use the most storage:
 
-```
+```googlesql
 SELECT
   project_id,
   SUM(total_logical_bytes) AS total_logical_bytes

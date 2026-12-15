@@ -99,7 +99,7 @@ Follow these steps to forecast data with the `TimesFM 3.0` model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     WITH historical_sales AS (
       SELECT
         date AS sales_date,

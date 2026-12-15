@@ -71,7 +71,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for routines in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.ROUTINE_OPTIONS;
 
@@ -85,7 +85,7 @@ SELECT * FROM region-us.INFORMATION_SCHEMA.ROUTINE_OPTIONS;
 
 The following example retrieves the routine options for all routines in `mydataset` in your default project ( `myproject` ) by querying the `INFORMATION_SCHEMA.ROUTINE_OPTIONS` view:
 
-```
+```googlesql
 SELECT
   *
 FROM

@@ -144,7 +144,7 @@ Replace the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.INSIGHTS
 ```
 
@@ -159,7 +159,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.INSIGHTS `` .
 
 The following example joins insights view with the recommendations view to return 3 recommendations for the insights that are ACTIVE in COST category:
 
-```
+```googlesql
 WITH
  insights as (SELECT * FROM `region-us`.INFORMATION_SCHEMA.INSIGHTS),
  recs as (SELECT recommender, recommendation_id, additional_details FROM `region-us`.INFORMATION_SCHEMA.RECOMMENDATIONS)

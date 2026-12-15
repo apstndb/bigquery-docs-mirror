@@ -816,7 +816,7 @@ Alternatively, you can also run the `pmrep` command to export your object files 
 
 1.  Run the [`pmrep connect`](https://docs.informatica.com/data-integration/common-content-for-data-integration/10-5-6/command-reference/pmrep-command-reference/connect.html) command to connect to the repository:
 
-```
+```bash
 pmrep connect -r `REPOSITORY_NAME` -d `DOMAIN_NAME` -n `USERNAME` -x `PASSWORD`
 ```
 
@@ -829,7 +829,7 @@ Replace the following:
 
 1.  Once connected to the repository, use the [`pmrep objectexport`](https://docs.informatica.com/data-integration/common-content-for-data-integration/10-5-6/command-reference/pmrep-command-reference/objectexport.html) command to export the required objects:
 
-```
+```bash
 pmrep objectexport -n `OBJECT_NAME` -o `OBJECT_TYPE` -f `FOLDER_NAME` -u `OUTPUT_FILE_NAME.xml`
 ```
 
@@ -966,7 +966,7 @@ To request feedback or support for this feature, send email to <bq-edw-migration
 
 Upload a zip file containing your Informatica XML repository objects to a Cloud Storage bucket. This zip file must also include a `compilerworks-metadata.yaml` file that contains the following:
 
-```
+```bash
 product:
     arguments: "ConnectorArguments{connector=informatica, assessment=true}"
 ```
@@ -1034,7 +1034,7 @@ To share the Data Studio report with a user, you need to grant the following rol
 
 The following example shows you how to grant the required roles to a user that you want to share the report with:
 
-```
+```bash
 gcloud projects add-iam-policy-binding \
   PROJECT \
   --member=user:REPORT_VIEWER_EMAIL \
@@ -1055,7 +1055,7 @@ Replace the following:
 
 We recommend that you create and set up a new project to run your migration assessment. You can use the following script to create a new Google Cloud project with all the necessary permissions and role assignments to run the assessment:
 
-```
+```bash
 #!/bin/bash
 
 # --- Configuration ---
@@ -1807,7 +1807,7 @@ Although the Data Studio reports are the most convenient way to view the assessm
 
 The following example gets the total number of unique queries, the number of queries that failed translation, and the percentage of unique queries that failed translation.
 
-```
+```googlesql
 SELECT
     QueryCount.v AS QueryCount,
     ErrorCount.v as ErrorCount,
@@ -1880,7 +1880,7 @@ To change the assessment location to a supported location or to resolve a locati
 
 2.  Copy your existing ZIP archives directly between buckets by using the Google Cloud CLI [`gcloud storage cp`](https://docs.cloud.google.com/sdk/gcloud/reference/storage/cp) command:
 
-    ```
+    ```bash
     gcloud storage cp \
       gs://SOURCE_BUCKET/SOURCE_FOLDER/*.zip \
       gs://TARGET_BUCKET/TARGET_FOLDER/

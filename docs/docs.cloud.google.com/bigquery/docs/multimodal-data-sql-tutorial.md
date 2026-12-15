@@ -107,7 +107,7 @@ Use the [`CREATE SCHEMA` statement](https://docs.cloud.google.com/bigquery/docs/
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SCHEMA PROJECT_ID.cymbal_pets
       OPTIONS (
         description = 'Dataset for BigQuery ML tutorial',
@@ -176,7 +176,7 @@ To create a standard table that contains the Cymbal pets product information, fo
 
     Paste this command into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     LOAD DATA OVERWRITE cymbal_pets.products
     FROM
       FILES(
@@ -233,7 +233,7 @@ To create an object table ( `product_images` ) that contains the Cymbal pets pro
 
 Paste this command into the query editor, and then click **Run** :
 
-```
+```googlesql
 CREATE OR REPLACE EXTERNAL TABLE cymbal_pets.product_images
   WITH CONNECTION `us.cymbal_conn`
   OPTIONS (
@@ -343,7 +343,7 @@ To create and populate the `products_mm` table, follow these steps:
 
     Paste this command into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE cymbal_pets.products_mm
     AS
     SELECT products.* EXCEPT (uri), ot.ref AS image FROM cymbal_pets.products
@@ -381,7 +381,7 @@ To create and populate the `products_mm` table, follow these steps:
 
     Paste this command into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT product_name, image
     FROM cymbal_pets.products_mm
     ```
@@ -436,7 +436,7 @@ To generate the product data, follow these steps:
 
     To create and populate the `image_description` column, paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     -- Add the column to the existing table
     ALTER TABLE bqml_tutorial.products_mm
     ADD COLUMN IF NOT EXISTS image_description STRING;
@@ -522,7 +522,7 @@ To generate the product data, follow these steps:
 
 2.  To view the contents of the `image_description` column, paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT product_name, image_description
     FROM cymbal_pets.products_mm;
     ```
@@ -555,7 +555,7 @@ To generate the product data, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     UPDATE cymbal_pets.products_mm t
     SET
     animal_type = r.animal_type,
@@ -625,7 +625,7 @@ To generate the product data, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT
     product_name,
     image_description,
@@ -693,7 +693,7 @@ To generate the product data, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT
     brand,
     COUNT(*) AS cnt,
@@ -798,7 +798,7 @@ To create the embeddings and perform a vector search, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE cymbal_pets.products_embedding
     AS (
     SELECT
@@ -841,7 +841,7 @@ To create the embeddings and perform a vector search, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM
     VECTOR_SEARCH(
@@ -946,7 +946,7 @@ To process ordered multimodal data using `ObjectRef` values, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE `cymbal_pets.product_manuals`
     WITH CONNECTION `us.cymbal_conn`
     OPTIONS (
@@ -1000,7 +1000,7 @@ To process ordered multimodal data using `ObjectRef` values, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     -- Extract the file and chunks into a single table.
     -- Store the chunks in the chunks column as array of ObjectRefs (ordered by page number)
     CREATE OR REPLACE TABLE cymbal_pets.map_manual_to_chunks
@@ -1064,7 +1064,7 @@ To process ordered multimodal data using `ObjectRef` values, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT *
     FROM cymbal_pets.map_manual_to_chunks;
     ```
@@ -1107,7 +1107,7 @@ To process ordered multimodal data using `ObjectRef` values, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT
     AI.GENERATE((
       '''Can you provide a page by page summary for the first 3 pages of the attached manual?
@@ -1176,7 +1176,7 @@ To process ordered multimodal data using `ObjectRef` values, follow these steps:
 
     Paste the following into the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     WITH results AS (
     SELECT
       AI.GENERATE((

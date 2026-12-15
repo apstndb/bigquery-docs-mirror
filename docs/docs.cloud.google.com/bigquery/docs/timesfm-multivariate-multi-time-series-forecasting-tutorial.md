@@ -98,7 +98,7 @@ Follow these steps to forecast data with the `TimesFM 3.0` model:
 
 2.  In the query editor, paste in the following query and click **Run** :
 
-    ```
+    ```googlesql
     SELECT
       pickup_location_id,
       FORMAT_DATE("%Y-%m-%d", pickup_date) AS pickup_date,

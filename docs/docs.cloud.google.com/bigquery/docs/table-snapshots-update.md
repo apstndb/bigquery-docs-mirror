@@ -66,7 +66,7 @@ You can change the description for a table snapshot by using one of the followin
 
 Enter the following command in the Cloud Shell:
 
-```
+```bash
 bq update \
 --description="DESCRIPTION" \
 PROJECT_ID:DATASET_NAME.SNAPSHOT_NAME
@@ -118,7 +118,7 @@ You can change the expiration of a table snapshot by using one of the following 
 
 Enter the following command in the Cloud Shell:
 
-```
+```bash
 bq update \
 --expiration=EXPIRATION_TIME \
 PROJECT_ID:DATASET_NAME.SNAPSHOT_NAME
@@ -172,7 +172,7 @@ You can give a user access to view the data in a table snapshot by using one of 
 
 Enter the following command in the Cloud Shell:
 
-```
+```bash
 bq add-iam-policy-binding \
     --member="user:PRINCIPAL" \
     --role="roles/bigquery.dataViewer" \
@@ -204,11 +204,11 @@ Call the [`tables.setIamPolicy`](https://docs.cloud.google.com/bigquery/docs/ref
 <tbody>
 <tr class="odd">
 <td><code>Resource</code></td>
-<td><pre data-fenced=""><code>projects/PROJECT_ID/datasets/DATASET_NAME/tables/SNAPSHOT_NAME</code></pre></td>
+<td><pre class="json"><code>projects/PROJECT_ID/datasets/DATASET_NAME/tables/SNAPSHOT_NAME</code></pre></td>
 </tr>
 <tr class="even">
 <td>Request body</td>
-<td><pre data-fenced=""><code>{
+<td><pre class="json"><code>{
       &quot;policy&quot;: {
         &quot;bindings&quot;: [
           {

@@ -18,7 +18,7 @@ For information on UDFs in legacy SQL, see [User-defined functions in legacy SQL
 
 The following example creates a temporary SQL UDF named `AddFourAndDivide` and calls the UDF from within a `SELECT` statement:
 
-```
+```googlesql
 CREATE TEMP FUNCTION AddFourAndDivide(x INT64, y INT64)
 RETURNS FLOAT64
 AS (
@@ -33,7 +33,7 @@ FROM
 
 This example produces the following output:
 
-```
+```googlesql
 +-----+-----+
 | val | f0_ |
 +-----+-----+
@@ -46,7 +46,7 @@ This example produces the following output:
 
 The next example creates the same function as a persistent UDF:
 
-```
+```googlesql
 CREATE FUNCTION mydataset.AddFourAndDivide(x INT64, y INT64)
 RETURNS FLOAT64
 AS (
@@ -56,7 +56,7 @@ AS (
 
 Because this UDF is persistent, you must specify a dataset for the function ( `mydataset` in this example). After you run the `CREATE FUNCTION` statement, you can call the function from a query:
 
-```
+```googlesql
 SELECT
   val, mydataset.AddFourAndDivide(val, 2)
 FROM
@@ -73,7 +73,7 @@ A parameter with a type equal to `ANY TYPE` can match more than one argument typ
 
 The following example shows a SQL UDF that uses a templated parameter.
 
-```
+```googlesql
 CREATE TEMP FUNCTION addFourAndDivideAny(x ANY TYPE, y ANY TYPE)
 AS (
   (x + 4) / y
@@ -86,7 +86,7 @@ SELECT
 
 This example produces the following output:
 
-```
+```googlesql
 +----------------+-----------------------+
 | integer_input  |  floating_point_input |
 +----------------+-----------------------+
@@ -96,7 +96,7 @@ This example produces the following output:
 
 The next example uses a templated parameter to return the last element of an array of any type:
 
-```
+```googlesql
 CREATE TEMP FUNCTION lastArrayElement(arr ANY TYPE)
 AS (
   arr[ORDINAL(ARRAY_LENGTH(arr))]
@@ -111,7 +111,7 @@ FROM (
 
 This example produces the following output:
 
-```
+```googlesql
 +--------------+
 | last_element |
 +--------------+
@@ -125,7 +125,7 @@ A SQL UDF can return the value of a [scalar subquery](https://docs.cloud.google.
 
 The following example shows a SQL UDF that uses a scalar subquery to count the number of users with a given age in a user table:
 
-```
+```googlesql
 CREATE TEMP TABLE users
 AS (
   SELECT
@@ -151,7 +151,7 @@ SELECT
 
 This example produces the following output:
 
-```
+```googlesql
 +-------------------+-------------------+-------------------+
 | count_user_age_10 | count_user_age_20 | count_user_age_30 |
 +-------------------+-------------------+-------------------+
@@ -165,7 +165,7 @@ In the body of a SQL UDF, any references to BigQuery entities, such as tables or
 
 For example, consider the following statement:
 
-```
+```googlesql
 CREATE FUNCTION project1.mydataset.myfunction()
 AS (
   (SELECT COUNT(*) FROM mydataset.mytable)
@@ -174,7 +174,7 @@ AS (
 
 If you run this statement from `project1` and `mydataset.mytable` exists in `project1` , then the statement succeeds. However, if you run this statement from a different project, then the statement fails. To correct the error, include the project ID in the table reference:
 
-```
+```googlesql
 CREATE FUNCTION project1.mydataset.myfunction()
 AS (
   (SELECT COUNT(*) FROM project1.mydataset.mytable)
@@ -183,7 +183,7 @@ AS (
 
 You can also reference an entity in a different project or dataset from the one where you create the function:
 
-```
+```googlesql
 CREATE FUNCTION project1.mydataset.myfunction()
 AS (
   (SELECT COUNT(*) FROM project2.another_dataset.another_table)
@@ -206,7 +206,7 @@ A JavaScript UDF lets you call code written in JavaScript from a SQL query. Java
 
 The following example shows a JavaScript UDF. The JavaScript code is quoted within a [raw string](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#string_and_bytes_literals) .
 
-```
+```googlesql
 CREATE TEMP FUNCTION multiplyInputs(x FLOAT64, y FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -226,7 +226,7 @@ FROM numbers;
 
 This example produces the following output:
 
-```
+```googlesql
 +-----+-----+--------------+
 | x   | y   | product      |
 +-----+-----+--------------+
@@ -238,7 +238,7 @@ This example produces the following output:
 
 The next example sums the values of all fields named `foo` in the given JSON string.
 
-```
+```googlesql
 CREATE TEMP FUNCTION SumFieldsNamedFoo(json_row STRING)
 RETURNS FLOAT64
 LANGUAGE js
@@ -281,7 +281,7 @@ FROM Input AS t;
 
 The example produces the following output:
 
-```
+```googlesql
 +---------------------------------------------------------------------+---------+
 | json_row                                                            | foo_sum |
 +---------------------------------------------------------------------+---------+
@@ -318,7 +318,7 @@ If the return value of the JavaScript UDF is a [`Promise`](https://tc39.es/ecma2
 
 You must enclose JavaScript code in quotes. For one line code snippets, you can use a standard quoted string:
 
-```
+```googlesql
 CREATE TEMP FUNCTION plusOne(x FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js
@@ -330,7 +330,7 @@ FROM UNNEST([1, 2, 3, 4, 5]) AS val;
 
 This example produces the following output:
 
-```
+```googlesql
 +-----------+-----------+
 | val       | result    |
 +-----------+-----------+
@@ -344,7 +344,7 @@ This example produces the following output:
 
 In cases where the snippet contains quotes, or consists of multiple lines, use triple-quoted blocks:
 
-```
+```googlesql
 CREATE TEMP FUNCTION customGreeting(a STRING)
 RETURNS STRING
 LANGUAGE js
@@ -377,7 +377,7 @@ This example produces the following output:
 
 You can extend your JavaScript UDFs using the `OPTIONS` section. This section lets you specify external code libraries for the UDF.
 
-```
+```googlesql
 CREATE TEMP FUNCTION myFunc(a FLOAT64, b STRING)
 RETURNS STRING
 LANGUAGE js
@@ -403,7 +403,7 @@ If your input can be filtered down before being passed to a JavaScript UDF, your
 
 Don't store or access mutable state across JavaScript UDF calls. For example, avoid the following pattern:
 
-```
+```googlesql
 -- Avoid this pattern
 CREATE FUNCTION temp.mutable()
 RETURNS INT64
@@ -457,7 +457,7 @@ To update the description of a function, recreate your function using the [`CREA
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE FUNCTION mydataset.my_function(...)
     AS (
       ...
@@ -532,7 +532,7 @@ You can create UDFs for use with [custom masking routines](https://docs.cloud.go
 
 For example, a masking routine that replaces a user's social security number with `XXX-XX-XXXX` might look as follows:
 
-```
+```googlesql
 CREATE OR REPLACE FUNCTION SSN_Mask(ssn STRING) RETURNS STRING
   OPTIONS (data_governance_type="DATA_MASKING") AS (
   SAFE.REGEXP_REPLACE(ssn, '[0-9]', 'X') # 123-45-6789 -> XXX-XX-XXXX
@@ -541,7 +541,7 @@ CREATE OR REPLACE FUNCTION SSN_Mask(ssn STRING) RETURNS STRING
 
 The following example hashes with user provided [salt](https://en.wikipedia.org/wiki/Salt_(cryptography)) , using the [`SHA256`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/hash_functions#sha256) function:
 
-```
+```googlesql
 CREATE OR REPLACE FUNCTION `project.dataset.masking_routine1`(
   ssn STRING)
 RETURNS STRING OPTIONS (data_governance_type = 'DATA_MASKING')
@@ -552,7 +552,7 @@ AS (
 
 The following example masks a `DATETIME` column with a constant value:
 
-```
+```googlesql
 CREATE OR REPLACE FUNCTION `project.dataset.masking_routine2`(
   column DATETIME)
 RETURNS DATETIME OPTIONS (data_governance_type = 'DATA_MASKING')
@@ -580,7 +580,7 @@ This rule must enable the following operations:
 
 The following code shows an example YAML config:
 
-```
+```yaml
   - egressFrom:
       identityType: ANY_IDENTITY
     egressTo:
@@ -601,7 +601,7 @@ To use UDFs in queries across multiple regions, the UDF must be available in eve
 
 A query in `EU` multi-region:
 
-```
+```googlesql
 SELECT
     id,
     europe_dataset.my_function(value)
@@ -611,7 +611,7 @@ SELECT
 
 A query in `US` multi-region:
 
-```
+```googlesql
 SELECT
     id,
     us_dataset.my_function(value)
@@ -629,7 +629,7 @@ To make your UDFs region-independent, you can use [cross-region dataset replicat
 
 When you run a query, BigQuery automatically uses the local version of the UDF from the local dataset replica without your specifying the region where the function is defined, making your queries portable across different locations. For example:
 
-```
+```googlesql
 SELECT
     id,
     my_utils.my_function(value)

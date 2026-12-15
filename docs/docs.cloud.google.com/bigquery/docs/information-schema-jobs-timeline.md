@@ -216,7 +216,7 @@ Replace the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.VIEW
 ```
 
@@ -224,7 +224,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.JOBS_TIMELINE `` .
 
 The following example calculates the slot utilization for every second in the last day:
 
-```
+```googlesql
 SELECT
   period_start,
   SUM(period_slot_ms) AS total_slot_ms,
@@ -259,7 +259,7 @@ You can check usage for a particular reservation with `WHERE reservation_id = "â
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.VIEW
 ```
 
@@ -267,7 +267,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.JOBS_TIMELINE `` .
 
 The following example computes the number of `RUNNING` and `PENDING` jobs at every second in the last day:
 
-```
+```googlesql
 SELECT
   period_start,
   SUM(IF(state = "PENDING", 1, 0)) as PENDING,
@@ -299,7 +299,7 @@ The result is similar to the following:
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.VIEW
 ```
 
@@ -307,7 +307,7 @@ For example, `` `myproject`.`region-us`.INFORMATION_SCHEMA.JOBS `` .
 
 The following example returns the `job_id` of all jobs running at a specific point in time together with their resource usage during that one-second period:
 
-```
+```googlesql
 SELECT
   job_id,
   period_slot_ms
@@ -337,7 +337,7 @@ The result is similar to the following:
 
 You can use [administrative resource charts](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts) to monitor your organization's health, slot usage, and BigQuery jobs performance over time. The following example queries the `INFORMATION_SCHEMA.JOBS_TIMELINE` view for a slot usage timeline at one-hour intervals, similar to the information that is available in administrative resource charts.
 
-```
+```googlesql
 DECLARE
   start_time timestamp DEFAULT TIMESTAMP(START_TIME);
 DECLARE
@@ -410,7 +410,7 @@ ORDER BY
 
 To run the query against a project other than your default project, add the project ID in the following format:
 
-```
+```bash
 `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.VIEW
 ```
 
@@ -420,7 +420,7 @@ The following example returns a float value that represents the percentage of th
 
 If the resulting value is large, you can try adding more slots to see the impact and understand whether slot contention is the only bottleneck.
 
-```
+```googlesql
 SELECT ROUND(COUNTIF(period_estimated_runnable_units > 0) / COUNT(*) * 100, 1) as execution_duration_percentage
 FROM `myproject`.`region-us`.INFORMATION_SCHEMA.JOBS_TIMELINE
 WHERE job_id = 'my_job_id'

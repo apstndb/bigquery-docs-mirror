@@ -96,7 +96,7 @@ Some commands require the use of quotes around arguments. If quotes are required
 
 This example shows how to run a GoogleSQL query on the command line:
 
-```
+```bash
 bq query --nouse_legacy_sql \
 'SELECT
    COUNT(*)
@@ -108,7 +108,7 @@ Flags with boolean values can be specified without an argument. If you specify `
 
 For example, this command specifies false for the boolean flag `--use_legacy_sql` by placing `no` at the front of the flag:
 
-```
+```bash
 bq query --nouse_legacy_sql \
 'SELECT
    COUNT(*)
@@ -118,7 +118,7 @@ bq query --nouse_legacy_sql \
 
 Alternatively, to specify `false` as the flag's argument, you can enter the following:
 
-```
+```bash
 bq query --use_legacy_sql=false \
 'SELECT
    COUNT(*)
@@ -130,7 +130,7 @@ bq query --use_legacy_sql=false \
 
 You can run the bq command-line tool in a script, as you would run a [Google Cloud CLI command](https://docs.cloud.google.com/sdk/docs/scripting-gcloud) . The following is an example of `gcloud` and `bq` commands in a bash script:
 
-```
+```bash
 #!/bin/bash
 gcloud config set project myProject
 bq query --use_legacy_sql=false --destination_table=myDataset.myTable \
@@ -151,7 +151,7 @@ You can use a [service account](https://docs.cloud.google.com/bigquery/docs/use-
 
 To start running `bq` commands using [service account impersonation](https://docs.cloud.google.com/iam/docs/impersonating-service-accounts) , run the following command:
 
-```
+```bash
 gcloud config set auth/impersonate_service_account SERVICE_ACCOUNT_NAME
 ```
 
@@ -161,7 +161,7 @@ Replace `SERVICE_ACCOUNT_NAME` with your service account name.
 
 To stop running `bq` commands from a service account, run the following command:
 
-```
+```bash
 gcloud config unset auth/impersonate_service_account
 ```
 
@@ -182,7 +182,7 @@ To add default values for command-line flags to `.bigqueryrc` :
 
 For example:
 
-```
+```bash
 --apilog=stdout
 --format=prettyjson
 --location=US
@@ -581,12 +581,12 @@ bq extract [FLAGS] RESOURCE DESTINATION
 
 #### Examples
 
-```
+```bash
 bq extract --compression=GZIP --destination_format=CSV --field_delimiter=tab \
     --print_header=false myDataset.myTable gs://my-bucket/myFile.csv.gzip
 ```
 
-```
+```bash
 bq extract --destination_format=CSV --field_delimiter='|' myDataset.myTable \
   gs://myBucket/myFile.csv
 ```
@@ -736,11 +736,11 @@ bq insert [FLAGS] TABLE FILE
 
 #### Examples
 
-```
+```bash
 bq insert --ignore_unknown_values --template_suffix=_insert myDataset.myTable /tmp/myData.json
 ```
 
-```
+```bash
 echo '{"a":1, "b":2}' | bq insert myDataset.myTable
 ```
 
@@ -1370,6 +1370,17 @@ Specifies the type of entity to assign to the reservation. One of the following:
 - `ORGANIZATION`
 - `PROJECT`
 
+**`--condition= `` CONDITION_JSON`**  
+( [Preview](https://cloud.google.com/products#product-launch-stages) ) Specifies a [Common Expression Language (CEL)](https://cel.dev/) condition as a JSON string in the format `{"expression": " `` EXPRESSION `` ", "title": " `` TITLE `` ", "description": " `` DESCRIPTION `` "}` that evaluates to a boolean value to match jobs for the assignment. Requires Google Cloud CLI version `583.0.0` or later. You can't combine `--condition` with its partial variant flags.
+
+To specify individual condition fields instead of a JSON string, use the following partial variants (requires Google Cloud CLI version `593.0.0` or later):
+
+- **`--condition_expression= `` EXPRESSION` :** specifies the boolean CEL expression that defines the matching criteria (for example, `job.labels['env'] == 'prod'` ).
+- **`--condition_title= `` TITLE` :** specifies an optional title for the condition.
+- **`--condition_description= `` DESCRIPTION` :** specifies an optional description for the condition.
+
+For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) .
+
 **`--job_type= `` JOB_TYPE`**  
 Specifies the type of job to assign to the reservation. One of the following:
 
@@ -1380,6 +1391,9 @@ Specifies the type of job to assign to the reservation. One of the following:
 
 **`--location= `` LOCATION`**  
 Specifies the location of the reservation.
+
+**`--precedence= `` PRECEDENCE`**  
+( [Preview](https://cloud.google.com/products#product-launch-stages) ) Specifies an integer priority for the assignment to resolve ambiguity when multiple assignments match a job. Higher values take priority over lower values (for example, `20` applies before `10` ). The default value is `0` . Requires Google Cloud CLI version `583.0.0` or later. For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) .
 
 **`--project_id= `` PROJECT_ID`**  
 Specifies the project that owns the reservation.
@@ -1678,13 +1692,13 @@ The `CONFIG` argument specifies a pre-existing data transfer configuration.
 
 ##### Examples
 
-```
+```bash
 bq mk --transfer_run \
       --run_time=2021-01-20T17:00:00.00Z \
       projects/p/locations/l/transferConfigs/c
 ```
 
-```
+```bash
 bq mk --transfer_run \
       --start_time=2020-12-19T16:39:57-08:00 \
       --end_time=2020-12-19T20:39:57-08:00 \
@@ -2324,6 +2338,17 @@ Removes a label from the resource. Use the format `KEY `` : `` VALUE` to specify
 **`--clustering_fields= `` COLUMNS`**  
 Updates a table's [clustering](https://docs.cloud.google.com/bigquery/docs/clustered-tables) specification. The ` COLUMNS ` value is a comma-separated list of column names to use for clustering. To remove the clustering, set ` COLUMNS ` to `""` (the empty string). For more information, see [Modify the clustering specification](https://docs.cloud.google.com/bigquery/docs/manage-clustered-tables#modifying-cluster-spec) .
 
+**`--condition= `` CONDITION_JSON`**  
+( [Preview](https://cloud.google.com/products#product-launch-stages) ) When used with the `--reservation_assignment` flag, updates the assignment's [Common Expression Language (CEL)](https://cel.dev/) condition as a JSON string in the format `{"expression": " `` EXPRESSION `` ", "title": " `` TITLE `` ", "description": " `` DESCRIPTION `` "}` . To clear the condition and make the assignment unconditional, set the value to the empty string ( `""` ). Requires Google Cloud CLI version `583.0.0` or later. You can't combine `--condition` with its partial variant flags.
+
+To update individual condition fields instead of passing a JSON string, use the following partial variants (requires Google Cloud CLI version `593.0.0` or later):
+
+- **`--condition_expression= `` EXPRESSION` :** updates the boolean CEL expression that defines the matching criteria (for example, `job.labels['env'] == 'prod'` ).
+- **`--condition_title= `` TITLE` :** updates the condition title.
+- **`--condition_description= `` DESCRIPTION` :** updates the condition description.
+
+For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) .
+
 **`--target_job_concurrency= `` CONCURRENCY`**  
 When used with the `--reservation` flag, specifies the target number of queries that execute simultaneously. The default value is 0, which means that the concurrency is automatically set based on the reservation size. For more information, see [Use query queues](https://docs.cloud.google.com/bigquery/docs/query-queues) .
 
@@ -2407,6 +2432,9 @@ When used with the `--capacity_commitment` flag, converts a capacity commitment 
 
 - `ANNUAL`
 - `THREE_YEAR`
+
+**`--precedence= `` PRECEDENCE`**  
+( [Preview](https://cloud.google.com/products#product-launch-stages) ) When used with the `--reservation_assignment` flag, updates the integer priority for the assignment to resolve ambiguity when multiple assignments match a job. Higher values take priority over lower values (for example, `20` applies before `10` ). Requires Google Cloud CLI version `583.0.0` or later. For more information, see [Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments) .
 
 **`--refresh_window_days= `` DAYS`**  
 An integer that specifies an updated refresh window (in days) for a transfer configuration.

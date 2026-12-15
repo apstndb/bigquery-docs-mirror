@@ -72,7 +72,7 @@ Replace the following:
 
 The following query displays the user who has made the latest capacity commitment update to the current project within the specified date.
 
-```
+```googlesql
 SELECT
   user_email,
   change_timestamp

@@ -27,7 +27,7 @@ GoogleSQL for BigQuery supports the following GQL functions:
 
 ## `DESTINATION_NODE_ID`
 
-```
+```googlesql
 DESTINATION_NODE_ID(edge_element)
 ```
 
@@ -49,7 +49,7 @@ Returns `NULL` if `edge_element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (:Person)-[o:Owns]->(a:Account)
 RETURN a.id AS account_id, DESTINATION_NODE_ID(o) AS destination_node_id
@@ -67,7 +67,7 @@ Note that the actual identifiers obtained may be different from what's shown abo
 
 ## `EDGES`
 
-```
+```googlesql
 EDGES(graph_path)
 ```
 
@@ -89,7 +89,7 @@ If `graph_path` is `NULL` , returns `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 LET es = EDGES(p)
@@ -98,7 +98,7 @@ RETURN TO_JSON(es) AS edges
 
 ## `ELEMENT_ID`
 
-```
+```googlesql
 ELEMENT_ID(element)
 ```
 
@@ -120,7 +120,7 @@ Returns `NULL` if `element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (p:Person)-[o:Owns]->(:Account)
 RETURN p.name AS name, ELEMENT_ID(p) AS node_element_id, ELEMENT_ID(o) AS edge_element_id
@@ -138,7 +138,7 @@ Note that the actual identifiers obtained may be different from what's shown abo
 
 ## `IS_ACYCLIC`
 
-```
+```googlesql
 IS_ACYCLIC(graph_path)
 ```
 
@@ -162,7 +162,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 RETURN src.id AS source_account_id, IS_ACYCLIC(p) AS is_acyclic_path
@@ -182,7 +182,7 @@ RETURN src.id AS source_account_id, IS_ACYCLIC(p) AS is_acyclic_path
 
 ## `IS_SIMPLE`
 
-```
+```googlesql
 IS_SIMPLE(graph_path)
 ```
 
@@ -204,7 +204,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(a1:Account)-[t1:Transfers where t1.amount > 200]->
         (a2:Account)-[t2:Transfers where t2.amount > 200]->
@@ -225,7 +225,7 @@ RETURN
 
 ## `IS_TRAIL`
 
-```
+```googlesql
 IS_TRAIL(graph_path)
 ```
 
@@ -247,7 +247,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   p=(a1:Account)-[t1:Transfers]->(a2:Account)-[t2:Transfers]->
@@ -267,7 +267,7 @@ RETURN
 
 ## `LABELS`
 
-```
+```googlesql
 LABELS(element)
 ```
 
@@ -289,7 +289,7 @@ Returns `NULL` if `element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (n:Person|Account)
 RETURN LABELS(n) AS label, n.id
@@ -308,7 +308,7 @@ RETURN LABELS(n) AS label, n.id
 
 ## `NODES`
 
-```
+```googlesql
 NODES(graph_path)
 ```
 
@@ -330,7 +330,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 LET ns = NODES(p)
@@ -354,7 +354,7 @@ RETURN
 
 ## `PATH_FIRST`
 
-```
+```googlesql
 PATH_FIRST(graph_path)
 ```
 
@@ -376,7 +376,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 LET f = PATH_FIRST(p)
@@ -399,7 +399,7 @@ RETURN
 
 ## `PATH_LAST`
 
-```
+```googlesql
 PATH_LAST(graph_path)
 ```
 
@@ -421,7 +421,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 LET f = PATH_LAST(p)
@@ -444,7 +444,7 @@ RETURN
 
 ## `PATH_LENGTH`
 
-```
+```googlesql
 PATH_LENGTH(graph_path)
 ```
 
@@ -466,7 +466,7 @@ Returns `NULL` if `graph_path` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(mid:Account)-[t2:Transfers]->(dst:Account)
 RETURN PATH_LENGTH(p) AS results
@@ -486,7 +486,7 @@ RETURN PATH_LENGTH(p) AS results
 
 ## `SOURCE_NODE_ID`
 
-```
+```googlesql
 SOURCE_NODE_ID(edge_element)
 ```
 
@@ -508,7 +508,7 @@ Returns `NULL` if `edge_element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (p:Person)-[o:Owns]->(:Account)
 RETURN p.name AS name, SOURCE_NODE_ID(o) AS source_node_id

@@ -24,7 +24,7 @@ The BigQuery DataFrames ( `bigframes` ) library provides a pythonic DataFrame an
 
 To use the code samples in this guide, install the `bigframes` , `pandas-gbq` , and `google-cloud-bigquery` packages:
 
-```
+```bash
 pip install --upgrade bigframes pandas-gbq 'google-cloud-bigquery[bqstorage,pandas]'
 ```
 
@@ -392,7 +392,7 @@ The `google-cloud-bigquery` package requires the `pyarrow` library to serialize 
 
 Install the `pyarrow` package:
 
-```
+```bash
 pip install pyarrow
 ```
 
@@ -443,7 +443,7 @@ Error string: `Connection pool is full, discarding connection: bigquery.googleap
 
 If you use the default BigQuery client object in Python, you are limited to a maximum of 10 threads because the default pool size for the [Python HTTPAdapter](https://docs.python-requests.org/en/latest/api/#requests.adapters.HTTPAdapter) is 10. To use more than 10 connections, create a custom `requests.adapters.HTTPAdapter` object. For example:
 
-```
+```bash
 client = bigquery.Client()
 adapter = requests.adapters.HTTPAdapter(pool_connections=128,
 pool_maxsize=128,max_retries=3)

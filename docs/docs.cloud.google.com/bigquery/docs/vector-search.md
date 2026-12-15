@@ -104,7 +104,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -112,7 +112,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -128,7 +128,7 @@ To create the tables, follow these steps:
 
 1.  To create the `patents` table, paste the following in the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE TABLE bqml_tutorial.patents AS
     SELECT * FROM `patents-public-data.google_patents_research.publications`
     WHERE ARRAY_LENGTH(embedding_v1) > 0
@@ -140,7 +140,7 @@ To create the tables, follow these steps:
 
 2.  To create the `patents2` table that contains a patent embedding to find nearest neighbors, paste the following in the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE TABLE bqml_tutorial.patents2 AS
     SELECT * FROM `patents-public-data.google_patents_research.publications`
     WHERE publication_number = 'KR-20180122872-A';
@@ -158,7 +158,7 @@ To create the vector index, follow these steps:
 
 1.  To create the `my_index` vector index on the `embedding_v1` column of the `patents` table, paste the following in the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     CREATE OR REPLACE VECTOR INDEX my_index ON bqml_tutorial.patents(embedding_v1)
     STORING(publication_number, title)
     OPTIONS(distance_type='COSINE', index_type='IVF');
@@ -168,7 +168,7 @@ To create the vector index, follow these steps:
 
 2.  To confirm that the vector index is ready, paste the following in the query editor, and then click **Run** :
 
-    ```
+    ```googlesql
     SELECT * FROM bqml_tutorial.INFORMATION_SCHEMA.VECTOR_INDEXES;
     ```
 
@@ -182,7 +182,7 @@ After the vector index is created and populated, use the `VECTOR_SEARCH` functio
 
 To use the `VECTOR_SEARCH` function with an index, paste the following in the query editor, and then click **Run** :
 
-```
+```googlesql
 SELECT query.publication_number AS query_publication_number,
   query.title AS query_title,
   base.publication_number AS base_publication_number,
@@ -218,7 +218,7 @@ In this section, you use the `VECTOR_SEARCH` function to find the nearest neighb
 
 To use `VECTOR_SEARCH` with brute force, paste the following in the query editor, and then click **Run** :
 
-```
+```googlesql
 SELECT query.publication_number AS query_publication_number,
   query.title AS query_title,
   base.publication_number AS base_publication_number,
@@ -254,7 +254,7 @@ When you perform a vector search with an index, it returns approximate results, 
 
 To evaluate recall, paste the following in the query editor, and then click **Run** :
 
-```
+```googlesql
 WITH approx_results AS (
   SELECT query.publication_number AS query_publication_number,
     base.publication_number AS base_publication_number

@@ -62,7 +62,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 **Syntax**
 
-```
+```sql
 MODEL_TYPE = 'CONTRIBUTION_ANALYSIS'
 ```
 
@@ -215,7 +215,7 @@ An example input dataset for a summable metric contribution analysis model might
 
 In this example, the numerical `revenue` column provides the metric to analyze. The `product` , `store` , and `city` columns are the dimensions to analyze as contributors to total revenue. The `is_test` column value indicates whether the row belongs to the test set or the control set. Your `CREATE MODEL` statement would include the following:
 
-```
+```googlesql
 CONTRIBUTION_METRIC = 'SUM(revenue)',
 DIMENSION_ID_COLS = ['product', 'store', 'city'],
 IS_TEST_COL = 'is_test',
@@ -237,7 +237,7 @@ An example input dataset for a summable ratio metric contribution analysis model
 
 In this case, the numerical `cost` and `clicks` columns provide the metrics to analyze. The `browser` and `device` columns are the dimensions to analyze as contributors to the cost and click values. The `is_test` column value indicates whether the row belongs to the test set or the control set. Your `CREATE MODEL` statement would include the following:
 
-```
+```googlesql
 CONTRIBUTION_METRIC = 'SUM(cost)/SUM(clicks)',
 DIMENSION_ID_COLS = ['browser', 'device'],
 IS_TEST_COL = 'is_test',
@@ -270,7 +270,7 @@ An example input dataset for the summable by category metric contribution analys
 
 In this case, the numerical sales and categorical month columns provide the metrics to analyze. The `item_id` and `category` columns are the dimensions to analyze as contributors to the sales per month values. The `is_test` column value indicates whether the row belongs to the test set or the control set. Your `CREATE MODEL` statement would include the following:
 
-```
+```googlesql
 CONTRIBUTION_METRIC = 'SUM(sales)/COUNT(DISTINCT month)',
 DIMENSION_ID_COLS = ['item_id', 'category'],
 IS_TEST_COL = 'is_test',
@@ -291,7 +291,7 @@ The following examples show how to create contribution analysis models.
 
 The following example creates a contribution analysis model that uses a summable metric:
 
-```
+```sql
 CREATE (OR REPLACE) MODEL `myproject.mydataset.ca_model`
   OPTIONS(
     MODEL_TYPE = 'CONTRIBUTION_ANALYSIS',
@@ -306,7 +306,7 @@ SELECT * FROM mydataset.house_sales WHERE state = 'WA';
 
 The following example creates a contribution analysis model that uses a summable ratio metric:
 
-```
+```sql
 CREATE (OR REPLACE) MODEL `myproject.mydataset.ca_model`
   OPTIONS(
     MODEL_TYPE = 'CONTRIBUTION_ANALYSIS',
@@ -324,7 +324,7 @@ FROM mydataset.regional_sales;
 
 The following example creates a contribution analysis model that uses a summable by category metric:
 
-```
+```googlesql
 CREATE (OR REPLACE) MODEL `myproject.mydataset.ca_model`
   OPTIONS(
     MODEL_TYPE = 'CONTRIBUTION_ANALYSIS',

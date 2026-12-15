@@ -134,7 +134,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -142,7 +142,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -190,7 +190,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -213,7 +213,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -236,7 +236,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -537,7 +537,7 @@ Grant the connection's service account the Storage Object Viewer ( `roles/storag
 
 Use the [`gcloud projects add-iam-policy-binding` command](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding) :
 
-```
+```bash
 gcloud projects add-iam-policy-binding PROJECT_ID \
     --member='serviceAccount:MEMBER' \
     --role='roles/storage.objectViewer' \
@@ -557,7 +557,7 @@ Use the [`CREATE EXTERNAL TABLE` statement](https://docs.cloud.google.com/bigque
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE `bqml_tutorial.product_images`
       WITH CONNECTION `us.CONNECTION_ID`
       OPTIONS (
@@ -576,7 +576,7 @@ Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.imported_onnx_model`
       OPTIONS (
         MODEL_TYPE = 'ONNX',
@@ -611,7 +611,7 @@ Classify the ball product images in the `product_images` object table by using t
 
 2.  In the query editor, run the following statement to classify the products in the object table that contain the word *ball* in their URI:
 
-    ```
+    ```googlesql
     SELECT
       uri,
       class_label
@@ -651,7 +651,7 @@ If you plan to run multiple inference queries or compare several models on the s
 
 1.  In the query editor, write the decoded and resized images to a standard table:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.preprocessed_images` AS (
       SELECT
         uri,
@@ -665,7 +665,7 @@ If you plan to run multiple inference queries or compare several models on the s
 
 2.  Run `ML.PREDICT` directly on the `preprocessed_images` table:
 
-    ```
+    ```googlesql
     SELECT
       uri,
       class_label
@@ -736,13 +736,13 @@ If you want to reuse your project, delete the individual resources that you crea
 
 1.  Delete the `bqml_tutorial` dataset and all tables and models in it:
 
-    ```
+    ```bash
     bq rm --dataset --recursive --force bqml_tutorial
     ```
 
 2.  Delete the connection:
 
-    ```
+    ```bash
     bq rm --connection PROJECT_ID.us.CONNECTION_ID
     ```
 
@@ -753,7 +753,7 @@ If you want to reuse your project, delete the individual resources that you crea
 
 3.  If you created the `bqml-tutorial-reservation` reservation, remove its project assignment and delete the reservation:
 
-    ```
+    ```bash
     bq rm --project_id=PROJECT_ID --location=us \
       --reservation_assignment \
       bqml-tutorial-reservation.ASSIGNMENT_ID

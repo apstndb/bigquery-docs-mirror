@@ -26,7 +26,7 @@ The following examples show you how to set and remove the `enable_fine_grained_d
 
 To configure organization settings, use the [`ALTER ORGANIZATION SET OPTIONS` DDL statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_organization_set_options_statement) . The following example sets `enable_fine_grained_dataset_acls_option` to `TRUE` at the organization level:
 
-```
+```googlesql
 ALTER ORGANIZATION
 SET OPTIONS (
   `region-REGION.enable_fine_grained_dataset_acls_option` = TRUE);
@@ -36,7 +36,7 @@ Replace ` REGION ` with the [region](https://docs.cloud.google.com/bigquery/docs
 
 The following example clears the organization-level `enable_fine_grained_dataset_acls_option` setting:
 
-```
+```googlesql
 ALTER ORGANIZATION
 SET OPTIONS (
   `region-REGION.enable_fine_grained_dataset_acls_option` = FALSE);
@@ -48,7 +48,7 @@ To configure project settings, use the [`ALTER PROJECT SET OPTIONS` DDL statemen
 
 The following example sets `enable_fine_grained_dataset_acls_option` to `TRUE` .
 
-```
+```googlesql
 ALTER PROJECT PROJECT_ID
 SET OPTIONS (
   `region-REGION.enable_fine_grained_dataset_acls_option` = TRUE);
@@ -58,7 +58,7 @@ Replace ` PROJECT_ID ` with your project ID.
 
 The following example clears the project-level `enable_fine_grained_dataset_acls_option` setting:
 
-```
+```googlesql
 ALTER PROJECT PROJECT_ID
 SET OPTIONS (
   `region-REGION.enable_fine_grained_dataset_acls_option` = FALSE);
@@ -174,7 +174,7 @@ If you don't opt into early enforcement, or if you opt out after opting in, you 
 
 The following example sends a `GET` request with the `dataset_view` parameter set to `METADATA` :
 
-```
+```html
 GET https://bigquery.googleapis.com/bigquery/v2/projects/YOUR_PROJECT/datasets/YOUR_DATASET?datasetView=METADATA&key=YOUR_API_KEY HTTP/1.1
 ```
 
@@ -247,7 +247,7 @@ If you don't opt into early enforcement, or if you opt out after opting in, BigQ
 
 The following example sends a `PUT` request with the `update_mode` parameter set to `METADATA` :
 
-```
+```html
 PUT https://bigquery.googleapis.com/bigquery/v2/projects/YOUR_PROJECT/datasets/YOUR_DATASET?updateMode=METADATA&key=YOUR_API_KEY HTTP/1.1
 ```
 
@@ -319,7 +319,7 @@ If you don't opt into early enforcement, or if you opt out after opting in, BigQ
 
 The following example sends a `PUT` request with the `update_mode` parameter set to `METADATA` :
 
-```
+```html
 PUT https://bigquery.googleapis.com/bigquery/v2/projects/YOUR_PROJECT/datasets/YOUR_DATASET?updateMode=METADATA&key=YOUR_API_KEY HTTP/1.1
 ```
 

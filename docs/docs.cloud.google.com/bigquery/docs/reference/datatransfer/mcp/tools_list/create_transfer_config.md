@@ -30,7 +30,7 @@ The following code sample shows how to use `curl` to call the `create_transfer_c
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://bigquerydatatransfer.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

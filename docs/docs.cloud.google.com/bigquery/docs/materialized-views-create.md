@@ -63,7 +63,7 @@ Incremental materialized views use a restricted SQL syntax and have the followin
 
 Queries must use the following pattern:
 
-```
+```googlesql
 [ WITH cte [, …]]
 SELECT  [{ ALL | DISTINCT }]
   expression [ [ AS ] alias ] [, ...]
@@ -88,7 +88,7 @@ as_alias:
 
 Aggregates in the materialized view query must be outputs. Computing, filtering, or joining based on an aggregated value isn't supported. For example, creating a view from the following query isn't supported because it produces a value computed from an aggregate, `COUNT(*) / 10 as cnt` .
 
-```
+```googlesql
 SELECT TIMESTAMP_TRUNC(ts, HOUR) AS ts_hour, COUNT(*) / 10 AS cnt
 FROM mydataset.mytable
 GROUP BY ts_hour;
@@ -136,7 +136,7 @@ If your `CREATE MATERIALIZED VIEW` statement fails with an `Unsupported operator
 
 - **Keep incremental refresh by layering a logical view over raw aggregates** : include only supported base aggregates (such as `SUM` and `COUNT` ) in the incremental materialized view, and compute post-aggregation math, ratios, or window functions in a [logical view](https://docs.cloud.google.com/bigquery/docs/views-intro) on top of the materialized view:
 
-  ```
+  ```googlesql
   -- 1. Precompute raw aggregates in an incremental materialized view.
   CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET.hourly_counts_mv` AS (
   SELECT
@@ -163,7 +163,7 @@ If your `CREATE MATERIALIZED VIEW` statement fails with an `Unsupported operator
 
 - **Allow arbitrary SQL with a non-incremental materialized view** : if your query requires SQL syntax that can't be expressed as a post-aggregation view, set [`allow_non_incremental_definition = true`](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#create-non-inc) and configure a [`max_staleness`](https://docs.cloud.google.com/bigquery/docs/materialized-views-create#max_staleness) interval in the `OPTIONS` clause:
 
-  ```
+  ```googlesql
   CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET.custom_query_mv`
   OPTIONS (
   enable_refresh = true,
@@ -195,7 +195,7 @@ Incremental materialized views support `LEFT OUTER JOIN` and `UNION ALL` . Mater
 
 The following example creates an aggregate incremental materialized view with a `LEFT JOIN` . This view is incrementally updated when data appends to the left table.
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW dataset.mv
 AS (
   SELECT
@@ -212,7 +212,7 @@ AS (
 
 The following example creates an aggregate incremental materialized view with a `UNION ALL` . This view is incrementally updated when data appends to either or both tables. For more information about incremental updates, see [Incremental updates](https://docs.cloud.google.com/bigquery/docs/materialized-views-use#incremental_updates) .
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW dataset.mv PARTITION BY DATE(ts_hour)
 AS (
   SELECT
@@ -233,7 +233,7 @@ Materialized views support `WITH` clauses and common table expressions. Material
 
 The following example shows a materialized view using a `WITH` clause:
 
-```
+```googlesql
 WITH tmp AS (
   SELECT TIMESTAMP_TRUNC(ts, HOUR) AS ts_hour, *
   FROM mydataset.mytable
@@ -245,7 +245,7 @@ GROUP BY ts_hour;
 
 The following example shows a materialized view using a `WITH` clause that isn't supported because it contains two `GROUP BY` clauses:
 
-```
+```googlesql
 WITH tmp AS (
   SELECT city, COUNT(*) AS population
   FROM mydataset.mytable
@@ -264,7 +264,7 @@ To create [materialized views over BigLake tables](https://docs.cloud.google.com
 
 Creation of an aggregate view using a BigLake base table:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW sample_dataset.sample_mv
     OPTIONS (max_staleness=INTERVAL "0:30:0" HOUR TO SECOND)
 AS SELECT COUNT(*) cnt
@@ -281,7 +281,7 @@ You can reference large Iceberg tables in materialized views instead of migratin
 
 The following example creates a partition-aligned materialized view over a partitioned base Iceberg table:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW mydataset.myicebergmv
   PARTITION BY DATE_TRUNC(birth_month, MONTH)
 AS
@@ -290,7 +290,7 @@ AS
 
 The underlying base Iceberg table `myicebergtable` must have a [partition spec](https://iceberg.apache.org/spec/#partition-specs) like the following:
 
-```
+```json
   "partition-specs" : [ {
     "spec-id" : 0,
     "fields" : [ {
@@ -344,7 +344,7 @@ Use the [`CREATE MATERIALIZED VIEW` statement](https://docs.cloud.google.com/big
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE MATERIALIZED VIEW <var>PROJECT_ID</var>.<var>DATASET</var>.<var>MATERIALIZED_VIEW_NAME</var> AS (
       QUERY_EXPRESSION
     );
@@ -366,7 +366,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following example creates a materialized view for the number of clicks for each product ID:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW_NAME` AS (
   SELECT
     product_id,
@@ -491,7 +491,7 @@ Each Terraform configuration file must have its own directory (also called a *ro
 
 Call the [`tables.insert` method](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert) and pass in a [`Table` resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table) with a defined `materializedView` field:
 
-```
+```json
 {
   "kind": "bigquery#table",
   "tableReference": {
@@ -517,7 +517,7 @@ Replace the following:
 
 The following example creates a materialized view for the number of clicks for each product ID:
 
-```
+```json
 {
   "kind": "bigquery#table",
   "tableReference": {
@@ -615,7 +615,7 @@ Partition expiration can't be set on materialized views. A materialized view imp
 
 In this example, the base table is partitioned on the `transaction_time` column with daily partitions. The materialized view is partitioned on the same column and clustered on the `employee_id` column.
 
-```
+```googlesql
 CREATE TABLE `PROJECT_ID.DATASET.BASE_TABLE_ID` (
   employee_id INT64,
   transaction_time TIMESTAMP)
@@ -641,7 +641,7 @@ AS (
 
 In this example, the base table is partitioned by ingestion time with daily partitions. The materialized view selects the ingestion time as a column named `date` . The materialized view is grouped by the `date` column and partitioned by the same column.
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW_NAME`
   PARTITION BY date
   CLUSTER BY employee_id
@@ -668,7 +668,7 @@ Review the following partition requirements:
 
 - In the materialized view's partition specification, the granularity must match the base table.
 
-```
+```googlesql
 CREATE TABLE `PROJECT_ID.DATASET.BASE_TABLE_ID` (
   employee_id INT64,
   transaction_time TIMESTAMP)
@@ -727,7 +727,7 @@ To create a materialized view with the `max_staleness` option, add an `OPTIONS` 
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE MATERIALIZED VIEW PROJECT_ID.DATASET.MATERIALIZED_VIEW_NAME
       OPTIONS (enable_refresh = true, refresh_interval_minutes = 60,
         max_staleness = INTERVAL "4:0:0" HOUR TO SECOND)
@@ -757,7 +757,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Call the [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert) method with a defined `materializedView` resource as part of your API request. The `materializedView` resource contains a `query` field. For example:
 
-```
+```json
 {
   "kind": "bigquery#table",
   "tableReference": {
@@ -804,7 +804,7 @@ Set `max_staleness` based on your requirements. To avoid reading data from base 
 
 For example, if one hour is required to refresh your materialized view and you want a one-hour buffer for growth, then set the refresh interval to two hours. This configuration ensures that the refresh occurs within your report's four-hour maximum for staleness.
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW_NAME`
 OPTIONS (enable_refresh = true, refresh_interval_minutes = 120, max_staleness =
 INTERVAL "4:0:0" HOUR TO SECOND)
@@ -847,7 +847,7 @@ Add an `OPTIONS` clause to the DDL statement when you create the materialized vi
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE MATERIALIZED VIEW PROJECT_ID.DATASET.MATERIALIZED_VIEW_NAME
     OPTIONS (
       enable_refresh = true, refresh_interval_minutes = 60,
@@ -879,7 +879,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Call the [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert) method with a defined `materializedView` resource as part of your API request. The `materializedView` resource contains a `query` field. For example:
 
-```
+```json
 {
   "kind": "bigquery#table",
   "tableReference": {
@@ -908,7 +908,7 @@ Before you proceed, you must create the underlying Spanner external dataset usin
 
 You can create non-incremental materialized views that reference [Spanner external dataset tables](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets) by using the `allow_non_incremental_definition` option. The following example uses a base Spanner external dataset table:
 
-```
+```googlesql
 /*
   You must create the spanner_external_dataset with a CLOUD_RESOURCE connection.
 */
@@ -933,7 +933,7 @@ For example, consider a query on a table where users often filter by the columns
 
 As another example, you can use deterministic date filters, either by specific date, such as `WHERE order_date = '2019-10-01'` , or date range, such as `WHERE order_date BETWEEN '2019-10-01' AND '2019-10-31'` . Add a date range filter in the materialized view that covers expected date ranges in the query:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW ...
   ...
   WHERE date > '2019-01-01'
@@ -952,7 +952,7 @@ Ensure that the largest or most frequently changing table is the first or leftmo
 
 Materialized views with joins work best in cases where the data is heavily aggregated or the original join query is expensive. For selective queries, BigQuery is often already able to perform the join efficiently and no materialized view is needed. For example, consider the following materialized view definition:
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW dataset.mv
   CLUSTER BY s_market_id
 AS (
@@ -970,7 +970,7 @@ AS (
 
 Suppose `store_sales` is clustered on `ss_store_sk` and you often run queries like the following:
 
-```
+```googlesql
 SELECT
   SUM(ss_net_paid)
 FROM dataset.store_sales

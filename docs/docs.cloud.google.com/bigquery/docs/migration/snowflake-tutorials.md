@@ -95,7 +95,7 @@ This tutorial prepares the file in `PARQUET` format.
 
 1.  Use Snowflake SQL statements to create a [named file format specification](https://docs.snowflake.com/en/user-guide/data-unload-prepare.html#creating-a-named-file-format) .
 
-    ```
+    ```bash
     create or replace file format NAMED_FILE_FORMAT
         type = 'PARQUET'
     ```
@@ -104,7 +104,7 @@ This tutorial prepares the file in `PARQUET` format.
 
 2.  Create an integration with the [`CREATE STORAGE INTEGRATION`](https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration) command.
 
-    ```
+    ```bash
     create storage integration INTEGRATION_NAME
         type = external_stage
         storage_provider = gcs
@@ -119,13 +119,13 @@ This tutorial prepares the file in `PARQUET` format.
 
 3.  [Retrieve the Cloud Storage service account for Snowflake](https://docs.snowflake.com/en/user-guide/data-load-gcs-config.html#step-2-retrieve-the-cloud-storage-service-account-for-your-snowflake-account) with the [`DESCRIBE INTEGRATION`](https://docs.snowflake.com/en/sql-reference/sql/desc-integration.html) command.
 
-    ```
+    ```bash
     desc storage integration INTEGRATION_NAME;
     ```
 
     The output is similar to the following:
 
-    ```
+    ```bash
     +-----------------------------+---------------+-----------------------------------------------------------------------------+------------------+
     | property                    | property_type | property_value                                                              | property_default |
     +-----------------------------+---------------+-----------------------------------------------------------------------------+------------------|
@@ -140,7 +140,7 @@ This tutorial prepares the file in `PARQUET` format.
 
 5.  Create an external Cloud Storage stage that references the integration that you created previously.
 
-    ```
+    ```bash
     create or replace stage STAGE_NAME
         url='UNLOAD_BUCKET'
         storage_integration = INTEGRATION_NAME
@@ -159,7 +159,7 @@ The following example shows how to [move data from a Snowflake table to an Amazo
 
     This step involves [configuring access permissions](https://docs.snowflake.com/en/user-guide/data-load-s3-config.html#step-1-configure-access-permissions-for-the-s3-bucket) to the Amazon S3 bucket, [creating the Amazon Web Services (AWS) IAM role](https://docs.snowflake.com/en/user-guide/data-load-s3-config.html#step-2-create-the-iam-role-in-aws) , and creating a storage integration in Snowflake with the `CREATE STORAGE INTEGRATION` command:
 
-    ```
+    ```bash
     create storage integration INTEGRATION_NAME
     type = external_stage
     storage_provider = s3
@@ -175,13 +175,13 @@ The following example shows how to [move data from a Snowflake table to an Amazo
 
 2.  [Retrieve the AWS IAM user](https://docs.snowflake.com/en/user-guide/data-load-s3-config-storage-integration.html#step-4-retrieve-the-aws-iam-user-for-your-snowflake-account) with the [`DESCRIBE INTEGRATION`](https://docs.snowflake.com/en/sql-reference/sql/desc-integration.html) command.
 
-    ```
+    ```bash
     desc integration INTEGRATION_NAME;
     ```
 
     The output is similar to the following:
 
-    ```
+    ```bash
     +---------------------------+---------------+================================================================================+------------------+
     | property                  | property_type | property_value                                                                 | property_default |
     +---------------------------+---------------+================================================================================+------------------|
@@ -196,7 +196,7 @@ The following example shows how to [move data from a Snowflake table to an Amazo
 
 3.  Create a role that has the `CREATE STAGE` privilege for the schema, and the `USAGE` privilege for the storage integration:
 
-    ```
+    ```bash
     CREATE role ROLE_NAME;  
         GRANT CREATE STAGE ON SCHEMA public TO ROLE ROLE_NAME;
         GRANT USAGE ON INTEGRATION s3_int TO ROLE ROLE_NAME;
@@ -206,7 +206,7 @@ The following example shows how to [move data from a Snowflake table to an Amazo
 
 4.  Grant the AWS IAM user permissions to access the Amazon S3 bucket, and [create an external stage](https://docs.snowflake.com/en/user-guide/data-load-s3-create-stage) with the `CREATE STAGE` command:
 
-    ```
+    ```bash
     USE SCHEMA mydb.public;
 
         create or replace stage STAGE_NAME
@@ -223,7 +223,7 @@ The following example shows how to [move data from a Snowflake table to an Amazo
 
 After you have prepared your data, you can move your data to Google Cloud. Use the `COPY INTO` command to copy data from the Snowflake database table into a Cloud Storage or Amazon S3 bucket by specifying the external stage object, ` ``STAGE_NAME`` ` .
 
-```
+```bash
 copy into @STAGE_NAME/d1
     from TABLE_NAME;
 ```

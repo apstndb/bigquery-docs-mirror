@@ -126,7 +126,7 @@ Enter the `bq mk` command and supply the transfer creation flag — `--transfer_
 
 You can also supply the `--project_id` flag to specify a particular project. If `--project_id` isn't specified, the default project is used.
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=project_id \
@@ -150,7 +150,7 @@ Where:
 
 For example, the following command creates a CSS Center data transfer named `My Transfer` using CSS domain ID `1234` and target dataset `mydataset` . The data transfer is created in your default project.
 
-```
+```css
 bq mk \
 --transfer_config \
 --target_dataset=mydataset \

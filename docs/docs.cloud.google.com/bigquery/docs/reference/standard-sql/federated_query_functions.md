@@ -16,7 +16,7 @@ GoogleSQL for BigQuery supports the following federated query functions.
 
 ## `EXTERNAL_QUERY`
 
-```
+```googlesql
 EXTERNAL_QUERY('connection_id', '''external_database_query'''[, 'options'])
 ```
 
@@ -71,7 +71,7 @@ Suppose you need the date of the first order for each of your customers to inclu
 2.  Join external query result table with customers table in BigQuery by `customer_id` .
 3.  Select customer information and first order date.
 
-```
+```googlesql
 SELECT
   c.customer_id, c.name, SUM(t.amount) AS total_revenue, rq.first_order_date
 FROM customers AS c
@@ -89,7 +89,7 @@ GROUP BY c.customer_id, c.name, rq.first_order_date;
 
 You can use the `EXTERNAL_QUERY()` function to query information_schema tables to access database metadata, such as list all tables in the database or show table schema. The following example information_schema queries work in both [MySQL](https://dev.mysql.com/doc/refman/8.0/en/information-schema-introduction.html) and [PostgreSQL](https://www.postgresql.org/docs/9.1/information-schema.html) .
 
-```
+```googlesql
 -- List all tables in a database.
 SELECT *
 FROM
@@ -99,7 +99,7 @@ FROM
   );
 ```
 
-```
+```googlesql
 -- List all columns in a table.
 SELECT *
 FROM
@@ -111,7 +111,7 @@ FROM
 
 `EXTERNAL_QUERY()` won't honor the ordering of the external query result, even if your external query includes `ORDER BY` . The following example query orders rows by customer ID in the external database, but BigQuery will not output the result rows in that order.
 
-```
+```googlesql
 -- ORDER BY will not order rows.
 SELECT *
 FROM

@@ -91,7 +91,7 @@ See [Cloud AI service functions quotas and limits](https://docs.cloud.google.com
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 
@@ -109,7 +109,7 @@ To iterate through inference calls until all rows are successfully processed, yo
 
 The following example applies classify_text on the bq table `mybqtable` in `mydataset` .
 
-```
+```sql
 # Create Model
 CREATE OR REPLACE MODEL
 `myproject.mydataset.mynlpmodel`
@@ -117,7 +117,7 @@ REMOTE WITH CONNECTION `myproject.myregion.myconnection`
 OPTIONS (remote_service_type ='cloud_ai_natural_language_v1');
 ```
 
-```
+```sql
 # Understand Text
 SELECT * FROM ML.UNDERSTAND_TEXT(
   MODEL `mydataset.mynlpmodel`,
@@ -128,7 +128,7 @@ SELECT * FROM ML.UNDERSTAND_TEXT(
 
 The output is similar to the following:
 
-```
+```bash
 ml_understand_text_result  | ml_understand_text_status | text_content |
 ------- | -------- | --------
 {"categories":[{"confidence":0.51999998,"name":"/Arts & Entertainment/TV & Video/TV Shows & Programs"}]} | | That actor on TV makes movies in Hollywood and also stars in a variety of popular new TV shows.
@@ -138,7 +138,7 @@ ml_understand_text_result  | ml_understand_text_status | text_content |
 
 The following example classify the text in the column `text_content` in the table `mybqtable` , selects the rows where confidence is higher than `0.5` , and then returns the results in separate columns.
 
-```
+```sql
 CREATE TABLE
   `mydataset.classfied_result` AS (
   SELECT
@@ -162,7 +162,7 @@ WHERE
 
 The output is similar to the following:
 
-```
+```bash
 Original Input  | Classified Name | Confidence | Status |
 ------- | -------- | -------- | --------
 That actor on TV makes movies in Hollywood and also stars in a variety of popular new TV shows. | /Arts & Entertainment/TV & Video/TV Shows & Programs| 0.51999998 | |
@@ -170,7 +170,7 @@ That actor on TV makes movies in Hollywood and also stars in a variety of popula
 
 If you get an error like `query limit exceeded` , you might have exceeded the [quota](https://docs.cloud.google.com/bigquery/quotas#cloud_ai_service_functions) for this function, which can leave you with unprocessed rows. Use the following query to complete processing the unprocessed rows:
 
-```
+```sql
 CREATE TABLE
   `mydataset.classfied_result_next` AS (
   SELECT

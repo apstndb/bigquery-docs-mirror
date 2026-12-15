@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 This document describes the `AI.GENERATE_TEXT` function, a table-valued function that lets you perform generative natural language tasks by using any combination of text and unstructured data from BigQuery [standard tables](https://docs.cloud.google.com/bigquery/docs/tables-intro#standard-tables) , or unstructured data from BigQuery [object tables](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) .
 
-```
+```googlesql
 SELECT *
 FROM AI.GENERATE_TEXT(MODEL `mydataset.gemini_model`, TABLE mydataset.table_of_prompts);
 ```
@@ -550,7 +550,7 @@ The following examples assume that you have already created a remote Gemini mode
 
 This example shows a request to a Gemini model that enriches a table of articles from the `bbc_news` public dataset with a column of one-sentence summaries.
 
-```
+```googlesql
 SELECT result, title, body
 FROM
   AI.GENERATE_TEXT(
@@ -578,7 +578,7 @@ The result looks similar to the following:
 
 This example shows a request a Gemini model that excludes model responses that contain the strings `Golf` or `football` .
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -597,7 +597,7 @@ This example shows a request to a Gemini model with the following characteristic
 - Provides prompt data from a table column that's named `prompt` .
 - Retrieves and returns public web data for response grounding.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -615,7 +615,7 @@ This example shows a request to a Gemini model with the following characteristic
 - Provides prompt data from a table column that's named `prompt` .
 - Uses the ` ``model_params`` ` argument to pass model parameters as a JSON-formatted string.
 
-```
+```googlesql
 SELECT *
 FROM
   AI.GENERATE_TEXT(
@@ -645,7 +645,7 @@ FROM
 
 The following example shows how to extract information from unstructured text and use the `model_params` argument to specify a custom schema, limit the maximum number of output tokens to 200, and disable thinking:
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -673,7 +673,7 @@ FROM
 
 The following example shows how to use the `model_params` argument to ground with Google Search, specify a maximum number of output tokens, and disable thinking:
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -700,7 +700,7 @@ FROM
 
 The following example shows you how to use the `model_params` argument to enable [context caching](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview) , specify the maximum number of output tokens, and disable thinking:
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -729,7 +729,7 @@ FROM
 
 This example adds product description information to a table by analyzing the object data in an `ObjectRef` column named `image` :
 
-```
+```googlesql
 UPDATE mydataset.products
 SET
   image_description = (
@@ -751,7 +751,7 @@ WHERE image IS NOT NULL;
 
 This example analyzes visual content from an object table that's named `dogs` and identifies the breed of dog contained in the content. The content returned is filtered by the specified safety settings:
 
-```
+```googlesql
 SELECT
   uri,
   result
@@ -773,7 +773,7 @@ FROM
 
 This example translates and transcribes audio content from an object table that's named `feedback` :
 
-```
+```googlesql
 SELECT
   uri,
   result
@@ -791,7 +791,7 @@ FROM
 
 This example classifies PDF content from an object table that's named `documents` :
 
-```
+```googlesql
 SELECT
   uri,
   result
@@ -807,7 +807,7 @@ FROM
 
 This example summarizes files in a Google Drive folder after filtering out sub-folders and shortcuts:
 
-```
+```googlesql
 SELECT
   uri,
   file_name,
@@ -865,7 +865,7 @@ This section contains information about known issues.
 
 Sometimes after a query job that uses this function finishes successfully, some returned rows contain the following error message:
 
-```
+```googlesql
 A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
 ```
 

@@ -24,13 +24,13 @@ EXAMPLES
 
 To translate a Snowflake query from stdin, run:
 
-```
+```bash
 echo 'SELECT * FROM test.my_table;' | gcloud alpha bq migration translate --source-dialect=SNOWFLAKE --target-dialect=BIGQUERY --location=us
 ```
 
 To translate a Snowflake query from a file and save the output and logs to files, run:
 
-```
+```bash
 gcloud alpha bq migration translate --source-dialect=SNOWFLAKE --target-dialect=BIGQUERY --location=us --project=my-project --input-file=input.sql --output-file=output.sql --translation-log-file=translation_logs.yaml
 ```
 

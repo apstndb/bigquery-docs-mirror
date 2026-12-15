@@ -64,7 +64,7 @@ To alter a materialized view, use the [`ALTER MATERIALIZED VIEW SET OPTIONS` DDL
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
     SET OPTIONS (enable_refresh = true);
     ```
@@ -83,7 +83,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Run the `bq update` command:
 
-```
+```bash
 bq update \
 --enable_refresh=true \
 --refresh_interval_ms=REFRESH_INTERVAL_MS \
@@ -151,7 +151,7 @@ public class UpdateMaterializedView {
 
 You can apply the `max_staleness` option to existing materialized views by using the `ALTER MATERIALIZED VIEW` statement. For example:
 
-```
+```googlesql
 ALTER MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW_NAME`
 SET OPTIONS (enable_refresh = true, refresh_interval_minutes = 120,
   max_staleness = INTERVAL "8:0:0" HOUR TO SECOND);
@@ -194,7 +194,7 @@ The process to list materialized views is identical to the process for listing t
 
 Issue the `bq ls` command. Use the `--format` flag to control the output. If you are listing materialized views in a project other than your default project, add the project ID to the dataset in the following format: `PROJECT_ID `` : `` DATASET_ID` .
 
-```
+```bash
 bq ls --format=pretty PROJECT_ID:DATASET_ID
 ```
 
@@ -315,7 +315,7 @@ To get information about materialized views, query the [`INFORMATION_SCHEMA.TABL
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT * FROM PROJECT_ID.DATASET_ID.INFORMATION_SCHEMA.TABLES
     WHERE table_type = 'MATERIALIZED VIEW';
     ```
@@ -333,7 +333,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) :
 
-```
+```bash
 bq show \
     --project=PROJECT_ID \
     --format=prettyjson \
@@ -378,7 +378,7 @@ To delete a materialized view, use the [`DROP MATERIALIZED VIEW` DDL statement](
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME;
     ```
 
@@ -396,7 +396,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Use the [`bq rm` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_rm) to delete the materialized view:
 
-```
+```bash
 bq rm -t -f PROJECT_ID:DATASET_ID.MATERIALIZED_VIEW_NAME
 ```
 
@@ -486,7 +486,7 @@ You can set the [refresh frequency cap](https://docs.cloud.google.com/bigquery/d
 
 To turn automatic refresh off when you create a materialized view, set `enable_refresh` to `false` .
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 PARTITION BY RANGE_BUCKET(column_name, buckets)
 OPTIONS (enable_refresh = false)
@@ -495,7 +495,7 @@ AS SELECT ...
 
 For an existing materialized view, you can modify the `enable_refresh` value using `ALTER MATERIALIZED VIEW` .
 
-```
+```googlesql
 ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 SET OPTIONS (enable_refresh = true);
 ```
@@ -510,7 +510,7 @@ The refresh frequency cap can be changed at any time.
 
 To set a refresh frequency cap when you create a materialized view, set `refresh_interval_minutes` in DDL (or `refresh_interval_ms` in the API and bq command-line tool), to the value you want.
 
-```
+```googlesql
 CREATE MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 OPTIONS (enable_refresh = true, refresh_interval_minutes = 60)
 AS SELECT ...
@@ -518,7 +518,7 @@ AS SELECT ...
 
 Similarly, you can set the frequency cap when you modify a materialized view. This example assumes you have already enabled automatic refresh, and only want to change the frequency cap:
 
-```
+```googlesql
 ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 SET OPTIONS (refresh_interval_minutes = 60);
 ```
@@ -553,7 +553,7 @@ For more information about BigQuery IAM, see [Predefined roles and permissions](
 
 To update the data in the materialized view, call the [`BQ.REFRESH_MATERIALIZED_VIEW`](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures#bqrefresh_materialized_view) system procedure. When this procedure is called, BigQuery identifies the changes that have taken place in the base tables and applies those changes to the materialized view. The query to run `BQ.REFRESH_MATERIALIZED_VIEW` finishes when the refresh is complete.
 
-```
+```googlesql
 CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME');
 ```
 

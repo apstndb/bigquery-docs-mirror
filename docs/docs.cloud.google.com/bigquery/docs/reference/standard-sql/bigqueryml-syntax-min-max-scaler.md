@@ -37,7 +37,7 @@ ML.MIN_MAX_SCALER(numerical_expression) OVER()
 
 The following example scales a set of numerical expressions to values between `0` and `1` :
 
-```
+```sql
 SELECT
   f, ML.MIN_MAX_SCALER(f) OVER() AS output
 FROM

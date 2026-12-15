@@ -137,7 +137,7 @@ Create a BigQuery dataset to contain your resources:
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -183,7 +183,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -206,7 +206,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -229,7 +229,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -564,7 +564,7 @@ The Cloud Storage bucket used by the object table should be in the same project 
 
 Create a remote model with a [`REMOTE_SERVICE_TYPE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service#remote_service_type) of `CLOUD_AI_SPEECH_TO_TEXT_V2` :
 
-```
+```googlesql
 CREATE OR REPLACE MODEL
 `PROJECT_ID.DATASET_ID.MODEL_NAME`
 REMOTE WITH CONNECTION {`PROJECT_ID.REGION.CONNECTION_ID`}
@@ -604,7 +604,7 @@ Replace the following:
 
 Transcribe audio files with the `ML.TRANSCRIBE` function:
 
-```
+```googlesql
 SELECT *
 FROM ML.TRANSCRIBE(
   MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
@@ -637,7 +637,7 @@ Replace the following:
 
 The following example transcribes the audio files represented by the `audio` table without overriding the recognizer's default configuration:
 
-```
+```googlesql
 SELECT *
 FROM ML.TRANSCRIBE(
   MODEL `myproject.mydataset.transcribe_model`,
@@ -647,7 +647,7 @@ FROM ML.TRANSCRIBE(
 
 The following example transcribes the audio files represented by the `audio` table and provides a configuration for the default recognizer:
 
-```
+```googlesql
 SELECT *
 FROM ML.TRANSCRIBE(
   MODEL `myproject.mydataset.transcribe_model`,

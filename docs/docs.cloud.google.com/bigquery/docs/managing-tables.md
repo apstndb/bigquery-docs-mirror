@@ -85,7 +85,7 @@ Use the [`ALTER TABLE SET OPTIONS` statement](https://docs.cloud.google.com/bigq
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mytable
       SET OPTIONS (
         description = 'Description of mytable');
@@ -103,7 +103,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Issue the `bq update` command with the `--description` flag. If you are updating a table in a project other than your default project, add the project ID to the dataset name in the following format: `project_id `` : `` dataset` .
 
-    ```
+    ```bash
     bq update \
     --description "description" \
     project_id:dataset.table
@@ -322,7 +322,7 @@ Use the [`ALTER TABLE SET OPTIONS` statement](https://docs.cloud.google.com/bigq
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     ALTER TABLE mydataset.mytable
       SET OPTIONS (
         -- Sets table expiration to timestamp 2025-02-03 12:34:56
@@ -341,7 +341,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Issue the `bq update` command with the `--expiration` flag. If you are updating a table in a project other than your default project, add the project ID to the dataset name in the following format: `project_id:dataset` .
 
-    ```
+    ```bash
     bq update \
     --expiration integer \
     project_id:dataset.table
@@ -641,7 +641,7 @@ def update_dataset_default_partition_expiration(dataset_id: str) -> None:
 
 You can update a table's [default rounding mode](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.default_rounding_mode) by using the [`ALTER TABLE SET OPTIONS` DDL statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) . The following example updates the default rounding mode for `mytable` to `ROUND_HALF_EVEN` :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 SET OPTIONS (
   default_rounding_mode = "ROUND_HALF_EVEN");
@@ -657,7 +657,7 @@ For more information about updating a table's schema definition, see [Modifying 
 
 You can rename a table after it has been created by using the [`ALTER TABLE RENAME TO` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_rename_to_statement) . The following example renames `mytable` to `mynewtable` :
 
-```
+```googlesql
 ALTER TABLE mydataset.mytable
 RENAME TO mynewtable;
 ```
@@ -787,7 +787,7 @@ Use the [`CREATE TABLE COPY` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE myproject.mydataset.table1copy
     COPY myproject.mydataset.table1;
     ```
@@ -815,7 +815,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     (Optional) Supply the `--location` flag and set the value to your [location](https://docs.cloud.google.com/bigquery/docs/locations) .
 
-    ```
+    ```bash
     bq --location=location cp \
     -a -f -n \
     project_id:dataset.source_table \
@@ -840,7 +840,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     To copy the `mydataset.mytable` table and to overwrite a destination table with the same name, enter the following command. The source dataset is in your default project. The destination dataset is in the `myotherproject` project. The `-f` shortcut is used to overwrite the destination table without a prompt.
 
-    ```
+    ```bash
     bq cp -f \
     mydataset.mytable \
     myotherproject:myotherdataset.mytable
@@ -848,7 +848,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     To copy the `mydataset.mytable` table and to return an error if the destination dataset contains a table with the same name, enter the following command. The source dataset is in your default project. The destination dataset is in the `myotherproject` project. The `-n` shortcut is used to prevent overwriting a table with the same name.
 
-    ```
+    ```bash
     bq cp -n \
     mydataset.mytable \
     myotherproject:myotherdataset.mytable
@@ -1179,7 +1179,7 @@ To copy multiple source tables, select one of the following choices:
 
     (Optional) Supply the `--location` flag and set the value to your [location](https://docs.cloud.google.com/bigquery/docs/locations) .
 
-    ```
+    ```bash
     bq --location=location cp \
     -a -f -n \
     project_id:dataset.source_table,project_id:dataset.source_table \
@@ -1198,7 +1198,7 @@ To copy multiple source tables, select one of the following choices:
 
     To copy the `mydataset.mytable` table and the `mydataset.mytable2` table to `mydataset2.tablecopy` table, enter the following command . All datasets are in your default project.
 
-    ```
+    ```bash
     bq cp \
     mydataset.mytable,mydataset.mytable2 \
     mydataset2.tablecopy
@@ -1206,7 +1206,7 @@ To copy multiple source tables, select one of the following choices:
 
     To copy the `mydataset.mytable` table and the `mydataset.mytable2` table to `myotherdataset.mytable` table and to overwrite a destination table with the same name, enter the following command. The destination dataset is in the `myotherproject` project, not your default project. The `-f` shortcut is used to overwrite the destination table without a prompt.
 
-    ```
+    ```bash
     bq cp -f \
     mydataset.mytable,mydataset.mytable2 \
     myotherproject:myotherdataset.mytable
@@ -1214,7 +1214,7 @@ To copy multiple source tables, select one of the following choices:
 
     To copy the `myproject:mydataset.mytable` table and the `myproject:mydataset.mytable2` table and to return an error if the destination dataset contains a table with the same name, enter the following command. The destination dataset is in the `myotherproject` project. The `-n` shortcut is used to prevent overwriting a table with the same name.
 
-    ```
+    ```bash
     bq cp -n \
     myproject:mydataset.mytable,myproject:mydataset.mytable2 \
     myotherproject:myotherdataset.mytable
@@ -1222,7 +1222,7 @@ To copy multiple source tables, select one of the following choices:
 
     To copy the `mydataset.mytable` table and the `mydataset.mytable2` table and to append the data to a destination table with the same name, enter the following command. The source dataset is in your default project. The destination dataset is in the `myotherproject` project. The `-a` shortcut is used to append to the destination table.
 
-    ```
+    ```bash
     bq cp -a \
     mydataset.mytable,mydataset.mytable2 \
     myotherproject:myotherdataset.mytable
@@ -1434,7 +1434,7 @@ To copy a table across regions, select one of the following options:
 
 2.  Run the [`bq cp` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_cp) :
 
-```
+```bash
 bq cp \
    -f -n \
    SOURCE_PROJECT:SOURCE_DATASET.SOURCE_TABLE \
@@ -1760,7 +1760,7 @@ Copying a table across regions is subject to the following limitations:
 
 You can view your current usage of query, load, extract, or copy jobs by running an `INFORMATION_SCHEMA` query to view metadata about the jobs ran over a specified time period. You can compare your current usage against the [quota limit](https://docs.cloud.google.com/bigquery/quotas#copy_jobs) to determine your quota usage for a particular type of job. The following example query uses the `INFORMATION_SCHEMA.JOBS` view to list the number of query, load, extract, and copy jobs by project:
 
-```
+```googlesql
 SELECT
   sum(case  when job_type="QUERY" then 1 else 0 end) as QRY_CNT,
   sum(case  when job_type="LOAD" then 1 else 0 end) as LOAD_CNT,
@@ -1788,7 +1788,7 @@ If you'd like to gather more data about where the copy jobs are coming from, you
 
 - If your copy jobs are located in a single or only a few regions, you can try querying the [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) table for specific regions. For example:
 
-  ```
+  ```googlesql
   SELECT
   creation_time, job_id, user_email, destination_table.project_id, destination_table.dataset_id, destination_table.table_id
   FROM `PROJECT_ID`.`region-REGION_NAME`.INFORMATION_SCHEMA.JOBS
@@ -1870,7 +1870,7 @@ Use the [`DROP TABLE` statement](https://docs.cloud.google.com/bigquery/docs/ref
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP TABLE mydataset.mytable;
     ```
 
@@ -1888,7 +1888,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
     If the table is in a dataset in a project other than your default project, add the project ID to the dataset name in the following format: `project_id `` : `` dataset` .
 
-    ```
+    ```bash
     bq rm \
     -f \
     -t \
@@ -2133,7 +2133,7 @@ Check Cloud Audit Logs for a `google.cloud.bigquery.v2.TableService.DeleteTable`
 
 2.  In the **Filter** section, use the following Cloud Logging Filter and **Run Query** ,
 
-    ```
+    ```bash
     resource.type="bigquery_dataset"
     protoPayload.methodName="google.cloud.bigquery.v2.TableService.DeleteTable"
     protoPayload.resourceName="projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID"
@@ -2171,7 +2171,7 @@ Tables can be created with an expiration time. Once this time is reached, BigQue
 
 2.  In the **Filter** section, use the following Cloud Logging Filter and click **Run Query** .
 
-    ```
+    ```bash
     protoPayload.methodName="InternalTableExpired"
       protoPayload.resourceName="projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID"
     ```
@@ -2209,7 +2209,7 @@ If the dataset containing the table was deleted, the table will also be deleted.
 
 2.  In the **Filter** section, use the following Cloud Logging Filter and **Run Query** .
 
-    ```
+    ```bash
     resource.type="bigquery_dataset"
     protoPayload.methodName="google.cloud.bigquery.v2.DatasetService.DeleteDataset"
     protoPayload.resourceName="projects/PROJECT_ID/datasets/DATASET_ID"

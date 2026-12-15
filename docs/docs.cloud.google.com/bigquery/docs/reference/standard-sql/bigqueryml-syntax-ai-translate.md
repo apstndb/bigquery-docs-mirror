@@ -57,13 +57,13 @@ The following examples demonstrate how to use the `AI.TRANSLATE` function.
 
 The following example translates text from an unspecified language to French using the default NMT model:
 
-```
+```googlesql
 SELECT AI.TRANSLATE('Hello, how are you?', 'fr');
 ```
 
 The output is similar to the following:
 
-```
+```googlesql
 "Bonjour, comment allez-vous ?"
 ```
 
@@ -71,7 +71,7 @@ The output is similar to the following:
 
 The following example specifies that the original text is in English:
 
-```
+```googlesql
 SELECT AI.TRANSLATE(
   'Hello, how are you?',
   'fr',
@@ -81,7 +81,7 @@ SELECT AI.TRANSLATE(
 
 The output is similar to the following:
 
-```
+```googlesql
 "Bonjour, comment allez-vous ?"
 ```
 
@@ -89,7 +89,7 @@ The output is similar to the following:
 
 The following example uses the TLLM model to translate the text:
 
-```
+```googlesql
 SELECT AI.TRANSLATE(
   'Hello, how are you?',
   'fr',
@@ -99,7 +99,7 @@ SELECT AI.TRANSLATE(
 
 The output is similar to the following:
 
-```
+```googlesql
 "Bonjour comment allez-vous ?"
 ```
 
@@ -107,7 +107,7 @@ The output is similar to the following:
 
 The following example sets `return_details` to `TRUE` to retrieve additional details about the translation process:
 
-```
+```googlesql
 SELECT AI.TRANSLATE(
     'Hello, how are you?',
     'fr',
@@ -117,7 +117,7 @@ SELECT AI.TRANSLATE(
 
 The output is similar to the following:
 
-```
+```googlesql
 {"result":"Bonjour, comment allez-vous ?","status":"OK","details":"..."}
 ```
 

@@ -18,7 +18,7 @@ However, recursive CTEs can be computationally expensive, so before you use them
 
 To create a recursive CTE in GoogleSQL, use the [`WITH RECURSIVE` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#with_clause) as shown in the following example:
 
-```
+```googlesql
 WITH RECURSIVE
   CTE_1 AS (
     (SELECT 1 AS iteration UNION ALL SELECT 1 AS iteration)
@@ -31,7 +31,7 @@ ORDER BY 1 ASC
 
 The preceding example produces the following results:
 
-```
+```googlesql
 /*-----------+
  | iteration |
  +-----------+
@@ -59,7 +59,7 @@ To learn more about the recursive CTE syntax, rules, and examples, see [`WITH` c
 
 You can use a recursive query to explore reachability in a directed acyclic graph (DAG). The following query finds all nodes that can be reached from node `5` in a graph called `GraphData` :
 
-```
+```googlesql
 WITH RECURSIVE
   GraphData AS (
     --    1          5
@@ -91,7 +91,7 @@ SELECT DISTINCT node FROM R ORDER BY node;
 
 The preceding example produces the following results:
 
-```
+```googlesql
 /*------+
  | node |
  +------+
@@ -118,7 +118,7 @@ To prevent infinite recursion, make sure the recursive term is able to produce a
 
 One way to check for infinite recursion is to convert your recursive CTE to a `TEMP TABLE` with a `REPEAT` loop for the first `100` iterations, as follows:
 
-```
+```sql
 DECLARE current_iteration INT64 DEFAULT 0;
 
 CREATE TEMP TABLE recursive_cte_name AS
@@ -145,7 +145,7 @@ Replace the following values:
 
 For example, consider the following recursive CTE called `TestCTE` :
 
-```
+```googlesql
 WITH RECURSIVE
   TestCTE AS (
     SELECT 1 AS n
@@ -163,7 +163,7 @@ This example uses the following values:
 
 The following code would therefore test the `TestCTE` for infinite recursion:
 
-```
+```sql
 DECLARE current_iteration INT64 DEFAULT 0;
 
 CREATE TEMP TABLE TestCTE AS
@@ -198,7 +198,7 @@ SELECT * FROM TestCTE WHERE iteration = 2;
 
 The preceding example produces the following results that include the iteration ID and the number of rows that were produced during that iteration:
 
-```
+```googlesql
 /*-----------+----------+
  | iteration | num_rows |
  +-----------+----------+
@@ -218,7 +218,7 @@ The preceding example produces the following results that include the iteration 
 
 These are the actual results produced during iteration `2` :
 
-```
+```googlesql
 /*----------+-----------+
  | n        | iteration |
  +----------+-----------+
@@ -238,7 +238,7 @@ If you think your recursive CTE needs more than the maximum allowed iterations, 
 
 You can split a recursive CTE with a query structure similar to the following:
 
-```
+```sql
 WITH RECURSIVE
   CTE_1 AS (
     SELECT base_expression
@@ -269,7 +269,7 @@ Replace the following values:
 
 For example, the following code splits a CTE into three distinct CTEs:
 
-```
+```googlesql
 WITH RECURSIVE
   CTE_1 AS (
     SELECT 1 AS iteration
@@ -296,7 +296,7 @@ ORDER BY 1 ASC
 
 In the preceding example, 500 iterations is replaced with 10 iterations so that it's faster to see the results of the query. The query produces 30 rows, but each recursive CTE only iterates 10 times. The output looks like the following:
 
-```
+```googlesql
 /*-----------+
  | iteration |
  +-----------+

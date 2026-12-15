@@ -36,7 +36,7 @@ ML.NORMALIZER(array_expression [, p])
 
 The following example normalizes a set of numerical expressions using a p-norm of `2` :
 
-```
+```sql
 SELECT ML.NORMALIZER([4.0, 1.0, 2.0, 2.0, 0.0]) AS output;
 ```
 

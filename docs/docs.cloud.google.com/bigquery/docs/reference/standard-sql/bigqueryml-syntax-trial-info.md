@@ -54,7 +54,7 @@ ML.TRIAL_INFO(MODEL `PROJECT_ID.DATASET.MODEL_NAME`)
 
 The following query retrieves information of all trials for the model `mydataset.mymodel` in your default project:
 
-```
+```sql
 SELECT
   *
 FROM

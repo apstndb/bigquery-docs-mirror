@@ -74,7 +74,7 @@ Use the [`UNDROP SCHEMA` data definition language (DDL) statement](https://docs.
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     UNDROP SCHEMA DATASET_ID;
     ```
 
@@ -82,7 +82,7 @@ Use the [`UNDROP SCHEMA` data definition language (DDL) statement](https://docs.
 
 3.  [Specify the location](https://docs.cloud.google.com/bigquery/docs/locations#specify_locations) of the dataset that you want to undelete. To specify the location part of the SQL statement use `location` options
 
-    ```
+    ```googlesql
     UNDROP SCHEMA DATASET_ID OPTIONS (location=location);
     ```
 

@@ -28,19 +28,21 @@ Select one of the following options to create an AlloyDB connection:
 
 1.  Go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
+
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
-3.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
+4.  In the **Filter By** pane, in the **Data Source Type** section, select **Databases** .
 
     Alternatively, in the **Search for data sources** field, you can enter `alloydb` .
 
-4.  In the **Featured data sources** section, click **Google Cloud AlloyDB** .
+5.  In the **Featured data sources** section, click **Google Cloud AlloyDB** .
 
-5.  Click the **AlloyDB: BigQuery Federation** solution card.
+6.  Click the **AlloyDB: BigQuery Federation** solution card.
 
-6.  In the **External data source** dialog, enter the following information:
+7.  In the **External data source** dialog, enter the following information:
 
     - For **Connection type** , select **AlloyDB** .
 
@@ -67,17 +69,17 @@ Select one of the following options to create an AlloyDB connection:
 
       > **Note:** If the same user credentials are valid for other databases in the external data source, that user can query those databases through the same connection resource.
 
-7.  Click **Create connection** .
+8.  Click **Create connection** .
 
-8.  Click **Go to connection** .
+9.  Click **Go to connection** .
 
-9.  In the **Connection info** pane, copy the service account ID for use in the [next step](https://docs.cloud.google.com/bigquery/docs/connect-to-alloydb#access-alloydb) to grant the correct IAM permissions.
+10. In the **Connection info** pane, copy the service account ID for use in the [next step](https://docs.cloud.google.com/bigquery/docs/connect-to-alloydb#access-alloydb) to grant the correct IAM permissions.
 
 ### bq
 
 Enter the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) command with the following flags:
 
-```
+```bash
   bq mk \
   --connection \
   --location=LOCATION \
@@ -200,7 +202,7 @@ Select one of the following options:
 
 Use the following [`set-iam-policy` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_set-iam-policy) :
 
-```
+```bash
   bq set-iam-policy RESOURCE FILE_NAME
 ```
 

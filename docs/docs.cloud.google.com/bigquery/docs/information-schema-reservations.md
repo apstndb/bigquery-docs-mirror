@@ -168,7 +168,7 @@ To join between the reservation views and the job views, you can join between th
 
 The following example shows slot usage, slot capacity, and assigned reservation for a project with a reservation assignment, over the past hour. Slot usage is given in units of slot milliseconds per second.
 
-```
+```googlesql
 WITH
   job_data AS (
   SELECT

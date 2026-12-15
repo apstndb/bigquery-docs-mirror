@@ -179,7 +179,7 @@ BigQuery Data Transfer Service logs are indexed first by the transfer configurat
 
 To show only the log entries from a given transfer `run_id` , in the **Query builder** , add the following filters:
 
-```
+```googlesql
 resource.type="bigquery_dts_config"
 labels.run_id="transfer_run_id"
 ```
@@ -190,7 +190,7 @@ labels.run_id="transfer_run_id"
 
 To show log entries from a given transfer `config_id` , in the **Query builder** , add the following filters:
 
-```
+```googlesql
 resource.type="bigquery_dts_config"
 resource.labels.config_id="transfer_config_id"
 ```
@@ -205,7 +205,7 @@ To see all BigQuery Data Transfer Service logs, do one of the following:
 
 - In the **Query builder** , add the following filter:
 
-  ```
+  ```googlesql
   resource.type="bigquery_dts_config"
   ```
 
@@ -215,7 +215,7 @@ For more information about how to use the Log Explorer, see [Using the Log Explo
 
 BigQuery Data Transfer Service logs messages in the following format:
 
-```
+```googlesql
 {
   "insertId": "0000000000",
   "jsonPayload": {

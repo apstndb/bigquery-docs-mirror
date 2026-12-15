@@ -89,7 +89,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -97,7 +97,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -113,7 +113,7 @@ Use the following sections to learn how to train and deploy a logistic regressio
 
 Train a logistic regression model that predicts iris type using the BigQuery ML [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create#create_model_syntax) statement. This training job should take approximately 1 minute to complete.
 
-```
+```googlesql
 bq query --use_legacy_sql=false \
   'CREATE MODEL `bqml_tutorial.iris_model`
   OPTIONS (model_type="logistic_reg",
@@ -253,7 +253,7 @@ Use the following sections to learn how to train and deploy a boosted tree class
 
 Train a boosted tree classifier model that predicts iris type using the [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create#create_model) statement. This training job should take approximately 7 minutes to complete.
 
-```
+```googlesql
 bq query --use_legacy_sql=false \
   'CREATE MODEL `bqml_tutorial.boosted_tree_iris_model`
   OPTIONS (model_type="boosted_tree_classifier",
@@ -385,7 +385,7 @@ Use the following sections to learn how to train and deploy an AutoML classifier
 
 Train an AutoML classifier model that predicts iris type using the [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create) statement. AutoML models need at least 1000 rows of input data. Because `ml_datasets.iris` only has 150 rows, we duplicate the data 10 times. This training job should take around **2 hours** to complete.
 
-```
+```googlesql
 bq query --use_legacy_sql=false \
   'CREATE MODEL `bqml_tutorial.automl_iris_model`
   OPTIONS (model_type="automl_classifier",

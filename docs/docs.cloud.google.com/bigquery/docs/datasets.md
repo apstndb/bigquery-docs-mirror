@@ -134,7 +134,7 @@ To create a dataset in a project other than your default project, add the projec
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE SCHEMA PROJECT_ID.DATASET_ID
       OPTIONS (
         default_kms_key_name = 'KMS_KEY_NAME',
@@ -185,7 +185,7 @@ To create a new dataset, use the [`bq mk`](https://docs.cloud.google.com/bigquer
 
 To create a dataset in a project other than your default project, add the project ID to the dataset name in the following format: `PROJECT_ID `` : `` DATASET_ID` .
 
-```
+```bash
 bq --location=LOCATION mk \
     --dataset \
     --default_kms_key=KMS_KEY_NAME \
@@ -230,7 +230,7 @@ Replace the following:
 
 For example, the following command creates a dataset named `mydataset` with data location set to `US` , a default table expiration of 3600 seconds (1 hour), and a description of `This is my dataset` . Instead of using the `--dataset` flag, the command uses the `-d` shortcut. If you omit `-d` and `--dataset` , the command defaults to creating a dataset.
 
-```
+```bash
 bq --location=US mk -d \
     --default_table_expiration 3600 \
     --description "This is my dataset." \

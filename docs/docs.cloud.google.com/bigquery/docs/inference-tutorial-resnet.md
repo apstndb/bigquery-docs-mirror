@@ -125,7 +125,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -133,7 +133,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -181,7 +181,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -204,7 +204,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -227,7 +227,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -520,7 +520,7 @@ Create an [object table](https://docs.cloud.google.com/bigquery/docs/object-tabl
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE `bqml_tutorial.vision_images`
     WITH CONNECTION `LOCATION.CONNECTION_ID`
     OPTIONS (
@@ -538,7 +538,7 @@ Create an [object table](https://docs.cloud.google.com/bigquery/docs/object-tabl
 
 In Cloud Shell, run the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) to create the object table:
 
-```
+```bash
 bq mk --table \
   --external_table_definition='gs://cloud-samples-data/vision/automl_classification/flowers/daisy/*@LOCATION.CONNECTION_ID' \
   --object_metadata=SIMPLE \
@@ -564,7 +564,7 @@ Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.resnet`
     OPTIONS (
      model_type = 'TENSORFLOW',
@@ -596,7 +596,7 @@ Use the [`ML.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/refe
 
 2.  In the query editor, run the following statement:
 
-    ```
+    ```googlesql
     SELECT *
     FROM ML.PREDICT(
       MODEL `bqml_tutorial.resnet`,
@@ -628,7 +628,7 @@ Use the [`ML.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/refe
 
     The following query shows the top five predicted class labels for an image:
 
-    ```
+    ```googlesql
     SELECT
       class_index,
       image_prob
@@ -742,13 +742,13 @@ If you want to reuse the project, then delete the resources that you created for
 
 1.  Delete the `bqml_tutorial` dataset:
 
-    ```
+    ```bash
     bq rm --dataset --recursive bqml_tutorial
     ```
 
 2.  Delete the connection:
 
-    ```
+    ```bash
     bq rm --connection LOCATION.CONNECTION_ID
     ```
 
@@ -759,7 +759,7 @@ If you want to reuse the project, then delete the resources that you created for
 
 3.  Delete the Cloud Storage bucket:
 
-    ```
+    ```bash
     gcloud storage rm --recursive gs://BUCKET_NAME
     ```
 
@@ -767,7 +767,7 @@ If you want to reuse the project, then delete the resources that you created for
 
 4.  If you created the `bqml-tutorial-reservation` reservation, remove its project assignment and delete the reservation:
 
-    ```
+    ```bash
     bq rm --project_id=PROJECT_ID --location=us \
       --reservation_assignment \
       bqml-tutorial-reservation.ASSIGNMENT_ID

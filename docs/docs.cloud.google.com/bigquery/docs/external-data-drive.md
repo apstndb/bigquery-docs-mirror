@@ -71,13 +71,13 @@ When you create an [external table](https://docs.cloud.google.com/bigquery/docs/
 
 2.  Ensure that you have the latest version of the Google Cloud CLI:
 
-    ```
+    ```bash
     gcloud components update
     ```
 
 3.  Authenticate your user account with the Drive access scope for use with the gcloud CLI and the bq command-line tool:
 
-    ```
+    ```bash
     gcloud auth login --enable-gdrive-access
     ```
 
@@ -96,7 +96,7 @@ To authenticate with [Application Default Credentials (ADC)](https://docs.cloud.
 
 1.  Run the following command to create local ADC credentials with Drive access:
 
-    ```
+    ```bash
     gcloud auth application-default login \
         --client-id-file=CLIENT_ID_FILE \
         --scopes=https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/cloud-platform
@@ -112,7 +112,7 @@ To authenticate with [Application Default Credentials (ADC)](https://docs.cloud.
 
 1.  Run the following command to create local ADC credentials with Drive access:
 
-    ```
+    ```bash
     gcloud auth application-default login \
         --client-id-file=CLIENT_ID_FILE \
         --scopes=https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/cloud-platform
@@ -192,7 +192,7 @@ Use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-r
 
 To create a permanent external table using an inline schema definition, run the following command:
 
-```
+```bash
 bq mk \
   --external_table_definition=SCHEMA@SOURCE_FORMAT=DRIVE_URI \
   DATASET.TABLE
@@ -208,7 +208,7 @@ Replace the following:
 
 For example, the following command creates a permanent table named `sales` linked to a Sheets file stored in Drive:
 
-```
+```bash
 bq mk \
   --external_table_definition=Region:STRING,Quarter:STRING,Total_sales:INTEGER@GOOGLE_SHEETS=https://docs.google.com/spreadsheets/d/1234_AbCD12abCd \
   mydataset.sales
@@ -218,7 +218,7 @@ bq mk \
 
 To create a permanent external table using a JSON schema file stored on your local machine, run the following command:
 
-```
+```bash
 bq mk \
   --external_table_definition=SCHEMA_FILE@SOURCE_FORMAT=DRIVE_URI \
   DATASET.TABLE
@@ -234,7 +234,7 @@ Replace the following:
 
 For example, the following command creates a table named `sales_csv` linked to a CSV file stored in Drive using the `/tmp/sales_schema.json` schema file:
 
-```
+```bash
 bq mk \
   --external_table_definition=/tmp/sales_schema.json@CSV=https://drive.google.com/open?id=1234_AbCD12abCd \
   mydataset.sales_csv
@@ -246,7 +246,7 @@ Use a [table definition file](https://docs.cloud.google.com/bigquery/docs/extern
 
 To create a permanent external table using a table definition file, run the following command:
 
-```
+```bash
 bq mk \
   --external_table_definition=DEFINITION_FILE \
   DATASET.TABLE
@@ -260,7 +260,7 @@ Replace the following:
 
 For example, the following commands generate a table definition file with schema auto-detection enabled ( `--autodetect` ) and create a permanent table named `mytable` :
 
-```
+```bash
 bq mkdef --autodetect --source_format=CSV \
   "https://drive.google.com/open?id=1234_AbCD12abCd" > /tmp/mytable_def
 
@@ -279,7 +279,7 @@ Before running the following examples, make sure that your credentials include t
 
 The following example creates a permanent external table linked to a Sheets file, configuring `skip_leading_rows` and `range` :
 
-```
+```python
 from google.cloud import bigquery
 import google.auth
 
@@ -328,7 +328,7 @@ print(f"Created external table {table.project}.{table.dataset_id}.{table.table_i
 
 The following example creates a permanent external table linked to a newline-delimited JSON file in Drive with schema auto-detection enabled:
 
-```
+```python
 from google.cloud import bigquery
 import google.auth
 
@@ -361,7 +361,7 @@ print(f"Created external table {table.project}.{table.dataset_id}.{table.table_i
 
 Before running the following example, make sure that your credentials include the `https://www.googleapis.com/auth/drive` scope as described in [Authenticate and enable Drive access](https://docs.cloud.google.com/bigquery/docs/external-data-drive#enable-google-drive) .
 
-```
+```java
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
@@ -428,7 +428,7 @@ public class CreateExternalSheetsTable {
 
 After you create a permanent Drive external table, you can [run a GoogleSQL query](https://docs.cloud.google.com/bigquery/docs/running-queries) against the table just as you would against a standard BigQuery table:
 
-```
+```googlesql
 SELECT * FROM DATASET.TABLE LIMIT 10;
 ```
 

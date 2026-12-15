@@ -18,13 +18,13 @@ EXAMPLES
 
 To translate Teradata metadata in Cloud Storage in location `us-central1` , run:
 
-```
+```bash
 gcloud alpha bq migration translate-metadata --source-dialect=teradata --target-dialect=bigquery --location=us-central1 --source-gcs-uris=gs://my-bucket/metadata/ --target-gcs-path=gs://my-bucket/ddl_output/
 ```
 
 To upload metadata from a local directory and translate it, run:
 
-```
+```bash
 gcloud alpha bq migration translate-metadata --source-dialect=teradata --target-dialect=bigquery --location=us-central1 --source-local-dirs=./metadata=gs://my-bucket/metadata/ --target-gcs-path=gs://my-bucket/ddl_output/
 ```
 

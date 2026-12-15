@@ -139,7 +139,7 @@ You can create a permanent external table by running the [`CREATE EXTERNAL TABLE
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
       OPTIONS (
         format ="TABLE_FORMAT",
@@ -180,7 +180,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 The following example uses schema auto-detection to create an external table named `sales` that is linked to a CSV file stored in Cloud Storage:
 
-```
+```googlesql
 CREATE OR REPLACE EXTERNAL TABLE mydataset.sales
   OPTIONS (
   format = 'CSV',
@@ -189,7 +189,7 @@ CREATE OR REPLACE EXTERNAL TABLE mydataset.sales
 
 The next example specifies a schema explicitly and skips the first row in the CSV file:
 
-```
+```googlesql
 CREATE OR REPLACE EXTERNAL TABLE mydataset.sales (
   Region STRING,
   Quarter STRING,
@@ -208,7 +208,7 @@ To create an external table, use the [`bq mk` command](https://docs.cloud.google
 
 Use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) command to create a table definition file, and then pass the file path to the `bq mk` command as follows:
 
-```
+```bash
 bq mkdef --source_format=SOURCE_FORMAT \
   BUCKET_PATH > DEFINITION_FILE
 
@@ -270,7 +270,7 @@ bq mk --table --external_table_definition=mytable_def \
 
 Instead of creating a table definition file, you can pass the table definition directly to the `bq mk` command:
 
-```
+```bash
 bq mk --table \
   --external_table_definition=@SOURCE_FORMAT=BUCKET_PATH \
   DATASET_NAME.TABLE_NAME \
@@ -542,7 +542,7 @@ Use the [`CREATE EXTERNAL TABLE` DDL statement](https://docs.cloud.google.com/bi
 
 The following example uses automatic detection of Hive partition keys:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
 WITH PARTITION COLUMNS
 OPTIONS (
@@ -561,7 +561,7 @@ Replace the following:
 
 The following example uses custom Hive partition keys and types by listing them in the `WITH PARTITION COLUMNS` clause:
 
-```
+```googlesql
 CREATE EXTERNAL TABLE `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
 WITH PARTITION COLUMNS (PARTITION_COLUMN_LIST)
 OPTIONS (
@@ -575,13 +575,13 @@ Replace the following:
 
 - `PARTITION_COLUMN_LIST` : a list of columns following the same order in the path of Cloud Storage folder, in the format of:
 
-```
+```googlesql
 KEY1 TYPE1, KEY2 TYPE2
 ```
 
 The following example creates an externally partitioned table. It uses schema auto-detection to detect both the file schema and the hive partitioning layout. If the external path is `gs://bucket/path/field_1=first/field_2=1/data.parquet` , the partition columns are detected as `field_1` ( `STRING` ) and `field_2` ( `INT64` ).
 
-```
+```googlesql
 CREATE EXTERNAL TABLE dataset.AutoHivePartitionedTable
 WITH PARTITION COLUMNS
 OPTIONS (
@@ -593,7 +593,7 @@ require_hive_partition_filter = false);
 
 The following example creates an externally partitioned table by explicitly specifying the partition columns. This example assumes that the external file path has the pattern `gs://bucket/path/field_1=first/field_2=1/data.parquet` .
 
-```
+```googlesql
 CREATE EXTERNAL TABLE dataset.CustomHivePartitionedTable
 WITH PARTITION COLUMNS (
 field_1 STRING, -- column order must match the external path
@@ -609,7 +609,7 @@ require_hive_partition_filter = false);
 
 First, use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mkdef) command to create a table definition file:
 
-```
+```bash
 bq mkdef \
 --source_format=SOURCE_FORMAT \
 --hive_partitioning_mode=PARTITIONING_MODE \
@@ -632,13 +632,13 @@ Replace the following:
 
 If `PARTITIONING_MODE` is `CUSTOM` , include the partition key schema in the source URI prefix, using the following format:
 
-```
+```bash
 --hive_partitioning_source_uri_prefix=GCS_URI_SHARED_PREFIX/{KEY1:TYPE1}/{KEY2:TYPE2}/...
 ```
 
 After you create the table definition file, use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) command to create the external table:
 
-```
+```bash
 bq mk --external_table_definition=DEFINITION_FILE \
 DATASET_NAME.TABLE_NAME \
 SCHEMA
@@ -777,7 +777,7 @@ Use the [`CREATE OR REPLACE EXTERNAL TABLE` DDL statement](https://docs.cloud.go
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE
       `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
       WITH CONNECTION {`REGION.CONNECTION_ID` | DEFAULT}
@@ -853,7 +853,7 @@ Use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cl
 
 1.  Generate an [external table definition](https://docs.cloud.google.com/bigquery/external-table-definition#table-definition) , that describes the aspects of the table to change:
 
-    ```
+    ```bash
     bq mkdef --connection_id=PROJECT_ID.REGION.CONNECTION_ID \
     --source_format=TABLE_FORMAT \
     --metadata_cache_mode=CACHE_MODE \
@@ -898,7 +898,7 @@ Use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cl
 
 2.  Update the table using the new external table definition:
 
-    ```
+    ```bash
     bq update --max_staleness=STALENESS_INTERVAL \
     --external_table_definition=/tmp/DEFINITION_FILE \
     PROJECT_ID:DATASET.EXTERNAL_TABLE_NAME

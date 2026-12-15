@@ -106,7 +106,7 @@ Use the [`CREATE VIEW` statement](https://docs.cloud.google.com/bigquery/docs/re
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE VIEW mydataset.usa_male_names(name, number) AS (
       SELECT
         name,
@@ -134,7 +134,7 @@ If you are creating a view in a project other than your default project, specify
 
 > **Note:** The dataset that contains your view and the dataset that contains the tables referenced by the view must be in the same [location](https://docs.cloud.google.com/bigquery/docs/locations) .
 
-```
+```bash
 bq mk \
 --use_legacy_sql=false \
 --view_udf_resource=PATH_TO_FILE \

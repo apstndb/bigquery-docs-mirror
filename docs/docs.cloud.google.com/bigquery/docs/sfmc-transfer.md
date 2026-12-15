@@ -159,7 +159,7 @@ Add Salesforce Marketing Cloud data into BigQuery by setting up a transfer confi
 
 Enter the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-transfer-config) and supply the transfer creation flag — `--transfer_config` .
 
-```
+```bash
 bq mk
     --transfer_config
     --project_id=PROJECT_ID
@@ -184,7 +184,7 @@ Replace the following:
 
 For example, the following command creates a Salesforce Marketing Cloud data transfer in the default project with all the required parameters:
 
-```
+```bash
 bq mk
       --transfer_config
       --target_dataset=mydataset

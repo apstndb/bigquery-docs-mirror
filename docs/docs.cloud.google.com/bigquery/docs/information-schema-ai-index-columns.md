@@ -58,7 +58,7 @@ Replace the following:
 
 The following query lists the indexed columns for AI indexes in `my_project.my_dataset` :
 
-```
+```googlesql
 SELECT
   table_name,
   index_name,

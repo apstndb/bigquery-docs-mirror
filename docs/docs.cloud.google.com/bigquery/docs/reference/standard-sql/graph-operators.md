@@ -40,7 +40,7 @@ GoogleSQL supports the following graph-specific predicates in graph expressions.
 
 ## `ALL_DIFFERENT` predicate
 
-```
+```googlesql
 ALL_DIFFERENT(element, element[, ...])
 ```
 
@@ -62,7 +62,7 @@ Produces an error if `element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH
   (a1:Account)-[t1:Transfers]->(a2:Account)-[t2:Transfers]->
@@ -82,7 +82,7 @@ RETURN
 
 ## `IS DESTINATION` predicate
 
-```
+```googlesql
 node IS [ NOT ] DESTINATION [ OF ] edge
 ```
 
@@ -97,7 +97,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE a IS DESTINATION of transfer
@@ -114,7 +114,7 @@ RETURN a.id AS a_id, b.id AS b_id
  +-------------*/
 ```
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE b IS DESTINATION of transfer
@@ -133,7 +133,7 @@ RETURN a.id AS a_id, b.id AS b_id
 
 ## `IS SOURCE` predicate
 
-```
+```googlesql
 node IS [ NOT ] SOURCE [ OF ] edge
 ```
 
@@ -148,7 +148,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE a IS SOURCE of transfer
@@ -165,7 +165,7 @@ RETURN a.id AS a_id, b.id AS b_id
  +-------------*/
 ```
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE b IS SOURCE of transfer
@@ -184,7 +184,7 @@ RETURN a.id AS a_id, b.id AS b_id
 
 ## `SAME` predicate
 
-```
+```googlesql
 SAME (element, element[, ...])
 ```
 
@@ -204,7 +204,7 @@ Produces an error if `element` is `NULL` .
 
 The following query returns the source and destination IDs for transfers between different accounts:
 
-```
+```googlesql
 GRAPH graph_db.FinGraph
 MATCH (src:Account)<-[transfer:Transfers]-(dest:Account)
 WHERE NOT SAME(src, dest)

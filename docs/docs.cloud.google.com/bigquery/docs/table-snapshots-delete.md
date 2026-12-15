@@ -64,7 +64,7 @@ Use the [`DROP SNAPSHOT TABLE` DDL statement](https://docs.cloud.google.com/bigq
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     DROP SNAPSHOT TABLE PROJECT_ID.DATASET_NAME.SNAPSHOT_NAME;
     ```
 
@@ -82,7 +82,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Enter the following command in the Cloud Shell:
 
-```
+```bash
 bq rm \
 PROJECT_ID:DATASET_NAME.SNAPSHOT_NAME
 ```

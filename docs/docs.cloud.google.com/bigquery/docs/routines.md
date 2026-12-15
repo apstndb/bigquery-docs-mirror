@@ -59,7 +59,7 @@ Query the [`INFORMATION_SCHEMA.ROUTINES` view](https://docs.cloud.google.com/big
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       COLUMN_LIST
     FROM
@@ -78,7 +78,7 @@ Replace the following:
 
 Example:
 
-```
+```googlesql
 SELECT
   routine_name, routine_type, routine_body
 FROM
@@ -99,7 +99,7 @@ FROM
 
 Use the [`bq ls` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_ls) with the `--routines` flag:
 
-```
+```bash
 bq ls --routines DATASET
 ```
 
@@ -109,7 +109,7 @@ Replace the following:
 
 Example:
 
-```
+```bash
 bq ls --routines mydataset
 ```
 
@@ -151,7 +151,7 @@ Select the `routine_definition` column of the [`INFORMATION_SCHEMA.ROUTINES` vie
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     SELECT
       routine_definition
     FROM
@@ -172,7 +172,7 @@ Replace the following:
 
 Example:
 
-```
+```googlesql
 SELECT
   routine_definition
 FROM
@@ -193,7 +193,7 @@ WHERE
 
 Use the [`bq show` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_show) with the `--routine` flag:
 
-```
+```bash
 bq show --routine DATASET.ROUTINE_NAME
 ```
 
@@ -204,7 +204,7 @@ Replace the following:
 
 Example:
 
-```
+```bash
 bq show --routine mydataset.AddFourAndDivide
 ```
 
@@ -250,7 +250,7 @@ Depending on the routine type, run one of the following DDL statements:
 
 Example:
 
-```
+```googlesql
 DROP FUNCTION IF EXISTS mydataset.AddFourAndDivide
 ```
 
@@ -258,7 +258,7 @@ DROP FUNCTION IF EXISTS mydataset.AddFourAndDivide
 
 Use the [`bq rm` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_rm) with the `--routine` flag:
 
-```
+```bash
 bq rm --routine DATASET.ROUTINE_NAME
 ```
 

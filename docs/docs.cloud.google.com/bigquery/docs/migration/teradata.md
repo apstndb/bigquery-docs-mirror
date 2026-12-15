@@ -178,7 +178,7 @@ Before you create a credential file, you must have [created a service account ke
 
 Once you have the required information, create a credential file. The following is an example credential file with a default location of `$HOME/.gcs/credentials` :
 
-```
+```bash
 [default]
 gcs_access_key_id = ACCESS_ID
 gcs_secret_access_key = ACCESS_KEY
@@ -285,7 +285,7 @@ Enter the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli
 - `--target_dataset`
 - `--params`
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=project ID \
@@ -316,7 +316,7 @@ Where:
 
 For example, the following command creates a Teradata transfer named `My Transfer` using Cloud Storage bucket `mybucket` and target dataset `mydataset` . The transfer will migrate all tables from the Teradata data warehouse `mydatabase` and the optional schema file is `myschemafile.json` .
 
-```
+```bash
 bq mk \
 --transfer_config \
 --project_id=123456789876 \
@@ -418,7 +418,7 @@ If you are going to use the migration agent to create a custom schema file, ensu
 
 1.  Open a new session. On the command line, issue the initialization command, which follows this form:
 
-    ```
+    ```bash
     java -cp \
     OS-specific-separated-paths-to-jars (JDBC and agent) \
     com.google.cloud.bigquery.dms.Agent \
@@ -429,7 +429,7 @@ If you are going to use the migration agent to create a custom schema file, ensu
 
     ### Unix, Linux, Mac OS
 
-    ```
+    ```bash
     java -cp \
     /usr/local/migration/terajdbc4.jar:/usr/local/migration/mirroring-agent.jar \
     com.google.cloud.bigquery.dms.Agent \
@@ -440,7 +440,7 @@ If you are going to use the migration agent to create a custom schema file, ensu
 
     Copy all the files into the `C:\migration` folder (or adjust the paths in the command), then run:
 
-    ```
+    ```bash
     java -cp C:\migration\terajdbc4.jar;C:\migration\mirroring-agent.jar com.google.cloud.bigquery.dms.Agent --initialize
     ```
 
@@ -515,7 +515,7 @@ If you are going to use the migration agent to create a custom schema file, ensu
 
 The configuration file created in the initialization step looks similar to this example:
 
-```
+```json
 {
   "agent-id": "81f452cd-c931-426c-a0de-c62f726f6a6f",
   "transfer-configuration": {
@@ -559,14 +559,14 @@ The configuration file created in the initialization step looks similar to this 
 
   - `database-credentials-file-path` : **(Optional)** The path to a file that contains credentials for connecting to the Teradata database automatically. The file should contain two lines for the credentials. You can use a username/password, as shown in the following example:
 
-    ```
+    ```json
     username=abc
     password=123
     ```
 
     You can also use a secret from [SecretManager](https://cloud.google.com/secret-manager) instead:
 
-    ```
+    ```json
     username=abc
     secret_resource_id=projects/my-project/secrets/my-secret-name/versions/1
     ```
@@ -614,7 +614,7 @@ The configuration file created in the initialization step looks similar to this 
 
     Example: Mapping from Teradata type `TIMESTAMP` to BigQuery type `DATETIME` :
 
-    ```
+    ```json
     {
     "rules": [
       {
@@ -713,7 +713,7 @@ After initializing the migration agent and creating the configuration file, use 
 
     > The migration agent must keep running for the entire period of the transfer. If you run the agent remotely, for example by using SSH, make sure it remains active even if the remote connection is closed. You can do this by using \`tmux\` or similar utilities.
 
-    ```
+    ```bash
     java -cp \
     OS-specific-separated-paths-to-jars (JDBC and agent) \
     com.google.cloud.bigquery.dms.Agent \
@@ -722,7 +722,7 @@ After initializing the migration agent and creating the configuration file, use 
 
     ### Unix, Linux, Mac OS
 
-    ```
+    ```bash
     java -cp \
     /usr/local/migration/Teradata/JDBC/terajdbc4.jar:mirroring-agent.jar \
     com.google.cloud.bigquery.dms.Agent \
@@ -733,7 +733,7 @@ After initializing the migration agent and creating the configuration file, use 
 
     Copy all the files into the `C:\migration` folder (or adjust the paths in the command), then run:
 
-    ```
+    ```bash
     java -cp C:\migration\terajdbc4.jar;C:\migration\mirroring-agent.jar com.google.cloud.bigquery.dms.Agent --configuration-file=config.json
     ```
 

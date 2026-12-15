@@ -16,7 +16,7 @@ For information on user-defined functions in GoogleSQL, see [User-defined functi
 
 ## UDF example
 
-```
+```bash
 // UDF definition
 function urlDecode(row, emit) {
   emit({title: decodeHelper(row.title),
@@ -50,7 +50,7 @@ bigquery.defineFunction(
 
 ## UDF structure
 
-```
+```bash
 function name(row, emit) {
   emit(<output data>);
 }
@@ -63,7 +63,7 @@ BigQuery UDFs operate on individual rows of a table or subselect query results. 
 
 The following code example shows a basic UDF.
 
-```
+```bash
 function urlDecode(row, emit) {
   emit({title: decodeURI(row.title),
         requests: row.num_requests});
@@ -74,7 +74,7 @@ function urlDecode(row, emit) {
 
 You must register a name for your function so that it can be invoked from BigQuery SQL. The registered name doesn't have to match the name you used for your function in JavaScript.
 
-```
+```bash
 bigquery.defineFunction(
   '<UDF name>',  // Name used to call the function from SQL
 
@@ -129,7 +129,7 @@ You must provide BigQuery with the schema or structure of the records your UDF p
 
 The following code example shows the syntax for records in the output schema. Each output field requires a `name` and `type` attribute. Nested fields must also contain a `fields` attribute.
 
-```
+```json
 [{name: 'foo_bar', type: 'record', fields:
   [{name: 'a', type: 'string'},
    {name: 'b', type: 'integer'},
@@ -149,7 +149,7 @@ Rows passed to the `emit()` function must match the data types of the output sch
 
 If you prefer, you can define the UDF inline in `bigquery.defineFunction` . For example:
 
-```
+```bash
 bigquery.defineFunction(
   'urlDecode',  // Name used to call the function from SQL
 
@@ -169,7 +169,7 @@ bigquery.defineFunction(
 
 Otherwise, you can define the UDF separately, and pass a reference to the function in `bigquery.defineFunction` . For example:
 
-```
+```bash
 // The UDF
 function urlDecode(row, emit) {
   emit({title: decodeURI(row.title),
@@ -194,7 +194,7 @@ bigquery.defineFunction(
 
 If an exception or error is thrown during the processing of a UDF, the entire query will fail. You can use a try-catch block to handle errors. For example:
 
-```
+```bash
 // The UDF
 function urlDecode(row, emit) {
   emit({title: decodeHelper(row.title),
@@ -278,7 +278,7 @@ bigquery.defineFunction(
 
 You can also store the query in a file to keep your command line from becoming too verbose. For example, you can create a local file named `query.sql` and paste the following BigQuery statement into the file.
 
-```
+```googlesql
 #legacySQL
 SELECT requests, title
 FROM
@@ -325,7 +325,7 @@ The query configuration may contain multiple `userDefinedFunctionResource` eleme
 
 The following JSON example illustrates a query request that references two UDF resources: one blob of inline code, and one file `lib.js` to be read from Cloud Storage. In this example, `myFunc` and the registration invocation for `myFunc` are provided by `lib.js` .
 
-```
+```bash
 {
   "configuration": {
     "query": {
@@ -361,7 +361,7 @@ In the [running a query](https://docs.cloud.google.com/bigquery/user-defined-fun
 
 Do not store or access mutable state across UDF calls. The following code example describes this scenario:
 
-```
+```bash
 // myCode.js
 var numRows = 0;
 
@@ -385,7 +385,7 @@ You must explicitly list the columns being selected from a UDF. `SELECT * FROM `
 
 To examine the structure of the input row data, you can use `JSON.stringify()` to emit a string output column:
 
-```
+```bash
 bigquery.defineFunction(
   'examineInputFormat',
   ['some', 'input', 'columns'],

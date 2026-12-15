@@ -12,7 +12,7 @@ This document describes the `AI.EMBED` function, which lets you create [embeddin
 
 The function works by sending a request to a [stable Gemini Enterprise Agent Platform embedding model](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions#latest-stable) or a [built-in embedding model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed#choose_a_model) in BigQuery, and then returning that model's response.
 
-```
+```googlesql
 SELECT AI.EMBED("Some text to embed!", endpoint => 'text-embedding-005');
 ```
 
@@ -46,7 +46,7 @@ When you analyze image data, the content must be in one of the supported image f
 
 ### Text embedding
 
-```
+```googlesql
 AI.EMBED(
   [ content => ] 'content',
   { endpoint => 'endpoint' | model => 'model' }
@@ -130,7 +130,7 @@ AI.EMBED(
 
 ### Multimodal embedding
 
-```
+```googlesql
 AI.EMBED(
   [ content => ] 'content',
   endpoint => 'endpoint'
@@ -203,7 +203,7 @@ AI.EMBED(
 
 The following example shows how to embed a string literal using an Agent Platform endpoint:
 
-```
+```googlesql
 SELECT
   AI.EMBED(
     'A piece of text to embed',
@@ -226,7 +226,7 @@ The `embedding.result` column contains a single row with an array of length 768.
 
 Alternatively, you can perform the embedding by using a built-in embedding model in BigQuery:
 
-```
+```googlesql
 SELECT
   AI.EMBED(
     'A piece of text to embed',
@@ -235,7 +235,7 @@ SELECT
 
 If you need to reuse embeddings of the same data across many queries, you should save the results to table. The following example generates 768-dimensional embeddings for publicly available BBC news articles and writes the results to a table:
 
-```
+```googlesql
 CREATE OR REPLACE TABLE mydataset.bbc_news_embeddings AS
 SELECT
   title,
@@ -251,7 +251,7 @@ FROM
 
 The following example queries the table that you just created for the five articles that are most related to the topic "latest news in tech". It calls the `VECTOR_SEARCH` function and uses `AI.EMBED` to create an embedding to pass to the function as the search query.
 
-```
+```googlesql
 SELECT base.title, base.body
 FROM
   VECTOR_SEARCH(
@@ -267,7 +267,7 @@ FROM
 
 The following query creates an external table from images of pet products stored in a publicly available Cloud Storage bucket. Then, it generates embeddings for two of the images:
 
-```
+```googlesql
 # Create a dataset
 CREATE SCHEMA IF NOT EXISTS cymbal_pets;
 
@@ -292,7 +292,7 @@ LIMIT 2;
 
 The following query lists files in a Google Drive folder, filters out sub-folders and shortcuts, and generates embeddings for two files using `gemini-embedding-2` :
 
-```
+```googlesql
 SELECT
   uri,
   AI.EMBED(
@@ -309,7 +309,7 @@ LIMIT 2;
 
 The following query uses the `gemini-embedding-2` model to embed the combination of a text description and an image:
 
-```
+```googlesql
 SELECT
   AI.EMBED(
     ('Made of tempered glass',
@@ -342,7 +342,7 @@ The `embeddinggemma-2` model runs on BigQuery-managed TPUs for low-latency, high
 
   For example, the following query combines data from two tables, generates embeddings for the combined data, and writes the results to a new table:
 
-  ```
+  ```googlesql
   CREATE OR REPLACE TABLE mydataset.all_embeddings AS
   WITH combined_inputs AS (
     SELECT 'table_a' AS source_table, id, content FROM mydataset.table_a
@@ -360,7 +360,7 @@ The `embeddinggemma-2` model runs on BigQuery-managed TPUs for low-latency, high
 
   The following query identifies rows that are missing embeddings and retries them:
 
-  ```
+  ```googlesql
   MERGE
     mydataset.all_embeddings AS target
   USING (

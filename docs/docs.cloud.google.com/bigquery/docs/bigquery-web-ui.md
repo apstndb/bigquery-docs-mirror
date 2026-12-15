@@ -65,11 +65,9 @@ The BigQuery [**Studio**](https://docs.cloud.google.com/bigquery/docs/query-over
 
 ![The components of BigQuery Studio.](https://docs.cloud.google.com/bigquery/images/bq-studio-ui.png)
 
-1.  ***Explorer** tab of the left pane* : use the **Explorer** tab to work with datasets, connections, code assets, and other BigQuery resources, and view your [job history](https://docs.cloud.google.com/bigquery/docs/managing-jobs#list_jobs_in_a_project) .
+1.  ***Explorer** tab of the left pane* : use the **Explorer** tab to work with datasets, tables, views, routines, connections, code assets, and other BigQuery resources, and view your [job history](https://docs.cloud.google.com/bigquery/docs/managing-jobs#list_jobs_in_a_project) .
 
-2.  ***Data** tab of the left pane* : use the **Data** tab to browse and inspect data hierarchies, including datasets, tables, views, models, routines, property graphs, and connections, across your pinned projects. Code assets aren't listed in the **Data** pane; instead, you can access code assets in the **Files** tab for a single region or in the **Explorer** tab across all regions.
-
-    The **Data** pane also contains an option to add data to BigQuery. When you click **Add data** , you can use search and filtering capabilities to find a data source that you want to work with. After you select a data source, you can do the following based on the capabilities available for your data source:
+    The **Explorer** pane also contains an option to add data to BigQuery. When you click **Add data** , you can use search and filtering capabilities to find a data source that you want to work with. After you select a data source, you can do the following based on the capabilities available for your data source:
 
     - **Set up BigQuery table over external data ( *federation* )** : enables BigQuery to access external data without ingesting it into BigQuery. You can [create a table to access external data](https://docs.cloud.google.com/bigquery/docs/external-data-sources) or [create a connection to an external source](https://docs.cloud.google.com/bigquery/docs/connections-api-intro) .
     - **Load data to BigQuery** : lets you load data to BigQuery by setting up a [data transfer](https://docs.cloud.google.com/bigquery/docs/dts-introduction) or by using a [partner capability](https://docs.cloud.google.com/bigquery/docs/load-data-third-party) . Loading data to BigQuery is recommended for optimal data processing at scale.
@@ -77,6 +75,8 @@ The BigQuery [**Studio**](https://docs.cloud.google.com/bigquery/docs/query-over
     - **Stream data to BigQuery** : ingests data into BigQuery with low latency. You can use applications such as [Dataflow](https://docs.cloud.google.com/dataflow/docs/guides/write-to-bigquery) , [Pub/Sub](https://docs.cloud.google.com/pubsub/docs/overview) , or [partner solutions](https://docs.cloud.google.com/bigquery/docs/load-data-third-party) to ingest data from a data source.
 
     For more information about loading data into BigQuery, see [Introduction to loading data](https://docs.cloud.google.com/bigquery/docs/loading-data) .
+
+2.  ***Classic Explorer** tab of the left pane* : use the legacy version of the **Explorer** pane to view BigQuery resources.
 
 3.  ***Files** tab of the left pane* : use the **Files** tab to organize code assets such as saved queries and notebooks by using folders. For more information, see [Organize code assets with folders](https://docs.cloud.google.com/bigquery/docs/code-asset-folders) .
 

@@ -46,19 +46,21 @@ Select one of the following options:
 
 1.  Go to the **BigQuery** page.
 
-2.  In the **Data** pane, click **Add data** .
+2.  In the left pane, click **Explorer** .
+
+3.  In the **Explorer** pane, click **Add data** .
 
     The **Add data** dialog opens.
 
-3.  In the **Filter By** pane, in the **Data Source Type** section, select **Business Applications** .
+4.  In the **Filter By** pane, in the **Data Source Type** section, select **Business Applications** .
 
     Alternatively, in the **Search for data sources** field, you can enter `Spark` .
 
-4.  In the **Featured data sources** section, click **Apache Spark** .
+5.  In the **Featured data sources** section, click **Apache Spark** .
 
-5.  Click the **Apache Spark: BigQuery Federation** solution card.
+6.  Click the **Apache Spark: BigQuery Federation** solution card.
 
-6.  In the **External data source** pane, enter the following information:
+7.  In the **External data source** pane, enter the following information:
 
     - In the **Connection type** list, select **Apache Spark** .
 
@@ -72,11 +74,11 @@ Select one of the following options:
 
     - Optional: In the **History server cluster** field, enter a [Managed Service for Apache Spark Persistent History Server](https://docs.cloud.google.com/dataproc/docs/concepts/jobs/history-server#create_a_phs_cluster) .
 
-7.  Click **Create connection** .
+8.  Click **Create connection** .
 
-8.  Click **Go to connection** .
+9.  Click **Go to connection** .
 
-9.  In the **Connection info** pane, copy the service account ID for use in a following step.
+10. In the **Connection info** pane, copy the service account ID for use in a following step.
 
 ### bq
 

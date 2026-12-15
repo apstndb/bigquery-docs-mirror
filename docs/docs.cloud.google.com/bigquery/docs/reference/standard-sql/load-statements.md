@@ -89,7 +89,7 @@ You can't use the `LOAD DATA` statement to load data into a temporary table.
 
 > **Note:** Constraints cannot be specified on `ARRAY` or `STRUCT` elements.
 
-```
+```googlesql
 column :=
   column_name column_schema
 
@@ -139,7 +139,7 @@ identity_column :=
 
   If `simple_type` is a `STRING` , it supports an additional clause for [collation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/collation-concepts#collate_spec_details) , which defines how a resulting `STRING` can be compared and sorted. The syntax looks like this:
 
-  ```
+  ```googlesql
   STRING COLLATE collate_specification
   ```
 
@@ -687,7 +687,7 @@ The following examples show common use cases for the `LOAD DATA` statement.
 
 The following example loads an Avro file into a table. Avro is a self-describing format, so BigQuery infers the schema.
 
-```
+```sql
 LOAD DATA INTO mydataset.table1
   FROM FILES(
     format='AVRO',
@@ -697,7 +697,7 @@ LOAD DATA INTO mydataset.table1
 
 The following example loads two CSV files into a table, using schema autodetection.
 
-```
+```sql
 LOAD DATA INTO mydataset.table1
   FROM FILES(
     format='CSV',
@@ -709,7 +709,7 @@ LOAD DATA INTO mydataset.table1
 
 The following example loads a CSV file into a table, using a specified table schema.
 
-```
+```sql
 LOAD DATA INTO mydataset.table1(x INT64, y STRING)
   FROM FILES(
     skip_leading_rows=1,
@@ -722,7 +722,7 @@ LOAD DATA INTO mydataset.table1(x INT64, y STRING)
 
 The following example creates a new table with a description and an expiration time.
 
-```
+```sql
 LOAD DATA INTO mydataset.table1
   OPTIONS(
     description="my table",
@@ -738,7 +738,7 @@ LOAD DATA INTO mydataset.table1
 
 The following example overwrites an existing table.
 
-```
+```sql
 LOAD DATA OVERWRITE mydataset.table1
   FROM FILES(
     format='AVRO',
@@ -750,7 +750,7 @@ LOAD DATA OVERWRITE mydataset.table1
 
 The following example loads an Avro file into a temporary table.
 
-```
+```sql
 LOAD DATA INTO TEMP TABLE mydataset.table1
   FROM FILES(
     format='AVRO',
@@ -762,7 +762,7 @@ LOAD DATA INTO TEMP TABLE mydataset.table1
 
 The following example creates a table that is partitioned by the `transaction_date` field and clustered by the `customer_id` field. It also configures the partitions to expire after three days.
 
-```
+```sql
 LOAD DATA INTO mydataset.table1
   PARTITION BY transaction_date
   CLUSTER BY customer_id
@@ -779,7 +779,7 @@ LOAD DATA INTO mydataset.table1
 
 The following example loads data into a selected partition of an ingestion-time partitioned table:
 
-```
+```sql
 LOAD DATA INTO mydataset.table1
 PARTITIONS(_PARTITIONTIME = TIMESTAMP '2016-01-01')
   PARTITION BY _PARTITIONTIME
@@ -793,7 +793,7 @@ PARTITIONS(_PARTITIONTIME = TIMESTAMP '2016-01-01')
 
 The following example loads a set of external files that use a [hive partitioning](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-queries-gcs#supported_data_layouts) layout.
 
-```
+```sql
 LOAD DATA INTO mydataset.table1
   FROM FILES(
     format='AVRO',
@@ -808,7 +808,7 @@ LOAD DATA INTO mydataset.table1
 
 The following example infers the partitioning layout:
 
-```
+```sql
 LOAD DATA INTO mydataset.table1
   FROM FILES(
     format='AVRO',
@@ -820,7 +820,7 @@ LOAD DATA INTO mydataset.table1
 
 If you include both `column_list` and `WITH PARTITION COLUMNS` , then you must explicitly list the partitioning columns. For example, the following query returns an error:
 
-```
+```sql
 -- This query returns an error.
 LOAD DATA INTO mydataset.table1
   (
@@ -841,7 +841,7 @@ LOAD DATA INTO mydataset.table1
 
 The following example loads a parquet file named `sample.parquet` from an Amazon S3 bucket into the `test_parquet` table with an auto-detect schema:
 
-```
+```googlesql
 LOAD DATA INTO mydataset.testparquet
   FROM FILES (
     uris = ['s3://test-bucket/sample.parquet'],
@@ -854,7 +854,7 @@ LOAD DATA INTO mydataset.testparquet
 
 The following example loads a CSV file with the prefix `sampled*` from your Blob Storage into the `test_csv` table with predefined column partitioning by time:
 
-```
+```googlesql
 LOAD DATA INTO mydataset.test_csv (Number INT64, Name STRING, Time DATE)
   PARTITION BY Time
   FROM FILES (
@@ -868,7 +868,7 @@ LOAD DATA INTO mydataset.test_csv (Number INT64, Name STRING, Time DATE)
 
 The following example overwrites the existing table `test_parquet` with data from a file named `sample.parquet` with an auto-detect schema:
 
-```
+```googlesql
 LOAD DATA OVERWRITE mydataset.testparquet
   FROM FILES (
     uris = ['s3://test-bucket/sample.parquet'],

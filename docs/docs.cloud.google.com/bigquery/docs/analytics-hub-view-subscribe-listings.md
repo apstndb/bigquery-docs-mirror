@@ -228,13 +228,11 @@ To view linked datasets in your project, follow these steps:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the left pane, click database **Data Explorer** :
-
-    ![Highlighted button for the Data pane.](https://docs.cloud.google.com/static/bigquery/images/data-explorer-tab.png)
+2.  In the left pane, click category **Classic Explorer** .
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Data** pane, click the project name that contains the ![Sharing linked dataset icon.](https://docs.cloud.google.com/static/bigquery/images/analytics-hub-linked-dataset.png) linked dataset.
+3.  In the **Classic Explorer** pane, click the project name that contains the ![Sharing linked dataset icon.](https://docs.cloud.google.com/static/bigquery/images/analytics-hub-linked-dataset.png) linked dataset.
 
 Alternatively, you can search for and view linked datasets with [Knowledge Catalog](https://docs.cloud.google.com/knowledge-catalog/docs/search-assets) . To match all the BigQuery sharing linked datasets in your search query, use the `type=dataset.linked` predicate. For more information, see [Knowledge Catalog search syntax](https://docs.cloud.google.com/knowledge-catalog/docs/search-syntax) .
 

@@ -101,7 +101,7 @@ To create an empty clustered table with a schema definition:
     3.  In the **Schema** section, enter the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition. You can enter schema information manually by using one of the following methods:
         - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
-          ```
+          ```bash
           bq show --format=prettyjson dataset.table
           ```
 
@@ -118,7 +118,7 @@ Use the [`CREATE TABLE` DDL statement](https://docs.cloud.google.com/bigquery/do
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.myclusteredtable
     (
       customer_id STRING,
@@ -150,7 +150,7 @@ If you are creating a table in a project other than your default project, add th
 
 Enter the following command to create an empty clustered table with a schema definition:
 
-```
+```bash
 bq mk \
     --table \
     --expiration INTEGER1 \
@@ -502,7 +502,7 @@ To create a clustered table from a query result, use the [`CREATE TABLE` DDL sta
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE TABLE mydataset.clustered_table
     (
       customer_id STRING,
@@ -523,7 +523,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 Enter the following command to create a new, clustered destination table from a query result:
 
-```
+```bash
 bq --location=LOCATION query \
     --use_legacy_sql=false 'QUERY'
 ```
@@ -575,7 +575,7 @@ Use the [`LOAD DATA` statement](https://docs.cloud.google.com/bigquery/docs/refe
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     LOAD DATA INTO mydataset.mytable
     PARTITION BY transaction_date
     CLUSTER BY customer_id

@@ -50,7 +50,7 @@ Replace the following:
 
   > **Note:** You must use [a region qualifier](https://docs.cloud.google.com/bigquery/docs/information-schema-intro#region_qualifier) to query `INFORMATION_SCHEMA` views. The location of the query execution must match the region of the `INFORMATION_SCHEMA` view.
 
-```
+```googlesql
 -- Returns the history of BI Engine capacity.
 SELECT * FROM myproject.`region-us`.INFORMATION_SCHEMA.BI_CAPACITY_CHANGES;
 ```
@@ -63,7 +63,7 @@ To run the query against a project other than the project that the query is runn
 
 The following example gets all changes made to BI Engine capacity by a user with email `email@mycompanymail.com` :
 
-```
+```googlesql
 SELECT *
 FROM `my-project-id.region-us`.INFORMATION_SCHEMA.BI_CAPACITY_CHANGES
 WHERE user_email = "email@mycompanymail.com"
@@ -84,7 +84,7 @@ The result looks similar to the following:
 
 The following example gets BI Engine capacity changes for the last seven days:
 
-```
+```googlesql
 SELECT
   change_timestamp,
   size,

@@ -209,7 +209,7 @@ To get the best performance from queries against clustered tables, use the follo
 
 For context, the sample table used in the best practice examples is a clustered table that is created by using a DDL statement. The DDL statement creates a table named `ClusteredSalesData` . The table is clustered by the following columns: `customer_id` , `product_id` , `order_id` , in that sort order.
 
-```
+```googlesql
 CREATE TABLE
   `mydataset.ClusteredSalesData`
 PARTITION BY
@@ -230,7 +230,7 @@ When you specify a filter, use expressions that filter on the clustered columns 
 
 The following example queries the `ClusteredSalesData` clustered table that was created in the preceding example. The query includes a filter expression that filters on `customer_id` and then on `product_id` . This query optimizes performance by filtering the clustered columns in *sort order* —the column order given in the `CLUSTER BY` clause.
 
-```
+```googlesql
 SELECT
   SUM(totalSale)
 FROM
@@ -242,7 +242,7 @@ WHERE
 
 The following query does not filter the clustered columns in sort order. As a result, the performance of the query is not optimal. This query filters on `product_id` then on `order_id` (skipping `customer_id` ).
 
-```
+```googlesql
 SELECT
   SUM(totalSale)
 FROM
@@ -258,7 +258,7 @@ If you use a clustered column in a complex filter expression, the performance of
 
 For example, the following query won't prune blocks because a clustered column— `customer_id` —is used in a function in the filter expression.
 
-```
+```googlesql
 SELECT
   SUM(totalSale)
 FROM
@@ -269,7 +269,7 @@ WHERE
 
 To optimize query performance by pruning blocks, use simple filter expressions like the following. In this example, a simple filter is applied to the clustered column— `customer_id` .
 
-```
+```googlesql
 SELECT
   SUM(totalSale)
 FROM
@@ -284,7 +284,7 @@ If a filter expression compares a clustered column to another column (either a c
 
 The following query does not prune blocks because the filter expression compares a clustered column— `customer_id` to another column— `order_id` .
 
-```
+```googlesql
 SELECT
   SUM(totalSale)
 FROM

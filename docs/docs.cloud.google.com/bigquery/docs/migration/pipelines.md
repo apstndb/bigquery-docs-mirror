@@ -100,7 +100,7 @@ CDC works well with ELT because you want to store the original record before mak
 
 To make the EL part happen, you can process database logs by using CDC software such as [Datastream](https://docs.cloud.google.com/datastream) or open source tools like [Debezium](https://debezium.io/) and writing the records to BigQuery using [Dataflow](https://docs.cloud.google.com/dataflow) . Then you can use a SQL query to determine the latest version before you apply further transformations. Here's an example:
 
-```
+```googlesql
 WITH ranked AS (
   SELECT
     *,

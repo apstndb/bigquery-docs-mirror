@@ -89,7 +89,7 @@ The following restrictions apply to measure expressions:
 
 The following example creates a dataset called `university` and tables for colleges, departments, and courses:
 
-```
+```googlesql
 CREATE SCHEMA IF NOT EXISTS university;
 
 CREATE OR REPLACE TABLE university.College (
@@ -132,7 +132,7 @@ VALUES (1, 'Intro to CS', 1001, 3),
 
 The following statement creates a graph called `SchoolGraph` that defines measures on properties in the `Department` and `Course` nodes. You must provide an alias for properties defined by a measure.
 
-```
+```googlesql
 CREATE OR REPLACE PROPERTY GRAPH university.SchoolGraph
   NODE TABLES (
     university.College
@@ -180,7 +180,7 @@ A *derived measure* is a measure that references other measures defined on the s
 
 For example, in `university.Course` , the `computed_avg_credits` measure calculates the ratio between the measures `total_credits` and `course_count` :
 
-```
+```googlesql
 MEASURE(SAFE_DIVIDE(AGG(total_credits), NULLIF(AGG(course_count), 0))) AS computed_avg_credits
 ```
 
@@ -190,7 +190,7 @@ Derived measures retain the grain-locking property of the underlying element tab
 
 When you join tables, data is repeated every time there is a one-to-many relationship in your data. For example, if you join the `Course` , `Department` , and `College` tables, a department with multiple courses appears in multiple rows in the output:
 
-```
+```googlesql
 SELECT
   college_name,
   dept_name,
@@ -218,7 +218,7 @@ If you try to compute the total budget per college using `SUM(budget)` , the Com
 
 You can query a graph with measures using GQL, but your query can't directly reference any property defined by a measure. For example, the following query references nodes that have measure properties defined, but doesn't use or return any of the measure fields:
 
-```
+```googlesql
 GRAPH university.SchoolGraph
 MATCH (c:College)->(d:Department)->(course:Course)
 RETURN c.college_name, d.dept_name, course.course_name;
@@ -235,7 +235,7 @@ RETURN c.college_name, d.dept_name, course.course_name;
 
 To work with measures, you use the [`GRAPH_EXPAND`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/graph-sql-queries#graph_expand) table-valued function (TVF) to query your graph as a relational table:
 
-```
+```googlesql
 GRAPH_EXPAND(
   graph_name [, start_node => 'NodeName'] [, flatten_results => TRUE|FALSE]
 )
@@ -253,7 +253,7 @@ The function accepts the following arguments:
 
 When `flatten_results` is set to `TRUE` (the default mode), columns in the output table are named by concatenating the node or edge table label and the property name—for example, `Course_course_name` or `Department_total_budget` . The following query shows sample output from the `GRAPH_EXPAND` TVF:
 
-```
+```googlesql
 SELECT
   College_college_name,
   Department_dept_name,
@@ -278,7 +278,7 @@ You can't directly select a column for a property defined by a measure. Instead,
 
 The following query simultaneously calculates the total budget and total number of courses for each college:
 
-```
+```googlesql
 SELECT
   College_college_name,
   AGG(Department_total_budget) AS college_budget,
@@ -305,7 +305,7 @@ When you specify `flatten_results => FALSE` , `GRAPH_EXPAND` returns a hierarchi
 - Measures inside nested structs are queried using dot notation inside `AGG()` —for example, `AGG(DeptCourse.Department.total_budget)` .
 - If an element table has a property with the same name as an adjacent element table, then you can't query the graph using `flatten_results => FALSE` . You must flatten the results instead.
 
-```
+```googlesql
 SELECT
   DeptCourse.Department.dept_name AS department_name,
   DeptCourse.Department.CollegeDept.College.college_name,
@@ -324,7 +324,7 @@ Graphs often contain multiple root node tables, also called fact tables, that sh
 
 For example, you can add an `Instructor` table to the `university` dataset that also links to `Department` :
 
-```
+```googlesql
 CREATE OR REPLACE TABLE university.Instructor (
   instructor_id INT64 PRIMARY KEY NOT ENFORCED,
   instructor_name STRING,
@@ -342,7 +342,7 @@ VALUES (501, 'Dr. Dana', 1001, 120000),
 
 You can create a new graph called `university.SchoolGraphMultiRoot` that includes the `Instructor` node table and an edge from `Instructor` to `Department` :
 
-```
+```googlesql
 CREATE OR REPLACE PROPERTY GRAPH university.SchoolGraphMultiRoot
   NODE TABLES (
     university.College
@@ -379,7 +379,7 @@ CREATE OR REPLACE PROPERTY GRAPH university.SchoolGraphMultiRoot
 
 In this graph, both `Course` and `Instructor` serve as root node tables that link to `Department` and `College` . You can target either subgraph by passing `start_node` :
 
-```
+```googlesql
 -- Expand the Course subgraph (Course -> Department -> College)
 SELECT
   College_college_name,
@@ -397,7 +397,7 @@ GROUP BY College_college_name;
 
 To analyze metrics across multiple fact tables, query each subgraph by using `GRAPH_EXPAND` and join them on their shared dimensions in standard SQL:
 
-```
+```googlesql
 SELECT
   C.College_college_name,
   AGG(C.Course_course_count) AS total_courses,
@@ -432,7 +432,7 @@ Defining redundant properties on the edge table can cause the `GRAPH_EXPAND` fun
 
 A *many-to-many* (M:N) relationship occurs when a row in table `A` can correspond to multiple rows in table `B` , and a row in table `B` can correspond to multiple rows in table `A` . For example, one student can enroll in multiple courses and one course can have many students. You can separate a many-to-many relationship into two one-to-many relationships by using an *intermediate junction table* . For example, you can define an `Enrollment` table that contains foreign keys pointing to `Student` and `Course` tables. If you model an intermediate junction table as an edge table that connects two dimension node tables in your `CREATE PROPERTY GRAPH` statement, such as in the following example, then the `GRAPH_EXPAND` function ignores these edges because their relationship is ambiguous: not clearly many-to-one or one-to-one.
 
-```
+```googlesql
 CREATE PROPERTY GRAPH university.SchoolGraph
   NODE TABLES (
     university.Student,
@@ -450,7 +450,7 @@ If all edges in a graph are ignored, calls to `GRAPH_EXPAND` or `BQ.SHOW_GRAPH_E
 
 To correctly model an M:N relationship for measures, promote the intermediate junction table to a node table. In this structure, the junction node table serves as the single root node table (a node table with an in-degree of zero). Then, define two many-to-one (N:1) edge tables that share the junction table to connect N:1 to each of the dimension node tables:
 
-```
+```googlesql
 CREATE PROPERTY GRAPH university.SchoolGraph
   NODE TABLES (
     university.Student KEY (student_id),
@@ -481,7 +481,7 @@ If you define the expression as a [property](https://docs.cloud.google.com/bigqu
 
 The following example defines the same expression both ways on `university.Department` :
 
-```
+```googlesql
 university.Department
   KEY(dept_id)
   PROPERTIES(dept_id, dept_name, college_id, budget,
@@ -498,7 +498,7 @@ Both measures replace a `NULL` budget with `0` . The inline form also replaces t
 
 To view the schema of the table returned by the `GRAPH_EXPAND` function without calling the function, use the [`BQ.SHOW_GRAPH_EXPAND_SCHEMA` system procedure](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures#bqshow_graph_expand_schema) :
 
-```
+```googlesql
 DECLARE result_schema STRING DEFAULT '';
 
 -- View default flattened schema for a single-root graph:

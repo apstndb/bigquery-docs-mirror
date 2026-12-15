@@ -231,7 +231,7 @@ To create a Delta BigLake table, use the [`CREATE EXTERNAL TABLE` statement](htt
 
     Example:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL TABLE mydataset.mytable
     WITH CONNECTION `us-east1.myconnection`
     OPTIONS (
@@ -258,7 +258,7 @@ Use the [`CREATE OR REPLACE EXTERNAL TABLE` DDL statement](https://docs.cloud.go
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE
       `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
       WITH CONNECTION {`REGION.CONNECTION_ID` | DEFAULT}
@@ -334,7 +334,7 @@ Use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cl
 
 1.  Generate an [external table definition](https://docs.cloud.google.com/bigquery/external-table-definition#table-definition) , that describes the aspects of the table to change:
 
-    ```
+    ```bash
     bq mkdef --connection_id=PROJECT_ID.REGION.CONNECTION_ID \
     --source_format=TABLE_FORMAT \
     --metadata_cache_mode=CACHE_MODE \
@@ -379,7 +379,7 @@ Use the [`bq mkdef`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cl
 
 2.  Update the table using the new external table definition:
 
-    ```
+    ```bash
     bq update --max_staleness=STALENESS_INTERVAL \
     --external_table_definition=/tmp/DEFINITION_FILE \
     PROJECT_ID:DATASET.EXTERNAL_TABLE_NAME

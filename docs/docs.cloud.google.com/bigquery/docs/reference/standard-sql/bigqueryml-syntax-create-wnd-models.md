@@ -78,7 +78,7 @@ For example, \`myproject.mydataset.mymodel\`.
 
 ### `MODEL_TYPE`
 
-```
+```sql
 MODEL_TYPE = { 'DNN_LINEAR_COMBINED_CLASSIFIER' | 'DNN_LINEAR_COMBINED_REGRESSOR' }
 ```
 
@@ -100,13 +100,13 @@ The initial learn rate for training.
 
 To specify an initial learn rate for both the linear and DNN parts of the model, provide a `FLOAT64` value. For example:
 
-```
+```sql
 LEARN_RATE = 0.01
 ```
 
 To specify different initial learn rates for the linear and DNN parts of the model, provide an array of `STRUCT` values that each contain one `STRING` and one `FLOAT64` value. The string identifies the part of the model, and the float specifies the initial learn rate to use for that part of the model. For example:
 
-```
+```sql
 LEARN_RATE = [STRUCT('dnn', 0.001), STRUCT('linear', 0.01)]
 ```
 
@@ -126,13 +126,13 @@ Specifies the optimizer for training the model.
 
 To specify an optimizer for both the linear and DNN parts of the model, provide a `STRING` value. For example:
 
-```
+```sql
 OPTIMIZER = 'ADAGRAD'
 ```
 
 To specify different optimizers for the linear and DNN parts of the model, provide an array of `STRUCT` values that each contain two `STRING` values. The first string identifies the part of the model, and the second string specifies the optimizer to use for that part of the model. For example:
 
-```
+```sql
 OPTIMIZER = [STRUCT('dnn', 'ADAGRAD'), STRUCT('linear', 'SGD')]
 ```
 
@@ -282,7 +282,7 @@ The number of layers in `hidden_units` must be odd, and we recommend that the se
 
 The following example defines a model architecture that uses three hidden layers with 256, 128, and 64 nodes, respectively.
 
-```
+```googlesql
 HIDDEN_UNITS = [256, 128, 64]
 ```
 
@@ -290,7 +290,7 @@ If you are running hyperparameter tuning, then you must use the `HPARAM_CANDIDAT
 
 The following example represents a neural architecture search with three candidates, which include a single layer of 8 neurons, two layers of neurons with 8 and 16 in sequence, and three layers of neurons with 16, 32 and 64 in sequence, respectively.
 
-```
+```googlesql
 hidden_units=hparam_candidates([struct([8]), struct([8, 16]), struct([16, 32, 64])])
 ```
 
@@ -300,7 +300,7 @@ The valid range for the `INT64` arrays is `[1, ∞)` .
 
 **Syntax**
 
-```
+```googlesql
 AUTO_CLASS_WEIGHTS = { TRUE | FALSE }
 ```
 
@@ -314,7 +314,7 @@ By default, the training data used to create the model is unweighted. If the lab
 
 To balance every class, set this option to `TRUE` . Balance is accomplished using the following formula:
 
-```
+```googlesql
 total_input_rows / (input_rows_for_class_n * number_of_unique_classes)
 ```
 
@@ -338,7 +338,7 @@ An `ARRAY` of `STRUCT` values. Each `STRUCT` contains a `STRING` value that spec
 
 A `CLASS_WEIGHTS` value might look like the following example:
 
-```
+```googlesql
 CLASS_WEIGHTS = [STRUCT('example_label', .2)]
 ```
 
@@ -346,7 +346,7 @@ CLASS_WEIGHTS = [STRUCT('example_label', .2)]
 
 **Syntax**
 
-```
+```googlesql
 EARLY_STOP = { TRUE | FALSE }
 ```
 
@@ -404,7 +404,7 @@ An `INT64` value. The default value is `20` .
 
 **Syntax**
 
-```
+```googlesql
 WARM_START = { TRUE | FALSE }
 ```
 
@@ -424,7 +424,7 @@ A `BOOL` value. The default value is `FALSE` .
 
 **Syntax**
 
-```
+```googlesql
 DATA_SPLIT_METHOD = { 'AUTO_SPLIT' | 'RANDOM' | 'CUSTOM' | 'SEQ' | 'NO_SPLIT' }
 ```
 
@@ -581,7 +581,7 @@ An `INT64` value between `1` and `5` , inclusive. The default value is `1` .
 
 **Syntax**
 
-```
+```googlesql
 HPARAM_TUNING_ALGORITHM = { 'VIZIER_DEFAULT' | 'RANDOM_SEARCH' | 'GRID_SEARCH' }
 ```
 
@@ -605,13 +605,13 @@ Specify one of the following values:
 
 For `DNN_LINEAR_COMBINED_CLASSIFIER` models:
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'PRECISION' | 'RECALL' | 'ACCURACY' | 'F1_SCORE' | 'LOG_LOSS' | 'ROC_AUC' }
 ```
 
 For `DNN_LINEAR_COMBINED_REGRESSOR` models:
 
-```
+```sql
 HPARAM_TUNING_OBJECTIVES = { 'MEAN_ABSOLUTE_ERROR' | 'MEAN_SQUARED_ERROR' | 'MEAN_SQUARED_LOG_ERROR' | 'MEDIAN_ABSOLUTE_ERROR' | 'R2_SCORE' | 'EXPLAINED_VARIANCE' }
 ```
 
@@ -635,7 +635,7 @@ The Cloud Key Management Service [customer-managed encryption key (CMEK)](https:
 
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
-```
+```bash
 'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
 ```
 
@@ -643,7 +643,7 @@ A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
 BigQuery ML uses the following default values when building models:
 
-```
+```googlesql
 loss_reduction = losses_utils.ReductionV2.SUM_OVER_BATCH_SIZE
 
 batch_norm = False
@@ -677,7 +677,7 @@ For information about supported locations, see [Locations for non-remote models]
 
 The following example trains a Wide-and-Deep classifier model against `'mytable'` with `'mylabel'` as the label column.
 
-```
+```sql
 CREATE MODEL `project_id.mydataset.mymodel`
 OPTIONS(MODEL_TYPE='DNN_LINEAR_COMBINED_CLASSIFIER',
         ACTIVATION_FN = 'RELU',

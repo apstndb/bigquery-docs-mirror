@@ -12,7 +12,7 @@ This document describes the `ML.TFDV_VALIDATE` function, which you can use to co
 
 ## Syntax
 
-```
+```sql
 ML.TFDV_VALIDATE(
   base_statistics,
   study_statistics
@@ -52,7 +52,7 @@ ML.TFDV_VALIDATE(
 
 The following example returns the skew between training and serving data and also sets custom anomaly detection thresholds for two of the feature columns:
 
-```
+```sql
 DECLARE stats1 JSON;
 DECLARE stats2 JSON;
 
@@ -71,7 +71,7 @@ SELECT CURRENT_TIMESTAMP() AS t, stats1;
 
 The following example returns the drift between two sets of serving data:
 
-```
+```sql
 SELECT ML.TFDV_VALIDATE(
   (SELECT dataset_feature_statistics_list FROM `myproject.mydataset.servingJan24`),
   (SELECT * FROM ML.TFDV_DESCRIBE(TABLE `myproject.mydataset.serving`)),

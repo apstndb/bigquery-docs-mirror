@@ -22,7 +22,7 @@ EXAMPLES
 
 To list all migration workflows in location `EU` , run:
 
-```
+```bash
 gcloud beta bq migration-workflows list --location=eu
 ```
 
@@ -94,10 +94,10 @@ NOTES
 
 This command is currently in beta and might change without notice. These variants are also available:
 
-```
+```bash
 gcloud bq migration-workflows list
 ```
 
-```
+```bash
 gcloud alpha bq migration-workflows list
 ```

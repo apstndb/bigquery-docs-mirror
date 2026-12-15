@@ -128,7 +128,7 @@ Select one of the following options:
 
 Enter the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) and supply the transfer creation flag `--transfer_config` :
 
-```
+```bash
 bq mk \
     --transfer_config \
     --project_id=PROJECT_ID \
@@ -171,7 +171,7 @@ Replace the following:
 
 For example, the following command creates a Microsoft SQL Server transfer called `My Transfer` :
 
-```
+```bash
 bq mk \
     --transfer_config
     --target_dataset=mydataset
@@ -194,7 +194,7 @@ bq mk \
 
 When specifying multiple assets during an incremental transfer, the values of the `watermarkColumns` and `primaryKeys` fields correspond to the position of values in the `assets` field. In the following example, `dep_id` corresponds to the table `DB1/DEPARTMENT` , while `report_by` and `report_title` corresponds to the table `DB1/EMPLOYEES` .
 
-```
+```bash
 "primaryKeys":[['dep_id'], ['report_by','report_title']],
       "assets":["DB1/DEPARTMENT","DB1/EMPLOYEES"],
 ```

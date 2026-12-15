@@ -58,7 +58,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for the access control bindings for mydataset.
 SELECT * FROM myproject.`region-us`.INFORMATION_SCHEMA.OBJECT_PRIVILEGES
 WHERE object_name = "mydataset";
@@ -78,7 +78,7 @@ To run the query against a project other than the project that the query is runn
 
 The following example gets all access control metadata for the `mydataset` dataset in the `mycompany` project:
 
-```
+```googlesql
 SELECT *
 FROM mycompany.`region-us`.INFORMATION_SCHEMA.OBJECT_PRIVILEGES
 WHERE object_name = "mydataset"
@@ -103,7 +103,7 @@ The results should look like the following:
 
 The following example gets all access control information for the `testdata` table in the `mydataset` dataset:
 
-```
+```googlesql
 SELECT *
 FROM mycompany.`region-us`.INFORMATION_SCHEMA.OBJECT_PRIVILEGES
 WHERE object_schema = "mydataset" AND object_name = "testdata"

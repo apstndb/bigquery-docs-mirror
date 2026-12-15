@@ -175,7 +175,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 2.  Confirm that the dataset was created:
 
-    ```
+    ```bash
     bq ls
     ```
 
@@ -183,7 +183,7 @@ To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.
 
 Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
 
-```
+```json
 {
   "datasetReference": {
      "datasetId": "bqml_tutorial"
@@ -199,7 +199,7 @@ Create an object table over the art images in the public Cloud Storage [`gcs-pub
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE EXTERNAL TABLE `bqml_tutorial.met_images`
     WITH CONNECTION DEFAULT
     OPTIONS
@@ -224,7 +224,7 @@ Create a [Colab Enterprise notebook](https://docs.cloud.google.com/colab/docs/in
 
     2.  Copy and paste the following code into the code cell:
 
-        ```
+        ```python
         #@title Set up credentials
 
         from google.colab import auth
@@ -246,7 +246,7 @@ Create a [Colab Enterprise notebook](https://docs.cloud.google.com/colab/docs/in
 
     2.  Copy and paste the following code into the code cell:
 
-        ```
+        ```python
         #@title Enable data table display
         %load_ext google.colab.data_table
         ```
@@ -259,7 +259,7 @@ Create a [Colab Enterprise notebook](https://docs.cloud.google.com/colab/docs/in
 
     2.  Copy and paste the following code into the code cell:
 
-        ```
+        ```python
         #@title Util function to display images
         import io
         from PIL import Image
@@ -294,7 +294,7 @@ Create a [Colab Enterprise notebook](https://docs.cloud.google.com/colab/docs/in
 
     2.  Copy and paste the following code into the code cell:
 
-        ```
+        ```python
         #@title Display Met images
 
         inspect_obj_table_query = """
@@ -323,7 +323,7 @@ Create a remote model that represents a hosted Agent Platform multimodal embeddi
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE MODEL `bqml_tutorial.multimodal_embedding_model`
       REMOTE WITH CONNECTION DEFAULT
       OPTIONS (ENDPOINT = 'gemini-embedding-2-preview');
@@ -339,7 +339,7 @@ Generate embeddings from the images in the object table by using the [`AI.GENERA
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.met_image_embeddings`
     AS
     SELECT *
@@ -359,7 +359,7 @@ The `AI.GENERATE_EMBEDDING` function returns error details in the `status` colum
 
 2.  In the query editor, run the following query to see if there were any embedding generation failures:
 
-    ```
+    ```googlesql
     SELECT DISTINCT(status),
       COUNT(uri) AS num_rows
     FROM bqml_tutorial.met_image_embeddings
@@ -368,7 +368,7 @@ The `AI.GENERATE_EMBEDDING` function returns error details in the `status` colum
 
 3.  If rows with errors are returned, drop any rows where embedding generation failed:
 
-    ```
+    ```googlesql
     DELETE FROM `bqml_tutorial.met_image_embeddings`
     WHERE status = 'A retryable error occurred: RESOURCE_EXHAUSTED error from remote service/endpoint.';
     ```
@@ -381,7 +381,7 @@ You can optionally use the [`CREATE VECTOR INDEX` statement](https://docs.cloud.
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE
       VECTOR INDEX `met_images_index`
     ON
@@ -393,7 +393,7 @@ You can optionally use the [`CREATE VECTOR INDEX` statement](https://docs.cloud.
 
 3.  The vector index is created asynchronously. To check if the vector index has been created, query the [`INFORMATION_SCHEMA.VECTOR_INDEXES` view](https://docs.cloud.google.com/bigquery/docs/information-schema-vector-indexes) and confirm that the `coverage_percentage` value is greater than `0` , and the `last_refresh_time` value isn't `NULL` :
 
-    ```
+    ```googlesql
     SELECT table_name, index_name, index_status,
       coverage_percentage, last_refresh_time, disable_reason
     FROM bqml_tutorial.INFORMATION_SCHEMA.VECTOR_INDEXES
@@ -408,7 +408,7 @@ To search images that correspond to a specified text search string, you must fir
 
 2.  In the query editor, run the following query:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.search_embedding`
     AS
     SELECT * FROM AI.GENERATE_EMBEDDING(
@@ -427,7 +427,7 @@ Use the [`VECTOR_SEARCH` function](https://docs.cloud.google.com/bigquery/docs/r
 
 2.  In the query editor, run the following query to perform a semantic search and write the results to a table:
 
-    ```
+    ```googlesql
     CREATE OR REPLACE TABLE `bqml_tutorial.vector_search_results` AS
     SELECT base.uri AS gcs_uri, distance
     FROM
@@ -453,7 +453,7 @@ Visualize the semantic search results by using a notebook.
 
     2.  Copy and paste the following code into the code cell:
 
-        ```
+        ```python
         query = """
           SELECT * FROM `bqml_tutorial.vector_search_results`
           ORDER BY distance;

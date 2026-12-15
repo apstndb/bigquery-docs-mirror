@@ -58,7 +58,7 @@ Replace the following:
 
 **Example**
 
-```
+```googlesql
 -- Returns metadata for vector indexes in a single dataset.
 SELECT * FROM myDataset.INFORMATION_SCHEMA.VECTOR_INDEX_COLUMNS;
 ```
@@ -67,7 +67,7 @@ SELECT * FROM myDataset.INFORMATION_SCHEMA.VECTOR_INDEX_COLUMNS;
 
 The following query extracts information on columns that have vector indexes:
 
-```
+```googlesql
 SELECT table_name, index_name, index_column_name, index_field_path
 FROM my_project.dataset.INFORMATION_SCHEMA.VECTOR_INDEX_COLUMNS;
 ```

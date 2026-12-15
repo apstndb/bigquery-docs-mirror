@@ -28,7 +28,7 @@ Identifiers are names that are associated with columns, tables, fields, path exp
 
 Path expression examples:
 
-```
+```googlesql
 -- Valid. _5abc and dataField are valid identifiers.
 _5abc.dataField
 
@@ -59,66 +59,66 @@ abc5.GROUP
 
 Function examples:
 
-```
+```googlesql
 -- Valid. dataField is a valid identifier in a function called foo().
 foo().dataField
 ```
 
 Array access operation examples:
 
-```
+```googlesql
 -- Valid. dataField is a valid identifier in an array called items.
 items[OFFSET(3)].dataField
 ```
 
 Named query parameter examples:
 
-```
+```googlesql
 -- Valid. param and dataField are valid identifiers.
 @param.dataField
 ```
 
 Table name examples:
 
-```
+```googlesql
 -- Valid table path.
 myproject.mydatabase.mytable287
 ```
 
-```
+```googlesql
 -- Valid table path.
 myproject287.mydatabase.mytable
 ```
 
-```
+```googlesql
 -- Invalid table path. The project name starts with a number and is unquoted.
 287myproject.mydatabase.mytable
 ```
 
-```
+```googlesql
 -- Invalid table name. The table name is unquoted and isn't a valid
 -- dashed identifier, as the part after the dash is neither a number nor
 -- an identifier starting with a letter or an underscore.
 mytable-287a
 ```
 
-```
+```googlesql
 -- Valid table path.
 my-project.mydataset.mytable
 ```
 
-```
+```googlesql
 -- Valid table name.
 my-table
 ```
 
-```
+```googlesql
 -- Invalid table path because the dash isn't in the first part
 -- of the path.
 myproject.mydataset.my-table
 ```
 
-```
+```googlesql
 -- Invalid table path because a dataset name can't contain dashes.
 my-dataset.mytable
 ```
@@ -449,7 +449,7 @@ The range D800-DFFF isn't allowed, as these values are surrogate unicode values.
 
 Integer literals are either a sequence of decimal digits (0–9) or a hexadecimal value that's prefixed with " `0x` " or " `0X` ". Integers can be prefixed by " `+` " or " `-` " to represent positive and negative values, respectively. Examples:
 
-```
+```googlesql
 123
 0xABC
 -123
@@ -465,7 +465,7 @@ You can construct `NUMERIC` literals using the `NUMERIC` keyword followed by a f
 
 Examples:
 
-```
+```googlesql
 SELECT NUMERIC '0';
 SELECT NUMERIC '123456';
 SELECT NUMERIC '-3.14';
@@ -482,7 +482,7 @@ You can construct `BIGNUMERIC` literals using the `BIGNUMERIC` keyword followed 
 
 Examples:
 
-```
+```googlesql
 SELECT BIGNUMERIC '0';
 SELECT BIGNUMERIC '123456';
 SELECT BIGNUMERIC '-3.14';
@@ -497,7 +497,7 @@ A `BIGNUMERIC` literal represents a constant value of the [`BIGNUMERIC` data typ
 
 Syntax options:
 
-```
+```googlesql
 [+-]DIGITS.[DIGITS][e[+-]DIGITS]
 [+-][DIGITS].DIGITS[e[+-]DIGITS]
 DIGITSe[+-]DIGITS
@@ -507,7 +507,7 @@ DIGITSe[+-]DIGITS
 
 Examples:
 
-```
+```googlesql
 123.456e-67
 .1E4
 58.
@@ -532,7 +532,7 @@ Array literals are comma-separated lists of elements enclosed in square brackets
 
 Examples:
 
-```
+```googlesql
 [1, 2, 3]
 ['x', 'y', 'xy']
 ARRAY[1, 2, 3]
@@ -563,7 +563,7 @@ A struct literal represents a constant value of the [struct data type](https://d
 
 Syntax:
 
-```
+```googlesql
 DATE 'date_canonical_format'
 ```
 
@@ -571,13 +571,13 @@ Date literals contain the `DATE` keyword followed by [`date_canonical_format`](h
 
 For example, the following date literal represents September 27, 2014:
 
-```
+```googlesql
 DATE '2014-09-27'
 ```
 
 String literals in canonical date format also implicitly coerce to DATE type when used where a DATE-type expression is expected. For example, in the query
 
-```
+```googlesql
 SELECT * FROM foo WHERE date_col = "2014-09-27"
 ```
 
@@ -589,7 +589,7 @@ A date literal represents a constant value of the [date data type](https://docs.
 
 Syntax:
 
-```
+```googlesql
 TIME 'time_canonical_format'
 ```
 
@@ -597,7 +597,7 @@ Time literals contain the `TIME` keyword and [`time_canonical_format`](https://d
 
 For example, the following time represents 12:30 p.m.:
 
-```
+```googlesql
 TIME '12:30:00.45'
 ```
 
@@ -607,7 +607,7 @@ A time literal represents a constant value of the [time data type](https://docs.
 
 Syntax:
 
-```
+```googlesql
 DATETIME 'datetime_canonical_format'
 ```
 
@@ -615,7 +615,7 @@ Datetime literals contain the `DATETIME` keyword and [`datetime_canonical_format
 
 For example, the following datetime represents 12:30 p.m. on September 27, 2014:
 
-```
+```googlesql
 DATETIME '2014-09-27 12:30:00.45'
 ```
 
@@ -625,7 +625,7 @@ String literals with the canonical datetime format implicitly coerce to a dateti
 
 For example:
 
-```
+```googlesql
 SELECT * FROM foo
 WHERE datetime_col = "2014-09-27 12:30:00.45"
 ```
@@ -634,7 +634,7 @@ In the query above, the string literal `"2014-09-27 12:30:00.45"` is coerced to 
 
 A datetime literal can also include the optional character `T` or `t` . If you use this character, a space can't be included before or after it. These are valid:
 
-```
+```googlesql
 DATETIME '2014-09-27T12:30:00.45'
 DATETIME '2014-09-27t12:30:00.45'
 ```
@@ -645,7 +645,7 @@ A datetime literal represents a constant value of the [datatime data type](https
 
 Syntax:
 
-```
+```googlesql
 TIMESTAMP 'timestamp_canonical_format'
 ```
 
@@ -655,7 +655,7 @@ Timestamp literals support a range between the years 1 and 9999, inclusive. Time
 
 A timestamp literal can include a numerical suffix to indicate the time zone:
 
-```
+```googlesql
 TIMESTAMP '2014-09-27 12:30:00.45-08'
 ```
 
@@ -663,7 +663,7 @@ If this suffix is absent, the default time zone, UTC, is used.
 
 For example, the following timestamp represents 12:30 p.m. on September 27, 2014 in the default time zone, UTC:
 
-```
+```googlesql
 TIMESTAMP '2014-09-27 12:30:00.45'
 ```
 
@@ -671,7 +671,7 @@ For more information about time zones, see [Time zone](https://docs.cloud.google
 
 String literals with the canonical timestamp format, including those with time zone names, implicitly coerce to a timestamp literal when used where a timestamp expression is expected. For example, in the following query, the string literal `"2014-09-27 12:30:00.45 America/Los_Angeles"` is coerced to a timestamp literal.
 
-```
+```googlesql
 SELECT * FROM foo
 WHERE timestamp_col = "2014-09-27 12:30:00.45 America/Los_Angeles"
 ```
@@ -683,7 +683,7 @@ A timestamp literal can include these optional characters:
 
 If you use one of these characters, a space can't be included before or after it. These are valid:
 
-```
+```googlesql
 TIMESTAMP '2017-01-18T12:34:56.123456Z'
 TIMESTAMP '2017-01-18t12:34:56.123456'
 TIMESTAMP '2017-01-18 12:34:56.123456z'
@@ -700,7 +700,7 @@ GoogleSQL can represent a time zones using a string, which represents the [offse
 
 Examples:
 
-```
+```googlesql
 '-08:00'
 '-8:15'
 '+3:00'
@@ -712,7 +712,7 @@ Time zones can also be expressed using string [time zone names](https://docs.clo
 
 Examples:
 
-```
+```googlesql
 TIMESTAMP '2014-09-27 12:30:00 America/Los_Angeles'
 TIMESTAMP '2014-09-27 12:30:00 America/Argentina/Buenos_Aires'
 ```
@@ -721,7 +721,7 @@ TIMESTAMP '2014-09-27 12:30:00 America/Argentina/Buenos_Aires'
 
 Syntax:
 
-```
+```googlesql
 RANGE<T> '[lower_bound, upper_bound)'
 ```
 
@@ -729,60 +729,60 @@ A range literal contains a contiguous range between two [dates](https://docs.clo
 
 Example of a date range literal with a lower and upper bound:
 
-```
+```googlesql
 RANGE<DATE> '[2020-01-01, 2020-12-31)'
 ```
 
 Example of a datetime range literal with a lower and upper bound:
 
-```
+```googlesql
 RANGE<DATETIME> '[2020-01-01 12:00:00, 2020-12-31 12:00:00)'
 ```
 
 Example of a timestamp range literal with a lower and upper bound:
 
-```
+```googlesql
 RANGE<TIMESTAMP> '[2020-10-01 12:00:00+08, 2020-12-31 12:00:00+08)'
 ```
 
 Examples of a range literal without a lower bound:
 
-```
+```googlesql
 RANGE<DATE> '[UNBOUNDED, 2020-12-31)'
 ```
 
-```
+```googlesql
 RANGE<DATE> '[NULL, 2020-12-31)'
 ```
 
 Examples of a range literal without an upper bound:
 
-```
+```googlesql
 RANGE<DATE> '[2020-01-01, UNBOUNDED)'
 ```
 
-```
+```googlesql
 RANGE<DATE> '[2020-01-01, NULL)'
 ```
 
 Examples of a range literal that includes all possible values:
 
-```
+```googlesql
 RANGE<DATE> '[UNBOUNDED, UNBOUNDED)'
 ```
 
-```
+```googlesql
 RANGE<DATE> '[NULL, NULL)'
 ```
 
 There must be a single whitespace after the comma in a range literal, otherwise an error is produced. For example:
 
-```
+```googlesql
 -- This range literal is valid:
 RANGE<DATE> '[2020-01-01, 2020-12-31)'
 ```
 
-```
+```googlesql
 -- This range literal produces an error:
 RANGE<DATE> '[2020-01-01,2020-12-31)'
 ```
@@ -802,13 +802,13 @@ An interval literal can be used directly inside of the `SELECT` statement and as
 
 Syntax:
 
-```
+```googlesql
 INTERVAL step_size step_unit
 ```
 
 The single datetime part syntax includes an `INT64` expression and a single [interval-supported datetime part](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#interval_datetime_parts) . For example:
 
-```
+```googlesql
 -- 0 years, 0 months, 5 days, 0 hours, 0 minutes, 0 seconds (0-0 5 0:0:0)
 INTERVAL 5 DAY
 
@@ -821,7 +821,7 @@ INTERVAL 1 SECOND
 
 When a negative sign precedes the year or month part in an interval literal, the negative sign distributes over the years and months. Or, when a negative sign precedes the time part in an interval literal, the negative sign distributes over the hours, minutes, and seconds. For example:
 
-```
+```googlesql
 -- -2 years, -1 months, 0 days, 0 hours, 0 minutes, and 0 seconds (-2-1 0 0:0:0)
 INTERVAL -25 MONTH
 
@@ -835,7 +835,7 @@ For more information on how to construct interval with a single datetime part, s
 
 Syntax:
 
-```
+```googlesql
 INTERVAL datetime_parts_string starting_datetime_part TO ending_datetime_part
 ```
 
@@ -843,7 +843,7 @@ The range datetime part syntax includes a [datetime parts string](https://docs.c
 
 For example:
 
-```
+```googlesql
 -- 0 years, 0 months, 0 days, 10 hours, 20 minutes, 30 seconds (0-0 0 10:20:30.520)
 INTERVAL '10:20:30.52' HOUR TO SECOND
 
@@ -859,7 +859,7 @@ INTERVAL '1 5:30' DAY TO MINUTE
 
 When a negative sign precedes the year or month part in an interval literal, the negative sign distributes over the years and months. Or, when a negative sign precedes the time part in an interval literal, the negative sign distributes over the hours, minutes, and seconds. For example:
 
-```
+```googlesql
 -- -23 years, -2 months, 10 days, -12 hours, -30 minutes, and 0 seconds (-23-2 10 -12:30:0)
 INTERVAL '-23-2 10 -12:30' YEAR TO MINUTE
 
@@ -885,7 +885,7 @@ For more information on how to construct interval with a datetime part range, se
 
 Syntax:
 
-```
+```googlesql
 JSON 'json_formatted_data'
 ```
 
@@ -893,7 +893,7 @@ A JSON literal represents [JSON](https://en.wikipedia.org/wiki/JSON) -formatted 
 
 Example:
 
-```
+```googlesql
 JSON '
 {
   "id": 10,
@@ -969,7 +969,7 @@ You can optionally use a trailing comma ( `,` ) at the end of a column list in a
 
 **Example**
 
-```
+```googlesql
 SELECT name, release_date, FROM Books
 ```
 
@@ -985,7 +985,7 @@ Query parameters can't be used in the SQL body of these statements: `CREATE FUNC
 
 Syntax:
 
-```
+```googlesql
 @parameter_name
 ```
 
@@ -997,7 +997,7 @@ A named query parameter can start with an identifier or a reserved keyword. An i
 
 This example returns all rows where `LastName` is equal to the value of the named query parameter `myparam` .
 
-```
+```googlesql
 SELECT * FROM Roster WHERE LastName = @myparam
 ```
 
@@ -1009,7 +1009,7 @@ Positional query parameters are denoted using the `?` character. Positional para
 
 This query returns all rows where `LastName` and `FirstName` are equal to the values passed into this query. The order in which these values are passed in matters. If the last name is passed in first, followed by the first name, the expected results will not be returned.
 
-```
+```googlesql
 SELECT * FROM Roster WHERE FirstName = ? and LastName = ?
 ```
 
@@ -1023,22 +1023,22 @@ Use a single-line comment if you want the comment to appear on a line by itself.
 
 **Examples**
 
-```
+```googlesql
 # this is a single-line comment
 SELECT book FROM library;
 ```
 
-```
+```googlesql
 -- this is a single-line comment
 SELECT book FROM library;
 ```
 
-```
+```googlesql
 /* this is a single-line comment */
 SELECT book FROM library;
 ```
 
-```
+```googlesql
 SELECT book FROM library
 /* this is a single-line comment */
 WHERE book = "Ulysses";
@@ -1050,19 +1050,19 @@ Use an inline comment if you want the comment to appear on the same line as a st
 
 **Examples**
 
-```
+```googlesql
 SELECT book FROM library; # this is an inline comment
 ```
 
-```
+```googlesql
 SELECT book FROM library; -- this is an inline comment
 ```
 
-```
+```googlesql
 SELECT book FROM library; /* this is an inline comment */
 ```
 
-```
+```googlesql
 SELECT book FROM library /* this is an inline comment */ WHERE book = "Ulysses";
 ```
 
@@ -1072,7 +1072,7 @@ Use a multiline comment if you need the comment to span multiple lines. Nested m
 
 **Examples**
 
-```
+```googlesql
 SELECT book FROM library
 /*
   This is a multiline comment
@@ -1081,7 +1081,7 @@ SELECT book FROM library
 WHERE book = "Ulysses";
 ```
 
-```
+```googlesql
 SELECT book FROM library
 /* this is a multiline comment
 on two lines */
