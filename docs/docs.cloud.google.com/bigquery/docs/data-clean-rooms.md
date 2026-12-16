@@ -47,6 +47,15 @@ BigQuery data clean rooms use a publish and subscribe model of BigQuery data. Bi
 
 A data clean room is an environment for sharing sensitive data that helps prevent raw access and enforces query restrictions. Only users or groups added as data clean room subscribers can subscribe to the shared data. Data clean room owners can create any number of data clean rooms in BigQuery sharing.
 
+By default, BigQuery data clean rooms restrict subscriber data access to approved [query templates](https://docs.cloud.google.com/bigquery/docs/query-templates) .
+
+When you create a data clean room with query restrictions enabled, the following behaviors apply:
+
+- Table and view listings added to the data clean room are automatically hidden from subscribers' linked datasets. The `allowOnlyMetadataSharing` field is set to `true` and can't be cleared. Routine listings, such as query templates, remain visible.
+- Subscribers can't run ad hoc SQL queries directly against shared tables or views in the linked dataset. Subscribers can only run queries that you've defined and approved in query templates.
+
+If you need subscribers to run ad hoc SQL queries on shared tables or views, you can disable this setting when you create the data clean room. You can't change this setting after you create the data clean room.
+
 ### Shared resources
 
 A shared resource is the unit of data sharing in a data clean room. The resource must be a BigQuery table, view, or routine (table-valued function). As a data contributor, you create or use an existing BigQuery resource in your project to share with your data clean room subscribers.
@@ -165,15 +174,19 @@ To create a data clean room, select one of the following options:
 
     > **Note:** Once you enable and save email logging, you can't edit this setting. To disable email logging, delete the data clean room and recreate it without clicking the **Subscriber Email Logging** toggle.
 
-6.  Click **Create clean room** .
+6.  In the **Query restrictions** section, the **Restrict data access to approved query templates** checkbox is selected by default. Keep this option selected to restrict subscriber data access to approved query templates.
 
-7.  Optional: In the **Clean Room Permissions** section, add other data clean room owners, data contributors, or data clean room subscribers.
+    Clear this checkbox only if you want to let subscribers run ad hoc SQL queries on shared tables or views.
+
+7.  Click **Create clean room** .
+
+8.  Optional: In the **Clean Room Permissions** section, add other data clean room owners, data contributors, or data clean room subscribers.
 
     ![Create a data clean room pane in BigQuery sharing.](https://docs.cloud.google.com/static/bigquery/images/clean-room-create.png)
 
 ### API
 
-Use the [`projects.locations.dataExchanges.create` method](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges/create) and set the [sharing environment](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges#sharingenvironmentconfig) to `dcrExchangeConfig` .
+Use the [`projects.locations.dataExchanges.create` method](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges/create) and set the [sharing environment](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges#sharingenvironmentconfig) to `dcrExchangeConfig` . By default, the `secureDcrEnabled` field is `true` , which hides table and view listings in subscribers' linked datasets and restricts queries to approved query templates. To let subscribers run ad hoc SQL queries on shared tables or views, set the `secureDcrEnabled` field to `false` . You can't update the `secureDcrEnabled` field after you create the data clean room.
 
 The following example shows how to call the `projects.locations.dataExchanges.create` method using the `curl` command:
 
@@ -181,7 +194,11 @@ The following example shows how to call the `projects.locations.dataExchanges.cr
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/dataExchanges?dataExchangeId=CLEAN_ROOM_ID -d \
   '{
     "displayName": "CLEAN_ROOM_NAME",
-    "sharingEnvironmentConfig": {"dcrExchangeConfig": {}}
+    "sharingEnvironmentConfig": {
+      "dcrExchangeConfig": {
+        "secureDcrEnabled": true
+      }
+    }
   }'
 ```
 
@@ -473,6 +490,8 @@ Replace the following:
 - `VIEW_ID` : your view ID. The view that you add to a data clean room must be an [authorized view](https://docs.cloud.google.com/bigquery/docs/authorized-views) that is configured with [analysis rules](https://docs.cloud.google.com/bigquery/docs/analysis-rules) .
 
 By listing a resource in a data clean room, you grant all current and future data clean room subscribers access to the data in your shared resource.
+
+If query restrictions are enabled for a data clean room, BigQuery automatically hides every table and view listing you add from subscribers' linked datasets. Subscribers can query those shared resources only through approved [query templates](https://docs.cloud.google.com/bigquery/docs/query-templates) . In the Google Cloud console, the **Hide listing on linked dataset** checkbox is automatically selected and locked when the **Restrict data access to approved query templates** option is enabled. In the API, when the `secureDcrEnabled` field is `true` , the `allowOnlyMetadataSharing` field is set to `true` and can't be changed.
 
 If you create a listing with a shared resource that lacks an analysis rule, a warning indicates that subscribers can access raw data for that resource. If you confirm the warning, you can still create the listing.
 

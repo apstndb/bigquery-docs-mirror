@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/audit-logging
 uri: https://docs.cloud.google.com/bigquery/docs/audit-logging
 title: BigQuery Data Transfer Service audit logging
-description: Review Cloud Audit Logs for the BigQuery Data Transfer Service API (bigquerydatatransfer.googleapis.com) to audit transfer configuration and run activity in BigQuery.
+description: Review Cloud Audit Logs for BigQuery Data Transfer Service API (bigquerydatatransfer.googleapis.com) to audit transfer configurations and run activity.
 data_source: docs.cloud.google.com
 ---
 

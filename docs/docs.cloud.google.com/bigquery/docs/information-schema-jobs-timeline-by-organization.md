@@ -208,6 +208,10 @@ Replace the following:
 
   > **Note:** You must use [a region qualifier](https://docs.cloud.google.com/bigquery/docs/information-schema-intro#region_qualifier) to query `INFORMATION_SCHEMA` views. The location of the query execution must match the region of the `INFORMATION_SCHEMA` view.
 
+## Limitations
+
+Cross-organization queries aren't supported on the `INFORMATION_SCHEMA.JOBS_TIMELINE_BY_ORGANIZATION` view. The project running the query, the project specified in the view name, and any destination table project must belong to the same Google Cloud organization.
+
 ## Examples
 
 #### Example: See total slot usage per second

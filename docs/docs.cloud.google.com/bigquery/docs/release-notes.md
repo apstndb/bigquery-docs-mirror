@@ -20,6 +20,12 @@ Change
 
 In [BigQuery Studio](https://docs.cloud.google.com/bigquery/docs/bigquery-web-ui#studio-overview) , the **Classic Explorer** tab has been restored in place of the **Data** tab in the left pane, and the **Add data** button has been moved back to the **Explorer** tab.
 
+Feature
+
+You can upgrade the edition of your BigQuery [commitments and reservations](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition) in place without having to delete and recreate them.
+
+This feature is in [Preview](https://cloud.google.com/products#product-launch-stages) .
+
 ## December 14, 2026
 
 Feature

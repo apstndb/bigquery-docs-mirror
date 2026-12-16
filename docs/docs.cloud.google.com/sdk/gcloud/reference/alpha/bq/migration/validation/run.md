@@ -20,6 +20,12 @@ DESCRIPTION
 
 The client runs on this machine and requires Java 11 or later on your `PATH` ; the `bqms` component of the gcloud CLI, which contains the client, is installed on first use if it is missing. The client authenticates to Google Cloud with Application Default Credentials (for example, from [`gcloud auth application-default login`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login) ), which must be allowed to write to the Cloud Storage staging location, to create BigQuery Migration Service workflows in the project of the migrated tables, and to run BigQuery jobs in that project that read the migrated tables and write the validation results. The credentials of the source data warehouse are read from the `connections.yaml` file of the configuration. To pass additional options to the Java virtual machine, set the `JAVA_OPTS` environment variable, for example `export JAVA_OPTS=-Xmx8G` (Linux and macOS) or `set JAVA_OPTS=-Xmx8G` (Windows Command Prompt).
 
+For most supported source databases, the validation client automatically downloads the required JDBC driver from Maven Central on first use, verifies its SHA-256 checksum, and caches it in `~/.cache/google-cloud-bqms/drivers/` (or `$XDG_CACHE_HOME/google-cloud-bqms/drivers/` ).
+
+For databases that require user-supplied drivers (such as Teradata and Apache Hive, which requires a self-contained standalone uber-JAR providing `org.apache.hive.jdbc.HiveDriver` ) or to override a driver in an offline environment, place the driver JAR in `./drivers/` , `<sdk_root>/platform/bqms/drivers/` , or `BQMS_DRIVER_DIR` (and optionally set `BQMS_AUTO_DOWNLOAD_DRIVERS=false` or `BQMS_MAVEN_MIRROR` ).
+
+For details, see <https://cloud.google.com/bigquery/docs/migration/migration-validation#supported-data-warehouses> .
+
 Arguments after `--` are forwarded to the validation client unchanged.
 
 EXAMPLES

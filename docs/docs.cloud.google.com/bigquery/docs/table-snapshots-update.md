@@ -28,7 +28,7 @@ The predefined BigQuery roles that provide the required permission are as follow
 
 | **Role**                                                                          | **Resource**       |
 |-----------------------------------------------------------------------------------|--------------------|
-| Any of the following: `bigquery.dataEditor` `bigquery.dataOwner` `biguqery.admin` | The table snapshot |
+| Any of the following: `bigquery.dataEditor` `bigquery.dataOwner` `bigquery.admin` | The table snapshot |
 
 ## Limitations
 

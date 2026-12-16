@@ -12,7 +12,7 @@ gcloud alpha bq migration metadata extract - extract metadata from a source data
 
 SYNOPSIS
 
-`gcloud alpha bq migration metadata extract` [`--connector`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--connector) = `CONNECTOR` [`--output`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--output) = `OUTPUT` \[ [`--endpoint-mode`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--endpoint-mode) = `ENDPOINT_MODE` \] \[ [`--expected-owner`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--expected-owner) = `EXPECTED_OWNER` \] \[ [`--run-mode`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--run-mode) = `RUN_MODE` ; default="local"\] \[ [`--no-address`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--address) [`--gce-instance`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--gce-instance) = `GCE_INSTANCE` [`--gce-service-account`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--gce-service-account) = `GCE_SERVICE_ACCOUNT` [`--gce-startup-script-url`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--gce-startup-script-url) = `GCE_STARTUP_SCRIPT_URL` [`--network`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--network) = `NETWORK` [`--secret`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--secret) = `SECRET` [`--service-account-user`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--service-account-user) = `SERVICE_ACCOUNT_USER` [`--subnet`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--subnet) = `SUBNET` [`--zone`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--zone) = `ZONE` \] \[ [`GCLOUD_WIDE_FLAG`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#GCLOUD-WIDE-FLAGS)` …` \] \[-- [`EXTRACTOR_ARGS`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#EXTRACTOR_ARGS) …\]
+`gcloud alpha bq migration metadata extract` [`--connector`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--connector) = `CONNECTOR` [`--output`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--output) = `OUTPUT` \[ [`--endpoint-mode`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--endpoint-mode) = `ENDPOINT_MODE` \] \[ [`--expected-owner`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--expected-owner) = `EXPECTED_OWNER` \] \[ [`--run-mode`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--run-mode) = `RUN_MODE` ; default="local"\] \[ [`--no-address`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--address) [`--gce-instance`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--gce-instance) = `GCE_INSTANCE` [`--gce-service-account`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--gce-service-account) = `GCE_SERVICE_ACCOUNT` [`--gce-startup-script-url`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--gce-startup-script-url) = `GCE_STARTUP_SCRIPT_URL` [`--network`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--network) = `NETWORK` [`--service-account-user`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--service-account-user) = `SERVICE_ACCOUNT_USER` [`--subnet`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--subnet) = `SUBNET` [`--zone`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--zone) = `ZONE` [`--password-secret-version`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--password-secret-version) = `PASSWORD_SECRET_VERSION` \| [`--prompt-for-password`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#--prompt-for-password) \] \[ [`GCLOUD_WIDE_FLAG`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#GCLOUD-WIDE-FLAGS)` …` \] \[-- [`EXTRACTOR_ARGS`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract#EXTRACTOR_ARGS) …\]
 
 DESCRIPTION
 
@@ -20,7 +20,15 @@ DESCRIPTION
 
 By default ( `--run-mode=local` ), the extractor runs on this machine and writes its output archive to `--output` , which can be either a local file or directory path or a Cloud Storage URI ( `gs://bucket/path` ). Writing to Cloud Storage in local mode uses Application Default Credentials (for example, from [`gcloud auth application-default login`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login) ). Local mode requires Java 11 or later on your `PATH` ; the `bqms` component of the gcloud CLI, which contains the extractor, is installed on first use if it is missing. To pass additional options to the Java virtual machine, set the `JAVA_OPTS` environment variable, for example `export JAVA_OPTS=-Xmx8G` (Linux and macOS) or `set JAVA_OPTS=-Xmx8G` (Windows Command Prompt) for large extractions, or `-Djavax.net.ssl.trustStore=…` for a custom trust store.
 
-With `--run-mode=cloud` , the extractor runs on a Compute Engine instance in your project instead and writes its output archive to the Cloud Storage URI given by `--output` . The forwarded arguments are passed to the instance through a Secret Manager secret (see `--secret` ); because the instance cannot prompt for input, include connection credentials such as `--password` in them.
+In local mode ( `--run-mode=local` ), the `bqms` component automatically downloads the required JDBC driver from Maven Central on first use for the `postgresql` , `greenplum` , `snowflake` , `redshift` (username/password authentication), `oracle` , `mysql` , and `sqlserver` connector families (including `-logs` and `-stats` variants), verifies its SHA-256 checksum, and caches it in `~/.cache/google-cloud-bqms/drivers/` (or `$XDG_CACHE_HOME/google-cloud-bqms/drivers/` ).
+
+To override an automatically downloaded driver or run in an offline environment, pass `--driver` after `--` or place the driver JAR in `./drivers/` , `<sdk_root>/platform/bqms/drivers/` , or the directory specified by `BQMS_DRIVER_DIR` (and optionally set `BQMS_AUTO_DOWNLOAD_DRIVERS=false` or `BQMS_MAVEN_MIRROR` ).
+
+For connectors that require user-supplied proprietary JDBC drivers ( `teradata` , `netezza` , and `vertica` ), download the vendor driver JAR and pass its path with `--driver` after `--` .
+
+The `hiveql` connector connects over Thrift without a JDBC driver. `databricks` uses the REST API for Unity Catalog, while `databricks` and `databricks-logs` automatically download `databricks-jdbc` when `--warehouse` or `--cluster` is passed; for offline overrides, place the driver JAR in `./drivers/` , `<sdk_root>/platform/bqms/drivers/` , or `BQMS_DRIVER_DIR` (Databricks connectors do not accept `--driver` ).
+
+With `--run-mode=cloud` , the extractor runs on a Compute Engine instance in your project instead and writes its output archive to the Cloud Storage URI given by `--output` . Non-secret arguments after `--` are passed to the instance through instance metadata. To supply a database password in cloud mode without exposing it in shell history or CLI logs, either pass `--password-secret-version` referencing an existing Secret Manager secret version containing only the password (recommended for automation), or pass `--prompt-for-password` (or a bare `--password` flag after `--` ) to be prompted interactively. Inline credential flags (such as `--password=VALUE` ) and credentials embedded in `--url` are rejected in cloud mode.
 
 When `--output` is a Cloud Storage URI ( `gs://bucket/path` ), the command verifies before running the extractor that the bucket belongs to `--expected-owner` (or the active `core/project` property if `--expected-owner` is not specified) and does not allow public access. This requires `storage.buckets.list` permission (for example, `roles/storage.bucketViewer` ) on the owner project, object write permissions ( `roles/storage.objectUser` or `roles/storage.objectCreator` ) on the bucket, and `storage.buckets.getIamPolicy` permission ( `roles/storage.admin` ) on the bucket if Public Access Prevention is not enforced on the bucket.
 
@@ -34,10 +42,16 @@ To extract Snowflake metadata to `gs://my-bucket/snowflake/` using the extractor
 gcloud alpha bq migration metadata extract --connector=snowflake --output=gs://my-bucket/snowflake/ -- --host=my-account.snowflakecomputing.com --user=my-user --database=MY_DB --warehouse=MY_WH
 ```
 
-To run the same extraction on a Compute Engine instance in zone `us-central1-a` , run:
+To run the same extraction interactively on a Compute Engine instance in zone `us-central1-a` (prompting for the password), run:
 
 ```bash
-gcloud alpha bq migration metadata extract --connector=snowflake --output=gs://my-bucket/snowflake/ --run-mode=cloud --zone=us-central1-a -- --host=my-account.snowflakecomputing.com --user=my-user --password=my-password --database=MY_DB --warehouse=MY_WH
+gcloud alpha bq migration metadata extract --connector=snowflake --output=gs://my-bucket/snowflake/ --run-mode=cloud --zone=us-central1-a --prompt-for-password -- --host=my-account.snowflakecomputing.com --user=my-user --database=MY_DB --warehouse=MY_WH
+```
+
+To run an automated extraction on a Compute Engine instance using a database password stored in Secret Manager, run:
+
+```bash
+gcloud alpha bq migration metadata extract --connector=snowflake --output=gs://my-bucket/snowflake/ --run-mode=cloud --zone=us-central1-a --password-secret-version=projects/my-project/secrets/db-password/versions/latest -- --host=my-account.snowflakecomputing.com --user=my-user --database=MY_DB --warehouse=MY_WH
 ```
 
 POSITIONAL ARGUMENTS
@@ -100,22 +114,6 @@ URL to startup script.
 
 Network for Compute Engine instance.
 
-Secret resource - The secret used to pass the extractor arguments to the Compute Engine instance. This represents a Cloud resource. (NOTE) Some attributes are not given arguments in this group but can be set in other ways.
-
-To set the `project` attribute:
-
-- provide the argument `--secret` on the command line with a fully specified name;
-- provide the argument `--project` on the command line;
-- set the property `core/project` .
-
-`--secret` = `SECRET`
-
-ID of the secret or fully qualified identifier for the secret.
-
-To set the `secret` attribute:
-
-- provide the argument `--secret` on the command line.
-
 `--service-account-user` = `SERVICE_ACCOUNT_USER`
 
 User to grant serviceAccountUser role.
@@ -127,6 +125,16 @@ Subnet for Compute Engine instance.
 `--zone` = `ZONE`
 
 Zone to launch Compute Engine instance.
+
+Database password options for cloud mode.
+
+At most one of these can be specified:
+
+`--password-secret-version` = `PASSWORD_SECRET_VERSION`  
+Resource name of an existing Secret Manager secret version ( `projects/PROJECT/secrets/SECRET/versions/VERSION` ) containing only the database password. The secret is read by the Compute Engine instance and is never modified by this command.
+
+`--prompt-for-password`  
+Prompt interactively for the database password before launching the Compute Engine instance. The password is stored in a temporary Secret Manager secret with a short TTL and deleted when extraction finishes.
 
 GCLOUD WIDE FLAGS
 

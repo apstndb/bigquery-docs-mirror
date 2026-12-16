@@ -418,11 +418,7 @@ Replace the following:
 
 ### Upgrade commitments to a new edition
 
-You can't directly upgrade a commitment to a new edition. For example, you can't upgrade a commitment from the Enterprise edition to the Enterprise Plus edition. Instead, follow these steps to upgrade a commitment:
-
-1.  [Create a new commitment](https://docs.cloud.google.com/bigquery/docs/reservations-commitments#purchase-commitment) . Choose the appropriate upgraded edition. Note that this new commitment has a different commitment end date than your existing commitment.
-
-2.  [Contact support](https://docs.cloud.google.com/bigquery/docs/getting-support) to request a cancellation of your existing commitment.
+For information about how to upgrade your commitments and reservations to a new edition, see [Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition) .
 
 ## Commitment expiration
 

@@ -86,9 +86,9 @@ FROM
   - `ARRAY<STRING>`
   - `ARRAY<INT64>`
 
-- `HORIZON` : an `INT64` value that specifies the number of time series data points to forecast. The default value is `10` . The valid input range for the `TimesFM 2.5` model is `[1, 10,000]` . The valid input range for the `TimesFM 3.0` model is `[1, 1024]` . This argument can't be used with the `forecast_end_timestamp` argument.
+- `HORIZON` : an `INT64` value that specifies the number of time series data points to forecast. The default value is `10` . The valid input range is `[1, 10000]` . This argument can't be used with the `forecast_end_timestamp` argument.
 
-- `FORECAST_END_TIMESTAMP` : a timestamp literal value that specifies the end timestamp for the forecasted values. The horizon is calculated based on the end timestamp and the frequency provided from the input table for each time series. If the calculated horizon is out of the valid range `[1, 10,000]` , the query returns an error. You can then adjust the `forecast_end_timestamp` value so that the calculated horizon is within the valid range. This argument can't be used with the `horizon` argument.
+- `FORECAST_END_TIMESTAMP` : a timestamp literal value that specifies the end timestamp for the forecasted values. The horizon is calculated based on the end timestamp and the frequency provided from the input table for each time series. If the calculated horizon is out of the valid range `[1, 10000]` , the query returns an error. You can then adjust the `forecast_end_timestamp` value so that the calculated horizon is within the valid range. This argument can't be used with the `horizon` argument.
 
 - `CONFIDENCE_LEVEL` : a `FLOAT64` value that specifies the percentage of the future values that fall in the prediction interval. The default value is `0.95` . The valid input range is `[0, 1)` .
 
@@ -98,14 +98,15 @@ FROM
 
 - `CONTEXT_WINDOW` : an `INT64` value that specifies the context window length used by BigQuery ML's built-in TimesFM model. The context window length determines how many of the most recent data points from the input time series are used by the model. For example, if your time series date range is March 1 to April 15, data points are selected starting at April 15 and working backwards. Valid values for models are as follows:
 
-  | **Model name** | **Supported context window length**                     |
-  |----------------|---------------------------------------------------------|
-  | `TimesFM 2.5`  | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360        |
-  | `TimesFM 3.0`  | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | **Model name** | **Supported context window length**              |
+  |----------------|--------------------------------------------------|
+  | `TimesFM 2.5`  | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360 |
+  | `TimesFM 3.0`  | An integer in the range `[64, 14336]`            |
 
-  If you don't specify a `CONTEXT_WINDOW` value, `AI.FORECAST` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series. The maximum length is 15,360 for `TimesFM 2.5` and 2,048 for `TimesFM 3.0` .
+  If you don't specify a `CONTEXT_WINDOW` value:
 
-  For `TimesFM 3.0` , the selected length is a multiple of 32 in the range `[64, 2048]` . For `TimesFM 2.5` , the following table shows the relationship between the number of time series data points and the selected context window length:
+  - For `TimesFM 3.0` , `AI.FORECAST` uses all available historical data points in each time series, up to 14,336 points.
+  - For `TimesFM 2.5` , `AI.FORECAST` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series, up to 15,360 points. The following table shows the relationship between the number of time series data points and the selected context window length for `TimesFM 2.5` :
 
   | Number of time series data points | Context window length |
   |-----------------------------------|-----------------------|
@@ -120,7 +121,7 @@ FROM
   | `(8192, 15360]`                   | 15,360                |
   | `> 15360`                         | 15,360                |
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum number of time series data points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is the maximum number of time series data points that are passed to the model. Any additional time series data points in the input data are ignored.
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series data points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is the maximum number of time series data points that are passed to the model. Any additional time series data points in the input data are ignored.
 
 ### Multivariate
 
@@ -137,6 +138,7 @@ FROM AI.FORECAST(
   model => 'MODEL'
   [, id_cols => [ID_COLS]]
   [, horizon => HORIZON]
+  [, forecast_end_timestamp => FORECAST_END_TIMESTAMP]
   [, confidence_level => CONFIDENCE_LEVEL]
   [, context_window => CONTEXT_WINDOW]
   [, past_covariate_cols => [PAST_COVARIATE_COLS]]
@@ -192,7 +194,9 @@ FROM AI.FORECAST(
 
   > **Note:** When you use `FUTURE_COVARIATE_COLS` , *all* input columns must have data spanning the entire `CONTEXT_WINDOW` + `HORIZON` length.
 
-- `HORIZON` : an `INT64` value that specifies the number of time series data points to forecast. The default value is `10` . The valid input range for the `TimesFM 3.0` model is `[1, 1024]` . This argument can't be used with the `forecast_end_timestamp` argument.
+- `HORIZON` : an `INT64` value that specifies the number of time series data points to forecast. The default value is `10` . The valid input range for the `TimesFM 3.0` model is `[1, 10000]` . This argument can't be used with the `forecast_end_timestamp` argument.
+
+- `FORECAST_END_TIMESTAMP` : a timestamp literal value that specifies the end timestamp for the forecasted values. The horizon is calculated based on the end timestamp and the frequency provided from the input table for each time series. If the calculated horizon is out of the valid range `[1, 10000]` , the query returns an error. You can then adjust the `forecast_end_timestamp` value so that the calculated horizon is within the valid range. This argument can't be used with the `horizon` argument.
 
 - `ID_COLS` : an `ARRAY<STRING>` value that specifies the names of one or more ID columns. Each unique combination of IDs identifies a unique time series to forecast. Specify one or more values for this argument in order to forecast multiple time series using a single query. The columns that you specify must use one of the following data types:
 
@@ -205,13 +209,13 @@ FROM AI.FORECAST(
 
 - `CONTEXT_WINDOW` : an `INT64` value that specifies the context window length used by the TimesFM model. The context window length determines how many of the most recent data points from the input time series are used by the model. For example, if your time series date range is March 1 to April 15, data points are selected starting at April 15 and working backwards. Valid values for the `TimesFM 3.0` model are as follows:
 
-  | **Model name** | **Supported context window length**                     |
-  |----------------|---------------------------------------------------------|
-  | `TimesFM 3.0`  | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | **Model name** | **Supported context window length**   |
+  |----------------|---------------------------------------|
+  | `TimesFM 3.0`  | An integer in the range `[64, 14336]` |
 
-  If you don't specify a `CONTEXT_WINDOW` value, `AI.FORECAST` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series. The selected length is a multiple of 32 in the range `[64, 2048]` .
+  If you don't specify a `CONTEXT_WINDOW` value, `AI.FORECAST` uses all available historical data points in each time series, up to 14,336 points.
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum number of time series data points that are passed to the model. Any additional time series data points in the input data are ignored.
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series data points that are passed to the model. Any additional time series data points in the input data are ignored.
 
 - `OUTPUT_HISTORICAL_TIME_SERIES` : a `BOOL` value that determines whether the input data is returned along with the forecasted data. Set this argument to `TRUE` to return input data. The default value is `FALSE` .
 
@@ -433,6 +437,65 @@ The result is similar to the following, with values rounded for clarity. There i
 +------------+------------------------+--------------------+
 ```
 
+### Multivariate forecasting with categorical covariates
+
+The `past_covariate_cols` and `future_covariate_cols` parameters only accept numeric columns. To use a categorical ( `STRING` ) column as a covariate, convert it to an `INT64` column by using the [`ML.LABEL_ENCODER` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-label-encoder) before passing the data to `AI.FORECAST` .
+
+`TimesFM 3.0` interprets all numeric covariates, including `INT64` values, as continuous numbers. The `ML.LABEL_ENCODER` function maps discrete categories alphabetically to integers, which introduces an artificial ordering that can reduce forecasting accuracy for unordered categories. For example, the function maps days of the week as `Friday = 1` through `Wednesday = 7` , with `NULL` or unseen categories encoded as `0` . When a categorical column has only a few distinct values, typically fewer than three, creating separate binary ( `0` or `1` ) indicator columns avoids this ordering. When a column has more categories or you need to stay within the 32-column limit, `ML.LABEL_ENCODER` keeps the covariate in a single column.
+
+The following example uses the `ML.LABEL_ENCODER` function to encode the seven day-of-week names ( `Monday` through `Sunday` ) into a single `INT64` future covariate column and forecast daily bike trips:
+
+```googlesql
+WITH
+  raw_data AS (
+    SELECT
+      DATE(starttime) AS dt,
+      -- Set the target column to NULL for future dates to be forecasted.
+      IF(MIN(starttime) < '2016-06-01', COUNT(*), NULL) AS num_trips,
+      FORMAT_DATE('%A', DATE(MIN(starttime))) AS day_of_week
+    FROM `bigquery-public-data.new_york.citibike_trips`
+    WHERE starttime >= '2016-01-01' AND starttime < '2016-06-08'
+    GROUP BY dt
+  ),
+  encoded_data AS (
+    SELECT
+      dt,
+      num_trips,
+      -- Encode the categorical STRING column to INT64 across all rows.
+      ML.LABEL_ENCODER(day_of_week) OVER () AS day_of_week_encoded
+    FROM raw_data
+  )
+SELECT
+  FORMAT_DATE('%Y-%m-%d', dt) AS trip_date,
+  num_trips.value AS forecast_trips,
+  num_trips.prediction_interval_lower_bound AS trips_lb,
+  num_trips.prediction_interval_upper_bound AS trips_ub
+FROM
+  AI.FORECAST(
+    TABLE encoded_data,
+    model => 'TimesFM 3.0',
+    timestamp_col => 'dt',
+    target_cols => ['num_trips'],
+    future_covariate_cols => ['day_of_week_encoded']
+  );
+```
+
+The result is similar to the following, with values rounded for clarity:
+
+```
++------------+----------------+----------+----------+
+| trip_date  | forecast_trips | trips_lb | trips_ub |
++------------+----------------+----------+----------+
+| 2016-06-01 | 49450          | 36377    | 60616    |
+| 2016-06-02 | 49758          | 33883    | 62791    |
+| 2016-06-03 | 47017          | 28892    | 62059    |
+| 2016-06-04 | 39200          | 16907    | 57807    |
+| 2016-06-05 | 36994          | 14949    | 55309    |
+| 2016-06-06 | 42992          | 21453    | 60493    |
+| 2016-06-07 | 45167          | 23973    | 62148    |
++------------+----------------+----------+----------+
+```
+
 ## Locations
 
 `AI.FORECAST` and the TimesFM model are available in all [supported BigQuery ML locations](https://docs.cloud.google.com/bigquery/docs/locations#locations-for-non-remote-models) .
@@ -451,18 +514,16 @@ Queries that use CPU-backed models, such as `TimesFM 2.5` , process and stage da
 
 `AI.FORECAST` usage is billed at the evaluation, inspection, and prediction rate documented in the **BigQuery ML on-demand pricing** section of the [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing) page.
 
-During Preview, usage of `TimesFM 3.0` in BigQuery is billed in the following ways:
+BigQuery `TimesFM 3.0` uses token-based pricing in addition to standard [BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models) . You are charged for two components:
 
-- If you use Enterprise or Enterprise Plus edition, then your usage is billed in slots.
-- If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
-
-`TimesFM 3.0` will use a token based pricing from 12/14/2026 onwards. At that time, you will be charged for tokens consumed by the model in your query and BigQuery slots used or bytes processed for the rest of the query.
+- **`TimesFM 3.0` tokens** : tokens consumed by the `TimesFM 3.0` model in your query. For rates, see [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing) .
+- **BigQuery compute** : slots used under Enterprise or Enterprise Plus edition, or bytes processed under on-demand pricing, for the rest of the query.
 
 ## Limitations
 
 The following limitations apply to `AI.FORECAST` :
 
-- For multivariate forecasting with the `TimesFM 3.0` model, you can specify up to 16 columns in total across the `target_cols` , `past_covariate_cols` , and `future_covariate_cols` arguments. If you need to use more than 16 columns, contact <bqml-feedback@google.com> .
+- For multivariate forecasting with the `TimesFM 3.0` model, you can specify up to 32 columns in total across the `target_cols` , `past_covariate_cols` , and `future_covariate_cols` arguments. If you need to use more than 32 columns, contact <bqml-feedback@google.com> .
 - The `TimesFM 3.0` model can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 ## What's next

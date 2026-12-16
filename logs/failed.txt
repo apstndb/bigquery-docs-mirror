@@ -25,6 +25,7 @@
 200 https://cloud.google.com/bigquery/docs/metadata-indexing-managed-tables
 200 https://cloud.google.com/bigquery/docs/migration-assessment
 200 https://cloud.google.com/bigquery/docs/migration-intro
+200 https://cloud.google.com/bigquery/docs/migration/migration-validation
 200 https://cloud.google.com/bigquery/docs/object-table-introduction
 200 https://cloud.google.com/bigquery/docs/programmatic-analysis
 200 https://cloud.google.com/bigquery/docs/quickstarts/query-public-dataset-console
@@ -55,6 +56,8 @@
 200 https://cloud.google.com/bigquery/docs/working-with-transfers
 200 https://cloud.google.com/bigquery/docs/write-api
 200 https://cloud.google.com/bigquery/docs/write-api-streaming
+200 https://docs.cloud.google.com/bigquery/docs/audit-data-access
+200 https://docs.cloud.google.com/bigquery/docs/troubleshoot-audit-logs
 404 https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer/bq-performance-troubleshooting+feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/analysis-rules/bq-dcr-feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-listings/bq-data-sharing-feedback@google.com
@@ -181,6 +184,7 @@
 404 https://docs.cloud.google.com/bigquery/docs/repositories/bigquery-repositories-feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/reservations-assignments/bigquery-wlm-feedback@google.com
 404 https://docs.cloud.google.com/bigquery/docs/reservations-monitoring/mailto:bigquery-wlm-feedback@google.com
+404 https://docs.cloud.google.com/bigquery/docs/reservations-tasks/bigquery-wlm-workloads-swe@google.com
 404 https://docs.cloud.google.com/bigquery/docs/running-queries/bq-arrow-support-in-query-results-preview@google.com
 404 https://docs.cloud.google.com/bigquery/docs/sap-datasphere-federated-queries/bq-sap-federation-support@google.com
 404 https://docs.cloud.google.com/bigquery/docs/schedule-pipelines/bigquery-event-based-triggers@google.com

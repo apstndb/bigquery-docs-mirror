@@ -356,6 +356,8 @@ Replace the following:
 
 The `INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION` view includes jobs run by projects that belong to the current organization. Jobs run by projects from other organizations aren't available in this view, even when those jobs access resources in the current organization, such as shared datasets. For example, if you share a dataset with a project from another organization, any jobs that the project runs to access data in the dataset aren't included in this view.
 
+Cross-organization queries aren't supported on this view. The project running the query, the project specified in the view name, and any destination table project must belong to the same Google Cloud organization.
+
 ## Examples
 
 To run the query against a project other than your default project, add the project ID in the following format:

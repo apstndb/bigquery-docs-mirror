@@ -2,75 +2,76 @@
 name: documents/docs.cloud.google.com/bigquery/docs/generate-text-embedding-tutorial-open-models
 uri: https://docs.cloud.google.com/bigquery/docs/generate-text-embedding-tutorial-open-models
 title: Generate text embeddings by using an open model and the AI.GENERATE_EMBEDDING function
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Create a remote model over an open text embedding model and generate text embeddings in BigQuery by using the AI.GENERATE_EMBEDDING function.
 data_source: docs.cloud.google.com
 ---
 
-# Generate text embeddings by using an open model and the AI.GENERATE_EMBEDDING function
+You can run self-deployed open text embedding models in your project to have control over hardware and deployment settings for semantic search and clustering workloads in BigQuery. In this tutorial, you create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) over the Hugging Face [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) model and use the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) to generate embeddings for public movie reviews.
 
-This tutorial shows you how to create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) that's based on the open-source text embedding model [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) , and then how to use that model with the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) to embed movie reviews from the `bigquery-public-data.imdb.reviews` public table.
+## Objectives
 
-## Required permissions
-
-To run this tutorial, you need the following Identity and Access Management (IAM) roles:
-
-- Create and use BigQuery datasets, connections, and models: BigQuery Admin ( `roles/bigquery.admin` ).
-- Grant permissions to the connection's service account: Project IAM Admin ( `roles/resourcemanager.projectIamAdmin` ).
-- Deploy and undeploy models in Gemini Enterprise Agent Platform: Agent Platform Administrator ( `roles/aiplatform.admin` ).
-
-These predefined roles contain the permissions required to perform the tasks in this document. To see the exact permissions that are required, expand the **Required permissions** section:
-
-#### Required permissions
-
-- Create a dataset: `bigquery.datasets.create`
-- Create, delegate, and use a connection: `bigquery.connections.*`
-- Set the default connection: `bigquery.config.*`
-- Set service account permissions: `resourcemanager.projects.getIamPolicy` and `resourcemanager.projects.setIamPolicy`
-- Deploy and undeploy an Agent Platform model:
-  - `aiplatform.endpoints.deploy`
-  - `aiplatform.endpoints.undeploy`
-- Create a model and run inference:
-  - `bigquery.jobs.create`
-  - `bigquery.models.create`
-  - `bigquery.models.getData`
-  - `bigquery.models.updateData`
-  - `bigquery.models.updateMetadata`
-
-You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+- Create a BigQuery dataset.
+- Deploy the Qwen3-Embedding-0.6B open model as a BigQuery ML remote model.
+- Generate text embeddings for movie reviews by using the `AI.GENERATE_EMBEDDING` function.
+- Undeploy the open model to stop billing.
 
 ## Costs
 
 In this document, you use the following billable components of Google Cloud:
 
 - **BigQuery ML** : You incur costs for the data that you process in BigQuery.
-- **Gemini Enterprise Agent Platform** : You incur costs for calls to the Agent Platform model that's represented by the remote model.
+- **Gemini Enterprise Agent Platform** : Open models that you deploy to Agent Platform are charged per machine-hour. Billing starts as soon as the endpoint is set up and continues until you undeploy the model. For more information, see [Agent Platform prediction pricing](https://cloud.google.com/vertex-ai/pricing#prediction-prices) .
 
 To generate a cost estimate based on your projected usage, use the [pricing calculator](https://docs.cloud.google.com/products/calculator) .
 
 New Google Cloud users might be eligible for a [free trial](https://docs.cloud.google.com/free) .
 
-For more information about BigQuery pricing, see [BigQuery pricing](https://cloud.google.com/bigquery/pricing) in the BigQuery documentation.
-
-Open models that you deploy to Agent Platform are charged per machine-hour. This means billing starts as soon as the endpoint is fully set up, and continues until you undeploy it. For more information about Agent Platform pricing, see the [Agent Platform pricing](https://cloud.google.com/vertex-ai/pricing#prediction-prices) page.
+For more information about BigQuery pricing, see [BigQuery pricing](https://cloud.google.com/bigquery/pricing) .
 
 ## Before you begin
 
-1.  In the Google Cloud console, on the project selector page, select or create a Google Cloud project.
+### Required roles
 
-    **Roles required to select or create a project**
+To get the permissions that you need to complete this tutorial, ask your administrator to grant you the following IAM roles on your project:
 
-    - **Select a project** : Selecting a project doesn't require a specific IAM role—you can select any project that you've been granted a role on.
-    - **Create a project** : To create a project, you need the Project Creator role ( `roles/resourcemanager.projectCreator` ), which contains the `resourcemanager.projects.create` permission. [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+- Create and use BigQuery datasets, connections, and models: [BigQuery Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.admin) ( `roles/bigquery.admin` )
+- Grant roles to the connection's service account: [Project IAM Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager#resourcemanager.projectIamAdmin) ( `roles/resourcemanager.projectIamAdmin` )
+- Deploy and undeploy models in Agent Platform: [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
 
-    > **Note** : If you don't plan to keep the resources that you create in this procedure, create a project instead of selecting an existing project. After you finish these steps, you can delete the project, removing all resources associated with the project.
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-2.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
+These predefined roles contain the permissions required to complete this tutorial. To see the exact permissions that are required, expand the **Required permissions** section:
 
-3.  Enable the BigQuery, BigQuery Connection, and Agent Platform API APIs, if any are not already enabled.
+#### Required permissions
 
-    **Roles required to enable APIs**
+The following permissions are required to complete this tutorial:
 
-    To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+- Create and delete a dataset:
+  - `bigquery.datasets.create`
+  - `bigquery.datasets.delete`
+- Create, delegate, and use a connection:
+  - `bigquery.connections.create`
+  - `bigquery.connections.delegate`
+  - `bigquery.connections.get`
+  - `bigquery.connections.use`
+- Set the default connection:
+  - `bigquery.config.get`
+  - `bigquery.config.update`
+- Set service account permissions:
+  - `resourcemanager.projects.getIamPolicy`
+  - `resourcemanager.projects.setIamPolicy`
+- Deploy and undeploy an Agent Platform model:
+  - `aiplatform.endpoints.deploy`
+  - `aiplatform.endpoints.undeploy`
+- Create, use, and delete a model:
+  - `bigquery.jobs.create`
+  - `bigquery.models.create`
+  - `bigquery.models.delete`
+  - `bigquery.models.getData`
+  - `bigquery.models.updateData`
+  - `bigquery.models.updateMetadata`
+
+You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
 ## Create a dataset
 
@@ -133,33 +134,33 @@ Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/referen
 
 ## Create the remote model
 
-Create a remote model that represents a hosted Agent Platform model:
+Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) to automatically deploy the Qwen3-Embedding-0.6B open model to Agent Platform and create a remote model over it:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
 2.  In the query editor, run the following statement:
 
-```sql
-CREATE OR REPLACE MODEL `bqml_tutorial.qwen3_embedding_model`
-  REMOTE WITH CONNECTION DEFAULT
-  OPTIONS (
-    HUGGING_FACE_MODEL_ID = 'Qwen/Qwen3-Embedding-0.6B'
-);
-```
+    ```googlesql
+    CREATE OR REPLACE MODEL `bqml_tutorial.qwen3_embedding_model`
+      REMOTE WITH CONNECTION DEFAULT
+      OPTIONS (
+        HUGGING_FACE_MODEL_ID = 'Qwen/Qwen3-Embedding-0.6B'
+      );
+    ```
 
-The query takes up to 20 minutes to complete, after which the `qwen3_embedding_model` model appears in the `bqml_tutorial` dataset in the **Explorer** pane. Because the query uses a `CREATE MODEL` statement to create a model, there are no query results.
+The query takes up to 20 minutes to complete, after which the `qwen3_embedding_model` model appears in the `bqml_tutorial` dataset. Because the query uses a `CREATE MODEL` statement, there are no query results.
 
-## Perform text embedding
+## Generate text embeddings
 
-Perform text embedding on [IMDB](https://www.imdb.com/) movie reviews by using the remote model and the `AI.GENERATE_EMBEDDING` function:
+Generate text embeddings for movie reviews in the `bigquery-public-data.imdb.reviews` public table by using the remote model and the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) :
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the query editor, enter the following statement to perform text embedding on five movie reviews:
+2.  To generate embeddings for five movie reviews, run the following statement in the query editor:
 
-    ```sql
+    ```googlesql
     SELECT
-      *
+      embedding, status, content
     FROM
       AI.GENERATE_EMBEDDING(
         MODEL `bqml_tutorial.qwen3_embedding_model`,
@@ -174,18 +175,31 @@ Perform text embedding on [IMDB](https://www.imdb.com/) movie reviews by using t
       );
     ```
 
-    The results include the following columns:
+    The output is similar to the following:
 
-    - `embedding` : an array of double to represent the generated embeddings.
-    - `status` : the API response status for the corresponding row. If the operation was successful, this value is empty.
-    - `content` : the input text from which to extract embeddings.
-    - All of the columns from the `bigquery-public-data.imdb.reviews` table.
+    ```
+    +--------------+--------+---------------------------------+
+    | embedding    | status | content                         |
+    +--------------+--------+---------------------------------+
+    | -0.022438051 |        | First of all, I really can't    |
+    | -0.018783214 |        | understand how some people      |
+    | ...          |        | "enjoyed" this movie. It's...   |
+    +--------------+--------+---------------------------------+
+    | -0.023986168 |        | This movie should have come     |
+    | -0.016042698 |        | with a disclaimer that it was   |
+    | ...          |        | akin to the Left Behind...      |
+    +--------------+--------+---------------------------------+
+    | ...          |        | ...                             |
+    +--------------+--------+---------------------------------+
+    ```
 
-## Undeploy model
+    For more information about the returned columns, see [`AI.GENERATE_EMBEDDING` output](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding#output) .
 
-If you choose not to [delete your project as recommended](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding-tutorial-open-models#clean_up) , you must undeploy the Qwen3 embedding model in Agent Platform to avoid continued billing for it. BigQuery automatically undeploys the model after a specified period of idleness (6.5 hours by default). Alternatively, you can immediately undeploy the model by using the [`ALTER MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-alter-model) , as shown in the following example:
+## Undeploy the model
 
-```sql
+If you choose not to [delete your project or individual resources](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding-tutorial-open-models#clean-up) , you must undeploy the Qwen3-Embedding-0.6B model in Agent Platform to stop machine-hour billing. BigQuery automatically undeploys the model after a period of idleness (6.5 hours by default). To manually undeploy the model while keeping the model metadata, run the [`ALTER MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-alter-model) :
+
+```googlesql
 ALTER MODEL `bqml_tutorial.qwen3_embedding_model`
 SET OPTIONS (deploy_model = false);
 ```
@@ -193,6 +207,10 @@ SET OPTIONS (deploy_model = false);
 For more information, see [Automatic or immediate open model undeployment](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open#managed-model-undeployment) .
 
 ## Clean up
+
+To avoid incurring charges to your Google Cloud account for the resources used in this tutorial, either delete the project that contains the resources, or keep the project and delete the individual resources.
+
+### Delete the project
 
 > **Caution** : Deleting a project has the following effects:
 >
@@ -205,6 +223,52 @@ For more information, see [Automatic or immediate open model undeployment](https
 2.  In the project list, select the project that you want to delete, and then click **Delete** .
 3.  In the dialog, type the project ID, and then click **Shut down** to delete the project.
 
+### Delete individual resources
+
+If you want to reuse the project, then delete the resources that you created for this tutorial. You must delete the `bqml_tutorial.qwen3_embedding_model` remote model before you delete the `bqml_tutorial` dataset so that BigQuery also deletes the associated automatically deployed open model in Agent Platform. Otherwise, the Agent Platform resources remain active and you must manually delete them in Agent Platform.
+
+Select one of the following options:
+
+### Console
+
+1.  In the Google Cloud console, go to the **BigQuery** page.
+
+2.  Delete the `qwen3_embedding_model` model:
+
+    1.  In the **Explorer** pane, expand your project, and then click **Datasets** .
+
+    2.  In the **Datasets** list, click **`bqml_tutorial`** .
+
+    3.  On the **Overview** tab, click **Models** .
+
+    4.  In the `qwen3_embedding_model` row, click **Actions** , and then click **Delete** .
+
+    5.  In the **Delete model** dialog, enter `delete` , and then click **Delete** .
+
+3.  Delete the `bqml_tutorial` dataset:
+
+    1.  In the `bqml_tutorial` details pane, click **Delete** .
+
+    2.  In the **Delete dataset** dialog, click **Delete** .
+
+### bq
+
+1.  Delete the `qwen3_embedding_model` model:
+
+    ```bash
+    bq rm --model bqml_tutorial.qwen3_embedding_model
+    ```
+
+2.  Delete the `bqml_tutorial` dataset and all of its contents:
+
+    ```bash
+    bq rm --dataset --recursive bqml_tutorial
+    ```
+
 ## What's next
 
 - Learn how to [use text embeddings for semantic search and retrieval-augmented generation (RAG)](https://docs.cloud.google.com/bigquery/docs/vector-index-text-search-tutorial) .
+- Learn more about the [`CREATE MODEL` statement for self-deployed open models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open) .
+- Learn more about the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) .
+- Try [generating text embeddings by using an Agent Platform model](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding) .
+- Learn more about [generative AI in BigQuery](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview) .

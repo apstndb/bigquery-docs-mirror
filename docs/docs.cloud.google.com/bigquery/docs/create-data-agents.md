@@ -475,6 +475,37 @@ Follow these steps to edit a data agent:
 
     ![Go back icon to return to the Agents page from the agent editing page.](https://docs.cloud.google.com/static/bigquery/images/ca-go-back.png)
 
+### Review agent improvement recommendations
+
+You can use the recommendation hub in the agent editor to review and apply system-generated recommendations to improve your data agent's accuracy and coverage.
+
+The recommendation hub analyzes your data agent's configuration and, when [agent observability](https://docs.cloud.google.com/bigquery/docs/create-data-agents#monitor_agents_and_conversations) is enabled, queries and user interactions captured in BigQuery agent analytics logs.
+
+Recommendations can suggest improvements across the following areas:
+
+- **Agent instructions** : refinements or additions to system instructions to clarify query behavior or business logic.
+- **Knowledge sources** : adding relevant tables, views, or datasets, or removing invalid or inaccessible sources.
+- **Verified queries** : adding suggested question and query pairs or updating existing verified queries based on common questions.
+- **Glossary terms** : adding business definitions, metrics, or synonyms to help the agent understand domain-specific terminology.
+
+To view and apply recommendations for an existing data agent, follow these steps:
+
+1.  In the Google Cloud console, go to the BigQuery **Agents** page.
+
+2.  Select the **Agent Catalog** tab.
+
+3.  Locate the agent card of the data agent that you want to improve.
+
+4.  Click **Open actions \> Edit** .
+
+5.  In the agent editor, click **Build** to open the **Build suggestions** panel, and then click **Generate suggestions** .
+
+6.  Review the suggested improvements. Each recommendation includes an explanation and the proposed configuration update.
+
+7.  To accept a recommendation, click **Accept** on the recommendation card. The proposed change is applied directly to your draft configuration in the editor.
+
+8.  Review your updated configuration. When you are satisfied with the changes, click **Save** to save a draft or **Publish** to publish the updated agent.
+
 ### Share a data agent
 
 Follow these steps to share a published data agent with principals in your project or across projects. You can't share draft agents.

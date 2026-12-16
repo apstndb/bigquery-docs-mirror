@@ -18,7 +18,7 @@ Knowledge Catalog interacts with BigQuery in the following ways.
 
 Knowledge Catalog automatically discovers and indexes technical metadata from BigQuery assets. This includes the following:
 
-- **Asset types** : [datasets, tables, views, models, routines, connections, linked datasets](https://docs.cloud.google.com/bigquery/docs/resource-hierarchy) , and [graphs](https://docs.cloud.google.com/bigquery/docs/graph-overview) ( [Preview](https://cloud.google.com/products#product-launch-stages) ).
+- **Asset types** : [datasets, tables, views, models, routines, connections, linked datasets](https://docs.cloud.google.com/bigquery/docs/resource-hierarchy) , and [graphs](https://docs.cloud.google.com/bigquery/docs/graph-overview) .
 - **BigQuery sharing** : [exchanges and listings](https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction) from BigQuery sharing (formerly Analytics Hub).
 - **Real-time updates** : the system supports near real-time ingestion and provides [*metadata change feeds*](https://docs.cloud.google.com/knowledge-catalog/docs/metadata-change-feeds-overview) using Pub/Sub to notify downstream systems of schema changes or deletions in BigQuery.
 - **Dark data discovery** : Knowledge Catalog can [scan unstructured files](https://docs.cloud.google.com/knowledge-catalog/docs/data-insights-unstructured-data) (like PDFs in Cloud Storage), extract entities, and convert them into queryable assets in BigQuery. This capability makes previously inaccessible "dark data" available for BigQuery-based analytics and AI grounding.

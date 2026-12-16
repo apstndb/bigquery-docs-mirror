@@ -86,7 +86,7 @@ Optionally, if the `TARGET_TABLE` or `TARGET_QUERY_STATEMENT` argument is not pr
   - `DATE`
   - `DATETIME`
 
-- `TARGET_LAST_N_POINTS` : an `INT64` value that specifies the number of most recent data points to use as the target data. The remaining data points are used as the historical data. If you use this argument, then you can't specify the `TARGET_TABLE` , `TARGET_QUERY_STATEMENT` , or `TARGET_START_TIMESTAMP` arguments. The `TARGET_LAST_N_POINTS` value must be in the range `[1, 10000]` for the `TimesFM 2.5` model, and in the range `[1, 2048]` for the `TimesFM 3.0` model.
+- `TARGET_LAST_N_POINTS` : an `INT64` value that specifies the number of most recent data points to use as the target data. The remaining data points are used as the historical data. If you use this argument, then you can't specify the `TARGET_TABLE` , `TARGET_QUERY_STATEMENT` , or `TARGET_START_TIMESTAMP` arguments. The `TARGET_LAST_N_POINTS` value must be in the range `[1, 10000]` .
 
 - `TARGET_START_TIMESTAMP` : a `TIMESTAMP` value or expression that specifies the cutoff point for the target data. Data points with a timestamp strictly prior to the cutoff point are used as historical data. Data points with a timestamp on and after the cutoff point are used as the target data. If you use this argument, then you can't specify the `TARGET_TABLE` , `TARGET_QUERY_STATEMENT` , or `TARGET_LAST_N_POINTS` arguments. You can use an expression for this argument to specify a rolling time window, for example `TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)` to detect anomalies for the last week.
 
@@ -105,14 +105,15 @@ Optionally, if the `TARGET_TABLE` or `TARGET_QUERY_STATEMENT` argument is not pr
 
 - `CONTEXT_WINDOW` : an `INT64` value that specifies the context window length used by BigQuery ML's built-in TimesFM model. The context window length determines how many of the most recent data points from the input time series are used by the model. For example, if your time series date range is March 1 to April 15, data points are selected starting at April 15 and working backwards. Valid values for models are as follows:
 
-  | **Model Name** | **Supported Context Window Length**                     |
-  |----------------|---------------------------------------------------------|
-  | TimesFM 2.5    | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360        |
-  | TimesFM 3.0    | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | **Model Name** | **Supported Context Window Length**              |
+  |----------------|--------------------------------------------------|
+  | TimesFM 2.5    | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360 |
+  | TimesFM 3.0    | An integer in the range `[64, 14336]`            |
 
-  If you don't specify a `CONTEXT_WINDOW` value, `AI.DETECT_ANOMALIES` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series. The maximum length is 15,360 for `TimesFM 2.5` and 2,048 for `TimesFM 3.0` .
+  If you don't specify a `CONTEXT_WINDOW` value:
 
-  For `TimesFM 3.0` , the selected length is a multiple of 32 in the range `[64, 2048]` . For `TimesFM 2.5` , the following table shows the relationship between the number of time series data points and the selected context window length:
+  - For `TimesFM 3.0` , `AI.DETECT_ANOMALIES` uses all available historical data points in each time series, up to 14,336 points.
+  - For `TimesFM 2.5` , `AI.DETECT_ANOMALIES` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series, up to 15,360 points. The following table shows the relationship between the number of time series data points and the selected context window length for `TimesFM 2.5` :
 
   | Number of time series data points | Context window length |
   |-----------------------------------|-----------------------|
@@ -127,7 +128,7 @@ Optionally, if the `TARGET_TABLE` or `TARGET_QUERY_STATEMENT` argument is not pr
   | `(8192, 15360]`                   | 15,360                |
   | `> 15360`                         | 15,360                |
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum number of time series data points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is the maximum number of time series data points that are passed to the model. Any additional time series data points in the input data are ignored.
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series data points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is the maximum number of time series data points that are passed to the model. Any additional time series data points in the input data are ignored.
 
 ## Output
 
@@ -216,7 +217,7 @@ FROM
 
 The following limitations apply to `AI.DETECT_ANOMALIES` :
 
-- Only the most recent 1,024 time points are evaluated for anomalies. If you need to evaluate more data points, reach out to <bqml-feedback@google.com> .
+- When you use `TARGET_TABLE` , `TARGET_QUERY_STATEMENT` , or `TARGET_START_TIMESTAMP` , only the most recent 1,024 time points are evaluated for anomalies. When you use `TARGET_LAST_N_POINTS` , up to 10,000 time points can be evaluated. If you need to evaluate more data points, reach out to <bqml-feedback@google.com> .
 - The `TimesFM 3.0` model can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 ## Locations
@@ -237,12 +238,10 @@ Queries that use CPU-backed models, such as `TimesFM 2.5` , process and stage da
 
 `AI.DETECT_ANOMALIES` usage is billed at the evaluation, inspection, and prediction rate documented in the **BigQuery ML on-demand pricing** section of the [BigQuery ML pricing](https://docs.cloud.google.com/bigquery/pricing#bqml) page.
 
-During Preview, usage of `TimesFM 3.0` in BigQuery is billed in the following ways:
+BigQuery `TimesFM 3.0` uses token-based pricing in addition to standard [BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models) . You are charged for two components:
 
-- If you use Enterprise or Enterprise Plus edition, then your usage is billed in slots.
-- If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
-
-`TimesFM 3.0` will use a token based pricing from 12/14/2026 onwards. At that time, you will be charged for tokens consumed by the model in your query and BigQuery slots used or bytes processed for the rest of the query.
+- **`TimesFM 3.0` tokens** : tokens consumed by the `TimesFM 3.0` model in your query. For rates, see [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing) .
+- **BigQuery compute** : slots used under Enterprise or Enterprise Plus edition, or bytes processed under on-demand pricing, for the rest of the query.
 
 ## What's next
 

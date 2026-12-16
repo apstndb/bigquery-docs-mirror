@@ -538,22 +538,29 @@ You can make the following updates to a reservation:
 - Configure whether queries in this reservation use idle slots.
 - Change the amount of baseline or autoscaling slots allocated to a reservation.
 - Set the target job concurrency.
-
-To change the edition of a reservation, first [delete](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#delete_reservations) the reservation, then [create](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#create_reservations) a reservation with the updated edition.
+- Upgrade the edition of a reservation or capacity commitment.
 
 ### Required permissions
 
-To update a reservation, you need the following Identity and Access Management (IAM) permission:
+To get the permissions that you need to update a reservation, ask your administrator to grant you the following IAM roles on the [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) that maintains ownership of the commitments:
 
-- `bigquery.reservations.update` on the [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) that maintains ownership of the commitments.
+- [BigQuery Resource Editor](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.resourceEditor) ( `roles/bigquery.resourceEditor` )
+- Upgrade the edition of a reservation or capacity commitment: [BigQuery Resource Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.resourceAdmin) ( `roles/bigquery.resourceAdmin` )
 
-Each of the following predefined IAM roles includes this permission:
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-- `BigQuery Admin`
-- `BigQuery Resource Admin`
-- `BigQuery Resource Editor`
+These predefined roles contain the permissions required to update a reservation. To see the exact permissions that are required, expand the **Required permissions** section:
 
-For more information about IAM roles in BigQuery, see [Predefined roles and permissions](https://docs.cloud.google.com/bigquery/docs/access-control) .
+#### Required permissions
+
+The following permissions are required to update a reservation:
+
+- `bigquery.reservations.update`
+- Upgrade the edition of a reservation or capacity commitment: `bigquery.capacityCommitments.update`
+
+You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+
+> **Note:** For IAM purposes, upgrading the edition of a reservation or capacity commitment is treated as an update operation. Even if you plan to upgrade only reservations or only commitments, we recommend granting both the `bigquery.reservations.update` and `bigquery.capacityCommitments.update` permissions ( `BigQuery Resource Admin` ). This ensures that if a reservation baseline slot change impacts an existing commitment, the commitment can be split and updated safely.
 
 ### Enable BigQuery fluid scaling
 
@@ -785,6 +792,49 @@ Replace the following:
 - `LOCATION` : the [location](https://docs.cloud.google.com/bigquery/docs/locations) of the reservations
 
 The `ignoreIdleSlots` field contains the configuration setting.
+
+### Upgrade the edition of reservations or commitments
+
+> **Preview**
+>
+> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+> **Note:** To request support or provide feedback for this feature, send an email to <bigquery-wlm-workloads-swe@google.com> .
+
+All reservations and commitments are associated with an [*edition*](https://docs.cloud.google.com/bigquery/docs/editions-intro) that you can upgrade through the bq command-line tool. The edition can't be downgraded after an upgrade. For more information, see the [limitations of edition upgrades](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#limitations_of_edition_upgrades) .
+
+To upgrade your commitments and reservations, follow these steps:
+
+### bq
+
+Use the `bq update` command with the `--edition` flag.
+
+```
+bq update \
+    --project_id=ADMIN_PROJECT_ID \
+    --location=LOCATION \
+    --edition=TARGET_EDITION \
+    --reservations=RESERVATIONS \
+    --capacity_commitments=CAPACITY_COMMITMENTS
+```
+
+Replace the following:
+
+- `ADMIN_PROJECT_ID` : the project ID of the [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) that owns the resources.
+- `LOCATION` : the [location](https://docs.cloud.google.com/bigquery/docs/locations) of the resources.
+- `TARGET_EDITION` : the edition to upgrade to. You can only target the `ENTERPRISE` or `ENTERPRISE_PLUS` editions.
+- To upgrade reservations, replace `RESERVATIONS` : a comma-separated list of the reservations to upgrade to the new edition. Don't use spaces between the values. Pass only the reservation identifier. For example, for a fully-qualified reservation name of `bigquery-test-project1:US.testreservation` , pass `testreservation` .
+- To upgrade commitments, replace `CAPACITY_COMMITMENTS` : a comma-separated list of the capacity commitments to upgrade to the new edition. Don't use spaces between the values. Pass only the capacity commitment identifier. For example, for a fully-qualified capacity commitment name of `bigquery-test-project:US.123456789` , pass `123456789` .
+
+#### Limitations of upgrading editions
+
+- You can only upgrade the edition of a reservation or capacity commitment; you can't downgrade it. Ensure that you understand the effect of an upgrade on your workloads and billing before you upgrade to a new edition.
+- Reservations and capacity commitments can only be upgraded if the operation has no overall flexible slot increase. Upgrading a reservation without upgrading its capacity commitment causes the reservation to draw from a new pool without committed slots, which provisions more flexible slots.
+  - For example, if you have 100 committed slots (part of capacity commitments) in the Enterprise edition and 150 baseline slots across your reservations in the Enterprise edition, then you are being billed for 50 flexible slots.
+  - If you then attempt to upgrade all of your reservations in the Enterprise edition to the Enterprise Plus edition *without* upgrading any of your capacity commitments, the operation fails because your upgraded reservations now draw from the Enterprise Plus pool. Because you have zero committed slots in that pool, this operation causes an increase in flexible slots (you would now be billed for 150 flexible slots in the Enterprise Plus edition).
+- You must upgrade all reservations within a reservation group, including any nested within a hierarchy, at the same time. Partial upgrades of reservations within a group aren't permitted.
+- When you view slot usage on the **Monitoring** page or on the **Slot estimator** tab of the **Workload management** page in the Google Cloud console, filtering by the new edition doesn't display historical usage data from before the edition upgrade.
+- For queries that are running at the exact time of the edition upgrade, job statistics (for example, in the [`INFORMATION_SCHEMA.JOBS` views](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) ) only report the original edition under which the job started.
 
 ## Delete reservations
 

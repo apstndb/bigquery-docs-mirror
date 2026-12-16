@@ -37,6 +37,8 @@ For `DELETE` , `UPDATE` , and `MERGE` statements, BigQuery checks for the Fine-G
 
 When loading data (for example, from Cloud Storage or local files) to a table, BigQuery does not check the Fine-Grained Reader permission on the columns of the destination table. This is because loading data does not require reading content from the destination table.
 
+However, if a load job specifies policy tags in the schema, you need additional Identity and Access Management (IAM) permissions. For example, you need these permissions when a load job uses the `WRITE_TRUNCATE` write disposition and includes existing policy tags to preserve them. For more information, see [Loading from a local file or Cloud Storage](https://docs.cloud.google.com/bigquery/docs/column-level-security-writes#loading) .
+
 Streaming into BigQuery is similar to `LOAD` and `INSERT` . BigQuery lets you stream data into a destination table column, even if you don't have the Fine-Grained Reader permission.
 
 ### Copying data
@@ -101,6 +103,15 @@ load --source_format=CSV samples.customers \
 |----------------------------------------------|----------------|--------------------------------|
 | Policy tags checked for Fine-Grained Reader? | N/A            | No                             |
 | Columns checked                              | N/A            | `user_id` `credit_score` `ssn` |
+
+BigQuery doesn't check the `datacatalog.categories.fineGrainedGet` permission on destination columns, so you don't need the [Fine-Grained Reader role](https://docs.cloud.google.com/iam/docs/roles-permissions/datacatalog#datacatalog.categoryFineGrainedReader) ( `roles/datacatalog.categoryFineGrainedReader` ) to load data. However, if a load job explicitly includes policy tags in the `policyTags` field of the destination schema, you need the following IAM permissions:
+
+- The `datacatalog.taxonomies.get` permission on each referenced parent taxonomy resource
+- The `bigquery.tables.setCategory` permission on the destination table
+
+For example, this requirement applies even when a load job uses the [`WRITE_TRUNCATE` write disposition](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationLoad.FIELDS.write_disposition) and includes existing policy tags to preserve them. The [Data Catalog Viewer role](https://docs.cloud.google.com/iam/docs/roles-permissions/datacatalog#datacatalog.viewer) ( `roles/datacatalog.viewer` ) includes the `datacatalog.taxonomies.get` permission, and the [BigQuery Data Owner role](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataOwner) ( `roles/bigquery.dataOwner` ) includes the `bigquery.tables.setCategory` permission. Without the `datacatalog.taxonomies.get` permission, the load job fails with an `Access Denied` error that contains `User does not have permission to get taxonomy` .
+
+Load jobs that use the `WRITE_APPEND` write disposition preserve existing policy tags on the destination table. If you omit the `policyTags` field or omit the load schema, these load jobs don't require either permission.
 
 ### Streaming
 

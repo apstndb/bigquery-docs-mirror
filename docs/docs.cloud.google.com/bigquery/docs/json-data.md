@@ -18,6 +18,7 @@ You can use the [`JSON`](https://docs.cloud.google.com/bigquery/docs/reference/s
 - The `JSON` data type has a nesting limit of 500.
 - You can't use [legacy SQL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql) to query a table that contains `JSON` types.
 - Row-level access policies cannot be applied on `JSON` columns.
+- `JSON` values that have thousands of distinct keys might not benefit from certain internal storage optimizations, which can result in slower query performance.
 
 To learn about the properties of the `JSON` data type, see [`JSON` type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#json_type) .
 

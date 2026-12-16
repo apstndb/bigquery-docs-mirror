@@ -201,4 +201,4 @@ The following audit logs are associated with methods belonging to `google.cloud.
 Cloud Audit Logs for the BigQuery Migration API ( `bigquerymigration.googleapis.com` ) record migration workflow, subtask, and SQL translation activity for security and governance auditing.
 
 - For general BigQuery auditing concepts and telemetry mapping, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
-- For operational translation job status and performance monitoring, see [batch SQL translation](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) and [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .
+- For operational translation job status and performance monitoring, see [Migrate code with the batch SQL translator](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator) and [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .

@@ -88,18 +88,19 @@ FROM
   - `STRING`
   - `INT64`
 
-- `HORIZON` : an `INT64` value that specifies the number of forecasted time points to evaluate. The default value is `1024` . The valid input range is `[1, 10,000]` .
+- `HORIZON` : an `INT64` value that specifies the number of forecasted time points to evaluate. The default value is `1024` . The valid input range is `[1, 10000]` .
 
 - `CONTEXT_WINDOW` : an `INT64` value that specifies the context window length used by BigQuery ML's built-in TimesFM model. The context window length determines how many of the most recent data points from the input time series are used by the model. For example, if your time series date range is March 1 to April 15, data points are selected starting at April 15 and working backwards. Valid values for models are as follows:
 
-  | **Model name** | **Supported context window length**                     |
-  |----------------|---------------------------------------------------------|
-  | `TimesFM 2.5`  | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360        |
-  | `TimesFM 3.0`  | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | **Model name** | **Supported context window length**              |
+  |----------------|--------------------------------------------------|
+  | `TimesFM 2.5`  | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360 |
+  | `TimesFM 3.0`  | An integer in the range `[64, 14336]`            |
 
-  If you don't specify a `CONTEXT_WINDOW` value, `AI.EVALUATE` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series. The maximum length is 15,360 for `TimesFM 2.5` and 2,048 for `TimesFM 3.0` .
+  If you don't specify a `CONTEXT_WINDOW` value:
 
-  For `TimesFM 3.0` , the selected length is a multiple of 32 in the range `[64, 2048]` . For `TimesFM 2.5` , the following table shows the relationship between the number of time series data points and the selected context window length:
+  - For `TimesFM 3.0` , `AI.EVALUATE` uses all available historical data points in each time series, up to 14,336 points.
+  - For `TimesFM 2.5` , `AI.EVALUATE` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series, up to 15,360 points. The following table shows the relationship between the number of time series data points and the selected context window length for `TimesFM 2.5` :
 
   | Number of time series data points | Context window length |
   |-----------------------------------|-----------------------|
@@ -114,7 +115,7 @@ FROM
   | `(8192, 15360]`                   | 15,360                |
   | `> 15360`                         | 15,360                |
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum number of time series data points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is the maximum number of time series data points that are passed to the model. Any additional time series data points in the input data are ignored.
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series data points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is the maximum number of time series data points that are passed to the model. Any additional time series data points in the input data are ignored.
 
 ### TabFM
 
@@ -340,11 +341,13 @@ The result is similar to the following:
 
 ### Data processing and residency
 
-Data processing and residency for `AI.EVALUATE` depend on your query location:
+If you use the `TimesFM 3.0` or TabFM model, then data processing and residency depend on your query location:
 
-- Queries run in the `US` multi-region or any US single region are processed in the US.
-- Queries run in the `EU` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
+- Queries run in the `us` multi-region or any US single region are processed in the US.
+- Queries run in the `eu` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
 - All other locations, including `europe-west2` (London) and `europe-west6` (Switzerland), have no data residency commitment, and data might be processed outside your query region.
+
+Queries that use CPU-backed models, such as `TimesFM 2.5` , process and stage data in the same location as the dataset that contains the data.
 
 ## Pricing
 
@@ -352,12 +355,10 @@ Data processing and residency for `AI.EVALUATE` depend on your query location:
 
 ### TimesFM pricing
 
-During Preview, usage of `TimesFM 3.0` in BigQuery is billed in the following ways:
+BigQuery `TimesFM 3.0` uses token-based pricing in addition to standard [BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models) . You are charged for two components:
 
-- If you use Enterprise or Enterprise Plus edition, then your usage is billed in slots.
-- If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
-
-`TimesFM 3.0` will use a token based pricing from 12/14/2026 onwards. At that time, you will be charged for tokens consumed by the model in your query and BigQuery slots used or bytes processed for the rest of the query.
+- **`TimesFM 3.0` tokens** : tokens consumed by the `TimesFM 3.0` model in your query. For rates, see [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing) .
+- **BigQuery compute** : slots used under Enterprise or Enterprise Plus edition, or bytes processed under on-demand pricing, for the rest of the query.
 
 ### TabFM pricing
 
@@ -367,6 +368,10 @@ BigQuery TabFM uses token-based pricing in addition to standard [BigQuery comput
 - **BigQuery compute** : slots used under Enterprise or Enterprise Plus edition, or bytes processed under on-demand pricing, for the rest of the query.
 
 ## Limitations
+
+The following limitations apply when using `AI.EVALUATE` with the `TimesFM 3.0` model:
+
+- `AI.EVALUATE` with the `TimesFM 3.0` model can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 The following limitations apply when using `AI.EVALUATE` with the TabFM model:
 

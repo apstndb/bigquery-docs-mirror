@@ -20,11 +20,15 @@ This document explains how to create, monitor, and delete AI indexes, and how to
 
 To get the permissions that you need to Use AI indexes, ask your administrator to grant you the following IAM roles on the project:
 
-- Create or drop an AI index: [BigQuery Data Owner](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataOwner) ( `roles/bigquery.dataOwner` )
+- Create or drop an AI index:
+  - [BigQuery Data Editor](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataEditor) ( `roles/bigquery.dataEditor` )
+  - [BigQuery Job User](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.jobUser) ( `roles/bigquery.jobUser` )
 - Query a table:
   - [BigQuery Data Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataViewer) ( `roles/bigquery.dataViewer` )
   - [BigQuery Job User](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.jobUser) ( `roles/bigquery.jobUser` )
-- View AI index metadata: [BigQuery Data Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataViewer) ( `roles/bigquery.dataViewer` )
+- View AI index metadata:
+  - [BigQuery Metadata Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.metadataViewer) ( `roles/bigquery.metadataViewer` )
+  - [BigQuery Job User](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.jobUser) ( `roles/bigquery.jobUser` )
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
@@ -50,7 +54,7 @@ For a full list of limitations, see [Limitations on AI indexes](https://docs.clo
 
 ### Create an AI index with `AUTO COLUMNS`
 
-When you create an AI index with `AUTO COLUMNS` , BigQuery automatically scans the table schema and selects up to 50 eligible columns. To create an AI index with `AUTO COLUMNS` , use the `CREATE AI INDEX` DDL statement:
+When you create an AI index with `AUTO COLUMNS` , BigQuery automatically scans the table schema and selects all eligible columns. To create an AI index with `AUTO COLUMNS` , use the `CREATE AI INDEX` DDL statement:
 
 1.  Go to **BigQuery Studio** in the Google Cloud console.
 

@@ -281,6 +281,13 @@ Specifically, policy tags are implicitly removed in the following situations:
 
   Schema changes happen in a separate operation from query execution. If the query subsequently raises an exception, it is possible that any schema changes will be skipped. If this occurs, check the destination table schema and [manually update it](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas) if necessary.
 
+  When a load job with the `WRITE_TRUNCATE` write disposition includes policy tags in the `policyTags` field of the destination schema, you need additional IAM permissions:
+
+  - The `datacatalog.taxonomies.get` permission on each referenced parent taxonomy resource
+  - The `bigquery.tables.setCategory` permission on the destination table
+
+  For example, the [Data Catalog Viewer role](https://docs.cloud.google.com/iam/docs/roles-permissions/datacatalog#datacatalog.viewer) ( `roles/datacatalog.viewer` ) includes the `datacatalog.taxonomies.get` permission, and the [BigQuery Data Owner role](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataOwner) ( `roles/bigquery.dataOwner` ) includes the `bigquery.tables.setCategory` permission. For more information, see [Loading from a local file or Cloud Storage](https://docs.cloud.google.com/bigquery/docs/column-level-security-writes#loading) .
+
 - Table deletion or expiration: if a table is explicitly deleted or if it reaches its expiration time and is automatically removed, all associated policy tags are also removed from that table's schema.
 
 - Table copy operations: when copying a table without policy tags to a destination table that has policy tags, the tags on the destination table are removed, unless the [`--append_table`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_cp) flag or `"writeDisposition": "WRITE_APPEND"` is used.

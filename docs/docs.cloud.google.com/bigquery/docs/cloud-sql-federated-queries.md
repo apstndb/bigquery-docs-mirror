@@ -221,7 +221,10 @@ To resolve this issue, verify the following prerequisites:
 
     For detailed instructions, see [Grant access to the service agent](https://docs.cloud.google.com/bigquery/docs/connect-to-sql#access-sql) .
 
-3.  If your Cloud SQL instance uses a private IP address, ensure that you enabled a private path when you [created the Cloud SQL instance](https://docs.cloud.google.com/sql/docs/postgres/create-instance) . Enabling a private path lets BigQuery access data in Cloud SQL and run queries over a private connection.
+3.  If your Cloud SQL instance uses a private IP address, verify that **Enable private path** is selected so BigQuery can access data in Cloud SQL and run queries over a private connection:
+
+    - To check the setting, run the [`gcloud sql instances describe` command](https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/describe) and confirm that `ipConfiguration.enablePrivatePathForGoogleCloudServices` is `true` . Alternatively, open the instance in the Google Cloud console, select **Connections** in the Cloud SQL navigation menu, and verify that the **Enable private path** checkbox is selected on the **Networking** tab.
+    - To enable a private path on an existing instance, see [Configure private IP for MySQL](https://docs.cloud.google.com/sql/docs/mysql/configure-private-services-access#existing-private-instance) or [Configure private IP for PostgreSQL](https://docs.cloud.google.com/sql/docs/postgres/configure-private-services-access#existing-private-instance) .
 
 ### Failed to connect to MySQL database due to authentication plugin
 

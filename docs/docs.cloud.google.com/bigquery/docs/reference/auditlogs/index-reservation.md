@@ -248,7 +248,7 @@ The following audit logs are associated with methods belonging to `google.cloud.
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="google.cloud.bigquery.reservation.v1.ReservationService.UpdateReservation"`  
 
-## Audit Log examples for BigQuery Reservations usage
+## Audit log examples for BigQuery Reservations usage
 
 The following examples use [`AuditLog`](https://docs.cloud.google.com/logging/docs/reference/audit/auditlog/rest/Shared.Types/AuditLog) messages to analyze [BigQuery Reservations](https://docs.cloud.google.com/bigquery/docs/reservations-intro) usage.
 

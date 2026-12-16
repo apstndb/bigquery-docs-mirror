@@ -66,7 +66,7 @@ When you use AI indexes, the following limitations apply:
   - Clone the table ( `CREATE TABLE ... CLONE` ).
   - Create a table snapshot ( `CREATE SNAPSHOT TABLE` ).
   - Rename the table ( `ALTER TABLE ... RENAME TO` ).
-  - Restore the table ( `RESTORE TABLE` ).
+  - Restore the table from a table snapshot ( `CREATE OR REPLACE TABLE ... CLONE` ).
 
 ## What's next
 

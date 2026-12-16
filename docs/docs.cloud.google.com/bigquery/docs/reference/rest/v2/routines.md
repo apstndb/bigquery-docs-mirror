@@ -33,6 +33,8 @@ data_source: docs.cloud.google.com
 - [RoutineBuildStatus](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#RoutineBuildStatus)
   - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#RoutineBuildStatus.SCHEMA_REPRESENTATION)
 - [BuildState](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#BuildState)
+- [InstalledPackage](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#InstalledPackage)
+  - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#InstalledPackage.SCHEMA_REPRESENTATION)
 - [Methods](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#METHODS_SUMMARY)
 
 ## Resource: Routine
@@ -520,7 +522,12 @@ The status of a routine build.
   },
   "buildStateUpdateTime": string,
   "buildDuration": string,
-  "imageSizeBytes": string
+  "imageSizeBytes": string,
+  "installedPackages": [
+    {
+      object (InstalledPackage)
+    }
+  ]
 }
 ```
 
@@ -531,6 +538,7 @@ The status of a routine build.
 | `buildStateUpdateTime` | `string ( `[`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)` format)` Output only. The time when the build state was updated last.                                                                                                                                       |
 | `buildDuration`        | `string ( `[`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)` format)` Output only. The time taken for the image build. Populated only after the build succeeds or fails. A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` . |
 | `imageSizeBytes`       | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Output only. The size of the image in bytes. Populated only after the build succeeds.                                                                                                                              |
+| `installedPackages[]`  | `object ( `[`InstalledPackage`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#InstalledPackage)` )` Output only. The list of installed packages in the routine's runtime environment. Populated only after the build succeeds.                                                   |
 
 ## BuildState
 
@@ -542,6 +550,24 @@ The build state of a routine.
 | `IN_PROGRESS`             | The build is in progress. |
 | `SUCCEEDED`               | The build has succeeded.  |
 | `FAILED`                  | The build has failed.     |
+
+## InstalledPackage
+
+Information about a package installed in the routine's runtime environment.
+
+**JSON representation**
+
+```
+{
+  "name": string,
+  "version": string
+}
+```
+
+| Fields    |                                                             |
+|-----------|-------------------------------------------------------------|
+| `name`    | `string` Output only. The name of the installed package.    |
+| `version` | `string` Output only. The version of the installed package. |
 
 | Methods                                                                                                           |                                                                  |
 |-------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
