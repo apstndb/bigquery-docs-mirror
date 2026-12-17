@@ -153,7 +153,7 @@ The following [Anthropic Claude models](https://docs.cloud.google.com/vertex-ai/
 - `claude-opus-4-5`
 - `claude-haiku-4-5`
 
-You must enable Claude models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/generate-text#enable-model) .
+You must enable Claude models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#enable-model) .
 
 Although Claude models are multimodal, you can only use text input with Claude models in BigQuery ML.
 
@@ -169,7 +169,7 @@ The following [Mistral AI models](https://docs.cloud.google.com/vertex-ai/genera
 
 Don't use a version suffix with any Mistral AI model.
 
-You must enable Mistral AI models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/generate-text#enable-model) .
+You must enable Mistral AI models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#enable-model) .
 
 After you create a remote model based on a Mistral AI model, you can use the model with the [`AI.GENERATE_TEXT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text) to generate text based on a prompt you provide in a query or from a column in a [standard table](https://docs.cloud.google.com/bigquery/docs/tables-intro#standard-tables) .
 
@@ -185,11 +185,23 @@ The following open models are supported:
 
 > **Important:** For these open MaaS models, you must create the dataset and connection for the remote model in the same region as the model endpoint.
 
-You must enable Llama models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/generate-text#enable-model) .
+You must enable Llama models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#enable-model) .
 
 After you create a remote model, you can use the model with the [`AI.GENERATE_TEXT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text) to generate text based on a prompt you provide in a query or from a column in a [standard table](https://docs.cloud.google.com/bigquery/docs/tables-intro#standard-tables) .
 
 For information that can help you choose between the supported models, see [Model information](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models) .
+
+## Enable a partner model
+
+You must enable Anthropic Claude, Llama, or Mistral AI partner models in Agent Platform before you can use them in a remote model. To enable one of these models, do the following:
+
+1.  In the Google Cloud console, go to the Agent Platform **Model Garden** page.
+
+2.  Search or browse for the partner model that you want to use.
+
+3.  Click the model card.
+
+4.  On the model page, click **Enable** . You might need to provide additional enablement information and agree to the terms and conditions.
 
 ## Locations
 
@@ -222,5 +234,5 @@ OPTIONS(ENDPOINT = 'mistral-large-2411');
 ## What's next
 
 - For more information about using Agent Platform models with BigQuery ML, see [Generative AI overview](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview) .
-- Try [generating text from BigQuery data](https://docs.cloud.google.com/bigquery/docs/generate-text) .
+- Try [generating text by using a Gemini model and the `AI.GENERATE_TEXT` function](https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial-gemini) .
 - Try [generating structured text from BigQuery data](https://docs.cloud.google.com/bigquery/docs/generate-table) .

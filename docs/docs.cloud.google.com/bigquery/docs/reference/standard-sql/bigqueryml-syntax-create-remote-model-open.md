@@ -616,7 +616,6 @@ SET OPTIONS (deploy_model = FALSE);
 
 ## What's next
 
-- Try [generating text using your data](https://docs.cloud.google.com/bigquery/docs/generate-text) .
 - Try [generating text embeddings using your data](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding) .
 - Try [generating text with Gemma](https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial-gemma) .
 - Try [generating text embeddings with an open model](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding-tutorial-open-models) .

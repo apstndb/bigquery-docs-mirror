@@ -6,21 +6,15 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-This tutorial teaches you how to use [hyperparameter tuning](https://docs.cloud.google.com/bigquery/docs/hp-tuning-overview) in BigQuery ML to tune a machine learning model and improve its performance.
-
-You perform hyperparameter tuning by specifying the [`NUM_TRIALS` option](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create#num_trials) of the `CREATE MODEL` statement, in combination with other model-specific options. When you set these options, BigQuery ML trains multiple versions, or *trials* of the model, each with slightly different parameters, and returns the trial that performs the best.
-
-This tutorial uses the public [`tlc_yellow_trips_2018` sample table](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=new_york_taxi_trips&t=tlc_yellow_trips_2018&page=table) , which contains information about taxi trips in New York City in 2018.
+You can optimize machine learning (ML) models in BigQuery ML by systematically searching across parameter configurations. This tutorial shows you how to use [hyperparameter tuning](https://docs.cloud.google.com/bigquery/docs/hp-tuning-overview) to train and evaluate multiple model trials, and then generate predictions by using the public [`tlc_yellow_trips_2018` sample table](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=new_york_taxi_trips&t=tlc_yellow_trips_2018&page=table) , which contains information about taxi trips in New York City in 2018.
 
 ## Objectives
 
-This tutorial guides you through completing the following tasks:
-
-- Using the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm) to create a baseline linear regression model.
-- Evaluating the baseline model by using the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) .
-- Using the `CREATE MODEL` statement with hyperparameter tuning options to train twenty trials of a linear regression model.
-- Reviewing the trials by using the [`ML.TRIAL_INFO` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-trial-info) .
-- Evaluating the trials by using the `ML.EVALUATE` function.
+- Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm) to create a baseline linear regression model.
+- Evaluate the baseline model by using the [`ML.EVALUATE` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate) .
+- Use the `CREATE MODEL` statement with hyperparameter tuning options to train twenty trials of a linear regression model.
+- Review the trials by using the [`ML.TRIAL_INFO` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-trial-info) .
+- Evaluate the trials by using the `ML.EVALUATE` function.
 - Get predictions about taxi trips from the optimal model among the trials by using the [`ML.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict) .
 
 ## Costs

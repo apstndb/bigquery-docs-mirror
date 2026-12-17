@@ -14,7 +14,7 @@ BigQuery uses quotas and system limits to help maintain fairness and reduce spik
 
 In most cases, if you try to use more of a resource than its quota or system limit allows, the system blocks access, and your task fails.
 
-For more information, see the [Cloud Quotas overview](https://docs.cloud.google.com/docs/quotas/overview) .
+For more information about quotas and system limits, see the [Cloud Quotas overview](https://docs.cloud.google.com/docs/quotas/overview) .
 
 ### Quota and system limit errors
 

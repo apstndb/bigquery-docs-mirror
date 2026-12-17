@@ -1386,6 +1386,8 @@ For information on granting predefined roles on BigQuery resources like datasets
 </ul>
 <p><code>cloudkms.operations.get</code></p>
 <p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
+<p><code>compute.networks.get</code></p>
+<p><code>compute.networks.list</code></p>
 <p><code>compute.projects.get</code></p>
 <p><code>compute.regions.*</code></p>
 <ul>
@@ -1394,6 +1396,8 @@ For information on granting predefined roles on BigQuery resources like datasets
 </ul>
 <p><code>compute.reservations.get</code></p>
 <p><code>compute.reservations.list</code></p>
+<p><code>compute.subnetworks.get</code></p>
+<p><code>compute.subnetworks.list</code></p>
 <p><code>compute.zones.*</code></p>
 <ul>
 <li><code>compute.zones.get</code></li>
@@ -1651,6 +1655,8 @@ For information on granting predefined roles on BigQuery resources like datasets
 <li><code>geminidataanalytics. locations. chat</code></li>
 <li><code>geminidataanalytics. locations. get</code></li>
 <li><code>geminidataanalytics. locations. list</code></li>
+<li><code>geminidataanalytics. locations. queryData</code></li>
+<li><code>geminidataanalytics. locations. suggestContext</code></li>
 <li><code>geminidataanalytics. locations. useDataEngineeringAgent</code></li>
 <li><code>geminidataanalytics. operations. cancel</code></li>
 <li><code>geminidataanalytics. operations. delete</code></li>
@@ -1719,12 +1725,16 @@ For information on granting predefined roles on BigQuery resources like datasets
 </ul>
 <p><code>cloudkms.operations.get</code></p>
 <p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
+<p><code>compute.networks.get</code></p>
+<p><code>compute.networks.list</code></p>
 <p><code>compute.projects.get</code></p>
 <p><code>compute.regions.*</code></p>
 <ul>
 <li><code>compute.regions.get</code></li>
 <li><code>compute.regions.list</code></li>
 </ul>
+<p><code>compute.subnetworks.get</code></p>
+<p><code>compute.subnetworks.list</code></p>
 <p><code>compute.zones.*</code></p>
 <ul>
 <li><code>compute.zones.get</code></li>
@@ -1809,6 +1819,7 @@ For information on granting predefined roles on BigQuery resources like datasets
 <p><code>developerconnect. connections. list</code></p>
 <p><code>developerconnect. connections. listEffectiveTags</code></p>
 <p><code>developerconnect. connections. listTagBindings</code></p>
+<p><code>developerconnect. connections. use</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestReviewComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. diffCommit</code></p>
@@ -1824,6 +1835,7 @@ For information on granting predefined roles on BigQuery resources like datasets
 <p><code>developerconnect. gitRepositoryLinks. list</code></p>
 <p><code>developerconnect. gitRepositoryLinks. modifyPullRequest</code></p>
 <p><code>developerconnect. gitRepositoryLinks. openPullRequest</code></p>
+<p><code>developerconnect. gitRepositoryLinks. use</code></p>
 <p><code>developerconnect.locations.*</code></p>
 <ul>
 <li><code>developerconnect.locations.get</code></li>
@@ -1840,10 +1852,13 @@ For information on granting predefined roles on BigQuery resources like datasets
 <p><code>geminidataanalytics. dataAgents. get</code></p>
 <p><code>geminidataanalytics. dataAgents. list</code></p>
 <p><code>geminidataanalytics. locations. chat</code></p>
+<p><code>geminidataanalytics. locations. queryData</code></p>
+<p><code>geminidataanalytics. locations. suggestContext</code></p>
 <p><code>geminidataanalytics. locations. useDataEngineeringAgent</code></p>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p>
-<p><code>serviceusage.services.get</code></p></td>
+<p><code>serviceusage.services.get</code></p>
+<p><code>serviceusage.services.list</code></p></td>
 </tr>
 <tr class="odd">
 <td>BigQuery User

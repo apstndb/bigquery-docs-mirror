@@ -53,6 +53,7 @@ https://docs.cloud.google.com/bigquery/docs/dataset-metadata https://docs.cloud.
 https://docs.cloud.google.com/bigquery/docs/dts https://docs.cloud.google.com/bigquery/docs/dts-introduction
 https://docs.cloud.google.com/bigquery/docs/enable-assets https://docs.cloud.google.com/bigquery/docs/service-dependencies#manually-enable-code-assets
 https://docs.cloud.google.com/bigquery/docs/estimate-costs https://docs.cloud.google.com/bigquery/docs/best-practices-costs#estimate-query-costs
+https://docs.cloud.google.com/bigquery/docs/generate-text https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model
 https://docs.cloud.google.com/bigquery/docs/generate-text-tuning https://docs.cloud.google.com/bigquery/docs/tune-evaluate
 https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial-gemini
 https://docs.cloud.google.com/bigquery/docs/gis-data https://docs.cloud.google.com/bigquery/docs/geospatial-data
@@ -117,6 +118,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/enabling-stan
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/functions-and-operators https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/functions-all
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/inference-overview https://docs.cloud.google.com/bigquery/docs/inference-overview
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json-data https://docs.cloud.google.com/bigquery/docs/json-data
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql https://docs.cloud.google.com/bigquery/docs/migrating-from-legacy-sql
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/other-statements https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/recursive-ctes https://docs.cloud.google.com/bigquery/docs/recursive-ctes
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/remote-functions https://docs.cloud.google.com/bigquery/docs/remote-functions
@@ -196,7 +198,7 @@ https://docs.cloud.google.com/bigquery/sql-reference/data-manipulation-language 
 https://docs.cloud.google.com/bigquery/sql-reference/data-types https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types
 https://docs.cloud.google.com/bigquery/sql-reference/dml-syntax https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax
 https://docs.cloud.google.com/bigquery/sql-reference/enabling-standard-sql https://docs.cloud.google.com/bigquery/docs/introduction-sql
-https://docs.cloud.google.com/bigquery/sql-reference/migrating-from-legacy-sql https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql
+https://docs.cloud.google.com/bigquery/sql-reference/migrating-from-legacy-sql https://docs.cloud.google.com/bigquery/docs/migrating-from-legacy-sql
 https://docs.cloud.google.com/bigquery/sql-reference/user-defined-functions https://docs.cloud.google.com/bigquery/docs/user-defined-functions
 https://docs.cloud.google.com/bigquery/streaming-data-into-bigquery https://docs.cloud.google.com/bigquery/docs/write-api-rest
 https://docs.cloud.google.com/bigquery/support https://docs.cloud.google.com/bigquery/docs/getting-support

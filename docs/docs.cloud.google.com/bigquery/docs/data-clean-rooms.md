@@ -56,6 +56,8 @@ When you create a data clean room with query restrictions enabled, the following
 
 If you need subscribers to run ad hoc SQL queries on shared tables or views, you can disable this setting when you create the data clean room. You can't change this setting after you create the data clean room.
 
+Default query restrictions are in a phased release across projects and regions. For more information about what happens when default query restrictions aren't available, see [Create a data clean room](https://docs.cloud.google.com/bigquery/docs/data-clean-rooms#create_a_data_clean_room) .
+
 ### Shared resources
 
 A shared resource is the unit of data sharing in a data clean room. The resource must be a BigQuery table, view, or routine (table-valued function). As a data contributor, you create or use an existing BigQuery resource in your project to share with your data clean room subscribers.
@@ -176,7 +178,11 @@ To create a data clean room, select one of the following options:
 
 6.  In the **Query restrictions** section, the **Restrict data access to approved query templates** checkbox is selected by default. Keep this option selected to restrict subscriber data access to approved query templates.
 
-    Clear this checkbox only if you want to let subscribers run ad hoc SQL queries on shared tables or views.
+    To let subscribers run ad hoc SQL queries on shared tables or views, clear this checkbox. You can't change this option after you create the data clean room.
+
+    > **Caution:** Default query restrictions are in a phased release across projects and regions. Creation might fail with the `Secure DCR is not supported for this project.` message, which is a `FAILED_PRECONDITION` error. This error means that the **Restrict data access to approved query templates** option isn't supported for your project and region.
+
+    To create a data clean room without query restrictions, clear the checkbox. If creation fails with that error and you require query restrictions, wait until this option is supported for your project and region.
 
 7.  Click **Create clean room** .
 
@@ -187,6 +193,10 @@ To create a data clean room, select one of the following options:
 ### API
 
 Use the [`projects.locations.dataExchanges.create` method](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges/create) and set the [sharing environment](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges#sharingenvironmentconfig) to `dcrExchangeConfig` . By default, the `secureDcrEnabled` field is `true` , which hides table and view listings in subscribers' linked datasets and restricts queries to approved query templates. To let subscribers run ad hoc SQL queries on shared tables or views, set the `secureDcrEnabled` field to `false` . You can't update the `secureDcrEnabled` field after you create the data clean room.
+
+> **Caution:** Default query restrictions are in a phased release and might be unavailable for your project and region. In that case, setting the `secureDcrEnabled` field to `true` returns a `FAILED_PRECONDITION` error with the `Secure DCR is not supported for this project.` message. When default query restrictions aren't available, omitting the `secureDcrEnabled` field creates a data clean room without query restrictions instead of setting the field to `true` by default.
+
+To disable query restrictions, set the `secureDcrEnabled` field to `false` . To require query restrictions, explicitly set the `secureDcrEnabled` field to `true` . If the request returns that `FAILED_PRECONDITION` error, wait until default query restrictions are available for your project and region before you retry the request.
 
 The following example shows how to call the `projects.locations.dataExchanges.create` method using the `curl` command:
 

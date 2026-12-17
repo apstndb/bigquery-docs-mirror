@@ -27,7 +27,7 @@ In addition to audit logging, BigQuery integrates with other Google Cloud servic
 You can perform three main types of auditing in BigQuery:
 
 - **Audit access modifications** : track who modified access permissions, which resources (datasets and tables) were affected, and which principals gained or lost access. This includes dataset and table IAM role grants, role revocations, and access control list (ACL) changes.
-- **Audit policy tags and column-level security** : track when policy tags and dynamic data masking rules are attached, updated, or removed, and verify which principals accessed masked or restricted columns. For more information, see [Audit policy tags](https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags) .
+- **Audit policy tags and column-level security** : track when policy tags and dynamic data masking rules are attached, updated, or removed, and verify which principals accessed masked or restricted columns. To audit IAM access changes on policy tags, see [Audit policy tags](https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags) . To audit dynamic data masking rules, see [BigQuery Data Policy audit logging](https://docs.cloud.google.com/bigquery/docs/column-data-masking-audit-logging) .
 - **Audit data access and table usage** : track who read or queried your tables, views, columns, and datasets, and when that access occurred. This activity is recorded in Data Access audit logs.
 
 ## Audit logs versus information schema views
@@ -38,7 +38,17 @@ Audit logs are the authoritative source of truth for user identity, authenticati
 
 In contrast, [information schema views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) provide operational telemetry about jobs, datasets, tables, and reservations. Information schema views answer questions about query execution dynamics, runtime performance, and resource utilization.
 
-Audit logs contain log entries for API calls, but they don't describe the internal execution dynamics or performance impact of those calls. For example, you can find slot usage, execution stages, and bytes billed in information schema views, but not in audit logs. Furthermore, failed queries don't emit `TableDataRead` or `TableDataChange` audit events, and `jobCompletedEvent` only records completed jobs. To analyze query performance, slot utilization, and operational health, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .
+Audit logs contain log entries for API calls, but they don't describe the internal execution dynamics or performance impact of those calls. For example, you can find slot usage, execution stages, and bytes billed in information schema views, but not in audit logs.
+
+Audit logs also have the following limitations:
+
+- Queries that fail before or during execution don't emit `TableDataRead` or `TableDataChange` audit events.
+- Legacy streaming writes don't emit `TableDataChange` entries.
+- Cached query results don't emit `TableDataRead` entries.
+- Wildcard table queries emit a single `TableDataRead` entry.
+- `JobChange` completion events only record completed jobs.
+
+For details, see [Data access audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access) . To analyze query performance, slot utilization, and operational health, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .
 
 ## Audit log types
 
@@ -92,7 +102,7 @@ The following example shows an abbreviated log entry for a failed operation:
 }
 ```
 
-For operations on BigQuery reservations, the `protoPayload` field uses the `AuditLog` structure, and the `protoPayload.request` and `protoPayload.response` fields contain additional details. You can find the field definitions in the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc) . For more information, see [Monitor BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring) .
+For operations on BigQuery reservations, the `protoPayload` field uses the `AuditLog` structure, and the `protoPayload.request` and `protoPayload.response` fields contain additional details. You can find the field definitions in the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc) . For more information, see [Monitor BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring) . While BigQuery Storage API Data Access logs and BigLake metastore audit logs use `BigQueryAuditMetadata` , reservations and companion services (BigQuery Data Policy, BigQuery Data Transfer Service, BigQuery sharing, and BigQuery Migration Service) use the standard `AuditLog` format. For service-specific details, see the [telemetry map](https://docs.cloud.google.com/bigquery/docs/monitoring#telemetry-map) and the [BigQuery audit logs reference](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
 
 ## Limitations
 
@@ -100,7 +110,11 @@ Log entries have a size limit of 100,000 bytes. If a log entry exceeds this limi
 
 ## Visibility and access control
 
-BigQuery audit logs can include sensitive information, such as SQL query text, schema definitions, and resource identifiers for tables and datasets. To manage access to this information, see the Cloud Logging [access control documentation](https://docs.cloud.google.com/logging/docs/access-control) .
+BigQuery audit logs can include sensitive information, such as SQL query text, schema definitions, and resource identifiers for tables and datasets. To manage access to this information, see the Cloud Logging [access control documentation](https://docs.cloud.google.com/logging/docs/access-control) . Cloud Audit Logs also redacts caller identities and IP addresses for certain failed read-only permission-denied requests and cross-project accesses. For more information, see [Caller identities and resource names](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#ids) .
+
+## Audit log exports and SQL analysis
+
+You can use a Logging sink to route Cloud Audit Logs to BigQuery, Cloud Storage, or Pub/Sub for long-term retention. Exporting audit logs to BigQuery lets you run SQL queries over the `protopayload_auditlog.metadataJson` column for historical analysis. For more information, see [Cloud Logging exports](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#stackdriver_logging_exports) .
 
 ## Telemetry map
 

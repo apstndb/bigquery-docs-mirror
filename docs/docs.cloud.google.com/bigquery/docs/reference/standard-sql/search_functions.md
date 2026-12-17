@@ -666,7 +666,7 @@ VECTOR_SEARCH(
 )
 ```
 
-Use the following syntax (in [Preview](https://cloud.google.com/products#product-launch-stages) ) for single searches, when you want to find the vectors closest to a single embedding value. When you call the function with this syntax, it's optimized to perform better than if you call the batch version on a table with a single row. Using single query syntax, you can also perform a hybrid search (in [Preview](https://cloud.google.com/products#product-launch-stages) ) that combines a semantic search with a lexical search.
+Use the following syntax for single searches, when you want to find the vectors closest to a single embedding value. When you call the function with this syntax, it's optimized to perform better than if you call the batch version on a table with a single row. Using single query syntax, you can also perform a hybrid search (in [Preview](https://cloud.google.com/products#product-launch-stages) ) that combines a semantic search with a lexical search.
 
 > **Note:** To give feedback or request support for this feature, contact <bq-vector-search@google.com>
 

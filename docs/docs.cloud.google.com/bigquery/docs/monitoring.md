@@ -28,7 +28,7 @@ Metrics are numerical values that are collected at regular intervals and made av
 
 In the case of BigQuery, the available metrics include the number of jobs that are running, how many bytes were scanned during a query, and the distribution of query times. The metrics for a query only become available after the query succeeds and can take up to seven minutes to be reported. Metrics for queries that fail are not reported. For a complete list of available metrics including their sample rates, visibility, and limitations, see [`bigquery`](https://docs.cloud.google.com/monitoring/api/metrics_gcp_a_b#gcp-bigquery) under [Google Cloud metrics](https://docs.cloud.google.com/monitoring/api/metrics_gcp) .
 
-Use [Cloud Monitoring](https://docs.cloud.google.com/monitoring/docs) to view BigQuery metrics and create charts and alerts. Each metric has a resource type, either `bigquery_dataset` , `bigquery_project` , or `global` , and a set of labels. You can group or filter each metric by using the labels.
+Use [Cloud Monitoring](https://docs.cloud.google.com/monitoring/docs) to view BigQuery metrics and create charts and alerts. Each metric has a resource type, such as `bigquery_dataset` , `bigquery_project` , `global` , or specialized resource types for continuous queries and BigQuery Data Transfer Service configurations, along with a set of labels. You can group or filter each metric by using the labels.
 
 For example, to chart the number of interactive queries in flight, use the following PromQL statement, which filters by `priority` equal to `interactive` :
 
@@ -45,7 +45,7 @@ avg_over_time({"bigquery.googleapis.com/job/num_in_flight",
 }[10m])
 ```
 
-For more information, see [Creating charts and alerts for BigQuery](https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard) .
+For more information, see [Creating charts and alerts for BigQuery](https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard) . To create custom alerts based on SQL query logic, see [Set up alerts with scheduled queries](https://docs.cloud.google.com/bigquery/docs/create-alert-scheduled-query) .
 
 ## Logs
 
@@ -61,7 +61,7 @@ BigQuery uses Logging primarily to emit [Cloud Audit Logs](https://docs.cloud.go
 
 For information about audit log formats, payload structures, and how to audit data access, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) and the [BigQuery audit logs reference](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
 
-For information about auditing BigQuery reservations, see [Monitor BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring) and the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc) .
+For information about monitoring slot usage, autoscaling, capacity-based billing, and audit logs for BigQuery reservations, see [Monitor BigQuery reservations](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring) and the [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc) .
 
 ## BigQuery information schema views
 
@@ -103,7 +103,16 @@ For more information, see [Troubleshoot BigQuery performance with these dashboar
 In addition to writing your own queries, you can use BigQuery monitoring tools in the Google Cloud console:
 
 - **[Monitor health, resource utilization, and jobs](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts) .** View operational health dashboards and BigQuery Admin Resource Charts that track slot usage, job concurrency, and job run time across your organization and reservations.
-- **[Monitor jobs](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer) .** Search, filter, and group individual query executions across your organization to inspect query execution graphs, identify top slot consumers, and troubleshoot problematic jobs.
+- **[Monitor jobs](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer) .** Search, filter, and group individual query executions across your organization to inspect query execution graphs, identify top slot consumers, compare two jobs or system intervals to diagnose performance regressions, and troubleshoot problematic jobs.
+
+## Workload-specific monitoring
+
+You can monitor specialized BigQuery workloads using the following resources:
+
+- **Materialized views** : monitor automatic refresh health and smart tuning usage using the `INFORMATION_SCHEMA.MATERIALIZED_VIEWS` and `INFORMATION_SCHEMA.JOBS` views, and set up refresh failure alerts using Cloud Logging and Cloud Monitoring. For more information, see [Monitor materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor) .
+- **Continuous queries** : track watermarks, backlog, throughput, slot usage, and failure alerts. For more information, see [Monitor continuous queries](https://docs.cloud.google.com/bigquery/docs/continuous-queries-monitor) .
+- **BigQuery BI Engine** : monitor BI Engine reservation capacity, cache usage, and acceleration statistics. For more information, see [Monitor BI Engine](https://docs.cloud.google.com/bigquery/docs/bi-engine-monitor) .
+- **Conversational analytics** : log data agent prompts, responses, latency, token usage, and errors to BigQuery tables for cost, adoption, and quality analysis. For more information, see [Conversation logging overview](https://docs.cloud.google.com/bigquery/docs/conversation-logging-overview) and [Analyze conversation logs](https://docs.cloud.google.com/bigquery/docs/analyze-conversation-logs) .
 
 ## Telemetry map
 

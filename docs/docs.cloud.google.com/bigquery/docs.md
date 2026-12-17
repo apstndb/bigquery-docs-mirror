@@ -6,6 +6,8 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
+![](https://docs.cloud.google.com/_static/clouddocs/images/icons/categories/data-analytics-color.svg) Data analytics
+
 # BigQuery documentation
 
 BigQuery is Google Cloud's fully managed, petabyte-scale, and cost-effective analytics data warehouse that lets you run analytics over vast amounts of data in near real time. With BigQuery, there's no infrastructure to set up or manage, letting you focus on finding meaningful insights using GoogleSQL or Python and taking advantage of flexible pricing models across on-demand and flat-rate options.

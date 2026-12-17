@@ -14,6 +14,22 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 16, 2026
+
+Feature
+
+You can use the [recommendation hub](https://docs.cloud.google.com/bigquery/docs/create-data-agents#review-agent-recommendations) in the conversational analytics agent editor to review and apply system-generated recommendations to improve your data agent's accuracy and coverage. Recommendations can improve your agent's instructions, knowledge sources, verified queries, and glossary terms.
+
+This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
+
+Feature
+
+You can now use the single query syntax when you call the [`VECTOR_SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#vector_search) to improve query performance when you search for a single vector. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
+
+Feature
+
+[Conversational analytics](https://docs.cloud.google.com/bigquery/docs/conversational-analytics) now supports the [`ML.METRICS` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-metrics) to compute evaluation metrics for machine learning classification or regression tasks on any table or query that contains actual and predicted values. This function is in [Preview](https://cloud.google.com/products#product-launch-stages) .
+
 ## December 15, 2026
 
 Change

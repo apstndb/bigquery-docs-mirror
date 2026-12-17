@@ -40,7 +40,7 @@ Embeddings are high-dimensional numerical vectors that represent a given entity.
 
 You can also perform a **hybrid search** that combines a semantic vector search with a lexical (keyword) search. By default, the `mode` parameter is set to `AUTO` which enables `AI.SEARCH` to automatically perform a hybrid search if your table has a vector index configured with lexical search columns. If your table has a vector index on the embedding column, then `AI.SEARCH` uses it to optimize the search.
 
-To improve the precision of your search results, you can enable semantic [reranking](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) by setting the `rerank` argument to `TRUE` . When reranking is enabled, `AI.SEARCH` retrieves an initial set of candidate rows using semantic or hybrid search, and then evaluates `query_value` and each row's `column_to_search` text together to score and reorder the candidates by how well the text answers the search query, similar to the [`AI.RANK` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-rank) .
+To improve the precision of your search results, you can enable semantic [reranking](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) by setting the `rerank` argument to `TRUE` . When reranking is enabled, `AI.SEARCH` retrieves an initial set of candidate rows using semantic or hybrid search. It then scores and reorders the candidates by evaluating `query_value` against each row's `column_to_search` text or AI-indexed columns, similar to the [`AI.RANK` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-rank) .
 
 You can use `AI.SEARCH` to help with the following tasks:
 
@@ -90,12 +90,12 @@ AI.SEARCH(
 
 - `rerank` : A `BOOL` value that specifies whether to rerank the retrieved candidates using the [ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) :
 
-  - `TRUE` : Enables semantic reranking. `AI.SEARCH` retrieves an initial set of candidates from the vector search or hybrid search stage and then evaluates `query_value` and each candidate row's `column_to_search` text together to score and reorder the candidates by relevance.
+  - `TRUE` : Enables semantic reranking. `AI.SEARCH` retrieves an initial set of candidates from the vector search or hybrid search stage, then scores and reorders them by relevance to `query_value` . When you specify `column_to_search` , `AI.SEARCH` evaluates each candidate's `column_to_search` text. When you omit `column_to_search` on a table with an [AI index](https://docs.cloud.google.com/bigquery/docs/ai-index-overview) ( [Preview](https://cloud.google.com/products#product-launch-stages) ), `AI.SEARCH` evaluates the combined text of all indexed columns.
   - `FALSE` (default): Disables semantic reranking.
 
   When you set `rerank` to `TRUE` , the following requirements apply:
 
-  - `column_to_search` must be of type `STRING` . Candidate rows with `NULL` or empty string values in `column_to_search` are excluded prior to reranking.
+  - When you specify `column_to_search` , it must be of type `STRING` . Candidate rows with `NULL` or empty string values in `column_to_search` are excluded before reranking.
   - `query_value` must be a non-empty `STRING` literal or query parameter. `ObjectRef` values aren't supported.
   - Reranking uses your [end-user credentials](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions#run_generative_ai_queries_with_end-user_credentials) to call the Agent Search ranking API in the project that runs the query. You must enable the Discovery Engine API ( `discoveryengine.googleapis.com` ) in that project, and your account must have the `discoveryengine.rankingConfigs.rank` permission on the project. This permission is included in the Discovery Engine Viewer role ( `roles/discoveryengine.viewer` ). For more information, read about [access control for Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/access-control) .
 
@@ -130,13 +130,13 @@ The output includes the following columns:
 
 - `base` : A `STRUCT` value that contains all columns from `base_table` or a subset of the columns from `base_table` that you selected in the `base_table_query` query.
 
-- `distance` : A `FLOAT64` value that represents the distance between the `query_value` and the embedding in `column_to_search` .
+- `distance` : A `FLOAT64` value that represents the distance between the embedding of `query_value` and the row's embedding (from `column_to_search` or the AI-indexed columns).
 
-- `rerank_score` : A `FLOAT64` value that contains the relevance of the text in `column_to_search` to `query_value` , in the range of `0.0` to `1.0` . Higher values indicate greater relevance. This column is only included in the output when `rerank` is set to `TRUE` , and the output rows are sorted by `rerank_score` in descending order.
+- `rerank_score` : A `FLOAT64` value between `0.0` and `1.0` representing the relevance of each row's text ( `column_to_search` or the AI-indexed columns) to `query_value` . Higher values indicate greater relevance. This column is only included in the output when `rerank` is set to `TRUE` , and the output rows are sorted by `rerank_score` in descending order.
 
   The `rerank_score` value is intended for comparing rows within a single result set. Because scores aren't calibrated across queries, a static threshold (such as `rerank_score > 0.5` ) might work well for one query while excluding relevant results for another. To constrain result sets, use the `top_k` argument.
 
-Rows that are missing a generated embedding are skipped during the search. When `rerank` is set to `TRUE` , candidate rows with `NULL` or empty string values in `column_to_search` are excluded prior to reranking without raising an error.
+Rows that are missing a generated embedding are skipped during the search. When `rerank` is set to `TRUE` , candidate rows with `NULL` or empty string values in `column_to_search` are excluded before reranking without raising an error.
 
 ## Examples
 
@@ -216,15 +216,36 @@ FROM
  +------------------+----------------------------------------------+--------------------+---------------------*/
 ```
 
+If `mydataset.products` has an [AI index](https://docs.cloud.google.com/bigquery/docs/ai-index-overview) instead of an autonomous embedding column, you can omit `column_to_search` to rerank across all indexed columns:
+
+```googlesql
+SELECT base.name, base.description, distance, rerank_score
+FROM
+  AI.SEARCH(
+    TABLE mydataset.products,
+    'A really fun toy',
+    rerank => TRUE);
+
+/*------------------+----------------------------------------------+--------------------+----------------------+
+ | name             | description                                  | distance           | rerank_score         |
+ +------------------+----------------------------------------------+--------------------+----------------------+
+ | Super slingers   | An exciting board game for the whole family. | 1.1043297402808323 | 0.3695000112056732   |
+ | Encyclopedia set | A collection of informational books.         | 1.2808589832183543 | 0.13950000703334808  |
+ | Lounger chair    | A comfortable chair for relaxing in.         | 1.2145819493617704 | 0.040800001472234726 |
+ +------------------+----------------------------------------------+--------------------+----------------------*/
+```
+
 ## Related functions
 
 The `AI.SEARCH` and [`VECTOR_SEARCH`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#vector_search) functions support overlapping use cases. In general, you should use `AI.SEARCH` when your base table has autonomous embedding generation enabled and you want to search for results close to a single string literal. It offers a simplified syntax compared to `VECTOR_SEARCH` and doesn't require you to embed your search query. You should use `VECTOR_SEARCH` when you want to batch your search queries, when you want to generate your own embeddings as input, or if your base table doesn't use autonomous embedding generation.
 
-You can set `rerank => TRUE` in `AI.SEARCH` to semantically rerank candidate rows as part of the search call, or use the [`AI.RANK`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-rank) function directly when you want to rerank the results of `VECTOR_SEARCH` , rank an arbitrary table or query statement, or rank a column other than `column_to_search` .
+You can set `rerank => TRUE` in `AI.SEARCH` to semantically rerank candidate rows as part of the search call, or use the [`AI.RANK`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-rank) function directly when you want to rerank the results of `VECTOR_SEARCH` , rank an arbitrary table or query statement, or rank text other than `column_to_search` or the AI-indexed columns.
 
 ## Locations
 
 You can run `AI.SEARCH` in all of the [locations](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations) that support Gemini Enterprise Agent Platform embedding models, and also in the `US` and `EU` multi-regions.
+
+When `rerank` is set to `TRUE` , `AI.SEARCH` sends `query_value` and candidate row text to the global ranking API endpoint regardless of the dataset or query location. Don't set `rerank` to `TRUE` if you have requirements for the data processing location, because when using the global endpoint, you can't control the region where your ranking requests are handled.
 
 ## Pricing
 
@@ -237,7 +258,7 @@ See [Generative AI functions quotas and limits](https://docs.cloud.google.com/bi
 When `rerank` is set to `TRUE` :
 
 - Ranking requests count toward the Agent Search ranking API quota of the project that runs the query. For more information, see [Agent Search quotas and limits](https://docs.cloud.google.com/generative-ai-app-builder/quotas) .
-- If a row's text in `column_to_search` is longer than the ranking model's token limit, the extra text is truncated. For each model's limit, see [Supported models](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking#models) .
+- If a row's text ( `column_to_search` or the combined text of the AI-indexed columns) is longer than the ranking model's token limit, the extra text is truncated. For each model's limit, see [Supported models](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking#models) .
 
 ## What's next
 

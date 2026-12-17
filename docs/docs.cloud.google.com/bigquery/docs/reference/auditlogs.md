@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # BigQuery audit logs overview
 
-Cloud Audit Logs are a collection of logs provided by Google Cloud that provide insight into operational concerns related to your use of Google Cloud services. This page provides details about BigQuery specific log information, and it demonstrates how to use BigQuery to analyze logged activity. For more information, see [Introduction to audit logs in BigQuery](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+Cloud Audit Logs provide audit trails of operational and security activity across Google Cloud services. This reference document describes the log formats, event schemas, and exported columns for BigQuery, and explains how to query audit records. For conceptual guidance on compliance workflows, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
 
 Cloud Audit Logs for BigQuery let you track administrative and data-access operations on your resources to help you monitor access and configuration changes. You can query these logs in the Logs Explorer and check which BigQuery API methods generate Cloud Audit Logs.
 
@@ -866,16 +866,4 @@ This query shows coarse, per-dataset statistics about table reads and table modi
 
 ## Troubleshooting
 
-This section shows you how to resolve issues with BigQuery audit logs.
-
-### Truncated log entry
-
-The following issue occurs when a log message is larger than the [log message size limit](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#limitation) :
-
-The `protoPayload.metadata` submessage in the Cloud Logging `LogEntry` message is truncated.
-
-To resolve this issue, consider the following strategies:
-
-- Retrieve the full log message by using the BigQuery API [jobs.get](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get) method.
-
-- Reduce the size of the metadata in the log message; for example, by using wildcards on common path prefixes to reduce the size of the `sourceUri` list.
+For information about resolving common audit logging issues, such as truncated log entries, missing `serviceData` , or identifying duplicate concurrent queries, see [Troubleshoot BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/troubleshoot-audit-logs) .

@@ -77,6 +77,65 @@ If you need to access columns protected by BigQuery column-level access policies
 
 > **Note:** Knowledge Catalog doesn't create a BigQuery job in your project for data quality scans. However, you need the `bigquery.jobs.create` permission to create a `DryRun` job to check for permissions for the table.
 
+If you have the necessary permissions to manage IAM access, you can grant the roles that match your responsibilities:
+
+- To create data quality scans, grant the **Dataplex DataScan Creator** ( `roles/dataplex.dataScanCreator` ) role on the project where you create the scan:
+
+  ```
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="PRINCIPAL" \
+      --role="roles/dataplex.dataScanCreator"
+  ```
+
+- To run data quality scan jobs on a BigQuery table, grant the **BigQuery Job User** ( `roles/bigquery.jobUser` ) role on the project used to run scan jobs:
+
+  ```
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="PRINCIPAL" \
+      --role="roles/bigquery.jobUser"
+  ```
+
+- To read table data and metadata for the BigQuery table to be scanned, grant the **BigQuery Data Viewer** ( `roles/bigquery.dataViewer` ) role on the table:
+
+  ```
+  bq add-iam-policy-binding \
+      --member="PRINCIPAL" \
+      --role="roles/bigquery.dataViewer" \
+      --table=true \
+      DATA_PROJECT_ID:DATASET_ID.TABLE_ID
+  ```
+
+- To publish data quality scan results to Knowledge Catalog for the scanned table, grant the **BigQuery Data Editor** ( `roles/bigquery.dataEditor` ) role on the table:
+
+  ```
+  bq add-iam-policy-binding \
+      --member="PRINCIPAL" \
+      --role="roles/bigquery.dataEditor" \
+      --table=true \
+      DATA_PROJECT_ID:DATASET_ID.TABLE_ID
+  ```
+
+- To publish data quality scan results to Knowledge Catalog catalog metadata, grant the **Dataplex Catalog Editor** ( `roles/dataplex.catalogEditor` ) role on the `@bigquery` entry group in the same project and location as the table:
+
+  ```
+  gcloud dataplex entry-groups add-iam-policy-binding "@bigquery" \
+      --location=LOCATION \
+      --project=DATA_PROJECT_ID \
+      --member="PRINCIPAL" \
+      --role="roles/dataplex.catalogEditor"
+  ```
+
+Replace the following:
+
+- `PROJECT_ID` : your Google Cloud project ID where data quality scans run.
+- `DATA_PROJECT_ID` : your Google Cloud project ID that hosts the BigQuery table.
+- `DATASET_ID` : the ID of the dataset containing the table.
+- `TABLE_ID` : the ID of the table to scan.
+- `LOCATION` : the Google Cloud region of the BigQuery table and the `@bigquery` entry group. For example, `us-central1` .
+- `PRINCIPAL` : the principal identifier, formatted as `PRINCIPAL_TYPE `` : `` PRINCIPAL_ID` . For example, `user:name@example.com` or `group:team@example.com` .
+
+Granting roles on specific tables and entry groups follows the principle of least privilege. If you need to scan or publish results across multiple tables in a project, you can instead grant these roles at the dataset or project level. For more information, see [Control access to resources with IAM](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam) .
+
 ### Knowledge Catalog service account roles and permissions
 
 > **Note:** If you are scanning CMEK-encrypted BigQuery resources, you must also grant the `roles/cloudkms.cryptoKeyEncrypterDecrypter` role to the relevant service agents. For more information, see [DataScans CMEK permissions](https://docs.cloud.google.com/knowledge-catalog/docs/cmek#datascans-cmek-permissions) .

@@ -93,6 +93,7 @@ Diagnose access control failures, missing role assignments, and data governance 
 - **[Troubleshoot IAM permissions in BigQuery](https://docs.cloud.google.com/bigquery/docs/troubleshoot-access-control) .** Diagnose permission denied errors, grant missing IAM roles, and use Policy Troubleshooter.
 - **[Troubleshoot VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/troubleshooting) .** Identify and resolve perimeter violations and ingress or egress rule blocks.
 - **[Troubleshoot row-level and column-level security](https://docs.cloud.google.com/bigquery/docs/column-level-security#troubleshoot) .** Resolve access issues related to data policies, policy tags, and row-access filters.
+- **[Troubleshoot BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/troubleshoot-audit-logs) .** Resolve truncated audit log entries, missing `serviceData` , and identify duplicate concurrent queries.
 
 ### Quotas, rate limits, and reservations
 

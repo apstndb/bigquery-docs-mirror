@@ -122,6 +122,25 @@ FROM
 ORDER BY distance;
 ```
 
+To improve result precision, set `rerank => TRUE` to semantically rerank candidate rows by relevance to your query. To rerank results, you must enable the Discovery Engine API ( `discoveryengine.googleapis.com` ) in the project that runs the query. Your account also needs the `discoveryengine.rankingConfigs.rank` permission on that project, which is included in the Discovery Engine Viewer role ( `roles/discoveryengine.viewer` ) or a custom role. Reranking calls the ranking API with your [end-user credentials](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions#run_generative_ai_queries_with_end-user_credentials) . For more information about reranking options and pricing, see the [`AI.SEARCH` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-search) .
+
+The following example searches all indexed columns in `mydataset.products` and reranks the top candidates:
+
+```googlesql
+SELECT
+  base.id,
+  base.name,
+  base.description,
+  distance,
+  rerank_score
+FROM
+  AI.SEARCH(
+    TABLE mydataset.products,
+    'shoes that keep your feet dry in the rain',
+    top_k => 5,
+    rerank => TRUE);
+```
+
 ## Monitor the status of AI indexes
 
 You can monitor the status, coverage, and indexed columns of your AI indexes by querying the following `INFORMATION_SCHEMA` views:

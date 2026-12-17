@@ -175,7 +175,7 @@ The model and input table must be in the same region.
 
 ### Claude
 
-You must enable Claude models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/generate-text#enable-model) .
+You must enable Claude models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#enable-model) .
 
 ```googlesql
 ML.GENERATE_TEXT(
@@ -245,7 +245,7 @@ The model and input table must be in the same region.
 
 ### Llama
 
-You must enable Llama models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/generate-text#enable-model) .
+You must enable Llama models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#enable-model) .
 
 ```googlesql
 ML.GENERATE_TEXT(
@@ -312,7 +312,7 @@ The model and input table must be in the same region.
 
 ### Mistral AI
 
-You must enable Mistral AI models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/generate-text#enable-model) .
+You must enable Mistral AI models in Gemini Enterprise Agent Platform before you can use them. For more information, see [Enable a partner model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#enable-model) .
 
 ```googlesql
 ML.GENERATE_TEXT(
@@ -826,7 +826,6 @@ To iterate through inference calls until all rows are successfully processed, yo
 ## What's next
 
 - Try [a tutorial on generating text using a public dataset](https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial) .
-- Get step-by-step instructions on how to [generate text](https://docs.cloud.google.com/bigquery/docs/generate-text) using your own data.
 - Get step-by-step instructions on how to tune an LLM and use it to [generate text](https://docs.cloud.google.com/bigquery/docs/tune-evaluate) .
 - For more information about using Agent Platform models to generate text and embeddings, see [Generative AI overview](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview) .
 - For more information about using Cloud AI APIs to perform AI tasks, see [AI application overview](https://docs.cloud.google.com/bigquery/docs/ai-application-overview) .
