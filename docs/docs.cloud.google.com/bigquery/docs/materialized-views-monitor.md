@@ -8,13 +8,7 @@ data_source: docs.cloud.google.com
 
 # Monitor materialized views
 
-You can monitor [materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) in BigQuery by querying `INFORMATION_SCHEMA` views and configuring log-based alerts in [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) :
-
-- **Refresh health and status** : Query [`INFORMATION_SCHEMA.MATERIALIZED_VIEWS`](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#view_last_refresh_status) and [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#list_automatic_refresh_jobs) to check the latest refresh watermark, slot usage, and refresh errors.
-- **Automated failure alerts** : Configure [log-based metrics and alerting policies](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_failed_materialized_views_refresh) to notify your team when background refresh jobs fail.
-- **Smart tuning and query usage** : Query [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor#monitor_materialized_view_usage) to inspect `materialized_view_statistics` , `total_bytes_billed` , and `query_info.performance_insights` so you can verify whether queries are rewritten to use your materialized views.
-
-To create a list of materialized views in a dataset, see [List materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#list) .
+You can monitor [materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) in BigQuery by querying `INFORMATION_SCHEMA` views and configuring log-based alerts in [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) . This document shows you how to track automatic refresh status, monitor view usage and failure alerts, and troubleshoot slow queries. To list materialized views in a dataset, see [List materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-manage#list) .
 
 ## Before you begin
 
@@ -85,7 +79,7 @@ For more information about pricing and BigQuery editions slot behavior for refre
 
 ### Monitor failed materialized view refreshes
 
-You can create automation to monitor failed materialized view refreshes and send alerts using [BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) in [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) . BigQuery creates log entries for materialized view refresh jobs, including failures. [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface) in the Google Cloud console helps you retrieve, view, and analyze log entries. These entries are stored in [log buckets](https://docs.cloud.google.com/logging/docs/store-log-entries) , which are the containers that Cloud Logging uses to store your log data.
+You can create automation to monitor failed materialized view refreshes and send alerts using [Audit data access](https://docs.cloud.google.com/bigquery/docs/audit-data-access) in [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) . BigQuery creates log entries for materialized view refresh jobs, including failures. [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface) in the Google Cloud console helps you retrieve, view, and analyze log entries. These entries are stored in [log buckets](https://docs.cloud.google.com/logging/docs/store-log-entries) , which are the containers that Cloud Logging uses to store your log data.
 
 To create a metric and an alert, follow these steps:
 

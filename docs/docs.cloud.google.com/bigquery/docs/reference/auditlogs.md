@@ -1,14 +1,33 @@
 ---
 name: documents/docs.cloud.google.com/bigquery/docs/reference/auditlogs
 uri: https://docs.cloud.google.com/bigquery/docs/reference/auditlogs
-title: BigQuery audit logs overview
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+title: BigQuery audit logs reference
+description: Reference for BigQuery audit logs, including audited API operations, BigQueryAuditMetadata and AuditLog message formats, log streams, and identity redaction rules.
 data_source: docs.cloud.google.com
 ---
 
-# BigQuery audit logs overview
+# BigQuery audit logs reference
 
-Cloud Audit Logs provide audit trails of operational and security activity across Google Cloud services. This reference document describes the log formats, event schemas, and exported columns for BigQuery, and explains how to query audit records. For conceptual guidance on compliance workflows, see [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads) .
+This reference document describes the audited API operations, message formats ( `BigQueryAuditMetadata` , `AuditData` , and `AuditLog` ), log streams, and caller identity redaction rules for BigQuery.
+
+For conceptual guidance and operational workflows, see the following guides:
+
+- [Introduction to auditing data compliance](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads)
+- [Audit data access](https://docs.cloud.google.com/bigquery/docs/audit-data-access)
+- [Migrate BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/migration)
+- [Troubleshoot BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/troubleshoot-audit-logs)
+
+## View feature-specific audit logs
+
+For audit log details about specific BigQuery features and companion services, see the following guides:
+
+- [Data Policy audit logs](https://docs.cloud.google.com/bigquery/docs/column-data-masking-audit-logging)
+- [Data Transfer Service audit logs](https://docs.cloud.google.com/bigquery/docs/audit-logging)
+- [Sharing audit logs](https://docs.cloud.google.com/bigquery/docs/analytics-hub-audit-logging)
+- [BigLake API audit logs](https://docs.cloud.google.com/bigquery/docs/biglake-audit-logging)
+- [BigQuery Migration API audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/audit-logging-bq-migration)
+- [BigQuery Connection API audit logging](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-connection)
+- [BigQuery Reservation API audit logging](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation)
 
 Cloud Audit Logs for BigQuery let you track administrative and data-access operations on your resources to help you monitor access and configuration changes. You can query these logs in the Logs Explorer and check which BigQuery API methods generate Cloud Audit Logs.
 
@@ -482,43 +501,23 @@ The following methods don't produce audit logs:
 - `google.cloud.bigquery.v2.TableService.ListTables`
 - `google.iam.v1.IAMPolicy.GetIamPolicy`
 
-## Versions
+## Message formats
 
-The audit log message system relies on structured logs, and the BigQuery service provides several types of messages:
+BigQuery provides two primary message formats for audit logs:
 
-- `AuditData` : The old version of logs, which reports API invocations.
+- **`BigQueryAuditMetadata` (newer format)** : provides fine-grained, structured JSON records of events and resource interactions in the `protoPayload.metadata` field. It reports dataset and table modifications, job lifecycle transitions, table and column data access, and scheduled table expiration. The `resource.type` is set to either `bigquery_project` (for jobs and project-level actions) or `bigquery_dataset` (for dataset and table operations). Google recommends using `BigQueryAuditMetadata` for all new auditing workflows.
+- **`AuditData` (older format)** : reports request and response payloads in the `protoPayload.serviceData` field, with `resource.type` set to `bigquery_resource` . The `AuditData` format is retained for backwards compatibility but is not populated for newer BigQuery features.
 
-- [`BigQueryAuditMetadata`](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#bigqueryauditmetadata_examples) : The new version of logs, which reports resource interactions such as which tables were read from and written to by a given query job and which tables expired due to having an expiration time configured.
-
-- `AuditLog` : The log format used when reporting requests.
-
-## Limitation
-
-Log messages have a size limit of 100K bytes. For more information, see [Truncated log entry](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#truncated_log_entry) .
-
-## Message Formats
-
-### AuditData format
-
-The [AuditData](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/AuditData) messages are communicated within the `protoPayload.serviceData` submessage within the Cloud Logging [LogEntry](https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry) message. AuditData payload returns `resource.type` set to `bigquery_resource` , not `bigquery_dataset` .
-
-`AuditData` is the older log format. The `protoPayload.serviceData` field isn't populated for new features or log entries. For new use cases, use the [`BigQueryAuditMetadata` format](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#bigqueryauditmetadata_format) .
+For a detailed migration guide and side-by-side filter and query comparisons, see [Migrate BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/migration) .
 
 ### BigQueryAuditMetadata format
 
-You can find [BigQueryAuditMetadata](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata) details in the `protoPayload.metadata` submessage that is in the Cloud Logging [LogEntry](https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry) message.
-
-In the Cloud Logging logs, the `protoPayload.serviceData` information is not set or used. In `BigQueryAuditMetadata` messages, there is more information:
+You can find [`BigQueryAuditMetadata`](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata) details in the `protoPayload.metadata` submessage of the Cloud Logging [`LogEntry`](https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry) message. In `BigQueryAuditMetadata` messages, `protoPayload.serviceData` isn't populated, and fields are mapped as follows:
 
 - `resource.type` is set to one of the following values:
-
-  - `bigquery_dataset` for operations to datasets such as `google.cloud.bigquery.v2.DatasetService.*`
-    - `resource.labels.dataset_id` contains the encapsulating dataset.
-  - `bigquery_project` for all other called methods, such as jobs
-    - `resource.labels.location` contains the location of the job.
-
+  - `bigquery_dataset` for operations on datasets, such as `google.cloud.bigquery.v2.DatasetService.*` , with `resource.labels.dataset_id` set to the encapsulating dataset.
+  - `bigquery_project` for all other called methods, such as jobs, with `resource.labels.location` set to the location of the job.
 - `protoPayload.methodName` is set to one of the following values:
-
   - `google.cloud.bigquery.v2.TableService.InsertTable`
   - `google.cloud.bigquery.v2.TableService.UpdateTable`
   - `google.cloud.bigquery.v2.TableService.PatchTable`
@@ -532,18 +531,15 @@ In the Cloud Logging logs, the `protoPayload.serviceData` information is not set
   - `google.cloud.bigquery.v2.JobService.Query`
   - `google.cloud.bigquery.v2.JobService.GetQueryResults`
   - `InternalTableExpired`
-
-- `protoPayload.resourceName` now contains the URI for the referenced resource. For example, a table created by using an insert job reports the resource URI of the table. The earlier format reported the API resource (the job identifier).
-
-- `protoPayload.authorizationInfo` only includes information relevant to the specific event. With earlier AuditData messages, you could merge multiple records when source and destination tables were in the same dataset in a query job.
+- `protoPayload.resourceName` contains the URI for the referenced resource. For example, a table created by using an insert job reports the resource URI of the table rather than the job identifier.
+- `protoPayload.authorizationInfo` only includes information relevant to the specific event.
 
 ### AuditLog format
 
-[BigQuery Storage API](https://docs.cloud.google.com/bigquery/docs/reference/storage) uses the [`AuditLog`](https://docs.cloud.google.com/logging/docs/reference/audit/auditlog/rest/Shared.Types/AuditLog) format when reporting requests. Logs contain information such as:
+[BigQuery Storage API](https://docs.cloud.google.com/bigquery/docs/reference/storage) uses the [`AuditLog`](https://docs.cloud.google.com/logging/docs/reference/audit/auditlog/rest/Shared.Types/AuditLog) format when reporting requests, with `resource.type` set to the following values:
 
-- `resource.type` is set to:
-  - `bigquery_dataset` for `CreateReadSession` .
-  - `bigquery_table` for `ReadRows` , `SplitReadStream` and `AppendRows` .
+- `bigquery_dataset` for `CreateReadSession`
+- `bigquery_table` for `ReadRows` , `SplitReadStream` , and `AppendRows`
 
 This document lists the audited methods for BigQuery Storage API. Google Cloud services generate audit logs that record administrative and access activities within your Google Cloud resources. For more information about Cloud Audit Logs, see the following:
 
@@ -740,25 +736,19 @@ The `data_access` stream contains entries about jobs by using the `JobInsertion`
 
 For example, when a load job appends data to a table, the `data_access` stream adds a `TableDataChange` event. A `TableDataRead` event indicates when a consumer reads a table.
 
-When you run a multi-statement query or call a stored procedure, BigQuery runs each statement as a separate [child job](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries#enumerate_child_jobs_of_a_multi-statement_query) . The parent job generates `JobInsertion` and `JobChange` events, but it doesn't read table data. The `TableDataRead` and `TableDataChange` events are generated by the child jobs. To trace data access back to the parent job, use the `jobStats.parentJobName` field, which is set on the audit log entries of each child job. Child job IDs are also prefixed with `script_job_` .
+BigQuery doesn't emit Data Access audit log entries in the following scenarios:
 
-**Note:** BigQuery doesn't emit data access log entries in the following scenarios:
-
-- If a job fails before or during execution, `TableDataChange` and `TableDataRead` events aren't logged.
-
-- Audit log entries aren't emitted for every job. For example, events like `jobCompletedEvent` only capture successful job completions. Disruptions or errors during job execution or log generation can prevent audit log entries from being written. To track or count all submitted jobs regardless of completion status, use [`INFORMATION_SCHEMA` views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) , such as [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) .
-
-- Data appended to a table using the Storage Write API (gRPC) or the Storage Write API (REST) doesn't generate `TableDataChange` log entries.
-
-- Recursive dataset deletions, such as removing a dataset and its contents in a single API call, don't yield deletion entries for each resource contained in the dataset. The dataset removal is present in the activity log.
-
-- Partitioned tables don't generate `TableDataChange` entries for partition expirations.
-
-- Wildcard tables access generates a single `TableDataRead` entry and doesn't write a separate entry for each queried table.
-
-- Query results that are served from [cached query results](https://docs.cloud.google.com/bigquery/docs/cached-results) don't generate `TableDataRead` entries, because the referenced tables aren't read.
-
-- The parent job of a multi-statement query or a stored procedure call doesn't generate `TableDataRead` or `TableDataChange` entries. These entries are generated by the [child jobs](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries#enumerate_child_jobs_of_a_multi-statement_query) that run the individual statements.
+- **Job execution and status**
+  - **Failed queries and jobs** : If a job fails before or during execution, `TableDataRead` and `TableDataChange` events aren't logged.
+  - **Incomplete or disrupted jobs** : Events such as `JobChange` completion events ( `jobCompletedEvent` ) only record completed jobs. Disruptions or errors during job execution or log generation can also prevent audit log entries from being written. To track all submitted jobs regardless of completion status, use [`INFORMATION_SCHEMA` views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) , such as [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) .
+  - **Multi-statement queries and stored procedures** : The parent job generates `JobInsertion` and `JobChange` events, but it doesn't generate `TableDataRead` or `TableDataChange` entries. Instead, BigQuery runs each statement as a separate [child job](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries#enumerate_child_jobs_of_a_multi-statement_query) (with job IDs prefixed with `script_job_` ) that emits those data access entries. To trace data access back to the parent job, check the `jobStats.parentJobName` field on each child job's audit log entries.
+- **Table reads and cached results**
+  - **Cached query results** : Query results served from [cached query results](https://docs.cloud.google.com/bigquery/docs/cached-results) don't generate `TableDataRead` entries because the underlying tables aren't read.
+  - **Wildcard table queries** : Querying wildcard tables generates a single `TableDataRead` entry rather than a separate entry for each queried table.
+- **Data writes, deletions, and expirations**
+  - **Streaming writes** : Data appended to a table by using legacy streaming inserts ( `tabledata.insertAll` ) doesn't generate `TableDataChange` entries.
+  - **Recursive dataset deletions** : Removing a dataset and its contents in a single API call doesn't generate deletion entries for each contained resource. The dataset removal appears in the Admin Activity log.
+  - **Partition expirations** : Partitioned tables don't generate `TableDataChange` entries when individual partitions expire.
 
 ### System event (system_event)
 
@@ -793,76 +783,9 @@ For cross-project access, there are additional rules that apply:
 
 - Identities and caller IP addresses are not redacted from the data project log if either one of the preceding conditions apply or the billing project and the data project are in the same organization and the billing project already includes the identity and caller IP address.
 
-## Cloud Logging exports
+## Audit data access
 
-BigQuery automatically sends audit logs to Cloud Logging. Cloud Logging lets users filter and [route messages to other services](https://docs.cloud.google.com/logging/docs/routing/overview) , including Pub/Sub, Cloud Storage, and BigQuery.
-
-With long term log retention and log exports to BigQuery, you can do aggregated analysis on logs data. Cloud Logging documents [how messages are transformed](https://docs.cloud.google.com/logging/docs/export/bigquery) when exported to BigQuery.
-
-### Filtering exports
-
-To filter relevant BigQuery Audit messages, you can express filters as part of the export.
-
-For example, the following advanced filter represents an export that only includes the newer `BigQueryAuditMetadata` format:
-
-```
-protoPayload.metadata."@type"="type.googleapis.com/google.cloud.audit.BigQueryAuditMetadata"
-```
-
-You can express additional filters based on the fields within the log messages. For more information about crafting advanced filters, see the [advanced log filter documentation](https://docs.cloud.google.com/logging/docs/view/advanced-filters) .
-
-### Defining a BigQuery log sink using gcloud
-
-The following example command line shows how you can use the Google Cloud CLI to [create a logging sink](https://docs.cloud.google.com/sdk/gcloud/reference/logging/sinks/create) in a dataset named `auditlog_dataset` that only includes `BigQueryAuditMetadata` messages. The dataset must already exist before you create the logging sink.
-
-```bash
-gcloud logging sinks create my-example-sink bigquery.googleapis.com/projects/my-project-id/datasets/auditlog_dataset \
-    --log-filter='protoPayload.metadata."@type"="type.googleapis.com/google.cloud.audit.BigQueryAuditMetadata"'
-```
-
-After the sink is created, give the service account created by the previous command [access to the dataset](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#grant_access_to_a_dataset) .
-
-## Querying exported logs
-
-### BigQueryAuditMetadata examples
-
-The following examples show how you can use `BigQueryAuditMetadata` messages to analyze BigQuery usage. Because of the schema conversion done during the export from Cloud Logging into BigQuery, the message bodies are presented in semi-structured form. The `protopayload_auditlog.metadataJson` is a `STRING` field, and it contains the JSON representation of the message. You can leverage [JSON functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions) in GoogleSQL to analyze this content.
-
-**Note:** Change the `FROM` clause in each of these examples to the corresponding exported tables in your project.
-
-#### Example: Report expired tables
-
-`BigQueryAuditMetadata` messages log when a table is deleted because its expiration time was reached. The following sample query shows when these messages occur and includes a URI that references the table resource that was removed.
-
-```sql
-#standardSQL
-  SELECT
-    protopayload_auditlog.resourceName AS resourceName,
-    receiveTimestamp as logTime
-  FROM `my-project-id.auditlog_dataset.cloudaudit_googleapis_com_system_event_*`
-  WHERE
-    protopayload_auditlog.methodName = 'InternalTableExpired'
-  ORDER BY resourceName
-```
-
-#### Example: Most popular datasets
-
-This query shows coarse, per-dataset statistics about table reads and table modifications. Before you run this example, [define a log sink](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#defining_a_bigquery_log_sink_using_gcloud) with an existing dataset.
-
-```sql
-#standardSQL
-  SELECT
-    REGEXP_EXTRACT(protopayload_auditlog.resourceName, '^projects/[^/]+/datasets/([^/]+)/tables') AS datasetRef,
-    COUNT(DISTINCT REGEXP_EXTRACT(protopayload_auditlog.resourceName, '^projects/[^/]+/datasets/[^/]+/tables/(.*)$')) AS active_tables,
-    COUNTIF(JSON_QUERY(protopayload_auditlog.metadataJson, "$.tableDataRead") IS NOT NULL) AS dataReadEvents,
-    COUNTIF(JSON_QUERY(protopayload_auditlog.metadataJson, "$.tableDataChange") IS NOT NULL) AS dataChangeEvents
-  FROM `my-project-id.auditlog_dataset.cloudaudit_googleapis_com_data_access_*`
-  WHERE
-    JSON_QUERY(protopayload_auditlog.metadataJson, "$.tableDataRead") IS NOT NULL
-    OR JSON_QUERY(protopayload_auditlog.metadataJson, "$.tableDataChange") IS NOT NULL
-  GROUP BY datasetRef
-  ORDER BY datasetRef
-```
+For instructions on routing BigQuery audit logs to BigQuery with Cloud Logging sinks and querying the `protopayload_auditlog.metadataJson` column with GoogleSQL, see [Audit data access](https://docs.cloud.google.com/bigquery/docs/audit-data-access) .
 
 ## Troubleshooting
 

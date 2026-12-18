@@ -132,4 +132,5 @@ To check effective allow policies across projects, folders, and organizations, c
 
 - Review [Best practices for using policy tags in BigQuery](https://docs.cloud.google.com/bigquery/docs/best-practices-policy-tags) .
 - View [BigQuery Data Policy audit logging](https://docs.cloud.google.com/bigquery/docs/column-data-masking-audit-logging) for auditing data policies used with dynamic data masking.
+- Query [Column-level access history](https://docs.cloud.google.com/bigquery/docs/audit-data-access#column-level-access-history) using the `TableDataRead.fields` field to identify which columns were accessed during table reads.
 - See [Troubleshoot access control issues](https://docs.cloud.google.com/bigquery/docs/troubleshoot-access-control) to diagnose permission errors.

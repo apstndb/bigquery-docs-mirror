@@ -49,7 +49,7 @@ To mitigate such opportunities, BigQuery hides sensitive statistics on all queri
 - An attacker could **search** for the bytes processed by a query by monitoring the errors that occur when the query job limits (such as maximum bytes billed or custom cost controls) are exceeded. However, this attack requires a high volume of queries.
 - Through repeated queries and **observing** the BigQuery billing amount in Cloud Billing, a user could infer the values of rows that otherwise might be protected by row-level access policies. This type of attack requires many repeated attempts over a range of key values in partitioning or clustering columns. *If you are sensitive to this level of protection, we recommend that you limit access to billing data for queries.*
 
-*We also recommend that admins monitor Cloud Audit Logs(/bigquery/docs/reference/auditlogs) for suspicious activity on tables with row-level security, such as unexpected additions, modifications, and deletions of row-level access policies.*
+*We also recommend that admins monitor [Cloud Audit Logs](https://docs.cloud.google.com/bigquery/docs/audit-data-access) for suspicious activity on tables with row-level security, such as unexpected additions, modifications, and deletions of row-level access policies.*
 
 ## Restrict user permissions to limit data tampering
 

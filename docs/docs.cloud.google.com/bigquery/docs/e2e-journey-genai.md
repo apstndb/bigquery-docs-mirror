@@ -82,8 +82,7 @@ The following table describes the statements and functions you can use to create
 <td><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding"><code>AI.GENERATE_EMBEDDING</code></a></td>
 <td><ul>
 <li><a href="https://docs.cloud.google.com/bigquery/docs/generate-text-embedding">Generate text embeddings using your data</a></li>
-<li><a href="https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding">Generate image embeddings using your data</a></li>
-<li><a href="https://docs.cloud.google.com/bigquery/docs/generate-video-embedding">Generate video embeddings using your data</a></li>
+<li><a href="https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding">Generate image and video embeddings using your data</a></li>
 <li><a href="https://docs.cloud.google.com/bigquery/docs/iterate-generate-embedding-calls">Handle quota errors by calling <code>ML.GENERATE_EMBEDDING</code> iteratively</a></li>
 <li><a href="https://docs.cloud.google.com/bigquery/docs/generate-multimodal-embeddings">Generate and search multimodal embeddings using public data</a></li>
 </ul></td>

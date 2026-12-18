@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Set up alerts with scheduled queries
 
-This document describes how to set up an alert using a BigQuery scheduled query. This approach supports custom use cases defined by query logic.
+To monitor conditions defined by your SQL logic, you can set up custom alerts in Cloud Monitoring by using a BigQuery scheduled query. This document shows you how to create a query, schedule it to run on a recurring basis, and configure an alert policy based on row-count metrics.
 
 ## Before you begin
 

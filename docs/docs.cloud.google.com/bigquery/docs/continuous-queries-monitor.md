@@ -8,12 +8,7 @@ data_source: docs.cloud.google.com
 
 # Monitor continuous queries
 
-You can monitor BigQuery [continuous queries](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction) by using the following BigQuery tools:
-
-- [`INFORMATION_SCHEMA` views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro)
-- [Query execution graphs](https://docs.cloud.google.com/bigquery/docs/query-insights#view_query_performance_insights)
-- [Job history](https://docs.cloud.google.com/bigquery/docs/managing-jobs#view-job)
-- [Jobs explorer](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer)
+You can monitor BigQuery [continuous queries](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction) using tools such as [`INFORMATION_SCHEMA` views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) , [query execution graphs](https://docs.cloud.google.com/bigquery/docs/query-insights#view_query_performance_insights) , and [Cloud Monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard) . This document describes how to monitor continuous queries and configure alerts and retries for failed queries.
 
 Due to the long-running nature of a BigQuery continuous query, metrics that are usually generated upon the completion of a SQL query might be absent or inaccurate.
 

@@ -316,7 +316,7 @@ def call_procedure(
 
 > **Note:** Calling a stored procedure rather than including the procedure's SQL statements directly in your query introduces a small performance overhead.
 
-> **Note:** BigQuery runs each statement in the procedure body as a separate [child job](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries#enumerate_child_jobs_of_a_multi-statement_query) . Data access audit log entries are recorded against those child jobs, not against the job that runs the `CALL` statement. For more information, see [BigQuery audit logs overview](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access) .
+> **Note:** BigQuery runs each statement in the procedure body as a separate [child job](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries#enumerate_child_jobs_of_a_multi-statement_query) . Data access audit log entries are recorded against those child jobs, not against the job that runs the `CALL` statement. For more information, see [BigQuery audit logs reference](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access) .
 
 ## Call a system procedure
 

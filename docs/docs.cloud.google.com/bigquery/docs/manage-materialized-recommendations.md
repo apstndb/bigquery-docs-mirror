@@ -14,7 +14,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** To request access to this preview feature, complete the [Materialized view recommendations sign-up form](https://forms.gle/M3V75cWZZsHmDBCr6) . It might take up to a week from the request being accepted to when you can view your materialized view recommendations. To provide feedback or ask questions that are related to this preview release, contact <bq-mv-help@google.com> .
 
-This document describes how the materialized view recommender works, and also shows you how to view and apply any materialized view recommendations.
+The BigQuery materialized view recommender analyzes recurring query patterns to suggest incremental materialized views that help improve performance and reduce execution costs. This document explains how the recommender works and shows you how to view, apply, and troubleshoot materialized view recommendations.
 
 ## Introduction
 

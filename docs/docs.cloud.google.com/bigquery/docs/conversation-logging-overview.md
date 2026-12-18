@@ -159,7 +159,7 @@ Cloud Audit Logs records conversation logging configuration changes and log tabl
 
   - Queries against the log table generate Data Access audit logs under `bigquery.googleapis.com` , such as `JobInsertion` , `JobChange` , and `TableDataRead` entries.
 
-For more information, see [Conversational Analytics API audit logging](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/audit-logging) and [BigQuery audit logs overview](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+For more information, see [Conversational Analytics API audit logging](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/audit-logging) and [BigQuery audit logs reference](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
 
 ## Limitations
 

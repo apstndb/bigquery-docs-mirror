@@ -40,13 +40,19 @@ In contrast, [information schema views](https://docs.cloud.google.com/bigquery/d
 
 Audit logs contain log entries for API calls, but they don't describe the internal execution dynamics or performance impact of those calls. For example, you can find slot usage, execution stages, and bytes billed in information schema views, but not in audit logs.
 
-Audit logs also have the following limitations:
+BigQuery doesn't emit Data Access audit log entries in the following scenarios:
 
-- Queries that fail before or during execution don't emit `TableDataRead` or `TableDataChange` audit events.
-- Legacy streaming writes don't emit `TableDataChange` entries.
-- Cached query results don't emit `TableDataRead` entries.
-- Wildcard table queries emit a single `TableDataRead` entry.
-- `JobChange` completion events only record completed jobs.
+- **Job execution and status**
+  - **Failed queries and jobs** : If a job fails before or during execution, `TableDataRead` and `TableDataChange` events aren't logged.
+  - **Incomplete or disrupted jobs** : Events such as `JobChange` completion events ( `jobCompletedEvent` ) only record completed jobs. Disruptions or errors during job execution or log generation can also prevent audit log entries from being written. To track all submitted jobs regardless of completion status, use [`INFORMATION_SCHEMA` views](https://docs.cloud.google.com/bigquery/docs/information-schema-intro) , such as [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) .
+  - **Multi-statement queries and stored procedures** : The parent job generates `JobInsertion` and `JobChange` events, but it doesn't generate `TableDataRead` or `TableDataChange` entries. Instead, BigQuery runs each statement as a separate [child job](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries#enumerate_child_jobs_of_a_multi-statement_query) (with job IDs prefixed with `script_job_` ) that emits those data access entries. To trace data access back to the parent job, check the `jobStats.parentJobName` field on each child job's audit log entries.
+- **Table reads and cached results**
+  - **Cached query results** : Query results served from [cached query results](https://docs.cloud.google.com/bigquery/docs/cached-results) don't generate `TableDataRead` entries because the underlying tables aren't read.
+  - **Wildcard table queries** : Querying wildcard tables generates a single `TableDataRead` entry rather than a separate entry for each queried table.
+- **Data writes, deletions, and expirations**
+  - **Streaming writes** : Data appended to a table by using legacy streaming inserts ( `tabledata.insertAll` ) doesn't generate `TableDataChange` entries.
+  - **Recursive dataset deletions** : Removing a dataset and its contents in a single API call doesn't generate deletion entries for each contained resource. The dataset removal appears in the Admin Activity log.
+  - **Partition expirations** : Partitioned tables don't generate `TableDataChange` entries when individual partitions expire.
 
 For details, see [Data access audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access) . To analyze query performance, slot utilization, and operational health, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .
 
@@ -151,7 +157,7 @@ In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name
 <p><strong>Metrics:</strong> <a href="https://docs.cloud.google.com/monitoring/api/metrics_gcp_a_b#gcp-bigquery">Cloud Monitoring metrics</a> , such as <code>query/count</code> , <code>query/ execution_times</code> , and <code>job/ num_in_flight</code> .</p></td>
 <td><p><strong>API service:</strong> <code>bigquery .googleapis.com</code> .</p>
 <p><strong>Audited resources:</strong> jobs in <code>JobService</code> (monitored resource: <code>bigquery_project</code> ).</p>
-<p><strong>Audit logs:</strong> Data Access logs using <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata"><code>BigQuery AuditMetadata</code></a> ( <code>JobInsertion</code> and <code>JobChange</code> events), recording who submitted or canceled a job, job status, statement type, and referenced tables or views. See <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access">BigQuery audit logs overview</a> .</p></td>
+<p><strong>Audit logs:</strong> Data Access logs using <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata"><code>BigQuery AuditMetadata</code></a> ( <code>JobInsertion</code> and <code>JobChange</code> events), recording who submitted or canceled a job, job status, statement type, and referenced tables or views. See <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access">BigQuery audit logs reference</a> .</p></td>
 </tr>
 <tr class="even">
 <th>Tables and views</th>
@@ -167,7 +173,7 @@ In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name
 <p><strong>Metrics:</strong> <a href="https://docs.cloud.google.com/monitoring/api/metrics_gcp_a_b#gcp-bigquery">Monitoring metrics</a> , such as <code>storage/ stored_bytes</code> and <code>storage/ table_count</code> .</p></td>
 <td><p><strong>API services:</strong> <code>bigquery .googleapis.com</code> and <code>bigquerystorage .googleapis.com</code> . Data Access logs for BigQuery Storage API use <code>bigquery .googleapis.com</code> , while Policy Denied logs use <code>bigquerystorage .googleapis.com</code> .</p>
 <p><strong>Audited resources:</strong> tables, views, and materialized views in <code>TableService</code> and <code>TableDataService</code> ; and storage read sessions and write streams in <code>BigQueryRead</code> and <code>BigQueryWrite</code> (monitored resources: <code>bigquery_dataset</code> and <code>bigquery_table</code> ).</p>
-<p><strong>Audit logs:</strong> Data Access logs using <code>BigQuery AuditMetadata</code> ( <code>TableDataRead</code> and <code>TableDataChange</code> events for table reads, modifications, referenced fields, source job, and BigQuery Storage API stream reads and writes), plus Admin Activity, Data Access, and System Event logs for <code>TableCreation</code> , <code>TableChange</code> , and <code>TableDeletion</code> events, including table Identity and Access Management (IAM) policy changes and table expirations. See <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">BigQuery audit logs overview</a> .</p></td>
+<p><strong>Audit logs:</strong> Data Access logs using <code>BigQuery AuditMetadata</code> ( <code>TableDataRead</code> and <code>TableDataChange</code> events for table reads, modifications, referenced fields, source job, and BigQuery Storage API stream reads and writes), plus Admin Activity, Data Access, and System Event logs for <code>TableCreation</code> , <code>TableChange</code> , and <code>TableDeletion</code> events, including table Identity and Access Management (IAM) policy changes and table expirations. See <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">BigQuery audit logs reference</a> .</p></td>
 </tr>
 <tr class="odd">
 <th>Datasets</th>
@@ -179,7 +185,7 @@ In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name
 </ul></td>
 <td><p><strong>API service:</strong> <code>bigquery .googleapis.com</code> .</p>
 <p><strong>Audited resources:</strong> datasets, dataset IAM policies, and dataset ACLs in <code>DatasetService</code> and <code>IAMPolicy</code> (monitored resource: <code>bigquery_dataset</code> ).</p>
-<p><strong>Audit logs:</strong> Admin Activity and Data Access logs using <code>BigQuery AuditMetadata</code> ( <code>DatasetCreation</code> , <code>DatasetChange</code> , and <code>DatasetDeletion</code> events), including dataset IAM policy changes in <code>bindingDeltas</code> and ACL updates in <code>accessChanges</code> . See <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">BigQuery audit logs overview</a> .</p></td>
+<p><strong>Audit logs:</strong> Admin Activity and Data Access logs using <code>BigQuery AuditMetadata</code> ( <code>DatasetCreation</code> , <code>DatasetChange</code> , and <code>DatasetDeletion</code> events), including dataset IAM policy changes in <code>bindingDeltas</code> and ACL updates in <code>accessChanges</code> . See <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">BigQuery audit logs reference</a> .</p></td>
 </tr>
 <tr class="even">
 <th>Slots and reservations</th>
@@ -209,7 +215,7 @@ In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name
 </ul></td>
 <td><p><strong>API services:</strong> <code>datacatalog .googleapis.com</code> for Data Catalog policy tags, <code>bigquerydatapolicy .googleapis.com</code> for the BigQuery Data Policy API, and <code>bigquery .googleapis.com</code> .</p>
 <p><strong>Audited resources:</strong> taxonomies and policy tags in <code>PolicyTagManager</code> , data policies in <code>DataPolicyService</code> , and policy-tagged table columns (monitored resources: <code>audited_resource</code> and <code>bigquery_dataset</code> ).</p>
-<p><strong>Audit logs:</strong> Admin Activity and Data Access logs for taxonomy and policy tag management and IAM policy changes ( <a href="https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags">Audit policy tags</a> ); data policy management and grantee updates ( <a href="https://docs.cloud.google.com/bigquery/docs/column-data-masking-audit-logging">BigQuery Data Policy audit logging</a> ); and <code>TableDataRead .fields</code> logs for reads on protected columns ( <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">BigQuery audit logs overview</a> ).</p></td>
+<p><strong>Audit logs:</strong> Admin Activity and Data Access logs for taxonomy and policy tag management and IAM policy changes ( <a href="https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags">Audit policy tags</a> ); data policy management and grantee updates ( <a href="https://docs.cloud.google.com/bigquery/docs/column-data-masking-audit-logging">BigQuery Data Policy audit logging</a> ); and <code>TableDataRead .fields</code> logs for reads on protected columns ( <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">BigQuery audit logs reference</a> ).</p></td>
 </tr>
 <tr class="even">
 <th>Routines, including UDFs and stored procedures</th>
@@ -222,7 +228,7 @@ In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name
 </ul></td>
 <td><p><strong>API service:</strong> <code>bigquery .googleapis.com</code> .</p>
 <p><strong>Audited resources:</strong> user-defined functions (UDFs), table functions, and stored procedures in <code>RoutineService</code> (monitored resources: <code>bigquery_dataset</code> and <code>bigquery_project</code> ).</p>
-<p><strong>Audit logs:</strong> Admin Activity and Data Access logs using <code>BigQuery AuditMetadata</code> ( <code>RoutineCreation</code> , <code>RoutineChange</code> , and <code>RoutineDeletion</code> events), plus child job events for stored procedure runs. See <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">BigQuery audit logs overview</a> .</p></td>
+<p><strong>Audit logs:</strong> Admin Activity and Data Access logs using <code>BigQuery AuditMetadata</code> ( <code>RoutineCreation</code> , <code>RoutineChange</code> , and <code>RoutineDeletion</code> events), plus child job events for stored procedure runs. See <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">BigQuery audit logs reference</a> .</p></td>
 </tr>
 <tr class="odd">
 <th>External connections</th>

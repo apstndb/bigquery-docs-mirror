@@ -555,7 +555,7 @@ The following is an example of an error response that you receive if you try to 
 <li>The job exceeds a configured execution or queue timeout ( <code>Job timed out after </code><var translate="no"> duration</var> or <code>Job timed out in the queue after </code><var translate="no"> duration</var> ).</li>
 </ul>
 <p>The error returns: <code>Job execution was cancelled: </code><var translate="no"> details</var> .</p></td>
-<td><p>Increase <code>configuration.jobTimeoutMs</code> or project queue timeout options (or optimize query runtime and concurrency), or check <a href="https://docs.cloud.google.com/bigquery/docs/reference/auditlogs">Cloud Audit Logs</a> for <code>jobservice.cancel</code> calls. For per-subtype steps, see <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#ts-stopped-job">Job execution was canceled</a> .</p></td>
+<td><p>Increase <code>configuration.jobTimeoutMs</code> or project queue timeout options (or optimize query runtime and concurrency), or check <a href="https://docs.cloud.google.com/bigquery/docs/audit-data-access">Cloud Audit Logs</a> for <code>jobservice.cancel</code> calls. For per-subtype steps, see <a href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries#ts-stopped-job">Job execution was canceled</a> .</p></td>
 </tr>
 </tbody>
 </table>

@@ -81,7 +81,7 @@ FROM
   - `DATE`
   - `DATETIME`
 
-- `MODEL` : a `STRING` value that specifies the name of the model to use. Supported models include `TimesFM 2.5` and `TimesFM 3.0` ( [Preview](https://cloud.google.com/products#product-launch-stages) ). The default value is `TimesFM 2.5` .
+- `MODEL` : a `STRING` value that specifies the name of the model to use. Supported models include `TimesFM 2.5` and `TimesFM 3.0` ( [Preview](https://cloud.google.com/products#product-launch-stages) ). The default value is `TimesFM 2.5` . For a comparison of TimesFM versions, see [Compare TimesFM versions](https://docs.cloud.google.com/bigquery/docs/timesfm-model#compare-timesfm-versions) .
 
 - `ID_COLS` : an `ARRAY<STRING>` value that specifies the names of one or more ID columns. Each unique combination of IDs identifies a unique time series to evaluate. Specify one or more values for this argument in order to evaluate multiple time series using a single query. The columns that you specify must use one of the following data types:
 
@@ -341,7 +341,7 @@ The result is similar to the following:
 
 ### Data processing and residency
 
-If you use the `TimesFM 3.0` or TabFM model, then data processing and residency depend on your query location:
+If you use the `TimesFM 3.0` or TabFM model, inference runs on BigQuery-managed Tensor Processing Units (TPUs), and data processing and residency depend on your query location:
 
 - Queries run in the `us` multi-region or any US single region are processed in the US.
 - Queries run in the `eu` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
@@ -351,9 +351,11 @@ Queries that use CPU-backed models, such as `TimesFM 2.5` , process and stage da
 
 ## Pricing
 
-`AI.EVALUATE` usage is billed at the evaluation, inspection, and prediction rate documented in the **BigQuery ML on-demand pricing** section of the [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing) page.
+Pricing for `AI.EVALUATE` depends on whether you evaluate a TimesFM or TabFM model.
 
 ### TimesFM pricing
+
+When you use the CPU-backed `TimesFM 2.5` model, `AI.EVALUATE` uses standard [BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models) . You are billed for slots used under Enterprise or Enterprise Plus edition, or at the evaluation, inspection, and prediction rate in the **BigQuery ML on-demand pricing** section of the [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing) page.
 
 BigQuery `TimesFM 3.0` uses token-based pricing in addition to standard [BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models) . You are charged for two components:
 

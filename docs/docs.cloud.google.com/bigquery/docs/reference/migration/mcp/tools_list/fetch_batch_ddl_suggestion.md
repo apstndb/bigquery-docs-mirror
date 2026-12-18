@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 ## Tool: `fetch_batch_ddl_suggestion`
 
-Retrieves a batch DDL suggestion workflow's state and logs. If the state is not yet `SUCCEEDED` or `FAILED` , wait at least 10 seconds before rechecking the state. When it has finished, download the generated DDL from `suggestion.cloud_storage_uri` , and ask the user to review it. If the user accepts it, upload it as plain `.sql` files into a directory under `source_base_uri` . Don't zip the files. `.zip` is reserved for metadata extractor output. After uploading the files run `translate_batch_queries` again. In the translated output, keep `SELECT *` if the inferred DDL expanded `*` into partial or placeholder columns.
+Retrieves a batch DDL suggestion workflow's state and logs. If the state is not yet `SUCCEEDED` or `FAILED` , wait at least 10 seconds before rechecking the state. This tool doesn't send completion notifications. Don't stop or wait for a callback. Keep polling. Pause before each check with a sleep command or a timer tool instead of checking immediately. When it has finished, download the generated DDL from `suggestion.cloud_storage_uri` , and ask the user to review it. If the user accepts it, upload it as plain `.sql` files into a directory under `source_base_uri` . Don't zip the files. `.zip` is reserved for metadata extractor output. After uploading the files run `translate_batch_queries` again. In the translated output, keep `SELECT *` if the inferred DDL expanded `*` into partial or placeholder columns.
 
 The following code sample shows how to use `curl` to call the `fetch_batch_ddl_suggestion` MCP tool.
 

@@ -8,11 +8,9 @@ data_source: docs.cloud.google.com
 
 # Limit forecasted values for an ARIMA_PLUS time series model
 
-This tutorial teaches you how to use limits to narrow the forecasted results returned by an `ARIMA_PLUS` time series model. In this tutorial, you create two time series models over the same data, one model which uses limits and one model that doesn't use limits. This lets you compare the results returned by the models and understand the difference that specifying limits makes.
+In BigQuery ML, you can limit forecasted values in an `ARIMA_PLUS` time series model to prevent negative or unrealistic predictions. This tutorial shows you how to create two forecasting models over the same data—one with limits and one without—to evaluate the impact of bounded forecasts. You train the models using the [`new_york.citibike_trips` public dataset](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=new_york&t=citibike_trips&page=table) .
 
-You use the [`new_york.citibike_trips`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=new_york&t=citibike_trips&page=table) data to train the models in this tutorial. This dataset contains information about Citi Bike trips in New York City.
-
-Before following this tutorial, you should be familiar with single time series forecasting. Complete the [Single time series forecasting from Google Analytics data](https://docs.cloud.google.com/bigquery/docs/arima-single-time-series-forecasting-tutorial) tutorial for an introduction to this topic.
+Before you begin, you should be familiar with single time series forecasting. For an introduction to this topic, complete the [Single time series forecasting from Google Analytics data](https://docs.cloud.google.com/bigquery/docs/arima-single-time-series-forecasting-tutorial) tutorial.
 
 ## Required Permissions
 
@@ -34,10 +32,8 @@ For more information about IAM roles and permissions in BigQuery, see [Introduct
 
 ## Objectives
 
-In this tutorial, you use the following:
-
-- The [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series) statement: to create a time series model.
-- The [`ML.FORECAST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast) function: to forecast daily total visits.
+- Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series) to create a time series model.
+- Use the [`ML.FORECAST` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast) to forecast daily total visits.
 
 ## Costs
 

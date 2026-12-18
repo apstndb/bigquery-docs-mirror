@@ -6,9 +6,7 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-This tutorial teaches you how to perform univariate forecasting across single or multiple time series by using the [`AI.FORECAST` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-forecast) with the [TimesFM univariate model](https://docs.cloud.google.com/bigquery/docs/timesfm-model) that's built into BigQuery.
-
-This tutorial uses data from the public [`bigquery-public-data.san_francisco_bikeshare.bikeshare_trips`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=san_francisco_bikeshare&t=bikeshare_trips&page=table) table.
+To perform univariate forecasting across single or multiple time series, you can use the [`AI.FORECAST` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-forecast) with the built-in [TimesFM univariate model](https://docs.cloud.google.com/bigquery/docs/timesfm-model) . This tutorial teaches you how to generate forecasts and visualize results using the `AI.FORECAST` function and the TimesFM univariate model with data from the public [`bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` table](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=san_francisco_bikeshare&t=bikeshare_trips&page=table) .
 
 ## Objectives
 

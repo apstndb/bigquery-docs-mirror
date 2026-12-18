@@ -153,7 +153,7 @@ Select one of the following options:
 
 4.  On the **Connections** page, click **Create connection** .
 
-5.  For **Connection type** , choose **Vertex AI remote models, remote functions, BigLake and Spanner (Cloud Resource)** .
+5.  For **Connection type** , choose **Agent Platform remote models, remote functions, Lakehouse and Spanner (Cloud Resource)** .
 
 6.  In the **Connection ID** field, enter a name for your connection.
 
@@ -508,7 +508,7 @@ To grant the role, follow these steps:
 
 1.  Go to the **IAM & Admin** page.
 
-2.  Click **Grant Access** .
+2.  Click **Grant access** .
 
 3.  In the **New principals** field, enter the service account ID that you copied earlier.
 

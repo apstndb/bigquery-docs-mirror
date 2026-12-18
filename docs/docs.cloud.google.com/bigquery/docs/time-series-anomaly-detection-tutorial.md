@@ -8,12 +8,7 @@ data_source: docs.cloud.google.com
 
 # Perform anomaly detection with a multivariate time-series forecasting model
 
-This tutorial shows you how to do the following tasks:
-
-- Create an [`ARIMA_PLUS_XREG` time series forecasting model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-multivariate-time-series) .
-- Detect anomalies in the time series data by running the [`ML.DETECT_ANOMALIES` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-detect-anomalies) against the model.
-
-This tutorial uses the following tables from the public `epa_historical_air_quality` dataset, which contains daily PM 2.5, temperature, and wind speed information collected from multiple US cities:
+Multivariate time-series forecasting in BigQuery ML helps you identify unexpected pattern variations across multiple correlated metrics. This tutorial teaches you how to create an [`ARIMA_PLUS_XREG` time series forecasting model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-multivariate-time-series) and run the [`ML.DETECT_ANOMALIES` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-detect-anomalies) on environmental data from the public `epa_historical_air_quality` dataset. This dataset contains daily PM 2.5, temperature, and wind speed information collected from multiple US cities:
 
 - [`epa_historical_air_quality.pm25_nonfrm_daily_summary`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=epa_historical_air_quality&t=pm25_nonfrm_daily_summary&page=table)
 - [`epa_historical_air_quality.wind_daily_summary`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=epa_historical_air_quality&t=wind_daily_summary&page=table)

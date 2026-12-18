@@ -90,7 +90,7 @@ Optionally, if the `TARGET_TABLE` or `TARGET_QUERY_STATEMENT` argument is not pr
 
 - `TARGET_START_TIMESTAMP` : a `TIMESTAMP` value or expression that specifies the cutoff point for the target data. Data points with a timestamp strictly prior to the cutoff point are used as historical data. Data points with a timestamp on and after the cutoff point are used as the target data. If you use this argument, then you can't specify the `TARGET_TABLE` , `TARGET_QUERY_STATEMENT` , or `TARGET_LAST_N_POINTS` arguments. You can use an expression for this argument to specify a rolling time window, for example `TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)` to detect anomalies for the last week.
 
-- `MODEL_NAME` : a `STRING` value that specifies the name of the model to use. Supported models include `TimesFM 2.5` and `TimesFM 3.0` ( [Preview](https://cloud.google.com/products#product-launch-stages) ). The default value is `TimesFM 2.5` .
+- `MODEL_NAME` : a `STRING` value that specifies the name of the model to use. Supported models include `TimesFM 2.5` and `TimesFM 3.0` ( [Preview](https://cloud.google.com/products#product-launch-stages) ). The default value is `TimesFM 2.5` . For a comparison of TimesFM versions, see [Compare TimesFM versions](https://docs.cloud.google.com/bigquery/docs/timesfm-model#compare-timesfm-versions) .
 
 - `ID_COLS` : an `ARRAY<STRING>` value that specifies the names of one or more ID columns. Each ID identifies a unique time series to evaluate. Specify one or more values for this argument in order to evaluate multiple time series using a single query. The columns that you specify must use one of the following data types:
 
@@ -226,7 +226,7 @@ The following limitations apply to `AI.DETECT_ANOMALIES` :
 
 ### Data processing and residency
 
-If you specify `model => 'TimesFM 3.0'` , then data processing and residency depend on your query location:
+If you specify `model => 'TimesFM 3.0'` , inference runs on BigQuery-managed Tensor Processing Units (TPUs), and data processing and residency depend on your query location:
 
 - Queries run in the `us` multi-region or any US single region are processed in the US.
 - Queries run in the `eu` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
@@ -236,7 +236,7 @@ Queries that use CPU-backed models, such as `TimesFM 2.5` , process and stage da
 
 ## Pricing
 
-`AI.DETECT_ANOMALIES` usage is billed at the evaluation, inspection, and prediction rate documented in the **BigQuery ML on-demand pricing** section of the [BigQuery ML pricing](https://docs.cloud.google.com/bigquery/pricing#bqml) page.
+When you use the CPU-backed `TimesFM 2.5` model, `AI.DETECT_ANOMALIES` uses standard [BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models) . You are billed for slots used under Enterprise or Enterprise Plus edition, or at the evaluation, inspection, and prediction rate in the **BigQuery ML on-demand pricing** section of the [BigQuery ML pricing](https://docs.cloud.google.com/bigquery/pricing#bqml) page.
 
 BigQuery `TimesFM 3.0` uses token-based pricing in addition to standard [BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models) . You are charged for two components:
 

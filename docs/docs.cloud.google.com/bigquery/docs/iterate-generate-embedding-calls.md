@@ -2,44 +2,20 @@
 name: documents/docs.cloud.google.com/bigquery/docs/iterate-generate-embedding-calls
 uri: https://docs.cloud.google.com/bigquery/docs/iterate-generate-embedding-calls
 title: Handle quota errors by calling ML.GENERATE_EMBEDDING iteratively
-description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
+description: Create a remote model and iterate through calls to the ML.GENERATE_EMBEDDING function using a public stored procedure to handle quota errors.
 data_source: docs.cloud.google.com
 ---
 
-# Handle quota errors by calling ML.GENERATE_EMBEDDING iteratively
+The BigQuery `bqutil.procedure.bqml_generate_embeddings` stored procedure iterates through batch calls to the [`ML.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-embedding) to help you embed large datasets within endpoint [quotas and limits](https://docs.cloud.google.com/bigquery/quotas#generative_ai_functions) . Because query jobs finish even when individual rows fail, high request volumes can leave `RESOURCE_EXHAUSTED` retryable errors in your output table. In this tutorial, you create a remote model and run the stored procedure to retry failed rows across a public news dataset.
 
-This tutorial shows you how to use the BigQuery `bqutil.procedure.bqml_generate_embeddings` public stored procedure to iterate through calls to the [`ML.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-embedding) . Calling the function iteratively lets you address any retryable errors that occur due to exceeding the [quotas and limits](https://docs.cloud.google.com/bigquery/quotas#cloud_ai_service_functions) that apply to the function.
+To review the source code for the stored procedure in GitHub, see [`bqml_generate_embeddings.sqlx`](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/stored_procedures/definitions/bqml_generate_embeddings.sqlx) . For more information about the stored procedure parameters and usage, see the [README file](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/stored_procedures/README.md#bqml_generate_embeddings-source_table-string-target_table-string-ml_model-string-content_column-string-key_columns-array-options_string-string) .
 
-To review the source code for the `bqutil.procedure.bqml_generate_embeddings` stored procedure in GitHub, see [`bqml_generate_embeddings.sqlx`](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/stored_procedures/definitions/bqml_generate_embeddings.sqlx) . For more information about the stored procedure parameters and usage, see the [README file](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/stored_procedures/README.md#bqml_generate_embeddings-source_table-string-target_table-string-ml_model-string-content_column-string-key_columns-array-options_string-string) .
+## Objectives
 
-This tutorial guides you through the following tasks:
-
-- Creating a [remote model over a `text-embedding-005` model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) .
-- Iterating through calls to the `ML.GENERATE_EMBEDDING` function, using the remote model and the `bigquery-public-data.bbc_news.fulltext` public data table with the `bqutil.procedure.bqml_generate_embeddings` stored procedure.
-
-## Required permissions
-
-To run this tutorial, you need the following Identity and Access Management (IAM) roles:
-
-- Create and use BigQuery datasets, connections, and models: BigQuery Admin ( `roles/bigquery.admin` ).
-- Grant permissions to the connection's service account: Project IAM Admin ( `roles/resourcemanager.projectIamAdmin` ).
-
-These predefined roles contain the permissions required to perform the tasks in this document. To see the exact permissions that are required, expand the **Required permissions** section:
-
-#### Required permissions
-
-- Create a dataset: `bigquery.datasets.create`
-- Create, delegate, and use a connection: `bigquery.connections.*`
-- Set the default connection: `bigquery.config.*`
-- Set service account permissions: `resourcemanager.projects.getIamPolicy` and `resourcemanager.projects.setIamPolicy`
-- Create a model and run inference:
-  - `bigquery.jobs.create`
-  - `bigquery.models.create`
-  - `bigquery.models.getData`
-  - `bigquery.models.updateData`
-  - `bigquery.models.updateMetadata`
-
-You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+- Create a BigQuery dataset.
+- Create a BigQuery ML remote model over a `gemini-embedding-001` text embedding model.
+- Run the `bqutil.procedure.bqml_generate_embeddings` stored procedure to iteratively generate embeddings from the `bigquery-public-data.bbc_news.fulltext` public table.
+- Verify the generated embeddings and confirm that no retryable quota errors remain.
 
 ## Costs
 
@@ -52,66 +28,124 @@ To generate a cost estimate based on your projected usage, use the [pricing calc
 
 New Google Cloud users might be eligible for a [free trial](https://docs.cloud.google.com/free) .
 
-For more information about BigQuery pricing, see [BigQuery pricing](https://cloud.google.com/bigquery/pricing) .
-
-For more information about Agent Platform pricing, see [Agent Platform pricing](https://docs.cloud.google.com/vertex-ai/generative-ai/pricing) .
+For more information, see [BigQuery pricing](https://cloud.google.com/bigquery/pricing) and [Agent Platform pricing](https://docs.cloud.google.com/vertex-ai/generative-ai/pricing) .
 
 ## Before you begin
 
-1.  In the Google Cloud console, on the project selector page, select or create a Google Cloud project.
+Enable the BigQuery, BigQuery Connection, and Agent Platform APIs, if any are not already enabled.
 
-    **Roles required to select or create a project**
+**Roles required to enable APIs**
 
-    - **Select a project** : Selecting a project doesn't require a specific IAM role—you can select any project that you've been granted a role on.
-    - **Create a project** : To create a project, you need the Project Creator role ( `roles/resourcemanager.projectCreator` ), which contains the `resourcemanager.projects.create` permission. [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-    > **Note** : If you don't plan to keep the resources that you create in this procedure, create a project instead of selecting an existing project. After you finish these steps, you can delete the project, removing all resources associated with the project.
+### Required roles
 
-2.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
+To get the permissions that you need to complete this tutorial, ask your administrator to grant you the following IAM roles:
 
-3.  Enable the BigQuery, BigQuery Connection, and Agent Platform API APIs, if any are not already enabled.
+- Create and use BigQuery datasets, connections, and models: [BigQuery Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.admin) ( `roles/bigquery.admin` ) on your project
+- Grant roles to the connection's service account: [Project IAM Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager#resourcemanager.projectIamAdmin) ( `roles/resourcemanager.projectIamAdmin` ) on your project
 
-    **Roles required to enable APIs**
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-    To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+These predefined roles contain the permissions required to complete this tutorial. To see the exact permissions that are required, expand the **Required permissions** section:
+
+#### Required permissions
+
+The following permissions are required to complete this tutorial:
+
+- Create a dataset: `bigquery.datasets.create`
+- Create, delegate, and use a connection: `bigquery.connections.*`
+- Set the default connection: `bigquery.config.*`
+- Set service account permissions:
+  - `resourcemanager.projects.getIamPolicy`
+  - `resourcemanager.projects.setIamPolicy`
+- Create a model and run inference:
+  - `bigquery.jobs.create`
+  - `bigquery.models.create`
+  - `bigquery.models.getData`
+  - `bigquery.models.updateData`
+  - `bigquery.models.updateMetadata`
+
+You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
 ## Create a dataset
 
-Create a BigQuery dataset to store your models and sample data:
+To create a BigQuery dataset, select one of the following options:
+
+### Console
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the **Explorer** pane, click your project name.
+2.  In the left pane, click **Explorer** :
 
-3.  Click **View actions \> Create dataset** .
+    ![Highlighted button for the Explorer pane.](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
 
-4.  On the **Create dataset** page, do the following:
+    If you don't see the left pane, click **Expand left pane** to open the pane.
 
-    1.  For **Dataset ID** , enter `target_dataset` .
+3.  In **Explorer** , expand your project, and then click **Datasets** .
 
-    2.  For **Location type** , select **Multi-region** , and then select **US (multiple regions in United States)** .
+4.  On the **Datasets** page, click **Create dataset** .
 
-    3.  Leave the remaining default settings as they are, and click **Create dataset** .
+5.  In the **Create dataset** pane, do the following:
 
-## Create the text embedding generation model
+    - For **Dataset ID** , enter `bqml_tutorial` .
 
-Create a remote model that represents a hosted Agent Platform `text-embedding-005` model:
+    - For **Data location** , select **US** .
+
+    Leave the remaining default settings as they are.
+
+6.  Click **Create dataset** .
+
+### bq
+
+To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) .
+
+1.  Create a dataset named `bqml_tutorial` with the data location set to `US` :
+
+    ```
+    bq mk --dataset \
+      --location=US \
+      --description "BigQuery ML tutorial dataset." \
+      bqml_tutorial
+    ```
+
+2.  Confirm that the dataset was created:
+
+    ```bash
+    bq ls
+    ```
+
+### API
+
+Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
+
+```json
+{
+  "datasetReference": {
+     "datasetId": "bqml_tutorial"
+  }
+}
+```
+
+## Create the remote model
+
+Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-embedding-maas) to create a remote model that represents a hosted Agent Platform `gemini-embedding-001` text embedding model:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
 2.  In the query editor, run the following statement:
 
     ```googlesql
-    CREATE OR REPLACE MODEL `target_dataset.embedding_model`
+    CREATE OR REPLACE MODEL `bqml_tutorial.embedding_model`
       REMOTE WITH CONNECTION DEFAULT
-      OPTIONS (ENDPOINT = 'text-embedding-005');
+      OPTIONS (ENDPOINT = 'gemini-embedding-001');
     ```
 
-    The query takes several seconds to complete, after which the `embedding` model appears in the `sample` dataset in the **Explorer** pane. Because the query uses a `CREATE MODEL` statement to create a model, there are no query results.
+    The query takes several seconds to complete, after which the `embedding_model` model appears in the `bqml_tutorial` dataset. Because the query uses a `CREATE MODEL` statement to create a model, there are no query results.
 
 ## Run the stored procedure
 
-Run the `bqutil.procedure.bqml_generate_embeddings` stored procedure, which iterates through calls to the `ML.GENERATE_EMBEDDING` function using the `target_dataset.embedding_model` model and the `bigquery-public-data.bbc_news.fulltext` public data table:
+Use the [`CALL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) to run the `bqutil.procedure.bqml_generate_embeddings` stored procedure. This stored procedure iterates through calls to the [`ML.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-embedding) by using the `bqml_tutorial.embedding_model` model and the `bigquery-public-data.bbc_news.fulltext` public table:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
@@ -119,30 +153,74 @@ Run the `bqutil.procedure.bqml_generate_embeddings` stored procedure, which iter
 
     ```googlesql
     CALL `bqutil.procedure.bqml_generate_embeddings`(
-        "bigquery-public-data.bbc_news.fulltext",            -- source table
-        "PROJECT_ID.target_dataset.news_body_embeddings",  -- destination table
-        "PROJECT_ID.target_dataset.embedding_model",       -- model
-        "body",                                              -- content column
-        ["filename"],                                        -- key columns
-        '{}'                                                 -- optional arguments encoded as a JSON string
+        -- source table
+        'bigquery-public-data.bbc_news.fulltext',
+        -- destination table
+        'PROJECT_ID.bqml_tutorial.news_body_embeddings',
+        -- model
+        'PROJECT_ID.bqml_tutorial.embedding_model',
+        -- content column
+        'body',
+        -- key columns
+        ["filename"],
+        -- optional arguments
+        '{}'
     );
     ```
 
-    Replace `PROJECT_ID` with the project ID of the project you are using for this tutorial.
+    Replace `PROJECT_ID` with your project ID.
 
-    The stored procedure creates a `target_dataset.news_body_embeddings` table to contain the output of the `ML.GENERATE_EMBEDDING` function.
+    The stored procedure creates the `bqml_tutorial.news_body_embeddings` table to contain the output of the `ML.GENERATE_EMBEDDING` function.
 
-3.  When the query is finished running, confirm that there are no rows in the `target_dataset.news_body_embeddings` table that contain a retryable error. In the query editor, run the following statement:
+3.  When the query finishes running, confirm that there are no rows in the `bqml_tutorial.news_body_embeddings` table that contain a retryable error. In the query editor, run the following statement:
 
     ```googlesql
     SELECT *
-    FROM `target_dataset.news_body_embeddings`
+    FROM `bqml_tutorial.news_body_embeddings`
     WHERE ml_generate_embedding_status LIKE '%A retryable error occurred%';
     ```
 
-    The query returns the message `No data to display` .
+    The query returns the message `There is no data to display` .
+
+4.  To inspect a sample of the generated embeddings, run the following statement in the query editor:
+
+    ```googlesql
+    SELECT
+      filename,
+      content,
+      ml_generate_embedding_result,
+      ml_generate_embedding_statistics,
+      ml_generate_embedding_status
+    FROM `bqml_tutorial.news_body_embeddings`
+    LIMIT 3;
+    ```
+
+    The output is similar to the following:
+
+    ```console
+    +----------------------+---------------------------------------+-----------------------+----------------------------------------+------------------------------+
+    | filename             | content                               | ml_generate_embedding | ml_generate_embedding_statistics       | ml_generate_embedding_status |
+    |                      |                                       | _result               |                                        |                              |
+    +----------------------+---------------------------------------+-----------------------+----------------------------------------+------------------------------+
+    | bbc/tech/209.txt     | A 20-year-old US man is selling...    | -0.001675867941230535 | {"token_count":330,"truncated":false}  |                              |
+    |                      |                                       | 0.007642175070941448  |                                        |                              |
+    |                      |                                       | ...                   |                                        |                              |
+    +----------------------+---------------------------------------+-----------------------+----------------------------------------+------------------------------+
+    | bbc/business/375.txt | South Korea's largest credit card...  | -0.016171414405107498 | {"token_count":367,"truncated":false}  |                              |
+    |                      |                                       | 0.01946612447500229   |                                        |                              |
+    |                      |                                       | ...                   |                                        |                              |
+    +----------------------+---------------------------------------+-----------------------+----------------------------------------+------------------------------+
+    | bbc/sport/139.txt    | A brave defensive display, led by...  | -0.030678436160087585 | {"token_count":907,"truncated":false}  |                              |
+    |                      |                                       | 0.007560951169580221  |                                        |                              |
+    |                      |                                       | ...                   |                                        |                              |
+    +----------------------+---------------------------------------+-----------------------+----------------------------------------+------------------------------+
+    ```
 
 ## Clean up
+
+To avoid incurring charges to your Google Cloud account for the resources used in this tutorial, either delete the project that contains the resources, or keep the project and delete the individual resources.
+
+### Delete the project
 
 > **Caution** : Deleting a project has the following effects:
 >
@@ -151,6 +229,40 @@ Run the `bqutil.procedure.bqml_generate_embeddings` stored procedure, which iter
 >
 > If you plan to explore multiple architectures, tutorials, or quickstarts, reusing projects can help you avoid exceeding project quota limits.
 
-1.  In the Google Cloud console, go to the **Manage resources** page.
-2.  In the project list, select the project that you want to delete, and then click **Delete** .
-3.  In the dialog, type the project ID, and then click **Shut down** to delete the project.
+Delete a Google Cloud project:
+
+```
+gcloud projects delete PROJECT_ID
+```
+
+### Delete individual resources
+
+To keep the project and delete the resources that you created for this tutorial, select one of the following options:
+
+### Console
+
+1.  In the Google Cloud console, go to the **BigQuery** page.
+
+2.  Delete the `bqml_tutorial` dataset. Deleting the dataset also deletes the remote model and the output table:
+
+    1.  In the **Explorer** pane, expand your project, and then click **Datasets** .
+
+    2.  In the **Datasets** list, click the **`bqml_tutorial`** dataset.
+
+    3.  In the details pane, click **Delete** .
+
+    4.  In the **Delete dataset** dialog, click **Delete** .
+
+### bq
+
+Delete the `bqml_tutorial` dataset, the remote model, and the output table:
+
+```bash
+bq rm --dataset --recursive bqml_tutorial
+```
+
+## What's next
+
+- Learn more about the [`ML.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-embedding) , the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) , and the scalar [`AI.EMBED` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed) .
+- Learn how to [use text embeddings for semantic search and retrieval-augmented generation (RAG)](https://docs.cloud.google.com/bigquery/docs/vector-index-text-search-tutorial) .
+- Learn more about [generative AI in BigQuery](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview) .

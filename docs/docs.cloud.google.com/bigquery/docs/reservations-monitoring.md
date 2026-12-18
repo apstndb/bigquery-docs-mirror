@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Monitor BigQuery reservations
 
-As a BigQuery administrator, you can monitor reservations in your project by viewing the project and reservation slot usage and also view your capacity-based bill.
+BigQuery reservation monitoring lets you track project and reservation slot usage, verify autoscaling behavior, and analyze capacity-based billing. This document shows you how to monitor reservations, including viewing slot metrics, attributing compute costs to individual projects, and querying `INFORMATION_SCHEMA` views for autoscaling.
 
 ## View project and reservation slot usage
 

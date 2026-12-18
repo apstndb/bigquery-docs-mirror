@@ -24,6 +24,10 @@ To send a federated query to AlloyDB from a GoogleSQL query, use the [`EXTERNAL_
 
 Suppose that you store a customer table in BigQuery, while storing a sales table in AlloyDB, and want to join the two tables in a single query. The following example makes a federated query to an AlloyDB table named `orders` and joins the results with a BigQuery table named `mydataset.customers` .
 
+Choose one of the following options to run the federated query:
+
+### SQL
+
 The example query includes 3 parts:
 
 1.  Run the external query `SELECT customer_id, MIN(order_date) AS first_order_date FROM orders GROUP BY customer_id` in the AlloyDB database to get the first order date for each customer through the `EXTERNAL_QUERY` function.
@@ -41,6 +45,58 @@ LEFT OUTER JOIN EXTERNAL_QUERY(
   FROM orders
   GROUP BY customer_id''') AS rq ON rq.customer_id = c.customer_id
 GROUP BY c.customer_id, c.name, rq.first_order_date;
+```
+
+### Python
+
+Before trying this sample, follow the Python setup instructions in the [BigQuery quickstart using client libraries](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries) . For more information, see the [BigQuery Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/bigquery/latest) .
+
+To authenticate to BigQuery, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/bigquery/docs/authentication#client-libs) .
+
+```python
+from google.cloud import bigquery
+
+
+def federated_query_alloydb(
+    project_id: str,
+    connection_id: str,
+) -> None:
+    """Runs a federated query from BigQuery to AlloyDB using EXTERNAL_QUERY.
+
+    Args:
+        project_id: Google Cloud project ID (for example, 'example-project').
+        connection_id: Fully qualified BigQuery AlloyDB connection ID
+            (for example, 'example-project.us-central1.example-alloydb-conn').
+    """
+    client = bigquery.Client(project=project_id)
+    # EXTERNAL_QUERY executes the PostgreSQL order aggregation on the AlloyDB instance,
+    # then joins the summarized results with the public theLook eCommerce users table
+    # in bigquery-public-data (https://cloud.google.com/bigquery/public-data).
+    external_sql = (
+        "SELECT user_id, COUNT(order_id) AS completed_orders, "
+        "MIN(created_at) AS first_order_date "
+        "FROM public.orders WHERE status = 'Complete' GROUP BY user_id"
+    )
+    query = f"""
+        SELECT
+          u.id AS user_id,
+          u.country,
+          rq.completed_orders,
+          rq.first_order_date
+        FROM EXTERNAL_QUERY('{connection_id}', "{external_sql}") AS rq
+        INNER JOIN `bigquery-public-data.thelook_ecommerce.users` AS u
+          ON u.id = rq.user_id
+        ORDER BY user_id ASC
+        LIMIT 10;
+    """
+
+    print(f"Running AlloyDB federated query via connection: {connection_id}")
+    query_job = client.query(query)
+    rows = list(query_job.result())
+
+    print(f"Resource ID: {connection_id}")
+    print(f"Job ID: {query_job.job_id}")
+    print(f"Rows Returned: {len(rows)}")
 ```
 
 ## View an AlloyDB table schema

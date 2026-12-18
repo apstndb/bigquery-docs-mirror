@@ -433,7 +433,7 @@ Some API calls log errors in BigQuery audit logs in Cloud Logging. To identify t
      
     ```
 
-    For more information, see [BigQuery audit logs overview](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+    For more information, see [Audit data access](https://docs.cloud.google.com/bigquery/docs/audit-data-access) .
 
 #### Resolution
 
@@ -876,7 +876,7 @@ AND destination_table.dataset_id = "my_dataset"
 AND destination_table.table_id = "my_table"
 ```
 
-For more information, see [BigQuery audit logs overview](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+For more information, see [Audit data access](https://docs.cloud.google.com/bigquery/docs/audit-data-access) .
 
 #### Resolution
 

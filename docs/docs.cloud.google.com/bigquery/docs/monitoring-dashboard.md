@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Create dashboards, charts, and alerts
 
-This document describes how to create charts and alerts to monitor BigQuery resources using Cloud Monitoring.
+Cloud Monitoring lets you visualize BigQuery slot utilization and resource metrics and receive alerts when queries exceed your limits. This document shows you how to view default dashboards, create custom charts and alerting policies, and inspect available metrics.
 
 ## Before you begin
 
@@ -257,14 +257,14 @@ The following metrics are available, time delayed up to several hours.
 <td>BigQuery</td>
 <td>Slots used by project</td>
 <td>Slots</td>
-<td>Number of BigQuery slots allocated for query jobs in the project.
+<td><p>Number of BigQuery slots allocated for query jobs in the project.</p>
 <p>Slots are allocated per billing account and multiple projects can share the same reservation of slots.</p></td>
 </tr>
 <tr class="odd">
 <td>BigQuery</td>
 <td>Slots used by project and job type</td>
 <td>Slots</td>
-<td>Number of slots allocated to the project at any time separated by <a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs">job type</a> . This can also be thought of as the number of slots being utilized by that project. Load and extract jobs are free operations, and they run in a public pool of resources.
+<td><p>Number of slots allocated to the project at any time separated by <a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs">job type</a> . This can also be thought of as the number of slots being utilized by that project. Load and extract jobs are free operations, and they run in a public pool of resources.</p>
 <p>Slots are allocated per billing account and multiple projects can share the same reservation of slots.</p></td>
 </tr>
 <tr class="even">
@@ -277,7 +277,7 @@ The following metrics are available, time delayed up to several hours.
 <td>BigQuery</td>
 <td>Total slots</td>
 <td>Slots</td>
-<td>Total number of slots available to the project.
+<td><p>Total number of slots available to the project.</p>
 <p>If the project shares a reservation of slots with other projects the slots being used by the other projects is not depicted.</p></td>
 </tr>
 <tr class="even">

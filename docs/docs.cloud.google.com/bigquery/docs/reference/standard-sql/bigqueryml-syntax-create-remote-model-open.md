@@ -619,5 +619,5 @@ SET OPTIONS (deploy_model = FALSE);
 - Try [generating text embeddings using your data](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding) .
 - Try [generating text with Gemma](https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial-gemma) .
 - Try [generating text embeddings with an open model](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding-tutorial-open-models) .
-- Try [generating video embeddings using your data](https://docs.cloud.google.com/bigquery/docs/generate-video-embedding) .
+- Try [generating image and video embeddings using your data](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding) .
 - For more information about the supported SQL statements and functions for remote models that use HTTPS endpoints, see [End-to-end user journey for each model](https://docs.cloud.google.com/bigquery/docs/e2e-journey) .

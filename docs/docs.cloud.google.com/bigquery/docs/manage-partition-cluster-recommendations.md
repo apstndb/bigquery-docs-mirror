@@ -8,15 +8,15 @@ data_source: docs.cloud.google.com
 
 # Manage partition and cluster recommendations
 
-This document describes how the partition and cluster recommender works, how to view your recommendations and insights, and how to apply partition and cluster recommendations.
+The BigQuery partition and cluster recommender analyzes your query workloads to suggest table partitioning and clustering changes that help optimize workload execution and reduce query costs. This document explains how the recommender works and shows you how to view and apply recommendations, as well as understand savings estimates and pricing.
 
 ## How the recommender works
 
-The BigQuery partitioning and clustering recommender generates [partition](https://docs.cloud.google.com/bigquery/docs/partitioned-tables) or [cluster](https://docs.cloud.google.com/bigquery/docs/clustered-tables) recommendations to optimize your BigQuery tables. The recommender analyzes workflows on your BigQuery tables and offers recommendations to better optimize your workflows and query costs using either table partitioning or table clustering.
+The BigQuery partitioning and clustering recommender uses your organization's workload execution data from up to 30 days in the past to analyze each BigQuery table for suboptimal [partitioning](https://docs.cloud.google.com/bigquery/docs/partitioned-tables) and [clustering](https://docs.cloud.google.com/bigquery/docs/clustered-tables) configurations. The recommender also uses machine learning to predict how much workload execution can be optimized with different partitioning or clustering configurations. If the recommender finds that partitioning or clustering a table yields significant savings, it generates a recommendation.
 
 For more information about the Recommender service, see the [Recommender overview](https://docs.cloud.google.com/recommender/docs/overview) .
 
-The partitioning and clustering recommender uses your organization's workload execution data from up to 30 days in the past to analyze each BigQuery table for suboptimal partitioning and clustering configurations. The recommender also uses machine learning to predict how much the workload execution could be optimized with different partitioning or clustering configurations. If the recommender finds that partitioning or clustering a table yields significant savings, the recommender generates a recommendation. The partitioning and clustering recommender generates the following types of recommendations:
+The partitioning and clustering recommender generates the following types of recommendations:
 
 | Existing table type            | Recommendation subtype | Recommendation example                                                  |
 |--------------------------------|------------------------|-------------------------------------------------------------------------|

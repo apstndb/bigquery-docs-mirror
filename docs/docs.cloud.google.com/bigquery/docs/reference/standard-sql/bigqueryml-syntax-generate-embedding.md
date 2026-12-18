@@ -625,9 +625,8 @@ To request more quota for the Agent Platform models, use the process described i
 ## What's next
 
 - Try creating embeddings:
-  - [Creating text embeddings](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding)
-  - [Creating image embeddings](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding)
-  - [Creating video embeddings](https://docs.cloud.google.com/bigquery/docs/generate-video-embedding)
+  - [Create text embeddings](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding)
+  - [Create image and video embeddings](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding)
 
 - For more information about using Agent Platform models to generate text and embeddings, see [Generative AI overview](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview) .
 

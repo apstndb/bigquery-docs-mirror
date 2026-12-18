@@ -53,7 +53,7 @@ For remote models, all inference occurs in Agent Platform. For other model types
 
 Use the following topics to try embedding generation in BigQuery ML:
 
-- Generate [text](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding) , [images](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding) , or [video](https://docs.cloud.google.com/bigquery/docs/generate-video-embedding) by using the `AI.GENERATE_EMBEDDING` function.
+- Generate [text](https://docs.cloud.google.com/bigquery/docs/generate-text-embedding) or [image and video](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding) embeddings by using the `AI.GENERATE_EMBEDDING` function.
 - [Generate and search multimodal embeddings](https://docs.cloud.google.com/bigquery/docs/generate-multimodal-embeddings)
 - [Perform semantic search and retrieval-augmented generation](https://docs.cloud.google.com/bigquery/docs/vector-index-text-search-tutorial)
 

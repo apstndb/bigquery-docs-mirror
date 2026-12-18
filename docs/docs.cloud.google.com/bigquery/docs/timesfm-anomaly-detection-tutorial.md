@@ -6,13 +6,13 @@ description: A fully managed, petabyte-scale analytics data warehouse that lets 
 data_source: docs.cloud.google.com
 ---
 
-This tutorial teaches you how to use the [`AI.DETECT_ANOMALIES` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-detect-anomalies) with BigQuery ML's built-in [TimesFM model](https://docs.cloud.google.com/bigquery/docs/timesfm-model) to detect anomalies in time series data.
-
-This tutorial uses data from the public [`bigquery-public-data.san_francisco_bikeshare.bikeshare_trips`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=san_francisco_bikeshare&t=bikeshare_trips&page=table) table.
+You can detect anomalies across time series data by using the BigQuery ML [`AI.DETECT_ANOMALIES` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-detect-anomalies) with the built-in [TimesFM model](https://docs.cloud.google.com/bigquery/docs/timesfm-model) . This tutorial shows you how to evaluate single and multiple time series by using the public [`bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` table](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=san_francisco_bikeshare&t=bikeshare_trips&page=table) .
 
 ## Objectives
 
-This tutorial guides you through using the `AI.DETECT_ANOMALIES` function with the built-in TimesFM model to detect anomalies in bike share trips. The first section covers how to detect anomalies and visualize results for a single time series. The second section covers how to detect anomalies for multiple time series.
+- Detect anomalies in a single time series.
+- Detect anomalies in multiple time series.
+- Visualize the results of anomaly detection.
 
 ## Costs
 

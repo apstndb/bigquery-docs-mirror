@@ -64,7 +64,7 @@ For more information, see [Introduction to BigQuery `INFORMATION_SCHEMA`](https:
 
 ### Cloud Monitoring and Cloud Audit Logs
 
-- **Cloud Audit Logs.** Review Admin Activity and Data Access audit logs to trace who initiated specific operations, inspect caller identities, and diagnose `PERMISSION_DENIED` errors. For more information, see [BigQuery audit logging reference](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+- **Cloud Audit Logs.** Review Admin Activity and Data Access audit logs to trace who initiated specific operations, inspect caller identities, and diagnose `PERMISSION_DENIED` errors. For more information, see [Troubleshoot BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/troubleshoot-audit-logs) .
 - **Cloud Monitoring.** Track metrics such as slot usage, query execution durations, and uploaded bytes, and configure alert policies to notify your team when thresholds or quotas are exceeded. For more information, see [Monitor BigQuery using Cloud Monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .
 
 ### Defensive SQL functions and debugging statements

@@ -839,7 +839,7 @@ The following table provides details about converting procedural SQL statements 
 
 [Hive error codes](https://cwiki.apache.org/confluence/display/GEODE/Error+Codes) and [BigQuery error codes](https://docs.cloud.google.com/bigquery/troubleshooting-errors) are different. If your application logic is catching errors, eliminate the source of the error because BigQuery doesn't return the same error codes.
 
-In BigQuery, it's common to use the [INFORMATION_SCHEMA](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) views or [audit logging](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) to examine errors.
+In BigQuery, it's common to use the [INFORMATION_SCHEMA](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) views or [audit logging](https://docs.cloud.google.com/bigquery/docs/audit-data-access) to examine errors.
 
 ## Consistency guarantees and transaction isolation
 

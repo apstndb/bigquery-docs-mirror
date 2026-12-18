@@ -54,7 +54,7 @@ Other services in the project that support data agents, such as the [Conversatio
 
 ## Conversations
 
-Conversations are persisted chats with a [data agent](https://docs.cloud.google.com/bigquery/docs/create-data-agents) or with data sources, such as tables, views, datasets, projects, or graphs. You can ask data agents multi-part questions that use common terms like "sales" or "most popular," without having to specify table field names or define conditions to filter the data. You can also ask questions about data located in objects such as PDFs. An agent can do the following:
+Conversations are persisted chats with a [data agent](https://docs.cloud.google.com/bigquery/docs/create-data-agents) or with data sources, such as tables, views, datasets, projects, or graphs. You can ask data agents multi-part questions that use common terms like "sales" or "most popular," without having to specify table field names or define conditions to filter the data. An agent can do the following:
 
 - Determine which data sources to query.
 - Take advantage of optimizations, such as table partitions or search indexes.
@@ -99,8 +99,9 @@ Conversational analytics supports the following AI and ML functions in response 
   - [`AI.SCORE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-score)
   - [`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify)
   - [`AI.AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-agg)
+  - [`AI.TRANSLATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-translate)
 
-You must have [the required permissions](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions#run_generative_ai_queries_with_end-user_credentials) to run generative AI queries.
+You must have [the required permissions](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions#run_generative_ai_queries_with_end-user_credentials) to run generative AI queries. To use `AI.TRANSLATE` , you must enable the [Cloud Translation API](https://docs.cloud.google.com/translate) and have the Cloud Translation API User ( `roles/cloudtranslate.user` ) role.
 
 The agent only uses the `AI.SEARCH` function on tables that have [autonomous embedding generation](https://docs.cloud.google.com/bigquery/docs/autonomous-embedding-generation) enabled. Otherwise, the agent uses the `AI.SIMILARITY` function, which requires real-time embedding generation.
 
@@ -132,6 +133,7 @@ The following table shows examples of one-shot prompts that activate the use of 
 | Semantic scoring        | "For the articles in the entertainment category, provide a rating indicating their degree of positive sentiment."                                             | [`bigquery-public-data.bbc_news.fulltext`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=bbc_news&t=fulltext&page=table)                                                 |
 | Semantic categorization | "Tag each review with the reviewer's main focus: Acting, Plot, Cinematography, Directing, or Other."                                                          | [`bigquery-public-data.imdb.reviews`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=imdb&t=reviews&page=table)                                                           |
 | Semantic aggregation    | "Summarize the reviews for The English Patient."                                                                                                              | [`bigquery-public-data.imdb.reviews`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=imdb&t=reviews&page=table)                                                           |
+| Text translation        | "Translate the articles in the tech category into Spanish."                                                                                                   | [`bigquery-public-data.bbc_news.fulltext`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=bbc_news&t=fulltext&page=table)                                                 |
 
 ## Analytic task support
 
@@ -203,7 +205,7 @@ Agents created prior to June 4, 2026 are in the global location.
 
 ## Pricing
 
-You are charged at [BigQuery compute pricing](https://docs.cloud.google.com/bigquery/pricing#analysis_pricing_models) for queries that run when you create data agents and have conversations with data agents or data sources. For more information, read about [agent pricing](https://cloud.google.com/products/data-agents/pricing) .
+You are charged at [BigQuery compute pricing](https://docs.cloud.google.com/bigquery/pricing#analysis_pricing_models) for queries that run when you create data agents and have conversations with data agents or data sources. For information about agent pricing, see [How much does the Conversational Analytics API cost?](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/frequently-asked-questions#cost)
 
 ## Best practices
 
@@ -235,9 +237,13 @@ Follow these best practices when you work with conversational analytics:
 
 ## Limitations
 
-You can add at most 100 knowledge sources to an agent.
+The following limitations apply to conversational analytics:
 
-For more information about limitations on queries, conversations, data, and visualizations, see [Conversational Analytics API known limitations](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/known-limitations) .
+- You can add at most 100 knowledge sources to an agent.
+
+- Data agents and conversations whose knowledge sources are scoped to a list of tables can't call [`ObjectRef` functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions) . If you want to ask questions about `ObjectRef` values, [start a conversation](https://docs.cloud.google.com/bigquery/docs/create-conversations#create_a_direct_conversation_with_a_data_source) with a dataset or one or more projects.
+
+- For more information about limitations on queries, conversations, data, and visualizations, see [Conversational Analytics API known limitations](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/known-limitations) .
 
 ## Dynamic shared quota
 

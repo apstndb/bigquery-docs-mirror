@@ -1,39 +1,66 @@
 ---
 name: documents/docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding
 uri: https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding
-title: Generate image embeddings by using the AI.GENERATE_EMBEDDING function
-description: Learn how to generate image embeddings using BigQuery ML and Agent Platform models with the AI.GENERATE_EMBEDDING function.
+title: Generate image and video embeddings by using the AI.GENERATE_EMBEDDING function
+description: Create an object table and a remote model, and generate image and video embeddings in BigQuery by using the AI.GENERATE_EMBEDDING function.
 data_source: docs.cloud.google.com
 ---
 
-# Generate image embeddings by using the AI.GENERATE_EMBEDDING function
+The [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) converts visual content, such as images and videos, into numerical vectors (embeddings) that capture semantic meaning. You can use these embeddings to power visual similarity search, product discovery, and media classification directly in BigQuery SQL without exporting your data.
 
-This document shows you how to create a BigQuery ML [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) that references a [Gemini Enterprise Agent Platform embedding model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models#foundation_models) . You then use that model with the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) to create image embeddings by using data from a BigQuery [object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) .
+In this tutorial, you create an [object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) over a public Cloud Storage bucket of Cymbal Pets product images. You then create a BigQuery ML [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) over the Gemini Enterprise Agent Platform `gemini-embedding-2` model to generate embeddings for the images and a sample video. To embed individual files without creating a remote model, use the scalar [`AI.EMBED` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed) instead.
 
-## Required roles
+## Objectives
 
-To create a remote model and generate embeddings, you need the following Identity and Access Management (IAM) roles:
+- Create a BigQuery dataset and a Cloud resource connection.
+- Grant a role to the connection's service account.
+- Create an object table over a public Cloud Storage bucket of product images.
+- Create a BigQuery ML remote model over the `gemini-embedding-2` model.
+- Generate embeddings for images and a video by using the `AI.GENERATE_EMBEDDING` function.
 
-- Create and use BigQuery datasets, tables, and models: BigQuery Data Editor ( `roles/bigquery.dataEditor` ) on your project.
+## Costs
 
-- Create, delegate, and use BigQuery connections: BigQuery Connections Admin ( `roles/bigquery.connectionsAdmin` ) on your project.
+In this document, you use the following billable components of Google Cloud:
 
-  If you don't have a [default connection](https://docs.cloud.google.com/bigquery/docs/default-connections) configured, you can create and set one as part of running the `CREATE MODEL` statement. To do so, you must have BigQuery Admin ( `roles/bigquery.admin` ) on your project. For more information, see [Configure the default connection](https://docs.cloud.google.com/bigquery/docs/default-connections#configure_the_default_connection) .
+- **BigQuery ML** : You incur costs for the data that you process in BigQuery.
+- **Agent Platform** : You incur costs for calls to the Agent Platform model that's represented by the remote model.
 
-- Grant permissions to the connection's service account: Project IAM Admin ( `roles/resourcemanager.projectIamAdmin` ) on the project that contains the Gemini Enterprise Agent Platform endpoint. This is the current project for remote models that you create by specifying the model name as an endpoint. This is the project identified in the URL for remote models that you create by specifying a URL as an endpoint.
+To generate a cost estimate based on your projected usage, use the [pricing calculator](https://docs.cloud.google.com/products/calculator) .
 
-  If you use the remote model to analyze unstructured data from an object table, and the Cloud Storage bucket that you use in the object table is in a different project than your Agent Platform endpoint, you must also have Storage Admin ( `roles/storage.admin` ) on the Cloud Storage bucket used by the object table.
+New Google Cloud users might be eligible for a [free trial](https://docs.cloud.google.com/free) .
 
-- Create BigQuery jobs: BigQuery Job User ( `roles/bigquery.jobUser` ) on your project.
+For more information, see [BigQuery pricing](https://cloud.google.com/bigquery/pricing) and [Agent Platform pricing](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing) .
 
-These predefined roles contain the permissions required to perform the tasks in this document. To see the exact permissions that are required, expand the **Required permissions** section:
+## Before you begin
+
+### Required roles
+
+To get the permissions that you need to complete this tutorial, ask your administrator to grant you the following IAM roles on your project:
+
+- Create and use BigQuery datasets, tables, and models: [BigQuery Data Editor](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataEditor) ( `roles/bigquery.dataEditor` )
+- Create, delegate, and use BigQuery connections: [BigQuery Connection Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.connectionAdmin) ( `roles/bigquery.connectionAdmin` )
+- Grant a role to the connection's service account: [Project IAM Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager#resourcemanager.projectIamAdmin) ( `roles/resourcemanager.projectIamAdmin` )
+- Create BigQuery jobs: [BigQuery Job User](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.jobUser) ( `roles/bigquery.jobUser` )
+- Read objects referenced by `ObjectRef` values: [BigQuery ObjectRef Reader](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.objectRefReader) ( `roles/bigquery.objectRefReader` )
+
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+These predefined roles contain the permissions required to complete this tutorial. To see the exact permissions that are required, expand the **Required permissions** section:
 
 #### Required permissions
 
+The following permissions are required to complete this tutorial:
+
 - Create a dataset: `bigquery.datasets.create`
 - Create, delegate, and use a connection: `bigquery.connections.*`
-- Set service account permissions: `resourcemanager.projects.getIamPolicy` and `resourcemanager.projects.setIamPolicy`
-- Create an object table: `bigquery.tables.create` and `bigquery.tables.update`
+- Set service account permissions:
+  - `resourcemanager.projects.getIamPolicy`
+  - `resourcemanager.projects.setIamPolicy`
+- Create and query an object table:
+  - `bigquery.tables.create`
+  - `bigquery.tables.update`
+  - `bigquery.tables.getData`
+- Read objects referenced by `ObjectRef` values: `bigquery.objectRefs.read`
 - Create a model and run inference:
   - `bigquery.jobs.create`
   - `bigquery.models.create`
@@ -43,28 +70,9 @@ These predefined roles contain the permissions required to perform the tasks in 
 
 You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
-## Before you begin
-
-1.  In the Google Cloud console, on the project selector page, select or create a Google Cloud project.
-
-    **Roles required to select or create a project**
-
-    - **Select a project** : Selecting a project doesn't require a specific IAM role—you can select any project that you've been granted a role on.
-    - **Create a project** : To create a project, you need the Project Creator role ( `roles/resourcemanager.projectCreator` ), which contains the `resourcemanager.projects.create` permission. [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
-
-    > **Note** : If you don't plan to keep the resources that you create in this procedure, create a project instead of selecting an existing project. After you finish these steps, you can delete the project, removing all resources associated with the project.
-
-2.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
-
-3.  Enable the BigQuery, BigQuery Connection, Cloud Storage, and Agent Platform API APIs, if any are not already enabled.
-
-    **Roles required to enable APIs**
-
-    To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
-
 ## Create a dataset
 
-Create a BigQuery dataset to contain your resources:
+To create a BigQuery dataset, select one of the following options:
 
 ### Console
 
@@ -76,33 +84,32 @@ Create a BigQuery dataset to contain your resources:
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Explorer** pane, click your project name.
+3.  In **Explorer** , expand your project, and then click **Datasets** .
 
-4.  Click **View actions \> Create dataset** .
+4.  On the **Datasets** page, click **Create dataset** .
 
-5.  On the **Create dataset** page, do the following:
+5.  In the **Create dataset** pane, do the following:
 
-    1.  For **Dataset ID** , type a name for the dataset.
+    - For **Dataset ID** , enter `bqml_tutorial` .
 
-    2.  For **Location type** , select **Region** or **Multi-region** .
+    - For **Data location** , select **US** .
 
-        - If you selected **Region** , then select a location from the **Region** list.
-        - If you selected **Multi-region** , then select **US** or **Europe** from the **Multi-region** list.
+    Leave the remaining default settings as they are.
 
-    3.  Click **Create dataset** .
+6.  Click **Create dataset** .
 
 ### bq
 
-1.  To create a new dataset, use the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) command with the `--location` flag:
+To create a new dataset, use the [`bq mk --dataset` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) .
+
+1.  Create a dataset named `bqml_tutorial` with the data location set to `US` :
 
     ```
-    bq --location=LOCATION mk -d DATASET_ID
+    bq mk --dataset \
+      --location=US \
+      --description "BigQuery ML tutorial dataset." \
+      bqml_tutorial
     ```
-
-    Replace the following:
-
-    - `LOCATION` : the dataset's [location](https://docs.cloud.google.com/bigquery/docs/locations) .
-    - `DATASET_ID` : the ID of the dataset that you're creating.
 
 2.  Confirm that the dataset was created:
 
@@ -110,11 +117,21 @@ Create a BigQuery dataset to contain your resources:
     bq ls
     ```
 
+### API
+
+Call the [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert) method with a defined [dataset resource](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets) :
+
+```json
+{
+  "datasetReference": {
+     "datasetId": "bqml_tutorial"
+  }
+}
+```
+
 ## Create a connection
 
-Create a [Cloud resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) and get the connection's service account. Create the connection in the same [location](https://docs.cloud.google.com/bigquery/docs/locations) as the dataset you created in the previous step.
-
-You can skip this step if you either have a default connection configured, or you have the BigQuery Admin role.
+Create a [Cloud resource connection](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection) in the `US` multi-region, where you created the dataset, and then copy the connection's service account ID. If you already have a [default connection](https://docs.cloud.google.com/bigquery/docs/default-connections) configured, or if you have the [BigQuery Admin role](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.admin) ( `roles/bigquery.admin` ), then you can skip creating a connection. Instead, specify `DEFAULT` in the `CREATE EXTERNAL TABLE` and `CREATE MODEL` statements.
 
 Select one of the following options:
 
@@ -132,7 +149,7 @@ Select one of the following options:
 
 4.  On the **Connections** page, click **Create connection** .
 
-5.  For **Connection type** , choose **Vertex AI remote models, remote functions, BigLake and Spanner (Cloud Resource)** .
+5.  For **Connection type** , choose **Agent Platform remote models, remote functions, Lakehouse and Spanner (Cloud Resource)** .
 
 6.  In the **Connection ID** field, enter a name for your connection.
 
@@ -479,225 +496,239 @@ Each Terraform configuration file must have its own directory (also called a *ro
 
 > **Note:** Terraform samples typically assume that the required APIs are enabled in your Google Cloud project.
 
-### Give the service account access
+## Grant a role to the connection's service account
 
-Grant the connection's service account the Agent Platform User and Storage Object Viewer roles.
+Grant the connection's service account the Agent Platform User ( `roles/aiplatform.user` ) role. You must grant this role in the same project you created or selected in the [Before you begin](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding#before_you_begin) section. Granting the role in a different project results in the error `bqcx-1234567890-xxxx@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access resource` .
 
-If you plan to specify the endpoint as a URL when you create the remote model, for example `endpoint = 'https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/publishers/google/models/gemini-3.5-flash'` , grant these roles in the same project you specify in the URL.
-
-If you plan to specify the endpoint by using the model name when you create the remote model, for example `endpoint = 'gemini-3.5-flash'` , grant these roles in the same project where you plan to create the remote model.
-
-Granting the role in a different project results in the error `bqcx-1234567890-wxyz@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access resource` .
-
-To grant these roles, follow these steps:
-
-### Console
+To grant the role, follow these steps:
 
 1.  Go to the **IAM & Admin** page.
 
-2.  Click **Add** .
-
-    The **Add principals** dialog opens.
+2.  Click **Grant access** .
 
 3.  In the **New principals** field, enter the service account ID that you copied earlier.
 
-4.  In the **Select a role** field, search for **Agent Platform User** .
+4.  In the **Select a role** field, search for the **Agent Platform User role** .
 
-5.  Click **Add another role** .
+5.  Click **Save** .
 
-6.  In the **Select a role** field, choose **Cloud Storage** , and then select **Storage Object Viewer** .
-
-7.  Click **Save** .
-
-### gcloud
-
-Use the [`gcloud projects add-iam-policy-binding` command](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding) .
-
-```
-gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount:MEMBER' --role='roles/aiplatform.user' --condition=None
-gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount:MEMBER' --role='roles/storage.objectViewer' --condition=None
-```
-
-Replace the following:
-
-- `PROJECT_NUMBER` : the project number of the project in which to grant the role.
-- `MEMBER` : the service account ID that you copied earlier.
+If you adapt this tutorial to use images from your own private Cloud Storage bucket instead of the public sample bucket, also grant the [Storage Object Viewer role](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectViewer) ( `roles/storage.objectViewer` ) on the bucket to the connection's service account.
 
 ## Create an object table
 
-To analyze images without moving them from Cloud Storage, create an object table.
-
-To create an object table:
-
-### SQL
-
-Use the [`CREATE EXTERNAL TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) .
+Use the [`CREATE EXTERNAL TABLE` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) to create an [object table](https://docs.cloud.google.com/bigquery/docs/object-table-introduction) named `product_images` over a public Cloud Storage bucket of Cymbal Pets product images. The object table lets you analyze the images without moving them from Cloud Storage.
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the query editor, enter the following statement:
+2.  In the query editor, run the following statement:
 
     ```googlesql
-    CREATE EXTERNAL TABLE `PROJECT_ID.DATASET_ID.TABLE_NAME`
-    WITH CONNECTION {`PROJECT_ID.REGION.CONNECTION_ID`| DEFAULT}
-    OPTIONS(
-      object_metadata = 'SIMPLE',
-      uris = ['BUCKET_PATH'[,...]],
-      max_staleness = STALENESS_INTERVAL,
-      metadata_cache_mode = 'CACHE_MODE');
+    CREATE OR REPLACE EXTERNAL TABLE `bqml_tutorial.product_images`
+      WITH CONNECTION `LOCATION.CONNECTION_ID`
+      OPTIONS (
+        object_metadata = 'SIMPLE',
+        uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png']
+      );
     ```
 
     Replace the following:
 
-    - `PROJECT_ID` : your project ID.
+    - `LOCATION` : the connection location, such as `us` if you created the connection in the `US` multi-region.
+    - `CONNECTION_ID` : the ID of your BigQuery connection. When you [view the connection details](https://docs.cloud.google.com/bigquery/docs/working-with-connections#view-connections) in the Google Cloud console, this value appears in the last segment of the fully qualified ID shown in **Connection ID** , such as `myconnection` in `projects/myproject/locations/us/connections/myconnection` . If you use a [default connection](https://docs.cloud.google.com/bigquery/docs/default-connections) , replace `` `  ``` LOCATION `` . `` CONNECTION_ID ```  ` `` with `DEFAULT` .
 
-    - `DATASET_ID` : the ID of the [dataset that you created](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding#create_a_dataset) .
+    The query creates the `product_images` object table in the `bqml_tutorial` dataset.
 
-    - `TABLE_NAME` : the name of the object table.
+## Create the remote model
 
-    - `REGION` : the [region or multi-region](https://docs.cloud.google.com/bigquery/docs/locations#supported_locations) that contains the connection.
-
-    - `CONNECTION_ID` : the ID of the [connection that you created](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding#create_a_connection) .
-
-      When you [view the connection details](https://docs.cloud.google.com/bigquery/docs/working-with-connections#view-connections) in the Google Cloud console, this is the value in the last section of the fully qualified connection ID that is shown in **Connection ID** , for example `projects/myproject/locations/connection_location/connections/ `*`myconnection`* .
-
-      To use a [default connection](https://docs.cloud.google.com/bigquery/docs/default-connections) , specify `DEFAULT` instead of the connection string containing `PROJECT_ID `` . `` REGION `` . `` CONNECTION_ID` .
-
-    - `BUCKET_PATH` : the path to the Cloud Storage bucket that contains the images, in the format `['gs://bucket_name/[folder_name/]*']` .
-
-      The Cloud Storage bucket that you use should be in the same project where you plan to create the model and call the `AI.GENERATE_EMBEDDING` function. If you want to call the `AI.GENERATE_EMBEDDING` function in a different project than the one that contains the Cloud Storage bucket used by the object table, you must [grant the Storage Admin role at the bucket level](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions#bucket-add) to the `service-A@gcp-sa-aiplatform.iam.gserviceaccount.com` service account.
-
-    - `STALENESS_INTERVAL` : specifies whether cached metadata is used by operations against the object table, and how fresh the cached metadata must be in order for the operation to use it. For more information on metadata caching considerations, see [Metadata caching for performance](https://docs.cloud.google.com/bigquery/docs/object-table-introduction#metadata_caching_for_performance) .
-
-      To disable metadata caching, specify 0. This is the default.
-
-      To enable metadata caching, specify an [interval literal](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#interval_literals) value between 30 minutes and 7 days. For example, specify `INTERVAL 4 HOUR` for a 4 hour staleness interval. With this value, operations against the table use cached metadata if it has been refreshed within the past 4 hours. If the cached metadata is older than that, the operation retrieves metadata from Cloud Storage instead.
-
-    - `CACHE_MODE` : specifies whether the metadata cache is refreshed automatically or manually. For more information on metadata caching considerations, see [Metadata caching for performance](https://docs.cloud.google.com/bigquery/docs/object-table-introduction#metadata_caching_for_performance) .
-
-      Set to `AUTOMATIC` for the metadata cache to be refreshed at a system-defined interval, usually somewhere between 30 and 60 minutes.
-
-      Set to `MANUAL` if you want to refresh the metadata cache on a schedule you determine. In this case, you can call the [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` system procedure](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures#bqrefresh_external_metadata_cache) to refresh the cache.
-
-      You must set `CACHE_MODE` if `STALENESS_INTERVAL` is set to a value greater than 0.
-
-3.  Click **Run** .
-
-For more information about how to run queries, see [Run an interactive query](https://docs.cloud.google.com/bigquery/docs/running-queries#queries) .
-
-### bq
-
-Use the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-table) .
-
-```bash
-bq mk --table \
---external_table_definition=BUCKET_PATH@REGION.CONNECTION_ID \
---object_metadata=SIMPLE \
---max_staleness=STALENESS_INTERVAL \
---metadata_cache_mode=CACHE_MODE \
-PROJECT_ID:DATASET_ID.TABLE_NAME
-```
-
-Replace the following:
-
-- `BUCKET_PATH` : the path to the Cloud Storage bucket that contains the images, in the format `['gs://bucket_name/[folder_name/]*']` .
-
-  The Cloud Storage bucket that you use should be in the same project where you plan to create the model and call the `AI.GENERATE_EMBEDDING` function. If you want to call the `AI.GENERATE_EMBEDDING` function in a different project than the one that contains the Cloud Storage bucket used by the object table, you must [grant the Storage Admin role at the bucket level](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions#bucket-add) to the `service-A@gcp-sa-aiplatform.iam.gserviceaccount.com` service account.
-
-- `REGION` : the [region or multi-region](https://docs.cloud.google.com/bigquery/docs/locations#supported_locations) that contains the connection.
-
-- `CONNECTION_ID` : the ID of the [connection that you created](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding#create_a_connection) .
-
-  When you [view the connection details](https://docs.cloud.google.com/bigquery/docs/working-with-connections#view-connections) in the Google Cloud console, this is the value in the last section of the fully qualified connection ID that is shown in **Connection ID** , for example `projects/myproject/locations/connection_location/connections/ `*`myconnection`* .
-
-- `STALENESS_INTERVAL` : specifies whether cached metadata is used by operations against the object table, and how fresh the cached metadata must be in order for the operation to use it. For more information on metadata caching considerations, see [Metadata caching for performance](https://docs.cloud.google.com/bigquery/docs/object-table-introduction#metadata_caching_for_performance) .
-
-  To disable metadata caching, specify 0. This is the default.
-
-  To enable metadata caching, specify an [interval literal](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical#interval_literals) value between 30 minutes and 7 days. For example, specify `INTERVAL 4 HOUR` for a 4 hour staleness interval. With this value, operations against the table use cached metadata if it has been refreshed within the past 4 hours. If the cached metadata is older than that, the operation retrieves metadata from Cloud Storage instead.
-
-- `CACHE_MODE` : specifies whether the metadata cache is refreshed automatically or manually. For more information on metadata caching considerations, see [Metadata caching for performance](https://docs.cloud.google.com/bigquery/docs/object-table-introduction#metadata_caching_for_performance) .
-
-  Set to `AUTOMATIC` for the metadata cache to be refreshed at a system-defined interval, usually somewhere between 30 and 60 minutes.
-
-  Set to `MANUAL` if you want to refresh the metadata cache on a schedule you determine. In this case, you can call the [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` system procedure](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures#bqrefresh_external_metadata_cache) to refresh the cache.
-
-  You must set `CACHE_MODE` if `STALENESS_INTERVAL` is set to a value greater than 0.
-
-- `PROJECT_ID` : your project ID.
-
-- `DATASET_ID` : the ID of the [dataset that you created](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding#create_a_dataset) .
-
-- `TABLE_NAME` : the name of the object table.
-
-## Create a model
+Use the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) to create a remote model that represents the hosted Agent Platform `gemini-embedding-2` multimodal embedding model:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  Using the SQL editor, create a [remote model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) :
+2.  In the query editor, run the following statement:
 
     ```googlesql
-    CREATE OR REPLACE MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`
-    REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
-    OPTIONS (ENDPOINT = 'ENDPOINT');
+    CREATE OR REPLACE MODEL `bqml_tutorial.embedding_model`
+      REMOTE WITH CONNECTION `LOCATION.CONNECTION_ID`
+      OPTIONS (ENDPOINT = 'gemini-embedding-2');
     ```
 
     Replace the following:
 
-    - `PROJECT_ID` : your project ID.
+    - `LOCATION` : the connection location, such as `us` .
+    - `CONNECTION_ID` : the ID of your BigQuery connection. If you use a default connection, replace `` `  ``` LOCATION `` . `` CONNECTION_ID ```  ` `` with `DEFAULT` .
 
-    - `DATASET_ID` : the ID of the [dataset that you created previously](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding#create_a_dataset) .
-
-    - `MODEL_NAME` : the name of the model.
-
-    - `REGION` : the [region or multi-region](https://docs.cloud.google.com/bigquery/docs/locations#supported_locations) that contains the connection.
-
-    - `CONNECTION_ID` : the ID of the [connection that you created](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding#create_a_connection) .
-
-      When you [view the connection details](https://docs.cloud.google.com/bigquery/docs/working-with-connections#view-connections) in the Google Cloud console, this is the value in the last section of the fully qualified connection ID that is shown in **Connection ID** , for example `projects/myproject/locations/connection_location/connections/ `*`myconnection`* .
-
-    - `ENDPOINT` : the [embedding model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#endpoint) to use, for example `gemini-embedding-2-preview` or `multimodalembedding@001` .
-
-      If you specify a URL as the endpoint when you create the remote model, for example `endpoint = 'https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/publishers/google/models/gemini-embedding-2-preview'` , make sure that the project that you specify in the URL is the project in which you have granted the Agent Platform User role to the connection's service account.
-
-      The model must be available in the location where you are creating the remote model. The `gemini-embedding-2-preview` model is only supported in the `us-central1` and `US` regions. For more information, see [Locations](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#locations) .
+    The query takes several seconds to finish, after which the `embedding_model` model appears in the `bqml_tutorial` dataset. Because the query uses a `CREATE MODEL` statement, there are no query results.
 
 ## Generate image embeddings
 
-Generate image embeddings with the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) by using image data from an object table:
+Use the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) to generate embeddings for the product images in the `product_images` object table. For information about optional parameters such as `output_dimensionality` , see the [`AI.GENERATE_EMBEDDING` syntax](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding#syntax) .
 
-```googlesql
-SELECT *
-  FROM AI.GENERATE_EMBEDDING(
-    MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
-    TABLE `PROJECT_ID.DATASET_ID.TABLE_NAME`,
-    STRUCT(OUTPUT_DIMENSIONALITY AS output_dimensionality)
-  );
-```
+1.  In the Google Cloud console, go to the **BigQuery** page.
 
-Replace the following:
+2.  In the query editor, run the following statement to generate embeddings for five product images:
 
-- `PROJECT_ID` : the project that contains the model or table.
-- `DATASET_ID` : the dataset that contains the model or table.
-- `MODEL_NAME` : the name of the remote model over a `multimodalembedding@001` model.
-- `TABLE_NAME` : the name of the object table that contains the images to embed.
-- `OUTPUT_DIMENSIONALITY` : an `INT64` value that specifies the number of dimensions to use when generating embeddings. Valid values are `128` , `256` , `512` , and `1408` . The default value is `1408` . For example, if you specify `256 AS output_dimensionality` , then the `embedding` output column contains a 256-dimensional embedding for each input value.
+    ```googlesql
+    SELECT
+      uri,
+      embedding,
+      statistics,
+      status
+    FROM
+      AI.GENERATE_EMBEDDING(
+        MODEL `bqml_tutorial.embedding_model`,
+        (
+          SELECT *
+          FROM `bqml_tutorial.product_images`
+          LIMIT 5
+        )
+      );
+    ```
 
-## Example
+    The output is similar to the following:
 
-The following example shows how to create embeddings for the images in the `images` object table:
+    ```console
+    +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+    | uri                                                              | embedding    | statistics                                         | status |
+    +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+    | gs://cloud-samples-data/.../aquaclear-aquarium-air-pump.png      | -0.012778422 | {"prompt_token_count":258,"prompt_tokens_details": |        |
+    |                                                                  | -0.014476844 | [{"modality":"IMAGE","token_count":258}],          |        |
+    |                                                                  | -0.034094606 | "total_token_count":258,"traffic_type":"ON_DEMAND"}|        |
+    |                                                                  | ...          |                                                    |        |
+    +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+    | gs://cloud-samples-data/.../aquaclear-aquarium-algae-scraper.png | -0.013861456 | {"prompt_token_count":258,"prompt_tokens_details": |        |
+    |                                                                  |  0.013821696 | [{"modality":"IMAGE","token_count":258}],          |        |
+    |                                                                  | -0.013538836 | "total_token_count":258,"traffic_type":"ON_DEMAND"}|        |
+    |                                                                  | ...          |                                                    |        |
+    +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+    | ...                                                              | ...          | ...                                                | ...    |
+    +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+    ```
 
-```googlesql
-SELECT *
-FROM
-  AI.GENERATE_EMBEDDING(
-    MODEL `mydataset.embedding_model`,
-    TABLE `mydataset.images`,
-    STRUCT(512 AS output_dimensionality)
-  );
-```
+    The output includes the selected object table columns along with the following columns:
+
+    - `uri` : the URI of the image in Cloud Storage.
+    - `embedding` : an `ARRAY<FLOAT64>` value that contains the generated 3072-dimensional embedding vector from the `gemini-embedding-2` model.
+    - `statistics` : a `JSON` value that reports token count information for the input image.
+    - `status` : a `STRING` value that's empty when the request succeeds, or contains error details if the request fails for that row.
+
+## Generate a video embedding
+
+You can also use the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) with the same `gemini-embedding-2` remote model to embed video files. To embed a video directly from Cloud Storage without creating an object table, pass an [`ObjectRef` value](https://docs.cloud.google.com/bigquery/docs/work-with-objectref) created with the [`OBJ.MAKE_REF` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) as a `content` column. `AI.GENERATE_EMBEDDING` processes up to the first two minutes of a video.
+
+1.  In the Google Cloud console, go to the **BigQuery** page.
+
+2.  In the query editor, run the following statement to generate an embedding for a public sample video:
+
+    ```googlesql
+    SELECT
+      content.uri,
+      embedding,
+      statistics,
+      status
+    FROM
+      AI.GENERATE_EMBEDDING(
+        MODEL `bqml_tutorial.embedding_model`,
+        (
+          SELECT
+            OBJ.MAKE_REF(
+              'gs://cloud-samples-data/generative-ai/video/pixel8.mp4',
+              'LOCATION.CONNECTION_ID'
+            ) AS content
+        )
+      );
+    ```
+
+    Replace the following:
+
+    - `LOCATION` : the connection location, such as `us` .
+    - `CONNECTION_ID` : the ID of your BigQuery connection. If you skipped creating a connection, omit the second argument to `OBJ.MAKE_REF` to read the public sample video with [direct access](https://docs.cloud.google.com/bigquery/docs/work-with-objectref#direct-access) by using your own credentials. To use a default connection for delegated access, specify its connection ID, such as `__default_cloudresource_connection__` for an automatically created default connection.
+
+    The output is similar to the following:
+
+    ```console
+    +---------------------------------------------------------+---------------+------------------------------+--------+
+    | uri                                                     | embedding     | statistics                   | status |
+    +---------------------------------------------------------+---------------+------------------------------+--------+
+    | gs://cloud-samples-data/generative-ai/video/pixel8.mp4  |  0.0110334605 | {"prompt_token_count":3762,  |        |
+    |                                                         |               | "prompt_tokens_details":     |        |
+    |                                                         |               | [{"modality":"VIDEO",        |        |
+    |                                                         |               | "token_count":3762}],        |        |
+    |                                                         |               | "total_token_count":3762,    |        |
+    |                                                         |               | "traffic_type":"ON_DEMAND"}  |        |
+    |                                                         | -0.015385903  |                              |        |
+    |                                                         | ...           |                              |        |
+    +---------------------------------------------------------+---------------+------------------------------+--------+
+    ```
+
+## Clean up
+
+To avoid incurring charges to your Google Cloud account for the resources used in this tutorial, either delete the project that contains the resources, or keep the project and delete the individual resources.
+
+### Delete the project
+
+> **Caution** : Deleting a project has the following effects:
+>
+> - **Everything in the project is deleted.** If you used an existing project for the tasks in this document, when you delete it, you also delete any other work you've done in the project.
+> - **Custom project IDs are lost.** When you created this project, you might have created a custom project ID that you want to use in the future. To preserve the URLs that use the project ID, such as an `appspot.com` URL, delete selected resources inside the project instead of deleting the whole project.
+>
+> If you plan to explore multiple architectures, tutorials, or quickstarts, reusing projects can help you avoid exceeding project quota limits.
+
+1.  In the Google Cloud console, go to the **Manage resources** page.
+2.  In the project list, select the project that you want to delete, and then click **Delete** .
+3.  In the dialog, type the project ID, and then click **Shut down** to delete the project.
+
+### Delete individual resources
+
+If you want to reuse the project, then delete the resources that you created for this tutorial. Select one of the following options:
+
+### Console
+
+1.  In the Google Cloud console, go to the **BigQuery** page.
+
+2.  Delete the `bqml_tutorial` dataset, which also deletes the object table and the remote model:
+
+    1.  In the **Explorer** pane, expand your project, and then click **Datasets** .
+
+    2.  In the **Datasets** list, click **`bqml_tutorial`** .
+
+    3.  In the details pane, click **Delete** .
+
+    4.  In the **Delete dataset** dialog, click **Delete** .
+
+3.  If you created a connection for this tutorial, then delete the connection:
+
+    1.  In the **Explorer** pane, expand your project, and then click **Connections** .
+
+    2.  In the **Connections** list, click the connection that you created.
+
+    3.  In the details pane, click **Delete** .
+
+    4.  In the **Delete connection** dialog, enter `delete` , and then click **Delete** .
+
+### bq
+
+1.  Delete the `bqml_tutorial` dataset, the object table, and the remote model:
+
+    ```bash
+    bq rm --dataset --recursive bqml_tutorial
+    ```
+
+2.  If you created a connection for this tutorial, then delete the connection:
+
+    ```bash
+    bq rm --connection \
+        PROJECT_ID.LOCATION.CONNECTION_ID
+    ```
+
+    Replace the following:
+
+    - `PROJECT_ID` : your Google Cloud project ID
+    - `LOCATION` : the connection location
+    - `CONNECTION_ID` : the connection ID
 
 ## What's next
 
+- Learn more about the [`AI.GENERATE_EMBEDDING` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding) and the scalar [`AI.EMBED` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed) .
 - Learn how to [use text and image embeddings to perform a text-to-image semantic search](https://docs.cloud.google.com/bigquery/docs/generate-multimodal-embeddings) .
 - Learn how to [use text embeddings for semantic search and retrieval-augmented generation (RAG)](https://docs.cloud.google.com/bigquery/docs/vector-index-text-search-tutorial) .
+- Learn more about [embeddings and vector search](https://docs.cloud.google.com/bigquery/docs/vector-search-intro) and [generative AI in BigQuery](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview) .

@@ -68,4 +68,4 @@ data_source: docs.cloud.google.com
 
 <!-- -->
 
-- [Audit Logging overview Information about the BigQuery audit logging mechanism.](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs)
+- [BigQuery audit logs reference Information about the BigQuery audit logging mechanism.](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs)

@@ -387,4 +387,5 @@ For current on-demand query rates, see [BigQuery pricing](https://docs.cloud.goo
 ## What's next
 
 - To learn more about migrating from legacy log formats, see [Audit logs migration guide](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/migration) .
+- To troubleshoot common audit log issues, see [Troubleshoot BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/troubleshoot-audit-logs) .
 - To inspect full message schemas and API definitions, see the [BigQuery audit logs reference](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .

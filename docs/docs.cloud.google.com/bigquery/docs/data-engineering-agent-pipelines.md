@@ -24,6 +24,7 @@ The Data Engineering Agent has the following limitations:
 - The Data Engineering Agent cannot execute pipelines. You must review and run or schedule pipelines.
 - The Data Engineering Agent cannot search any web links or URLs provided through instructions or direct prompts.
 - When importing files in an [agent instruction file](https://docs.cloud.google.com/gemini/data-agents/data-engineering-agent/agent-overview#agent_instructions) , the `@` import syntax supports only paths that begin with `./` , `/` , or a letter.
+- External repositories for agent instruction files must be in the same project as your data pipeline. The agent doesn't load instructions from repositories in other projects.
 - The [data preview](https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines#review_a_data_pipeline) feature is supported only for tables, declarations, or queries with the `hasOutput` flag set to `true` .
 - The Data Engineering Agent is subject to the [general limitations of AI technology](https://docs.cloud.google.com/gemini/docs/discover/responsible-ai) .
 - When creating pipelines over Apache Iceberg external tables managed by the Lakehouse runtime catalog (formerly BigLake metastore), all [Lakehouse runtime catalog limitations](https://docs.cloud.google.com/lakehouse/docs/about-lakehouse-runtime-catalog#limitations) apply. Most notably, the agent cannot generate write mutations (such as `INSERT` , `UPDATE` , `DELETE` , or `MERGE` ) or DDL statements (such as `CREATE TABLE` or `DROP TABLE` ) on Iceberg tables. For more information, see [Apache Iceberg REST catalog endpoint concepts](https://docs.cloud.google.com/lakehouse/docs/about-iceberg-rest-catalog-endpoint) .
@@ -326,7 +327,7 @@ To reuse a set of agent instructions across multiple data pipelines, link an ext
 
 1.  Under **Ask agent** , click **Pipeline instructions** .
 2.  Under **External repository** , select **Use instructions from external repository** .
-3.  In the fields provided, specify a repository that contains agent instructions you want to use with your data pipeline.
+3.  Enter the **Location** , **Repository name** , and **Workspace name** of the repository that contains the agent instructions you want to use with your data pipeline. The repository must be in the same project as your data pipeline, so you can't change the **Project** field. The agent doesn't load instructions from repositories in other projects.
 4.  Click **Save** .
 
 ## BigQuery AI and ML support

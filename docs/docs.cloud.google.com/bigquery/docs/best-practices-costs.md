@@ -8,9 +8,7 @@ data_source: docs.cloud.google.com
 
 # Estimate and control costs
 
-This page describes best practices for estimating and controlling costs in BigQuery.
-
-The primary costs in BigQuery are compute, used for query processing, and storage, for data that is stored in BigQuery. BigQuery offers two types of pricing models for query processing, [on-demand](https://cloud.google.com/bigquery/pricing#on_demand_pricing) and [capacity-based](https://cloud.google.com/bigquery/pricing#capacity_compute_analysis_pricing) pricing. Each model offers different best practices for cost control. For [data stored in BigQuery](https://cloud.google.com/bigquery/pricing#storage) , costs depend on the [storage billing model](https://docs.cloud.google.com/bigquery/docs/datasets-intro#dataset_storage_billing_models) configured for each dataset.
+Estimating and controlling BigQuery costs helps you manage spend across query processing ( [on-demand](https://cloud.google.com/bigquery/pricing#on_demand_pricing) and [capacity-based](https://cloud.google.com/bigquery/pricing#capacity_compute_analysis_pricing) pricing) and [storage](https://docs.cloud.google.com/bigquery/docs/datasets-intro#dataset_storage_billing_models) . This document covers best practices for reducing query, workload, and storage costs, as well as troubleshooting unexpected charges.
 
 ## Understand compute pricing for BigQuery
 

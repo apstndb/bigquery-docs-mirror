@@ -60,7 +60,7 @@ The query execution graph can help you understand how BigQuery executes queries 
 
 ## What's next
 
-- Learn how to troubleshoot query execution issues using the [BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+- Learn how to troubleshoot query execution issues using the [Troubleshoot BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/troubleshoot-audit-logs) .
 - Learn other [cost-controlling techniques](https://docs.cloud.google.com/bigquery/docs/controlling-costs) for BigQuery.
 - View near real-time metadata about BigQuery jobs using the [`INFORMATION_SCHEMA.JOBS` view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) .
 - Learn how to monitor your BigQuery usage using the [BigQuery System Tables Reports](https://github.com/GoogleCloudPlatform/bigquery-utils/tree/master/dashboards/system_tables) .

@@ -126,7 +126,7 @@ When translating Databricks `CREATE TABLE` DDL statements or generating target D
 - Partitioning with `PARTITIONED BY` clauses
 - Clustering with `CLUSTER BY` and `CLUSTERED BY` clauses
 
-By default, the translator generates `CREATE TABLE` DDL for standard BigQuery tables. If you're migrating lakehouse tables to open table formats on Cloud Storage, you can use a [configuration YAML file](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#yaml_examples) to generate DDL for [Apache Iceberg managed tables](https://docs.cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery) or external tables instead.
+By default, the translator generates `CREATE TABLE` DDL for standard BigQuery tables. If you're migrating lakehouse tables whose data remains on Cloud Storage, you can use a configuration YAML file to [change the external location or format for a table](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation#change_external_location_or_format_for_a_table) and generate DDL for external tables instead.
 
 The following table shows how a Databricks Delta Lake table definition translates into GoogleSQL:
 

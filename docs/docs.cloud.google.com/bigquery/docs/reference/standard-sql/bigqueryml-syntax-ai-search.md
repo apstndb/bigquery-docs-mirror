@@ -55,14 +55,14 @@ You can use `AI.SEARCH` to help with the following tasks:
 
 ```googlesql
 AI.SEARCH(
-  { TABLE base_table | base_table_query },
-  column_to_search,
-  query_value,
-  mode => mode_value
+  { TABLE base_table | (base_table_query) },
+  [ column_to_search, ]
+  query_value
+  [, mode => mode_value ]
   [, top_k => top_k_value ]
   [, distance_type => distance_type_value ]
   [, rerank => rerank_value ]
-  [, options => options_value]
+  [, options => options_value ]
 )
 ```
 
@@ -78,7 +78,7 @@ AI.SEARCH(
 
   When a table has an [AI index](https://docs.cloud.google.com/bigquery/docs/ai-index-overview) ( [Preview](https://cloud.google.com/products#product-launch-stages) ), this argument isn't required. Only `base_table` or `base_table_query` , and `query_value` are required.
 
-- `query_value` : A string literal or `ObjectRef` value that represents the search query. This value is embedded at runtime using the same connection and endpoint specified for the base table's embedding generation. If the base table's embedding generation uses a `task_type` of `RETRIEVAL_DOCUMENT` , whether by default or explicitly specified, then `AI.SEARCH` uses a `task_type` of `RETRIEVAL_QUERY` to embed `query_value` . Otherwise, `AI.SEARCH` uses the same `task_type` configured for the base table. You must have the BigQuery Connection User role ( `roles/bigquery.connectionUser` ) on the connection that the base table uses for background embedding generation. If embedding generation fails for `query_value` , then the whole query fails. Rows with missing embeddings in the base table are skipped during the search.
+- `query_value` : A `STRING` or `ObjectRef` value that represents the search query. For tables with an [AI index](https://docs.cloud.google.com/bigquery/docs/ai-index-overview) ( [Preview](https://cloud.google.com/products#product-launch-stages) ), `query_value` must be a `STRING` value ( `ObjectRef` values aren't supported). For tables with autonomous embedding generation, `query_value` is embedded at runtime using the same connection and endpoint specified for the base table's embedding generation. You must have the BigQuery Connection User role ( `roles/bigquery.connectionUser` ) on that connection. If the base table's embedding generation uses a `task_type` of `RETRIEVAL_DOCUMENT` , whether by default or explicitly specified, then `AI.SEARCH` uses a `task_type` of `RETRIEVAL_QUERY` to embed `query_value` . Otherwise, `AI.SEARCH` uses the same `task_type` configured for the base table. If embedding generation fails for `query_value` , then the whole query fails. Rows with missing embeddings in the base table are skipped during the search.
 
 - `mode` ( [Preview](https://cloud.google.com/products#product-launch-stages) ): One of the following values: `VECTOR` , `HYBRID` , or `AUTO` . The default value is `AUTO` . When the mode is set to `AUTO` , a hybrid search is performed if a hybrid index exists. If no hybrid index exists, a semantic-only search is performed. To run a [hybrid search](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#vector_search) , set the mode to `HYBRID` . To run a semantic-only search, set the mode to `VECTOR` .
 
@@ -237,7 +237,7 @@ FROM
 
 ## Related functions
 
-The `AI.SEARCH` and [`VECTOR_SEARCH`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#vector_search) functions support overlapping use cases. In general, you should use `AI.SEARCH` when your base table has autonomous embedding generation enabled and you want to search for results close to a single string literal. It offers a simplified syntax compared to `VECTOR_SEARCH` and doesn't require you to embed your search query. You should use `VECTOR_SEARCH` when you want to batch your search queries, when you want to generate your own embeddings as input, or if your base table doesn't use autonomous embedding generation.
+The `AI.SEARCH` and [`VECTOR_SEARCH`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#vector_search) functions support overlapping use cases. In general, use `AI.SEARCH` when your base table has an [AI index](https://docs.cloud.google.com/bigquery/docs/ai-index-overview) ( [Preview](https://cloud.google.com/products#product-launch-stages) ) or autonomous embedding generation enabled and you want to search for results close to a single query value. It offers a simplified syntax compared to `VECTOR_SEARCH` and doesn't require you to embed your search query. Use `VECTOR_SEARCH` when you want to batch your search queries, generate your own embeddings as input, or search a table that doesn't have an AI index or autonomous embedding generation enabled.
 
 You can set `rerank => TRUE` in `AI.SEARCH` to semantically rerank candidate rows as part of the search call, or use the [`AI.RANK`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-rank) function directly when you want to rerank the results of `VECTOR_SEARCH` , rank an arbitrary table or query statement, or rank text other than `column_to_search` or the AI-indexed columns.
 

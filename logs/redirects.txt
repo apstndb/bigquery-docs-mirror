@@ -56,6 +56,7 @@ https://docs.cloud.google.com/bigquery/docs/estimate-costs https://docs.cloud.go
 https://docs.cloud.google.com/bigquery/docs/generate-text https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model
 https://docs.cloud.google.com/bigquery/docs/generate-text-tuning https://docs.cloud.google.com/bigquery/docs/tune-evaluate
 https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial-gemini
+https://docs.cloud.google.com/bigquery/docs/generate-video-embedding https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding
 https://docs.cloud.google.com/bigquery/docs/gis-data https://docs.cloud.google.com/bigquery/docs/geospatial-data
 https://docs.cloud.google.com/bigquery/docs/gis-intro https://docs.cloud.google.com/bigquery/docs/geospatial-intro
 https://docs.cloud.google.com/bigquery/docs/graph-compare https://docs.cloud.google.com/bigquery/docs/graph-overview#bigquery-spanner-graph-work-together

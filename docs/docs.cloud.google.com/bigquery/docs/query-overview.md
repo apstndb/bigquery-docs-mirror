@@ -135,7 +135,7 @@ Monitoring and logging are crucial for running reliable applications in the clou
 For more information, see the following resources:
 
 - To learn about monitoring options in BigQuery, see [Introduction to BigQuery monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring) .
-- To learn about audit logs and how to analyze query behavior, see [BigQuery audit logs](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+- To learn about audit logs and how to analyze query behavior, see [Audit data access](https://docs.cloud.google.com/bigquery/docs/audit-data-access) .
 
 ### Query pricing
 

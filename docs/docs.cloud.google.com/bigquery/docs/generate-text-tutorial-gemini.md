@@ -149,7 +149,7 @@ To grant the role, follow these steps:
 
 1.  Go to the **IAM & Admin** page.
 
-2.  Click **Grant Access** .
+2.  Click **Grant access** .
 
 3.  In the **New principals** field, enter the service account ID that you copied earlier.
 

@@ -314,7 +314,7 @@ To get the results of all statements in a multi-statement query, [enumerate the 
 
 Multi-statement queries are executed in BigQuery using [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert) , similar to any other query, with the multi-statement queries specified as the query text. When a multi-statement query runs, additional jobs, known as child jobs, are created for each statement in the multi-statement query. You can enumerate the child jobs of a multi-statement query by calling [`jobs.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/list) , passing in the multi-statement query job ID as the `parentJobId` parameter.
 
-Child jobs also generate their own audit log entries. Data access events such as `TableDataRead` and `TableDataChange` are recorded against the child job that runs the statement, not against the parent job. For more information, see [BigQuery audit logs overview](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access) .
+Child jobs also generate their own audit log entries. Data access events such as `TableDataRead` and `TableDataChange` are recorded against the child job that runs the statement, not against the parent job. For more information, see [BigQuery audit logs reference](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs#data_access) .
 
 ## Debug a multi-statement-query
 

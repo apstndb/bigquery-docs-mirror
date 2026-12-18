@@ -5870,7 +5870,7 @@ SELECT Coordinate FROM Grid AS Coordinate;
 
 In addition to standard SQL *tables* , GoogleSQL supports *value tables* . In a value table, rather than having rows made up of a list of columns, each row is a single value of type `STRUCT` , and there are no column names.
 
-In the following example, a value table for a `STRUCT` is produced with the `SELECT AS VALUE` statement:
+The following example uses a `SELECT AS VALUE` subquery to produce a value table of `STRUCT` values. The outer `SELECT *` query unpacks the struct fields into columns `a` and `b` :
 
 ```googlesql
 SELECT * FROM (SELECT AS VALUE STRUCT(123 AS a, FALSE AS b))
@@ -5891,7 +5891,7 @@ You can use GoogleSQL to return query results as a value table. This is useful w
 
 Value tables can also occur as the output of the [`UNNEST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#unnest_operator) operator or a [subquery](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries) . The [`WITH` clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#with_clause) introduces a value table if the subquery used produces a value table.
 
-In contexts where a query with exactly one column is expected, a value table query can be used instead. For example, scalar and array [subqueries](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries) normally require a single-column query, but in GoogleSQL, they also allow using a value table query.
+In contexts that expect a query with exactly one column, you can use a query that produces a value table instead. For example, scalar and array [subqueries](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries) normally require a single-column query, but in GoogleSQL, they also accept a query that produces a value table.
 
 ### Create a table with a value table
 
@@ -5909,7 +5909,7 @@ SELECT * FROM (SELECT AS VALUE STRUCT(5 AS star_rating, FALSE AS up_down_rating)
 
 ### Use a set operation on a value table
 
-You can't combine tables and value tables in a `SET` operation.
+You can't combine regular tables and value tables in a set operation.
 
 ## Table function calls
 

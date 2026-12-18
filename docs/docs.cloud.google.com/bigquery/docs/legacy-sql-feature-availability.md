@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Legacy SQL feature availability
 
-This document describes upcoming restrictions to BigQuery legacy SQL availability, which are based on usage during an evaluation period and take effect after June 1, 2026. These changes are part of BigQuery's transition away from legacy SQL to GoogleSQL, the recommended, ANSI-compliant dialect for BigQuery.
+This document describes restrictions to BigQuery legacy SQL availability, which are based on usage during an evaluation period and took effect after June 1, 2026. These changes are part of BigQuery's transition away from legacy SQL to GoogleSQL, the recommended, ANSI-compliant dialect for BigQuery.
 
 Migrating to GoogleSQL offers these benefits over legacy SQL:
 
@@ -17,9 +17,9 @@ Migrating to GoogleSQL offers these benefits over legacy SQL:
 
 ## How feature availability works
 
-BigQuery monitors the use of legacy SQL features during an evaluation period. For organizations and projects that don't use legacy SQL between November 1, 2025, and June 1, 2026, legacy SQL becomes unavailable after the evaluation period ends. For organizations and projects that use legacy SQL during the evaluation period, you can continue to run queries using the specific set of legacy SQL features that you use.
+BigQuery monitored the use of legacy SQL features during an evaluation period. For organizations and projects that didn't use legacy SQL between November 1, 2025, and June 1, 2026, legacy SQL became unavailable after the evaluation period ended. For organizations and projects that used legacy SQL during the evaluation period, you can continue to run queries using the specific set of legacy SQL features that you used.
 
-Feature usage is aggregated at the organization level. If any project within an organization uses a feature, that feature remains available to all other projects in the organization. For projects not associated with an organization, feature availability is managed at the project level.
+Feature usage was aggregated at the organization level. If any project within an organization used a feature during the evaluation period, that feature remains available to all other projects in the organization. For projects not associated with an organization, feature availability is managed at the project level.
 
 ## Legacy SQL feature sets
 
@@ -27,7 +27,7 @@ Legacy SQL capabilities are organized into three feature sets: basic language ca
 
 ### Basic language capabilities
 
-These features are the core of legacy SQL. This entire feature set is available to any organization or standalone project that runs at least one legacy SQL query during the evaluation period.
+These features are the core of legacy SQL. This entire feature set is available to any organization or standalone project that ran at least one legacy SQL query during the evaluation period.
 
 <table>
 <colgroup>
@@ -154,7 +154,7 @@ These features are the core of legacy SQL. This entire feature set is available 
 
 ### Extended language capabilities
 
-This category includes specific legacy SQL features that go beyond the basic set. Unlike basic capabilities or function groupings, each feature in this category is tracked individually. You must explicitly use each feature during the evaluation period for it to remain available.
+This category includes specific legacy SQL features that go beyond the basic set. Unlike basic capabilities or function groupings, each feature in this category was tracked individually. An organization or standalone project must have explicitly used a feature during the evaluation period for it to remain available.
 
 <table>
 <colgroup>
@@ -194,7 +194,7 @@ This category includes specific legacy SQL features that go beyond the basic set
 
 ### Function groupings
 
-Built-in functions are organized into related categories. Using any single function within a grouping during the evaluation period makes all functions in that entire grouping available.
+Built-in functions are organized into related categories. If your organization or standalone project used any single function within a grouping during the evaluation period, all functions in that entire grouping remain available.
 
 <table>
 <colgroup>
@@ -492,7 +492,7 @@ The following examples demonstrate how feature availability works.
 
 ### Example: Accessing basic language capabilities
 
-A project runs a legacy SQL query during the evaluation period. Assume table `T` contains a column `X` of type `INTEGER` .
+A project ran a legacy SQL query during the evaluation period. Assume table `T` contains a column `X` of type `INTEGER` .
 
 ```sql
 #legacySQL
@@ -508,7 +508,7 @@ SELECT X FROM T WHERE X > 10
 
 ### Example: Using function groupings
 
-A project uses one function from a specific function grouping. Assume table `T` contains a column `X` of type `FLOAT` .
+A project used one function from a specific function grouping during the evaluation period. Assume table `T` contains a column `X` of type `FLOAT` .
 
 ```sql
 #legacySQL
@@ -522,7 +522,7 @@ The use of the `SIN()` function makes the entire mathematical functions grouping
 SELECT COS(X) FROM T
 ```
 
-Conversely, the following query fails after the evaluation period if no project in the organization uses any function from the aggregate functions for statistics grouping.
+Conversely, the following query fails if no project in the organization used any function from the aggregate functions for statistics grouping during the evaluation period.
 
 ```sql
 #legacySQL
@@ -531,14 +531,14 @@ SELECT STDDEV(X) FROM T
 
 ### Example: Feature retention across different tables
 
-Assume table `X` has a column `A` ( `INTEGER` ) and table `Y` has column `B` ( `FLOAT` ). A project runs the following query during the evaluation period:
+Assume table `X` has a column `A` ( `INTEGER` ) and table `Y` has column `B` ( `FLOAT` ). A project ran the following query during the evaluation period:
 
 ```sql
 #legacySQL
 SELECT SIN(A) FROM X
 ```
 
-The organization can run the following query after the evaluation period ends. The query works because the mathematical functions feature was retained by the first query. The retention is independent of the specific table, column name, or data type used, as both `INTEGER` and `FLOAT` are part of the basic language capability.
+The organization can still run the following query. The query works because the mathematical functions feature was retained by the first query. The retention is independent of the specific table, column name, or data type used, as both `INTEGER` and `FLOAT` are part of the basic language capability.
 
 ```sql
 #legacySQL
@@ -547,7 +547,7 @@ SELECT COS(B) FROM Y
 
 ### Example: Complex query
 
-Assume table `T` contains a column `X` of type `STRING` . A project runs the following query during the evaluation period:
+Assume table `T` contains a column `X` of type `STRING` . A project ran the following query during the evaluation period:
 
 ```sql
 #legacySQL
@@ -558,7 +558,7 @@ SELECT value, AVG(FLOAT(value)) OVER (ORDER BY value) AS avg
 )
 ```
 
-This query uses features from the basic language capabilities and three function groupings: basic window functions, string functions, and functions returning repeated values. All projects within the organization retain these features. Therefore, a new query that uses a different combination of functions from those same retained feature sets succeeds.
+This query used features from the basic language capabilities and three function groupings: basic window functions, string functions, and functions returning repeated values. All projects within the organization retain these features. Therefore, a new query that uses a different combination of functions from those same retained feature sets succeeds.
 
 ```sql
 #legacySQL
@@ -573,11 +573,11 @@ SELECT value, COUNT(STRING(value)) OVER (ORDER BY value) as count
 
 **Can a new organization use legacy SQL?**
 
-Following the evaluation period, legacy SQL isn't available for new organizations or projects. In special cases, you can [request an exemption](https://forms.gle/mSgyvY9peo4LLBj67) . If you're unable to access Google Forms, instead email <bq-legacysql-support@google.com> with your organizational ID, current usage levels, recent usage date, migration challenges, and an estimated timeline for transitioning to GoogleSQL.
+Legacy SQL isn't available for new organizations or projects. In special cases, you can [request an exemption](https://forms.gle/mSgyvY9peo4LLBj67) . If you can't access Google Forms, instead email <bq-legacysql-support@google.com> with your organizational ID, current usage levels, recent usage date, migration challenges, and an estimated timeline for transitioning to GoogleSQL.
 
 **Do existing legacy SQL queries stop working?**
 
-Existing queries will continue to work as long as all the legacy SQL features they use were used by at least one project in your organization during the evaluation period. A query might fail if it relies on a feature that was not used during this period, so we recommend that you ensure all critical queries are run.
+Existing queries continue to work as long as all the legacy SQL features they use were used by at least one project in your organization during the evaluation period. A query fails if it relies on a feature that wasn't used during this period.
 
 **Can an existing organization that uses legacy SQL create new projects that also use it?**
 
@@ -591,9 +591,9 @@ There isn't a tool to audit specific feature usage. You can track legacy SQL usa
 
 Migration isn't required, but it is encouraged. GoogleSQL is the modern, fully-featured, and recommended dialect.
 
-**What if a rarely used legacy SQL query does not run during the evaluation period?**
+**What if a rarely used legacy SQL query didn't run during the evaluation period?**
 
-To ensure that a query continues to work, run it once during the evaluation period. If you're unable to run it then, you can [request an exemption](https://forms.gle/mSgyvY9peo4LLBj67) . If you're unable to access Google Forms, instead email <bq-legacysql-support@google.com> with your organizational ID, current usage levels, recent usage date, migration challenges, and an estimated timeline for transitioning to GoogleSQL.
+If a query relies on a legacy SQL feature that wasn't used during the evaluation period, it's no longer supported. You can migrate the query to GoogleSQL or [request an exemption](https://forms.gle/mSgyvY9peo4LLBj67) . If you can't access Google Forms, instead email <bq-legacysql-support@google.com> with your organizational ID, current usage levels, recent usage date, migration challenges, and an estimated timeline for transitioning to GoogleSQL.
 
 ## What's next
 

@@ -97,7 +97,7 @@ Once you have an existing SAP Datasphere connection, you can run [federated quer
 
 ## Audit logs
 
-BigQuery logs usage and management requests about connections. For more information, see [BigQuery audit logs overview](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs) .
+BigQuery logs usage and management requests about connections. For more information, see [BigQuery Connection API audit logging](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-connection) .
 
 ## What's next
 
