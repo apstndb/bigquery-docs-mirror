@@ -8,11 +8,13 @@ data_source: docs.cloud.google.com
 
 > **Note:** Exporting your models is not required for deployment on Gemini Enterprise Agent Platform if you are using the Vertex AI Model Registry. To learn more about the registry, see [Manage BigQuery ML models in the Model Registry](https://docs.cloud.google.com/bigquery/docs/managing-models-vertex) .
 
-This tutorial shows how to [export a BigQuery ML model](https://docs.cloud.google.com/bigquery/docs/exporting-models) and then deploy the model either on Agent Platform or on a local machine. You will use the [`iris` table](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=ml_datasets&t=iris&page=table) from the BigQuery public datasets and work through the following three end-to-end scenarios:
+You can export a [BigQuery ML model](https://docs.cloud.google.com/bigquery/docs/exporting-models) to Cloud Storage to serve online predictions on Gemini Enterprise Agent Platform or on a local machine. This tutorial shows you how to export a BigQuery ML model and deploy logistic regression, boosted tree, and AutoML models trained on the public [`iris` table](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=ml_datasets&t=iris&page=table) .
 
-- Train and deploy a logistic regression model - also applies to DNN classifier, DNN regressor, k-means, linear regression, and matrix factorization models.
-- Train and deploy a boosted tree classifier model - also applies to boosted tree regressor model.
-- Train and deploy an AutoML classifier model - also applies to AutoML regressor model.
+## Objectives
+
+- Train and deploy a logistic regression model. DNN classifier, DNN regressor, k-means, linear regression, and matrix factorization models follow the same steps.
+- Train and deploy a boosted tree classifier model. Boosted tree regressor models follow the same steps.
+- Train and deploy an AutoML classifier model. AutoML regressor models follow the same steps.
 
 ## Costs
 

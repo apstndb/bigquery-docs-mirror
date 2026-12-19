@@ -230,15 +230,20 @@ The size of a single AppendRowsRequest must be less than 20 MB in size. Requests
 <p>Currently, field name can only be top-level column name, can't be a struct field path like 'foo.bar'.</p></td>
 </tr>
 <tr class="odd">
+<td><code>default_missing_value_interpretation</code></td>
+<td><p><a href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.AppendRowsRequest.MissingValueInterpretation"><code>MissingValueInterpretation</code></a></p>
+<p>Optional. Default missing value interpretation for all columns in the table. When a value is specified on an <code>AppendRowsRequest</code> , it is applied to all requests from that point forward, until a subsequent <code>AppendRowsRequest</code> sets it to a different value. <code>missing_value_interpretation</code> can override <code>default_missing_value_interpretation</code> . For example, if you want to write <code>NULL</code> instead of using default values for some columns, you can set <code>default_missing_value_interpretation</code> to <code>DEFAULT_VALUE</code> and at the same time, set <code>missing_value_interpretations</code> to <code>NULL_VALUE</code> on those columns.</p></td>
+</tr>
+<tr class="even">
 <td><code>client_stats</code></td>
 <td><p><a href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.ClientStats"><code>ClientStats</code></a></p>
 <p>Optional. Stats and telemetry data gathered on the client side.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Union field <code>rows</code> . Input rows. The <code>writer_schema</code> field must be specified at the initial request and currently, it will be ignored if specified in following requests. Following requests must have data in the same format as the initial request. <code>rows</code> can be only one of the following:</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>proto_rows</code></td>
 <td><p><a href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.AppendRowsRequest.ProtoData"><code>ProtoData</code></a></p>
 <p>Rows in proto format.</p></td>

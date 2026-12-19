@@ -6,9 +6,7 @@ description: Make predictions from a SQL query using a remote TensorFlow model i
 data_source: docs.cloud.google.com
 ---
 
-In this tutorial, you register a Gemini Enterprise Agent Platform endpoint as a remote model in BigQuery. Then, you use the [`ML.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict) to make predictions using the remote model.
-
-You can use remote models when a model is too large to import into BigQuery. They are also useful when you want to have a single point of inference for online, batch, and micro-batch use cases.
+You can run inference on models that are too large to import directly into BigQuery by registering a Gemini Enterprise Agent Platform endpoint as a remote model. This tutorial shows you how to deploy an endpoint, register it in BigQuery, and make predictions by using the [`ML.PREDICT` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict) . Remote models also provide a single point of inference for online, batch, and micro-batch use cases.
 
 > **Note:** For a version of this tutorial that uses Python in a BigQuery notebook, see the [BQML Remote Model Tutorial](https://github.com/GoogleCloudPlatform/bigquery-ml-utils/blob/master/notebooks/bqml-inference-remote-model-tutorial.md) in GitHub.
 

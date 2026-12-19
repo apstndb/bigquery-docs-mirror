@@ -69,6 +69,8 @@ When writing output to a Cloud Storage bucket ( `gs:// `` BUCKET `` / `` PATH` )
 - [Storage Object User](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectUser) ( `roles/storage.objectUser` ) on the bucket (or [Storage Object Creator](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectCreator) , `roles/storage.objectCreator` , when writing only to a new object path)
 - [Storage Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.admin) ( `roles/storage.admin` ) on the bucket unless [public access prevention](https://docs.cloud.google.com/storage/docs/public-access-prevention) is enforced on the bucket
 
+For more information about cloud mode ( `--run-mode=cloud` ) ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ), see [Run the migration extractor tool in cloud mode](https://docs.cloud.google.com/bigquery/docs/generate-metadata#cloud-mode) .
+
 ## Set up metadata extraction
 
 To set up the Google Cloud CLI for metadata and query log extraction, do the following:
@@ -123,26 +125,28 @@ You extract metadata and query logs by using the following gcloud CLI commands:
 
 Pass `--connector` , `--output` , and any execution-mode flags before the `--` separator, and pass all connector-specific extractor flags after `--` .
 
+To find the connector names and extractor flags for your source platform, see [Extract by source platform](https://docs.cloud.google.com/bigquery/docs/generate-metadata#extract-by-platform) .
+
+> **Tip:** In Windows PowerShell, surround `-D` flags with double quotes—for example, `"-Dteradata-logs.utility-logs-table=historicdb.ArchivedUtilityLogs"` .
+
 ### Execution modes
 
 You can run the migration extractor tool in local mode or cloud mode by setting `--run-mode` :
 
-- Local mode ( `--run-mode=local` , default): runs the migration extractor tool on your local machine and writes the output archive to `--output` , which can be a Cloud Storage URI ( `gs:// `` BUCKET `` / `` PATH` ) or a local file or directory path. To pass additional JVM options such as heap size ( `-Xmx` ), set the `JAVA_OPTS` environment variable.
+- Local mode ( `--run-mode=local` ): The default mode. This mode runs the migration extractor tool on your local machine and writes the output archive to `--output` . For more information, see [Run the migration extractor tool in local mode](https://docs.cloud.google.com/bigquery/docs/generate-metadata#local-mode) .
 
-- Cloud mode ( `--run-mode=cloud` ): runs the extraction on a temporary Compute Engine VM instance in your project and writes the output archive to Cloud Storage. Because the VM can't prompt for input, include connection credentials such as `--password` after `--` :
+- Cloud mode ( `--run-mode=cloud` ) ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ): This mode runs the extraction on a temporary Compute Engine VM instance in your project and writes the output archive to Cloud Storage. For more information, see [Run the migration extractor tool in cloud mode](https://docs.cloud.google.com/bigquery/docs/generate-metadata#cloud-mode) .
 
-  ```bash
-  gcloud alpha bq migration metadata extract \
-    --connector=CONNECTOR \
-    --output=gs://BUCKET/PATH \
-    --run-mode=cloud \
-    -- \
-    EXTRACTOR_ARGS
-  ```
+## Run the migration extractor tool in local mode
 
-  For VM zone, networking, and service account flags, see the [`gcloud alpha bq migration metadata extract`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract) and [`gcloud alpha bq migration query-logs extract`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/query-logs/extract) reference documentation.
+To run the extraction in local mode, use the commands in [Extract metadata and query logs](https://docs.cloud.google.com/bigquery/docs/generate-metadata#run-dumper) . Because local mode is the default, you can omit `--run-mode=local` . The `--output` target can be a Cloud Storage URI ( `gs:// `` BUCKET `` / `` PATH` ) or a local file or directory path.
 
-> **Tip:** In Windows PowerShell, surround `-D` flags with double quotes—for example, `"-Dteradata-logs.utility-logs-table=historicdb.ArchivedUtilityLogs"` .
+To avoid putting credentials in shell history, pass `--password` with no value after `--` to enter it at a prompt. Alternatively, pass a local YAML or JSON response file prefixed with `@` , such as `@credentials.yaml` containing `password: ' `` PASSWORD `` '` . For more information about connectors that prompt when `--password` is omitted, see [Global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) . To pass additional JVM options such as heap size ( `-Xmx` ), set the `JAVA_OPTS` environment variable.
+
+The following connectors and options are supported only in local mode:
+
+- Connectors: `teradata` , `teradata-logs` , `oracle` , `oracle-stats` , `mysql` , `sqlserver` , `netezza` , `vertica` , `databricks` , `hdfs` , `ranger` , `cloudera-manager` , `oozie` , and `airflow` , plus Kerberos-authenticated `hiveql` and any connector using a custom JDBC driver.
+- Flags and local files: `--driver` , `--private-key-file` ( `snowflake` and `snowflake-logs` ), `--private-key-password` , `@ `` FILE` response files, `--save-response-file` , `JAVA_OPTS` , and Kerberos configuration.
 
 ### JDBC drivers
 
@@ -150,7 +154,7 @@ In the default local mode ( `--run-mode=local` ), the `bqms` component automatic
 
 - `postgresql` and `greenplum` (PostgreSQL JDBC driver)
 - `snowflake` (Snowflake JDBC driver)
-- `redshift` (Amazon Redshift JDBC driver for username or password authentication)
+- `redshift` (Amazon Redshift JDBC driver)
 - `oracle` (Oracle `ojdbc11` JDBC driver)
 - `mysql` (MySQL Connector/J)
 - `sqlserver` (Microsoft SQL Server JDBC driver)
@@ -163,6 +167,190 @@ To override an automatically downloaded driver or run in an offline or air-gappe
 For data warehouses that require user-supplied proprietary JDBC drivers, for example, **Teradata** , **IBM Netezza** , and **Vertica** , download the vendor driver JAR and specify its path with `--driver` after `--` .
 
 The `hiveql` connector connects directly to the Apache Hive metastore over Thrift and doesn't require a JDBC driver for metadata extraction (for migration validation, which connects over JDBC, see [Supported data warehouses](https://docs.cloud.google.com/bigquery/docs/migration/migration-validation#supported-data-warehouses) for user-supplied Hive JDBC driver requirements). The `databricks` connector doesn't require a JDBC driver for Unity Catalog extraction; when extracting legacy `hive_metastore` metadata with `--warehouse` in local mode, it automatically downloads `com.databricks:databricks-jdbc` (resolved from `drivers/` or `BQMS_DRIVER_DIR` in offline environments, or bypassed by setting `-Ddatabricks.metadata.warehouse-transport=external-links` ).
+
+## Run the migration extractor tool in cloud mode
+
+> **Preview — Cloud mode**
+>
+> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+> **Note:** To request support or provide feedback for this feature, send email to <bq-edw-migration-support@google.com> .
+
+Cloud mode runs the extraction on a temporary Compute Engine VM instance in your project and writes the output archive to Cloud Storage. It creates temporary resources that are billed to your project, including a Compute Engine VM with a boot disk, network or Cloud NAT egress, Cloud Storage objects, and Cloud Logging entries. When you supply a database password, cloud mode also uses Secret Manager resources.
+
+### Supported connectors
+
+Cloud mode supports the following connectors:
+
+- Metadata connectors: `snowflake` , `redshift` , `postgresql` , `greenplum` , `bigquery` , and `hiveql` without Kerberos authentication.
+- Query log connectors: `snowflake-logs` , `redshift-raw-logs` , `redshift-serverless-logs` , and `bigquery-logs` .
+
+For the connectors and options that are supported only in local mode, see [Run the migration extractor tool in local mode](https://docs.cloud.google.com/bigquery/docs/generate-metadata#local-mode) .
+
+### Before you begin
+
+Before you run the migration extractor tool in cloud mode, update the gcloud CLI to version `596.0.0` or later, enable the required APIs, and get the required roles. To update the gcloud CLI, run `gcloud components update` .
+
+#### Enable APIs
+
+To enable the required APIs in your Google Cloud project, select one of the following options:
+
+### Console
+
+Enable the Compute Engine, Cloud Storage, and Cloud Logging APIs, if any are not already enabled.
+
+**Roles required to enable APIs**
+
+To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+### gcloud
+
+Enable the Compute Engine, Cloud Storage, and Cloud Logging APIs, if any are not already enabled:
+
+**Roles required to enable APIs**
+
+To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+```bash
+gcloud services enable compute.googleapis.com storage.googleapis.com logging.googleapis.com
+```
+
+Also enable the following APIs for these options:
+
+- To supply a database password: Secret Manager API ( `secretmanager.googleapis.com` ) in your project, and in the secret's project for a cross-project secret
+- To extract from BigQuery: BigQuery API ( `bigquery.googleapis.com` )
+- To use the default VM service account by omitting `--gce-service-account` : Identity and Access Management API ( `iam.googleapis.com` ) and Cloud Resource Manager API ( `cloudresourcemanager.googleapis.com` )
+
+#### Required roles
+
+Cloud mode requires Identity and Access Management (IAM) roles for both the account that runs the command and the Compute Engine VM service account. We recommend that you create a dedicated service account for the VM and pass it by using `--gce-service-account` .
+
+To get the permissions that you need to run the migration extractor tool in cloud mode with a dedicated VM service account, ask your administrator to grant you the following IAM roles:
+
+- [Storage Bucket Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.bucketViewer) ( `roles/storage.bucketViewer` ) on the project, or the `--expected-owner` project
+- [Storage Object Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectViewer) ( `roles/storage.objectViewer` ) on the `--output` bucket
+- [Compute Instance Admin (v1)](https://docs.cloud.google.com/iam/docs/roles-permissions/compute#compute.instanceAdmin.v1) ( `roles/compute.instanceAdmin.v1` ) on the project
+- [Service Account User](https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.serviceAccountUser) ( `roles/iam.serviceAccountUser` ) on the dedicated VM service account
+
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+
+You also need roles for buckets where public access prevention isn't enforced, the default VM service account, or prompted passwords. To see those roles and optional roles for secret verification or VM error logs, expand the **Additional roles for your account** section:
+
+#### Additional roles for your account
+
+In the following list, the Secret Manager Viewer and Logs Viewer roles are optional.
+
+To get the permissions that you need to use these additional cloud-mode options, ask your administrator to grant you the following IAM roles:
+
+- Use an `--output` bucket where public access prevention isn't enforced: [Storage Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.admin) ( `roles/storage.admin` ) on the bucket
+- Use the default VM service account by omitting `--gce-service-account` :
+  - [Service Account Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.serviceAccountAdmin) ( `roles/iam.serviceAccountAdmin` ) on the project
+  - [Project IAM Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager#resourcemanager.projectIamAdmin) ( `roles/resourcemanager.projectIamAdmin` ) on the project
+- Enter the database password at a prompt by using `--prompt-for-password` before `--` or bare `--password` after `--` : [Secret Manager Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/secretmanager#secretmanager.admin) ( `roles/secretmanager.admin` ) on the project
+- Verify that the secret version that you pass by using `--password-secret-version` exists and is enabled before the VM starts: [Secret Manager Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/secretmanager#secretmanager.viewer) ( `roles/secretmanager.viewer` ) on the secret or the secret's project
+- Show VM error logs in the command output: [Logs Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/logging#logging.viewer) ( `roles/logging.viewer` ) on the project
+
+If you grant the Storage Admin role on the `--output` bucket, then you don't also need the Storage Object Viewer role on that bucket. You still need the Storage Bucket Viewer role on the project or the `--expected-owner` project. When you omit `--gce-service-account` , the Service Account Admin and Project IAM Admin roles let the command create the default service account, grant the Service Account User role on it to your active account by default, and grant its project roles automatically. The Secret Manager Admin role lets the command create the temporary secret, grant the VM service account the [Secret Manager Secret Accessor role](https://docs.cloud.google.com/iam/docs/roles-permissions/secretmanager#secretmanager.secretAccessor) ( `roles/secretmanager.secretAccessor` ) on it, and delete it.
+
+To ensure that the dedicated VM service account has the necessary permissions to run the extraction on the VM, ask your administrator to grant the following IAM roles to the dedicated VM service account:
+
+- [Storage Object User](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectUser) ( `roles/storage.objectUser` ) on the `--output` bucket
+- [Logs Writer](https://docs.cloud.google.com/iam/docs/roles-permissions/logging#logging.logWriter) ( `roles/logging.logWriter` ) on the project
+- [Compute Instance Admin (v1)](https://docs.cloud.google.com/iam/docs/roles-permissions/compute#compute.instanceAdmin.v1) ( `roles/compute.instanceAdmin.v1` ) on the project
+
+The Compute Instance Admin (v1) role lets the VM delete itself when extraction finishes.
+
+To read a stored password with `--password-secret-version` or extract from BigQuery, expand the **Additional roles for the VM service account** section:
+
+#### Additional roles for the VM service account
+
+To ensure that the dedicated VM service account has the necessary permissions to read a stored password or extract from BigQuery, ask your administrator to grant the following IAM roles to the dedicated VM service account:
+
+- Read the database password from the secret version that you pass by using `--password-secret-version` : [Secret Manager Secret Accessor](https://docs.cloud.google.com/iam/docs/roles-permissions/secretmanager#secretmanager.secretAccessor) ( `roles/secretmanager.secretAccessor` ) on the secret
+- Extract metadata from BigQuery by using the `bigquery` connector: [BigQuery Metadata Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.metadataViewer) ( `roles/bigquery.metadataViewer` ) on the source projects
+- Extract query logs from BigQuery by using the `bigquery-logs` connector: [BigQuery Resource Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.resourceViewer) ( `roles/bigquery.resourceViewer` ) on the source projects
+
+To follow the principle of least privilege, grant the Secret Manager Secret Accessor role on the secret instead of on the project. When you use `--prompt-for-password` or bare `--password` after `--` , the command grants the Secret Manager Secret Accessor role on the temporary secret automatically, so no project-wide Secret Manager role is needed.
+
+If you omit `--gce-service-account` , the gcloud CLI creates a default service account with broad project-level access, including the [Compute Admin role](https://docs.cloud.google.com/iam/docs/roles-permissions/compute#compute.admin) ( `roles/compute.admin` ) and the Editor basic role ( `roles/editor` ). For production environments, avoid basic roles and pass a dedicated service account with `--gce-service-account` instead.
+
+### Run the extraction
+
+When you run the extraction in cloud mode, the following requirements apply:
+
+- Specify a unique ZIP archive URI or an empty Cloud Storage folder prefix for each cloud-mode run so runs don't collide with an existing ZIP archive.
+- If you pass `--no-address` , then configure outbound internet access such as Cloud NAT on the subnet so the VM can download the extractor runtime and reach Google APIs.
+
+Pass non-secret extractor flags after `--` . To supply a database password, pass `--prompt-for-password` for interactive runs or `--password-secret-version` for automated runs before `--` . For more information, see [Database passwords and Secret Manager](https://docs.cloud.google.com/bigquery/docs/generate-metadata#cloud-mode-passwords) .
+
+To extract metadata in cloud mode and enter the database password at a prompt, run the following command:
+
+```
+gcloud alpha bq migration metadata extract \
+    --connector=CONNECTOR \
+    --output=gs://BUCKET/PATH \
+    --run-mode=cloud \
+    --prompt-for-password \
+    -- \
+    EXTRACTOR_ARGS
+```
+
+Replace the following:
+
+- `CONNECTOR` : a metadata connector supported in cloud mode; for query logs, use `gcloud alpha bq migration query-logs extract` .
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `PATH` : the path of the output ZIP archive in the bucket.
+- `EXTRACTOR_ARGS` : the non-secret extractor flags for your source platform.
+
+For connectors that don't require a database password, such as `bigquery` , `bigquery-logs` , or unauthenticated `hiveql` , omit `--prompt-for-password` . For VM zone, networking, and service account flags, see the [`gcloud alpha bq migration metadata extract` command reference](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract) and the [`gcloud alpha bq migration query-logs extract` command reference](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/query-logs/extract) .
+
+### Database passwords and Secret Manager
+
+Cloud mode passes non-secret arguments after `--` to the VM through Compute Engine instance metadata. To help protect credentials from shell history, CLI logs, and instance metadata, cloud mode rejects inline secrets and response files. Rejected inputs include inline `--password` values, `--iam-secretaccesskey` , `--iam-sessiontoken` , `--private-key-password` , credentials embedded in `--url` , `@ `` FILE` response files, and `--save-response-file` .
+
+To supply a database password in cloud mode, select one of the following mutually exclusive options:
+
+- Automated runs: Create a global Secret Manager secret containing only the database password. Regional secrets aren't supported. Grant `roles/secretmanager.secretAccessor` on that secret to the VM service account, and pass `--password-secret-version` before `--` with the version resource name. Cross-project secrets are supported. The command only reads the secret version and never modifies or deletes it.
+
+  To extract metadata using an existing secret version, run the following command:
+
+  ```
+  gcloud alpha bq migration metadata extract \
+      --connector=CONNECTOR \
+      --output=gs://BUCKET/PATH \
+      --run-mode=cloud \
+      --password-secret-version=projects/PROJECT_ID/secrets/SECRET_ID/versions/VERSION_ID \
+      -- \
+      EXTRACTOR_ARGS
+  ```
+
+  Replace the following:
+
+  - `CONNECTOR` : a metadata connector supported in cloud mode.
+  - `BUCKET` : the name of your Cloud Storage bucket.
+  - `PATH` : the path of the output ZIP archive in the bucket.
+  - `PROJECT_ID` : the Google Cloud project ID that holds the secret.
+  - `SECRET_ID` : the name of your existing global Secret Manager secret.
+  - `VERSION_ID` : the enabled secret version number or `latest` .
+  - `EXTRACTOR_ARGS` : the non-secret extractor flags for your source platform.
+
+- Interactive runs: To enter the password at a local prompt, pass `--prompt-for-password` before `--` , or pass bare `--password` with no value after `--` . Interactive prompting isn't supported in noninteractive environments or with `--quiet` . The gcloud CLI stores only the password in a temporary secret named `bqms-extractor-pw-run- `` EPOCH `` - `` SUFFIX` (labeled `goog-bqms-extractor-run-id` ) with a one-hour time to live (TTL, `3600s` ). The command grants the VM service account `roles/secretmanager.secretAccessor` only on that secret, and deletes the secret automatically when extraction finishes or if VM creation fails.
+
+  If a run is interrupted before cleanup completes, Secret Manager deletes the temporary secret automatically when the one-hour TTL expires. To delete it immediately, run the following command:
+
+  ```
+  gcloud secrets delete SECRET_ID \
+      --project=PROJECT_ID
+  ```
+
+  Replace the following:
+
+  - `SECRET_ID` : the temporary secret name printed in the extract command output.
+  - `PROJECT_ID` : your Google Cloud project ID.
+
+## Extract by source platform
 
 Use the following instructions to learn how to run the migration extractor tool for your source platform.
 
@@ -226,7 +414,7 @@ The following table describes the commonly used flags for extracting Teradata me
 <td><code>--password</code></td>
 <td></td>
 <td>The password to use for the database connection.</td>
-<td>If not specified, the migration extractor tool uses a secure prompt to request it.</td>
+<td>Yes, unless you use passwordless authentication. In local mode ( <code>--run-mode=local</code> ), pass <code>--password</code> with no value to enter it at a secure prompt; omitting <code>--password</code> doesn't prompt.</td>
 </tr>
 <tr class="odd">
 <td><code>--port</code></td>
@@ -337,14 +525,14 @@ See <code>-Dteradata-logs.log-date-column</code> flag to improve extraction perf
 <tr class="odd">
 <td><code>--query-log-start</code></td>
 <td></td>
-<td><p>The start time (inclusive) for query logs to extract. The value is truncated to the hour. This flag is only available for the <strong>teradata-logs</strong> connector.</p>
+<td><p>The start time (inclusive) for query logs to extract. The value is truncated to the hour. Among Teradata connectors, this flag applies only to <code>teradata-logs</code> . This flag is required if you specify <code>--query-log-end</code> .</p>
 <p>Example: <code>--query-log-start "2023-01-01 14:00:00"</code></p></td>
-<td>No</td>
+<td>Yes, if you specify <code>--query-log-end</code> ; otherwise, no.</td>
 </tr>
 <tr class="even">
 <td><code>--query-log-end</code></td>
 <td></td>
-<td><p>The end time (exclusive) for query logs to extract. The value is truncated to the hour. This flag is only available for the <strong>teradata-logs</strong> connector.</p>
+<td><p>The end time (exclusive) for query logs to extract. The value is truncated to the hour. Among Teradata connectors, this flag applies only to <code>teradata-logs</code> .</p>
 <p>Example: <code>--query-log-end "2023-01-15 22:00:00"</code></p></td>
 <td>No</td>
 </tr>
@@ -427,7 +615,7 @@ gcloud alpha bq migration metadata extract \
     --output=gs://BUCKET/teradata-metadata.zip \
     -- \
     --user USER \
-    --password PASSWORD \
+    --password \
     --database DATABASE_1,DATABASE_2 \
     --driver PATH/terajdbc4.jar
 ```
@@ -441,7 +629,7 @@ gcloud alpha bq migration query-logs extract \
     -- \
     --assessment \
     --user USER \
-    --password PASSWORD \
+    --password \
     --driver PATH/terajdbc4.jar
 ```
 
@@ -449,7 +637,6 @@ Replace the following:
 
 - `BUCKET` : the name of your Cloud Storage bucket.
 - `USER` : the username for the database connection.
-- `PASSWORD` : the password for the database connection.
 - `DATABASE_1` and `DATABASE_2` : the Teradata databases to extract.
 - `PATH` : the path to the Teradata JDBC driver JAR file.
 
@@ -489,197 +676,61 @@ The following additional tables and views are extracted when you use the `terada
 
 ### Redshift
 
-You can use any of the following Amazon Redshift authentication and authorization mechanisms with the migration extractor tool:
+To authenticate with Amazon Redshift, use a username and password.
 
-- A username and password.
-- An AWS Identity and Access Management (Identity and Access Management (IAM)) access key ID and secret key.
-- An AWS IAM profile name.
+In local mode ( `--run-mode=local` ), the `bqms` component automatically downloads the Amazon Redshift JDBC driver ( `redshift-jdbc42` ) on first use. To override the driver or run in an offline environment, [download the Amazon Redshift JDBC driver](https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-download-driver.html) and specify its path with `--driver` , or place the driver in `drivers/` or `BQMS_DRIVER_DIR` .
 
-In local mode ( `--run-mode=local` ), the `bqms` component automatically downloads the Amazon Redshift JDBC driver ( `redshift-jdbc42` ) on first use for username and password authentication. To authenticate with AWS IAM or to override the driver in an offline environment, [download the Amazon Redshift JDBC driver](https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-download-driver.html) and specify its path with `--driver` . AWS IAM authentication also requires an AWS SDK-bundled Amazon Redshift JDBC driver.
+The following table describes the commonly used flags for extracting Amazon Redshift metadata and query logs by using the migration extractor tool. For more information about all supported flags, see [Global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
-The following table describes the commonly used flags for extracting Amazon Redshift metadata and query logs by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
-
-<table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Name</strong></th>
-<th><strong>Default value</strong></th>
-<th><strong>Description</strong></th>
-<th><strong>Required</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>--assessment</code></td>
-<td></td>
-<td><p>Turning on assessment mode when generating database logs or extracting metadata. It generates required metadata statistics for BigQuery migration assessment when used for metadata extraction. When used for query logs extraction it generates query metrics statistics for BigQuery migration assessment.</p></td>
-<td>Required when running in assessment mode, not required for translation.</td>
-</tr>
-<tr class="even">
-<td><code>--connector</code></td>
-<td></td>
-<td>The name of the connector to use, in this case <code>redshift</code> for metadata or <code>redshift-raw-logs</code> for query logs.</td>
-<td>Yes</td>
-</tr>
-<tr class="odd">
-<td><code>--database</code></td>
-<td>If not specified, Amazon Redshift uses the <code>--user</code> value as the default database name.</td>
-<td><p>The name of the database to connect to.</p></td>
-<td>No</td>
-</tr>
-<tr class="even">
-<td><code>--driver</code></td>
-<td>Automatically downloaded on first use in local mode ( <code>redshift-jdbc42</code> for username and password authentication).</td>
-<td>The absolute or relative path to the driver JAR file to use for this connection, and overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas. This field is required for AWS IAM authentication, where you must use an AWS SDK-bundled Amazon Redshift JDBC driver.</td>
-<td>Not required for username and password authentication in local mode. Required for AWS IAM authentication.</td>
-</tr>
-<tr class="odd">
-<td><code>--host</code></td>
-<td>localhost</td>
-<td>The hostname or IP address of the database server.</td>
-<td>No</td>
-</tr>
-<tr class="even">
-<td><code>--iam-accesskeyid</code></td>
-<td></td>
-<td><p>The AWS IAM access key ID to use for authentication. The access key is a string of characters, something like <code>AKIAIOSFODNN7EXAMPLE</code> .</p>
-<p>Use in conjunction with the <code>--iam-secretaccesskey</code> flag. Do not use this flag when specifying the <code>--iam-profile</code> or <code>--password</code> flags.</p></td>
-<td><p>Not explicitly, but you must provide authentication information through one of the following methods:</p>
-<ul>
-<li>Using this flag in conjunction with the <code>--iam-secretaccesskey</code> flag.</li>
-<li>Using the <code>--iam-profile</code> flag.</li>
-<li>Using the <code>--password</code> flag in conjunction with the <code>--user</code> flag.</li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td><code>--iam-profile</code></td>
-<td></td>
-<td><p>The AWS IAM profile to use for authentication. You can retrieve a profile value to use by examining the <code>$HOME/.aws/credentials</code> file or by running <code>aws configure list-profiles</code> .</p>
-<p>Do not use this flag with the <code>--iam-accesskeyid</code> , <code>--iam-secretaccesskey</code> or <code>--password</code> flags.</p></td>
-<td><p>Not explicitly, but you must provide authentication information through one of the following methods:</p>
-<ul>
-<li>Using this flag.</li>
-<li>Using the <code>--iam-accesskeyid</code> flag in conjunction with the <code>--iam-secretaccesskey</code> flag.</li>
-<li>Using the <code>--password</code> flag in conjunction with the <code>--user</code> flag.</li>
-</ul></td>
-</tr>
-<tr class="even">
-<td><code>--iam-secretaccesskey</code></td>
-<td></td>
-<td><p>The AWS IAM secret access key to use for authentication. The secret access key is a string of characters, something like <code>wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY</code> .</p>
-<p>Use in conjunction with the <code>--iam-accesskeyid</code> flag. Do not use this flag with the <code>--iam-profile</code> or <code>--password</code> flags.</p></td>
-<td><p>Not explicitly, but you must provide authentication information through one of the following methods:</p>
-<ul>
-<li>Using this flag in conjunction with the <code>--iam-accesskeyid</code> flag.</li>
-<li>Using the <code>--iam-profile</code> flag.</li>
-<li>Using the <code>--password</code> flag in conjunction with the <code>--user</code> flag.</li>
-</ul></td>
-</tr>
-<tr class="odd">
-<td><code>--password</code></td>
-<td></td>
-<td>The password to use for the database connection.
-<p>Do not use this flag with the <code>--iam-accesskeyid</code> , <code>--iam-secretaccesskey</code> or <code>--iam-profile</code> flags.</p></td>
-<td><p>Not explicitly, but you must provide authentication information through one of the following methods:</p>
-<ul>
-<li>Using this flag in conjunction with the <code>--user</code> flag.</li>
-<li>Using the <code>--iam-accesskeyid</code> flag in conjunction with the <code>--iam-secretaccesskey</code> flag.</li>
-<li>Using the <code>--password</code> flag.</li>
-</ul></td>
-</tr>
-<tr class="even">
-<td><code>--port</code></td>
-<td>5439</td>
-<td>The port of the database server.</td>
-<td>No</td>
-</tr>
-<tr class="odd">
-<td><code>--user</code></td>
-<td></td>
-<td>The username to use for the database connection.</td>
-<td>Yes</td>
-</tr>
-<tr class="even">
-<td><code>--query-log-start</code></td>
-<td></td>
-<td><p>The start time (inclusive) for query logs to extract. The value is truncated to the hour. This flag is only available for the <strong>redshift-raw-logs</strong> connector.</p>
-<p>Example: <code>--query-log-start "2023-01-01 14:00:00"</code></p></td>
-<td>No</td>
-</tr>
-<tr class="odd">
-<td><code>--query-log-end</code></td>
-<td></td>
-<td><p>The end time (exclusive) for query logs to extract. The value is truncated to the hour. This flag is only available for the <strong>redshift-raw-logs</strong> connector.</p>
-<p>Example: <code>--query-log-end "2023-01-15 22:00:00"</code></p></td>
-<td>No</td>
-</tr>
-</tbody>
-</table>
+| **Name**            | **Default value**                                                                       | **Description**                                                                                                                                                                                                                                                                                                                        | **Required**                                                                                                                                                                                                                                                                                                               |
+|---------------------|-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--assessment`      |                                                                                         | Turning on assessment mode when generating database logs or extracting metadata. It generates required metadata statistics for BigQuery migration assessment when used for metadata extraction. When used for query logs extraction it generates query metrics statistics for BigQuery migration assessment.                           | Required when running in assessment mode, not required for translation.                                                                                                                                                                                                                                                    |
+| `--connector`       |                                                                                         | The name of the connector to use: `redshift` for metadata, `redshift-raw-logs` for provisioned cluster query logs, or `redshift-serverless-logs` for Amazon Redshift Serverless query logs.                                                                                                                                            | Yes                                                                                                                                                                                                                                                                                                                        |
+| `--database`        | If not specified, Amazon Redshift uses the `--user` value as the default database name. | The name of the database to connect to.                                                                                                                                                                                                                                                                                                | No                                                                                                                                                                                                                                                                                                                         |
+| `--driver`          | Automatically downloaded on first use in local mode ( `redshift-jdbc42` ).              | The absolute or relative path to the driver JAR file to use for this connection in local mode ( `--run-mode=local` ). When specified, this flag overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas.                                                               | No                                                                                                                                                                                                                                                                                                                         |
+| `--host`            | localhost                                                                               | The hostname or IP address of the database server.                                                                                                                                                                                                                                                                                     | No                                                                                                                                                                                                                                                                                                                         |
+| `--password`        |                                                                                         | The password to use for the database connection.                                                                                                                                                                                                                                                                                       | Yes. In local mode ( `--run-mode=local` ), pass `--password` with no value to enter it at a secure prompt; omitting `--password` doesn't prompt. Cloud mode ( `--run-mode=cloud` ) rejects inline values; pass `--password-secret-version` or `--prompt-for-password` before `--` , or pass bare `--password` after `--` . |
+| `--port`            | 5439                                                                                    | The port of the database server.                                                                                                                                                                                                                                                                                                       | No                                                                                                                                                                                                                                                                                                                         |
+| `--user`            |                                                                                         | The username to use for the database connection.                                                                                                                                                                                                                                                                                       | Yes                                                                                                                                                                                                                                                                                                                        |
+| `--query-log-start` |                                                                                         | The start time (inclusive) for query logs to extract. The value is truncated to the hour. Among Amazon Redshift connectors, this flag applies only to `redshift-raw-logs` (not `redshift` or `redshift-serverless-logs` ). This flag is required if you specify `--query-log-end` . Example: `--query-log-start "2023-01-01 14:00:00"` | Yes, if you specify `--query-log-end` ; otherwise, no.                                                                                                                                                                                                                                                                     |
+| `--query-log-end`   |                                                                                         | The end time (exclusive) for query logs to extract. The value is truncated to the hour. Among Amazon Redshift connectors, this flag applies only to `redshift-raw-logs` (not `redshift` or `redshift-serverless-logs` ). Example: `--query-log-end "2023-01-15 22:00:00"`                                                              | No                                                                                                                                                                                                                                                                                                                         |
 
 #### Examples
 
-The following example shows how to extract metadata from an Amazon Redshift database on a specified host, using AWS IAM keys for authentication:
+The following example shows how to extract metadata from an Amazon Redshift cluster in local mode and enter the password at the prompt:
 
-```bash
+```
 gcloud alpha bq migration metadata extract \
-  --connector=redshift \
-  --output=gs://BUCKET/redshift-metadata.zip \
-  -- \
-  --database database \
-  --driver path/redshift-jdbc42-version.jar \
-  --host host.region.redshift.amazonaws.com \
-  --iam-accesskeyid access_key_ID \
-  --iam-secretaccesskey secret_access-key \
-  --user user
+    --connector=redshift \
+    --output=gs://BUCKET/redshift-metadata.zip \
+    -- \
+    --database DATABASE \
+    --host HOST.REGION.redshift.amazonaws.com \
+    --password \
+    --user USER
 ```
 
-The following example shows how to extract metadata from an Amazon Redshift database on the default host, using the username and password for authentication:
+The following example shows how to extract Amazon Redshift query logs for assessment in local mode and enter the password at the prompt:
 
-```bash
-gcloud alpha bq migration metadata extract \
-  --connector=redshift \
-  --output=gs://BUCKET/redshift-metadata.zip \
-  -- \
-  --database database \
-  --password password \
-  --user user
 ```
-
-The following example shows how to extract metadata from an Amazon Redshift database on a specified host, using an AWS IAM profile for authentication:
-
-```bash
-gcloud alpha bq migration metadata extract \
-  --connector=redshift \
-  --output=gs://BUCKET/redshift-metadata.zip \
-  -- \
-  --database database \
-  --driver path/redshift-jdbc42-version.jar \
-  --host host.region.redshift.amazonaws.com \
-  --iam-profile profile \
-  --user user \
-  --assessment
-```
-
-The following example shows how to extract query logs for Assessment from an Amazon Redshift database on a specified host, using an AWS IAM profile for authentication:
-
-```bash
 gcloud alpha bq migration query-logs extract \
-  --connector=redshift-raw-logs \
-  --output=gs://BUCKET/redshift-logs.zip \
-  -- \
-  --database database \
-  --driver path/redshift-jdbc42-version.jar \
-  --host 123.456.789.012 \
-  --iam-profile profile \
-  --user user \
-  --assessment
+    --connector=redshift-raw-logs \
+    --output=gs://BUCKET/redshift-logs.zip \
+    -- \
+    --assessment \
+    --database DATABASE \
+    --host HOST.REGION.redshift.amazonaws.com \
+    --password \
+    --user USER
 ```
+
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `DATABASE` : the name of the database to connect to.
+- `HOST` : the Amazon Redshift cluster endpoint host prefix.
+- `REGION` : the Amazon Web Services (AWS) Region of your Amazon Redshift cluster.
+- `USER` : the username for the database connection.
 
 #### Tables and views extracted by the migration extractor tool
 
@@ -708,7 +759,6 @@ The following tables and views are extracted when you use the `redshift` connect
 
 The following additional tables and views are extracted when you use the `redshift` connector with `--assessment` flag:
 
-- `SVV_DISKUSAGE`
 - `STV_MV_INFO`
 - `STV_WLM_SERVICE_CLASS_CONFIG`
 - `STV_WLM_SERVICE_CLASS_STATE`
@@ -732,7 +782,7 @@ For information about the system views and tables in Redshift, see [Redshift sys
 
 The migration extractor tool connects directly to the Apache Hive metastore over Thrift and doesn't require a JDBC driver. For migration validation, which connects over JDBC, see [Supported data warehouses](https://docs.cloud.google.com/bigquery/docs/migration/migration-validation#supported-data-warehouses) for user-supplied Hive JDBC driver requirements.
 
-The migration extractor tool only supports authentication to Apache Hive metastore through Kerberos. So the `--user` and `--password` flags aren't used, instead use the `--hive-kerberos-url` flag to supply the Kerberos authentication details.
+To connect to an authenticated Hive metastore, the migration extractor tool supports only Kerberos authentication in local mode. The `--user` and `--password` flags aren't used; instead, use the `--hive-kerberos-url` flag to supply Kerberos authentication details.
 
 The following table describes the commonly used flags for extracting Apache Hive, Impala, Spark, Presto, or Trino metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
@@ -797,7 +847,7 @@ The following table describes the commonly used flags for extracting Apache Hive
 </tr>
 <tr class="even">
 <td><code>-Dhiveql.rpc.protection</code></td>
-<td></td>
+<td><code>privacy</code></td>
 <td><p>The RPC protection configuration level. This determines the Quality of Protection (QOP) of the Simple Authentication and Security Layer (SASL) connection between cluster and the migration extractor tool.</p>
 <p>Must be equal to the value of the <code>hadoop.rpc.protection</code> parameter inside the <code>/etc/hadoop/conf/core-site.xml</code> file on the cluster, with one of the following values:</p>
 <ul>
@@ -809,7 +859,7 @@ The following table describes the commonly used flags for extracting Apache Hive
 <code>-Dhiveql.rpc.protection=privacy</code></p>
 <p>Example (Windows PowerShell):<br />
 <code>"-Dhiveql.rpc.protection=privacy"</code></p></td>
-<td>Required for clusters with enabled Kerberos authentication.</td>
+<td>No. Specify this property only if your cluster uses Kerberos authentication with a <code>hadoop.rpc.protection</code> level other than <code>privacy</code> .</td>
 </tr>
 </tbody>
 </table>
@@ -942,30 +992,37 @@ In local mode ( `--run-mode=local` ), the `bqms` component automatically downloa
 
 The following table describes the commonly used flags for extracting Azure Synapse or Microsoft SQL Server metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
-| **Name**      | **Default value**                                                     | **Description**                                                                                                                                                                                               | **Required**       |
-|---------------|-----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| `--connector` |                                                                       | The name of the connector to use, in this case `sqlserver` .                                                                                                                                                  | Yes                |
-| `--database`  |                                                                       | The name of the database to connect to.                                                                                                                                                                       | Yes                |
-| `--driver`    | Automatically downloaded on first use in local mode ( `mssql-jdbc` ). | The absolute or relative path to the driver JAR file to use for this connection, and overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas. | No (in local mode) |
-| `--host`      | localhost                                                             | The hostname or IP address of the database server.                                                                                                                                                            | No                 |
-| `--password`  |                                                                       | The password to use for the database connection.                                                                                                                                                              | Yes                |
-| `--port`      | 1433                                                                  | The port of the database server.                                                                                                                                                                              | No                 |
-| `--user`      |                                                                       | The username to use for the database connection.                                                                                                                                                              | Yes                |
+| **Name**      | **Default value**                                                     | **Description**                                                                                                                                                                                                                                                          | **Required**                                                         |
+|---------------|-----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
+| `--connector` |                                                                       | The name of the connector to use, in this case `sqlserver` .                                                                                                                                                                                                             | Yes                                                                  |
+| `--database`  | Default database for the database user                                | The name of the database to connect to.                                                                                                                                                                                                                                  | No                                                                   |
+| `--driver`    | Automatically downloaded on first use in local mode ( `mssql-jdbc` ). | The absolute or relative path to the driver JAR file to use for this connection in local mode ( `--run-mode=local` ). When specified, this flag overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas. | No                                                                   |
+| `--host`      | localhost                                                             | The hostname or IP address of the database server.                                                                                                                                                                                                                       | No                                                                   |
+| `--password`  |                                                                       | The password to use for the database connection.                                                                                                                                                                                                                         | Yes. Pass `--password` with no value to enter it at a secure prompt. |
+| `--port`      | 1433                                                                  | The port of the database server.                                                                                                                                                                                                                                         | No                                                                   |
+| `--user`      |                                                                       | The username to use for the database connection.                                                                                                                                                                                                                         | Yes                                                                  |
 
 #### Examples
 
-The following example shows how to extract metadata from an Azure Synapse database on a specified host:
+The following example shows how to extract metadata from an Azure Synapse database on a specified host and enter the password at the prompt:
 
-```bash
-gcloud alpha bq migration metadata extract \
-  --connector=sqlserver \
-  --output=gs://BUCKET/sqlserver-metadata.zip \
-  -- \
-  --database database \
-  --host server_name.sql.azuresynapse.net \
-  --password password \
-  --user user
 ```
+gcloud alpha bq migration metadata extract \
+    --connector=sqlserver \
+    --output=gs://BUCKET/sqlserver-metadata.zip \
+    -- \
+    --database DATABASE \
+    --host SERVER_NAME.sql.azuresynapse.net \
+    --password \
+    --user USER
+```
+
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `DATABASE` : the name of the database to connect to.
+- `SERVER_NAME` : your Azure Synapse server name.
+- `USER` : the username for the database connection.
 
 ### Greenplum
 
@@ -973,30 +1030,37 @@ In local mode ( `--run-mode=local` ), the `bqms` component automatically downloa
 
 The following table describes the commonly used flags for extracting Greenplum metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
-| **Name**      | **Default value**                                                     | **Description**                                                                                                                                                                                               | **Required**                                                                       |
-|---------------|-----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| `--connector` |                                                                       | The name of the connector to use, in this case `greenplum` .                                                                                                                                                  | Yes                                                                                |
-| `--database`  |                                                                       | The name of the database to connect to.                                                                                                                                                                       | Yes                                                                                |
-| `--driver`    | Automatically downloaded on first use in local mode ( `postgresql` ). | The absolute or relative path to the driver JAR file to use for this connection, and overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas. | No                                                                                 |
-| `--host`      | localhost                                                             | The hostname or IP address of the database server.                                                                                                                                                            | No                                                                                 |
-| `--password`  |                                                                       | The password to use for the database connection.                                                                                                                                                              | If not specified, the migration extractor tool uses a secure prompt to request it. |
-| `--port`      | 5432                                                                  | The port of the database server.                                                                                                                                                                              | No                                                                                 |
-| `--user`      |                                                                       | The username to use for the database connection.                                                                                                                                                              | Yes                                                                                |
+| **Name**      | **Default value**                                                                 | **Description**                                                                                                                                                                                                                                                          | **Required**                                                                                                                                                                                                                                                                                                                                                           |
+|---------------|-----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--connector` |                                                                                   | The name of the connector to use, in this case `greenplum` .                                                                                                                                                                                                             | Yes                                                                                                                                                                                                                                                                                                                                                                    |
+| `--database`  | If not specified, Greenplum uses the `--user` value as the default database name. | The name of the database to connect to.                                                                                                                                                                                                                                  | No                                                                                                                                                                                                                                                                                                                                                                     |
+| `--driver`    | Automatically downloaded on first use in local mode ( `postgresql` ).             | The absolute or relative path to the driver JAR file to use for this connection in local mode ( `--run-mode=local` ). When specified, this flag overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas. | No                                                                                                                                                                                                                                                                                                                                                                     |
+| `--host`      | localhost                                                                         | The hostname or IP address of the database server.                                                                                                                                                                                                                       | No                                                                                                                                                                                                                                                                                                                                                                     |
+| `--password`  |                                                                                   | The password to use for the database connection.                                                                                                                                                                                                                         | Yes, unless you use passwordless authentication. In local mode ( `--run-mode=local` ), pass `--password` with no value to enter it at a secure prompt; omitting `--password` doesn't prompt. Cloud mode ( `--run-mode=cloud` ) rejects inline values; pass `--password-secret-version` or `--prompt-for-password` before `--` , or pass bare `--password` after `--` . |
+| `--port`      | 5432                                                                              | The port of the database server.                                                                                                                                                                                                                                         | No                                                                                                                                                                                                                                                                                                                                                                     |
+| `--user`      |                                                                                   | The username to use for the database connection.                                                                                                                                                                                                                         | Yes                                                                                                                                                                                                                                                                                                                                                                    |
 
 #### Examples
 
-The following example shows how to extract metadata for a Greenplum database on a specified host:
+The following example shows how to extract metadata for a Greenplum database on a specified host and enter the password at the prompt:
 
-```bash
-gcloud alpha bq migration metadata extract \
-  --connector=greenplum \
-  --output=gs://BUCKET/greenplum-metadata.zip \
-  -- \
-  --database database \
-  --host host \
-  --password password \
-  --user user
 ```
+gcloud alpha bq migration metadata extract \
+    --connector=greenplum \
+    --output=gs://BUCKET/greenplum-metadata.zip \
+    -- \
+    --database DATABASE \
+    --host HOST \
+    --password \
+    --user USER
+```
+
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `DATABASE` : the name of the database to connect to.
+- `HOST` : the hostname or IP address of the database server.
+- `USER` : the username for the database connection.
 
 ### Netezza
 
@@ -1004,15 +1068,15 @@ To connect the migration extractor tool to IBM Netezza, obtain the Netezza JDBC 
 
 The following table describes the commonly used flags for extracting IBM Netezza metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
-| **Name**      | **Default value** | **Description**                                                                                                                                        | **Required** |
-|---------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| `--connector` |                   | The name of the connector to use, in this case `netezza` .                                                                                             | Yes          |
-| `--database`  |                   | A list of the databases to extract, separated by commas.                                                                                               | Yes          |
-| `--driver`    |                   | The absolute or relative path to the driver JAR file to use for this connection. You can specify multiple driver JAR files, separating them by commas. | Yes          |
-| `--host`      | localhost         | The hostname or IP address of the database server.                                                                                                     | No           |
-| `--password`  |                   | The password to use for the database connection.                                                                                                       | Yes          |
-| `--port`      | 5480              | The port of the database server.                                                                                                                       | No           |
-| `--user`      |                   | The username to use for the database connection.                                                                                                       | Yes          |
+| **Name**      | **Default value** | **Description**                                                                                                                                        | **Required**                                                                                                                                                      |
+|---------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--connector` |                   | The name of the connector to use, in this case `netezza` .                                                                                             | Yes                                                                                                                                                               |
+| `--database`  | `system`          | A list of the databases to extract, separated by commas.                                                                                               | No. If you omit this flag, the migration extractor tool extracts only the `system` database. To extract metadata for user databases, specify them with this flag. |
+| `--driver`    |                   | The absolute or relative path to the driver JAR file to use for this connection. You can specify multiple driver JAR files, separating them by commas. | Yes                                                                                                                                                               |
+| `--host`      | localhost         | The hostname or IP address of the database server.                                                                                                     | No                                                                                                                                                                |
+| `--password`  |                   | The password to use for the database connection.                                                                                                       | Yes. Pass `--password` with no value to enter it at a secure prompt.                                                                                              |
+| `--port`      | 5480              | The port of the database server.                                                                                                                       | No                                                                                                                                                                |
+| `--user`      |                   | The username to use for the database connection.                                                                                                       | Yes                                                                                                                                                               |
 
 #### Examples
 
@@ -1044,30 +1108,37 @@ In local mode ( `--run-mode=local` ), the `bqms` component automatically downloa
 
 The following table describes the commonly used flags for extracting PostgreSQL metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
-| **Name**      | **Default value**                                                     | **Description**                                                                                                                                                                                               | **Required**                                                                       |
-|---------------|-----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| `--connector` |                                                                       | The name of the connector to use, in this case `postgresql` .                                                                                                                                                 | Yes                                                                                |
-| `--database`  |                                                                       | The name of the database to connect to.                                                                                                                                                                       | Yes                                                                                |
-| `--driver`    | Automatically downloaded on first use in local mode ( `postgresql` ). | The absolute or relative path to the driver JAR file to use for this connection, and overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas. | No                                                                                 |
-| `--host`      | localhost                                                             | The hostname or IP address of the database server.                                                                                                                                                            | No                                                                                 |
-| `--password`  |                                                                       | The password to use for the database connection.                                                                                                                                                              | If not specified, the migration extractor tool uses a secure prompt to request it. |
-| `--port`      | 5432                                                                  | The port of the database server.                                                                                                                                                                              | No                                                                                 |
-| `--user`      |                                                                       | The username to use for the database connection.                                                                                                                                                              | Yes                                                                                |
+| **Name**      | **Default value**                                                                  | **Description**                                                                                                                                                                                                                                                          | **Required**                                                                                                                                                                                                                                                                                                                                                           |
+|---------------|------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--connector` |                                                                                    | The name of the connector to use, in this case `postgresql` .                                                                                                                                                                                                            | Yes                                                                                                                                                                                                                                                                                                                                                                    |
+| `--database`  | If not specified, PostgreSQL uses the `--user` value as the default database name. | The name of the database to connect to.                                                                                                                                                                                                                                  | No                                                                                                                                                                                                                                                                                                                                                                     |
+| `--driver`    | Automatically downloaded on first use in local mode ( `postgresql` ).              | The absolute or relative path to the driver JAR file to use for this connection in local mode ( `--run-mode=local` ). When specified, this flag overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas. | No                                                                                                                                                                                                                                                                                                                                                                     |
+| `--host`      | localhost                                                                          | The hostname or IP address of the database server.                                                                                                                                                                                                                       | No                                                                                                                                                                                                                                                                                                                                                                     |
+| `--password`  |                                                                                    | The password to use for the database connection.                                                                                                                                                                                                                         | Yes, unless you use passwordless authentication. In local mode ( `--run-mode=local` ), pass `--password` with no value to enter it at a secure prompt; omitting `--password` doesn't prompt. Cloud mode ( `--run-mode=cloud` ) rejects inline values; pass `--password-secret-version` or `--prompt-for-password` before `--` , or pass bare `--password` after `--` . |
+| `--port`      | 5432                                                                               | The port of the database server.                                                                                                                                                                                                                                         | No                                                                                                                                                                                                                                                                                                                                                                     |
+| `--user`      |                                                                                    | The username to use for the database connection.                                                                                                                                                                                                                         | Yes                                                                                                                                                                                                                                                                                                                                                                    |
 
 #### Examples
 
-The following example shows how to extract metadata for a PostgreSQL database on a specified host:
+The following example shows how to extract metadata for a PostgreSQL database on a specified host and enter the password at the prompt:
 
-```bash
-gcloud alpha bq migration metadata extract \
-  --connector=postgresql \
-  --output=gs://BUCKET/postgresql-metadata.zip \
-  -- \
-  --database database \
-  --host host \
-  --password password \
-  --user user
 ```
+gcloud alpha bq migration metadata extract \
+    --connector=postgresql \
+    --output=gs://BUCKET/postgresql-metadata.zip \
+    -- \
+    --database DATABASE \
+    --host HOST \
+    --password \
+    --user USER
+```
+
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `DATABASE` : the name of the database to connect to.
+- `HOST` : the hostname or IP address of the database server.
+- `USER` : the username for the database connection.
 
 ### Oracle / Oracle Exadata
 
@@ -1077,50 +1148,57 @@ The `oracle` and `oracle-stats` connectors also support Oracle Exadata.
 
 The following table describes the commonly used flags for extracting Oracle metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
-| **Name**           | **Default value**                                                  | **Description**                                                                                                                                                                                                                                                                    | **Required**                                                                          |
-|--------------------|--------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| `--connector`      |                                                                    | The name of the connector to use, in this case `oracle` .                                                                                                                                                                                                                          | Yes                                                                                   |
-| `--driver`         | Automatically downloaded on first use in local mode ( `ojdbc11` ). | The absolute or relative path to the driver JAR file to use for this connection, and overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas.                                                                      | No (in local mode)                                                                    |
-| `--host`           | localhost                                                          | The hostname or IP address of the database server.                                                                                                                                                                                                                                 | No                                                                                    |
-| `--oracle-service` |                                                                    | The Oracle service name to use for the connection.                                                                                                                                                                                                                                 | Not explicitly, but you must specify either this flag or the `--oracle-sid` flag.     |
-| `--oracle-sid`     |                                                                    | The Oracle system identifier (SID) to use for the connection.                                                                                                                                                                                                                      | Not explicitly, but you must specify either this flag or the `--oracle-service` flag. |
-| `--password`       |                                                                    | The password to use for the database connection.                                                                                                                                                                                                                                   | If not specified, the migration extractor tool uses a secure prompt to request it.    |
-| `--port`           | 1521                                                               | The port of the database server.                                                                                                                                                                                                                                                   | No                                                                                    |
-| `--user`           |                                                                    | The username to use for the database connection. The user you specify must have the role `SELECT_CATALOG_ROLE` in order to extract metadata. To see whether the user has the required role, run the query `select granted_role from user_role_privs;` against the Oracle database. | Yes                                                                                   |
+| **Name**           | **Default value**                                                  | **Description**                                                                                                                                                                                                                                                                    | **Required**                                                                                                            |
+|--------------------|--------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| `--connector`      |                                                                    | The name of the connector to use, in this case `oracle` .                                                                                                                                                                                                                          | Yes                                                                                                                     |
+| `--driver`         | Automatically downloaded on first use in local mode ( `ojdbc11` ). | The absolute or relative path to the driver JAR file to use for this connection in local mode ( `--run-mode=local` ). When specified, this flag overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas.           | No                                                                                                                      |
+| `--host`           | localhost                                                          | The hostname or IP address of the database server.                                                                                                                                                                                                                                 | No                                                                                                                      |
+| `--oracle-service` |                                                                    | The Oracle service name to use for the connection.                                                                                                                                                                                                                                 | Not explicitly, but you must specify either this flag or the `--oracle-sid` flag.                                       |
+| `--oracle-sid`     |                                                                    | The Oracle system identifier (SID) to use for the connection.                                                                                                                                                                                                                      | Not explicitly, but you must specify either this flag or the `--oracle-service` flag.                                   |
+| `--password`       |                                                                    | The password to use for the database connection.                                                                                                                                                                                                                                   | If not specified in local mode ( `--run-mode=local` ), the migration extractor tool uses a secure prompt to request it. |
+| `--port`           | 1521                                                               | The port of the database server.                                                                                                                                                                                                                                                   | No                                                                                                                      |
+| `--user`           |                                                                    | The username to use for the database connection. The user you specify must have the role `SELECT_CATALOG_ROLE` in order to extract metadata. To see whether the user has the required role, run the query `select granted_role from user_role_privs;` against the Oracle database. | Yes                                                                                                                     |
 
 #### Examples
 
-The following example shows how to extract metadata for an Oracle database on a specified host, using the Oracle service for the connection:
+The following example shows how to extract metadata for an Oracle database on a specified host using the Oracle service for the connection and enter the password at the prompt:
 
-```bash
-gcloud alpha bq migration metadata extract \
-  --connector=oracle \
-  --output=gs://BUCKET/oracle-metadata.zip \
-  -- \
-  --host host \
-  --oracle-service service_name \
-  --password password \
-  --user user
 ```
+gcloud alpha bq migration metadata extract \
+    --connector=oracle \
+    --output=gs://BUCKET/oracle-metadata.zip \
+    -- \
+    --host HOST \
+    --oracle-service SERVICE_NAME \
+    --password \
+    --user USER
+```
+
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `HOST` : the hostname or IP address of the database server.
+- `SERVICE_NAME` : the Oracle service name.
+- `USER` : the username for the database connection.
 
 ### Snowflake
 
 The following table describes the commonly used flags for extracting Snowflake metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
-| **Name**                 | **Default value** | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                    | **Required**                                                                                                                                          |
-|--------------------------|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--assessment`           |                   | Turns on assessment mode when generating database logs or extracting metadata. The migration extractor tool generates required metadata statistics for BigQuery migration assessment when used for metadata extraction. When used for query logs, the tool extracts additional columns for BigQuery migration assessment.                                                                                                                          | Only for assessment.                                                                                                                                  |
-| `--connector`            |                   | The name of the connector to use, in this case `snowflake` .                                                                                                                                                                                                                                                                                                                                                                                       | Yes                                                                                                                                                   |
-| `--database`             |                   | A comma-separated list of database names to extract. This flag is not allowed in assessment mode.                                                                                                                                                                                                                                                                                                                                                  | Only for translation.                                                                                                                                 |
-| `--host`                 | localhost         | The hostname or IP address of the database server.                                                                                                                                                                                                                                                                                                                                                                                                 | No                                                                                                                                                    |
-| `--private-key-file`     |                   | The path to the RSA private key used for authentication. We recommend using a [`SERVICE`](https://docs.snowflake.com/en/user-guide/admin-user-management#types-of-users) user with a key-pair based authentication. This provides the secure method for accessing Snowflake data platform without a need to generate MFA tokens. Requires `--run-mode=local` , the default.                                                                        | No, if not provided the migration extractor tool uses a password based authentication.                                                                |
-| `--private-key-password` |                   | The password that was used when creating the RSA private key.                                                                                                                                                                                                                                                                                                                                                                                      | No, it is required only if the private key is encrypted.                                                                                              |
-| `--password`             |                   | The password to use for the database connection.                                                                                                                                                                                                                                                                                                                                                                                                   | If not specified, the migration extractor tool uses a secure prompt to request it. However, we recommend using key-pair based authentication instead. |
-| `--query-log-start`      |                   | The start time (inclusive) for query logs to extract. The value is truncated to the hour. This flag is only available for the `snowflake-logs` connector. Example: `--query-log-start "2023-01-01 14:00:00"`                                                                                                                                                                                                                                       | No                                                                                                                                                    |
-| `--query-log-end`        |                   | The end time (exclusive) for query logs to extract. The value is truncated to the hour. This flag is only available for the `snowflake-logs` connector. Example: `--query-log-end "2023-01-15 22:00:00"`                                                                                                                                                                                                                                           | No                                                                                                                                                    |
-| `--role`                 |                   | The Snowflake role to use for authorization. While technically optional if your default role has sufficient privileges, we highly recommend specifying a role, such as `ACCOUNTADMIN` , to ensure that the session has the necessary privileges to access the `SNOWFLAKE.ACCOUNT_USAGE` schema. For more information, see [Working with large Snowflake instances](https://docs.cloud.google.com/bigquery/docs/generate-metadata#large-instance) . | No, but highly recommended.                                                                                                                           |
-| `--user`                 |                   | The username to use for the database connection.                                                                                                                                                                                                                                                                                                                                                                                                   | Yes                                                                                                                                                   |
-| `--warehouse`            |                   | The Snowflake warehouse to use for processing metadata queries.                                                                                                                                                                                                                                                                                                                                                                                    | Yes                                                                                                                                                   |
+| **Name**                 | **Default value** | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                    | **Required**                                                                                                                                                                                                                                                                                                                                                                                                        |
+|--------------------------|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--assessment`           |                   | Turns on assessment mode when generating database logs or extracting metadata. The migration extractor tool generates required metadata statistics for BigQuery migration assessment when used for metadata extraction. When used for query logs, the tool extracts additional columns for BigQuery migration assessment.                                                                                                                          | Only for assessment.                                                                                                                                                                                                                                                                                                                                                                                                |
+| `--connector`            |                   | The name of the connector to use: `snowflake` for metadata or `snowflake-logs` for query logs.                                                                                                                                                                                                                                                                                                                                                     | Yes                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `--database`             |                   | A comma-separated list of database names to extract. This flag is not allowed in assessment mode.                                                                                                                                                                                                                                                                                                                                                  | Only for translation.                                                                                                                                                                                                                                                                                                                                                                                               |
+| `--host`                 |                   | The hostname of your Snowflake account—for example, `ACCOUNT `` .snowflakecomputing.com` .                                                                                                                                                                                                                                                                                                                                                         | Yes, unless you specify `--url` .                                                                                                                                                                                                                                                                                                                                                                                   |
+| `--private-key-file`     |                   | The path to the RSA private key used for authentication. We recommend using a [`SERVICE`](https://docs.snowflake.com/en/user-guide/admin-user-management#types-of-users) user with a key-pair based authentication. This provides the secure method for accessing Snowflake data platform without a need to generate MFA tokens. Requires `--run-mode=local` , the default.                                                                        | No, if not provided the migration extractor tool uses a password based authentication.                                                                                                                                                                                                                                                                                                                              |
+| `--private-key-password` |                   | The password that was used when creating the RSA private key.                                                                                                                                                                                                                                                                                                                                                                                      | No, it is required only if the private key is encrypted.                                                                                                                                                                                                                                                                                                                                                            |
+| `--password`             |                   | The password to use for the database connection.                                                                                                                                                                                                                                                                                                                                                                                                   | Yes, in cloud mode ( `--run-mode=cloud` ) when you use password authentication. In local mode ( `--run-mode=local` ), pass `--password` with no value to enter it at a secure prompt. Cloud mode rejects inline values; pass `--password-secret-version` or `--prompt-for-password` before `--` , or pass bare `--password` after `--` . For local runs, we recommend that you use key-pair authentication instead. |
+| `--query-log-start`      |                   | The start time (inclusive) for query logs to extract. The value is truncated to the hour. Among Snowflake connectors, this flag applies only to `snowflake-logs` . This flag is required if you specify `--query-log-end` . Example: `--query-log-start "2023-01-01 14:00:00"`                                                                                                                                                                     | Yes, if you specify `--query-log-end` ; otherwise, no.                                                                                                                                                                                                                                                                                                                                                              |
+| `--query-log-end`        |                   | The end time (exclusive) for query logs to extract. The value is truncated to the hour. Among Snowflake connectors, this flag applies only to `snowflake-logs` . Example: `--query-log-end "2023-01-15 22:00:00"`                                                                                                                                                                                                                                  | No                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `--role`                 |                   | The Snowflake role to use for authorization. While technically optional if your default role has sufficient privileges, we highly recommend specifying a role, such as `ACCOUNTADMIN` , to ensure that the session has the necessary privileges to access the `SNOWFLAKE.ACCOUNT_USAGE` schema. For more information, see [Working with large Snowflake instances](https://docs.cloud.google.com/bigquery/docs/generate-metadata#large-instance) . | No, but highly recommended.                                                                                                                                                                                                                                                                                                                                                                                         |
+| `--user`                 |                   | The username to use for the database connection.                                                                                                                                                                                                                                                                                                                                                                                                   | Yes                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `--warehouse`            |                   | The Snowflake warehouse to use for processing metadata queries.                                                                                                                                                                                                                                                                                                                                                                                    | No. Specify a warehouse if the Snowflake user has no default warehouse configured.                                                                                                                                                                                                                                                                                                                                  |
 
 #### Examples
 
@@ -1180,7 +1258,7 @@ gcloud alpha bq migration metadata extract \
     -- \
     --database DATABASE \
     --host "ACCOUNT.snowflakecomputing.com" \
-    --password PASSWORD \
+    --password \
     --user USER \
     --warehouse WAREHOUSE
 ```
@@ -1195,7 +1273,6 @@ Replace the following:
 - `PRIVATE_KEY_FILE` : the local path to your RSA private key file (requires `--run-mode=local` ).
 - `PRIVATE_KEY_PASSWORD` : the password for an encrypted private key.
 - `WAREHOUSE` : your Snowflake warehouse.
-- `PASSWORD` : your Snowflake password.
 
 #### Working with large Snowflake instances
 
@@ -1233,15 +1310,15 @@ To connect the migration extractor tool to Vertica, download the Vertica JDBC dr
 
 The following table describes the commonly used flags for extracting Vertica metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
 
-| **Name**      | **Default value** | **Description**                                                                                                                                        | **Required** |
-|---------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| `--connector` |                   | The name of the connector to use, in this case `vertica` .                                                                                             | Yes          |
-| `--database`  |                   | The name of the database to connect to.                                                                                                                | Yes          |
-| `--driver`    |                   | The absolute or relative path to the driver JAR file to use for this connection. You can specify multiple driver JAR files, separating them by commas. | Yes          |
-| `--host`      | localhost         | The hostname or IP address of the database server.                                                                                                     | No           |
-| `--password`  |                   | The password to use for the database connection.                                                                                                       | Yes          |
-| `--port`      | 5433              | The port of the database server.                                                                                                                       | No           |
-| `--user`      |                   | The username to use for the database connection.                                                                                                       | Yes          |
+| **Name**      | **Default value**                      | **Description**                                                                                                                                        | **Required**                                                         |
+|---------------|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
+| `--connector` |                                        | The name of the connector to use, in this case `vertica` .                                                                                             | Yes                                                                  |
+| `--database`  | Default database for the database user | The name of the database to connect to.                                                                                                                | No                                                                   |
+| `--driver`    |                                        | The absolute or relative path to the driver JAR file to use for this connection. You can specify multiple driver JAR files, separating them by commas. | Yes                                                                  |
+| `--host`      | localhost                              | The hostname or IP address of the database server.                                                                                                     | No                                                                   |
+| `--password`  |                                        | The password to use for the database connection.                                                                                                       | Yes. Pass `--password` with no value to enter it at a secure prompt. |
+| `--port`      | 5433                                   | The port of the database server.                                                                                                                       | No                                                                   |
+| `--user`      |                                        | The username to use for the database connection.                                                                                                       | Yes                                                                  |
 
 #### Examples
 
@@ -1255,7 +1332,7 @@ gcloud alpha bq migration metadata extract \
     --driver PATH/vertica-jdbc.jar \
     --database DATABASE \
     --user USER \
-    --password PASSWORD
+    --password
 ```
 
 Replace the following:
@@ -1264,17 +1341,23 @@ Replace the following:
 - `PATH` : the path to the Vertica JDBC driver JAR file.
 - `DATABASE` : the name of the database to connect to.
 - `USER` : the username for the database connection.
-- `PASSWORD` : the password for the database connection.
 
 ### BigQuery
 
-The following table describes the commonly used flags for extracting BigQuery metadata by using the migration extractor tool. For information about all supported flags, see [global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
+Grant your account, or the Compute Engine VM service account in cloud mode, the following IAM roles on the source BigQuery projects:
 
-| **Name**      | **Default value**               | **Description**                                                                    | **Required** |
-|---------------|---------------------------------|------------------------------------------------------------------------------------|--------------|
-| `--connector` |                                 | The name of the connector to use, in this case `bigquery` .                        | Yes          |
-| `--database`  | Active default BigQuery project | The list of projects to extract metadata and query logs from, separated by commas. | No           |
-| `--schema`    | All accessible datasets         | The list of datasets to extract metadata and query logs from, separated by commas. | No           |
+- [BigQuery Metadata Viewer](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.metadataViewer) ( `roles/bigquery.metadataViewer` ) to extract metadata with `bigquery` .
+- [BigQuery Resource Viewer](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.resourceViewer) ( `roles/bigquery.resourceViewer` ) to extract query logs with `bigquery-logs` .
+
+The following table describes the commonly used flags for extracting BigQuery metadata and query logs by using the migration extractor tool. For more information about all supported flags, see [Global flags](https://docs.cloud.google.com/bigquery/docs/generate-metadata#global_flags) .
+
+| **Name**            | **Default value**                                                              | **Description**                                                                                                                                                          | **Required**                                           |
+|---------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
+| `--connector`       |                                                                                | The name of the connector to use: `bigquery` for metadata or `bigquery-logs` for query logs.                                                                             | Yes                                                    |
+| `--database`        | Active default BigQuery project                                                | The list of projects to extract metadata and query logs from, separated by commas.                                                                                       | No                                                     |
+| `--schema`          | All accessible datasets                                                        | A comma-separated list of datasets to extract metadata from when using `bigquery` .                                                                                      | No                                                     |
+| `--query-log-start` | Seven days ago when both `--query-log-start` and `--query-log-end` are omitted | The start time (inclusive) for query logs to extract with `bigquery-logs` . The value is truncated to the hour. This flag is required if you specify `--query-log-end` . | Yes, if you specify `--query-log-end` ; otherwise, no. |
+| `--query-log-end`   | Current time                                                                   | The end time (exclusive) for query logs to extract with `bigquery-logs` . The value is truncated to the hour.                                                            | No                                                     |
 
 #### Examples
 
@@ -1295,29 +1378,46 @@ Replace the following:
 - `PROJECT1` and `PROJECT2` : the project IDs to extract metadata from.
 - `DATASET1` and `DATASET2` : the dataset names to extract metadata from.
 
+The following example shows how to extract query logs from BigQuery projects:
+
+```
+gcloud alpha bq migration query-logs extract \
+    --connector=bigquery-logs \
+    --output=gs://BUCKET/bigquery-logs.zip \
+    -- \
+    --database PROJECT1,PROJECT2 \
+    --query-log-start "2025-01-15 00:00:00" \
+    --query-log-end "2025-01-22 00:00:00"
+```
+
+Replace the following:
+
+- `BUCKET` : the name of your Cloud Storage bucket.
+- `PROJECT1` and `PROJECT2` : the project IDs to extract query logs from. If you omit `--database` , the migration extractor tool extracts query logs from your active default project.
+
 ## Global flags
 
 The following table describes the flags that can be used with any of the supported source platforms. Pass `--connector` and `--output` before `--` , and pass all other flags after `--` .
 
-| **Name**               | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--connector`          | The connector name for the source system (passed before `--` ).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `--database`           | Usage varies by source system.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `--driver`             | The absolute or relative path to the driver JAR file to use for this connection, and overrides the automatically downloaded driver. You can specify multiple driver JAR files by separating them with commas. This flag is required for user-supplied proprietary drivers, such as `teradata` , `netezza` , and `vertica` drivers. This flag is optional in local mode for connectors whose drivers are [automatically downloaded on first use](https://docs.cloud.google.com/bigquery/docs/generate-metadata#jdbc-drivers) , where it overrides the downloaded driver. |
-| `--dry-run` or `-n`    | Show what actions the migration extractor tool would make without executing them.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `--help`               | Displays command-line help.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `--host`               | The hostname or IP address of the database server to connect to.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `--jdbcDriverClass`    | Optionally overrides the vendor-specified JDBC driver class name. Use this if you have a custom JDBC client.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `--output`             | The target path where the output ZIP file is written (passed before `--` ): a Cloud Storage URI ( `gs:// `` BUCKET `` / `` PATH` ) or, in local mode ( `--run-mode=local` ), a local file or directory path. When writing to Cloud Storage in local mode, to authenticate using Google Cloud credentials, see [Set up Application Default Credentials](https://docs.cloud.google.com/docs/authentication/provide-credentials-adc) .                                                                                                                                     |
-| `--password`           | The password to use for the database connection.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `--port`               | The port of the database server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `--save-response-file` | Saves your extractor flags in a JSON file named `dumper-response-file.json` in your working directory for reuse in local mode ( `--run-mode=local` ). Before reusing the file, remove the `connector` and `output` entries from it, and then pass the path prefixed by `@` after `--` .                                                                                                                                                                                                                                                                                 |
-| `--schema`             | A list of the schemas to extract, separated by commas. Oracle doesn't differentiate between a [schema](https://docs.oracle.com/cd/B19306_01/server.102/b14196/schema.htm#CFHHBEGH) and the database user who created the schema, so you can use either schema names or user names with the `--schema` flag. For example, `--schema schema1,user2,schema3` .                                                                                                                                                                                                             |
-| `--thread-pool-size`   | Sets the thread pool size for connectors that support parallel extraction ( `hiveql` , `redshift` , `redshift-raw-logs` , and `hdfs` ; on `redshift-serverless-logs` , it sets only the JDBC connection pool size). The default value is `32` . If the migration extractor tool seems slow or needs more resources, you can raise the number of threads used. If other processes on the machine require more capacity, you can lower the number of threads used.                                                                                                        |
-| `--url`                | The URL to use for the database connection, instead of the URI generated by the JDBC driver. The generated URI should be sufficient in most cases. Only override the generated URI when you need to use a JDBC connection setting that is specific to the source platform and is not already set by one of the flags listed in this table.                                                                                                                                                                                                                              |
-| `--user`               | The username to use for the database connection.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `--version`            | Displays the product version.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `--telemetry`          | Collects insights into the performance characteristics of runs, such as duration, run counts, and resource usage. This is enabled by default. To disable telemetry, set this flag to `false` .                                                                                                                                                                                                                                                                                                                                                                          |
+| **Name**                              | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|---------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--connector`                         | The connector name for the source system (passed before `--` ).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `--database`                          | Usage varies by source system.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `--driver`                            | The absolute or relative path to the driver JAR file to use when connecting to the source system in local mode ( `--run-mode=local` ). You can specify multiple driver JAR files by separating them with commas. This flag is required for user-supplied proprietary drivers, such as `teradata` , `netezza` , and `vertica` drivers. This flag is optional in local mode for connectors whose drivers are [automatically downloaded on first use](https://docs.cloud.google.com/bigquery/docs/generate-metadata#jdbc-drivers) ; when specified, it overrides the downloaded driver.                                                                                                                                                     |
+| `--dry-run` or `-n`                   | Show what actions the migration extractor tool would make without executing them.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `--help`                              | Displays command-line help.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `--host`                              | The hostname or IP address of the database server to connect to.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `--jdbcDriverClass`                   | Optionally overrides the vendor-specified JDBC driver class name. Use this if you have a custom JDBC client.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `--output`                            | The target path where the output ZIP file is written (passed before `--` ): a Cloud Storage URI ( `gs:// `` BUCKET `` / `` PATH` ) or, in local mode ( `--run-mode=local` ), a local file or directory path. When writing to Cloud Storage in local mode, to authenticate using Google Cloud credentials, see [Set up Application Default Credentials](https://docs.cloud.google.com/docs/authentication/provide-credentials-adc) .                                                                                                                                                                                                                                                                                                      |
+| `--password`                          | The password to use for the database connection. In local mode ( `--run-mode=local` ), pass `--password` with no value to enter it at a prompt, or pass it from a local YAML or JSON response file using `@ `` FILE` . The `oracle` , `oracle-stats` , and `cloudera-manager` connectors—and `oozie` or non-Kerberos `ranger` when `--user` is set—also prompt if you omit `--password` . Cloud mode ( `--run-mode=cloud` ) rejects inline `--password` values; pass `--password-secret-version` or `--prompt-for-password` before `--` , or pass bare `--password` after `--` . For more information, see [Database passwords and Secret Manager](https://docs.cloud.google.com/bigquery/docs/generate-metadata#cloud-mode-passwords) . |
+| `--port`                              | The port of the database server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `--save-response-file [ `` FILE `` ]` | Writes your extractor flags in YAML format to `dumper-response-file.json` or to `FILE` in your working directory for reuse in local mode ( `--run-mode=local` ). The migration extractor tool clears or omits secret flags, such as `--password` and `--private-key-password` , and omits `--url` if it contains credentials. Before reusing the file with `@ `` FILE` after `--` , remove `connector` and `output` , and resupply `--url` and any required credentials as needed.                                                                                                                                                                                                                                                       |
+| `--schema`                            | A list of the schemas to extract, separated by commas. Oracle doesn't differentiate between a [schema](https://docs.oracle.com/cd/B19306_01/server.102/b14196/schema.htm#CFHHBEGH) and the database user who created the schema, so you can use either schema names or user names with the `--schema` flag. For example, `--schema schema1,user2,schema3` .                                                                                                                                                                                                                                                                                                                                                                              |
+| `--thread-pool-size`                  | Sets the worker thread pool size for `databricks` , `hiveql` , `redshift` , `redshift-raw-logs` , and `hdfs` . On `redshift-serverless-logs` , this flag sets only the JDBC connection pool size. The default value is `32` . For `databricks` , the default is `4` , or `8` when extracting `hive_metastore` over JDBC. If the migration extractor tool seems slow or needs more resources, you can raise the number of threads used. If other processes on the machine require more capacity, you can lower the number of threads used.                                                                                                                                                                                                |
+| `--url`                               | The URL to use for the database connection, instead of the URI generated by the JDBC driver. The generated URI should be sufficient in most cases. Only override the generated URI when you need to use a JDBC connection setting that is specific to the source platform and is not already set by one of the flags listed in this table.                                                                                                                                                                                                                                                                                                                                                                                               |
+| `--user`                              | The username to use for the database connection.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `--version`                           | Displays the product version.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `--telemetry`                         | Collects insights into the performance characteristics of runs, such as duration, run counts, and resource usage. This is enabled by default. To disable telemetry, set this flag to `false` .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 ## Troubleshooting
 
@@ -1327,21 +1427,21 @@ The following sections explain some common issues and troubleshooting techniques
 
 The `java.lang.OutOfMemoryError` error in the migration extractor tool terminal output is often related to insufficient memory for processing retrieved data. To address this issue, increase available memory or reduce the number of processing threads.
 
-You can increase maximum memory by exporting the `JAVA_OPTS` environment variable:
+Cloud mode ( `--run-mode=cloud` ) runs on a temporary Compute Engine VM and ignores `JAVA_OPTS` . To increase maximum memory, run in local mode ( `--run-mode=local` ) and export the `JAVA_OPTS` environment variable:
 
 ### Linux
 
-```bash
+```
 export JAVA_OPTS="-Xmx4G"
 ```
 
 ### Windows
 
-```bash
+```
 set JAVA_OPTS="-Xmx4G"
 ```
 
-You can reduce the number of processing threads (the default is 32) by including the `--thread-pool-size` flag. On `hiveql` , `redshift` , `redshift-raw-logs` , and `hdfs` , this flag sets the worker thread pool size; on `redshift-serverless-logs` , it sets only the JDBC connection pool size:
+You can reduce the number of processing threads (the default is 32, or 4 to 8 for `databricks` ) by including the `--thread-pool-size` flag. On `databricks` , `hiveql` , `redshift` , `redshift-raw-logs` , and `hdfs` , this flag sets the worker thread pool size; on `redshift-serverless-logs` , it sets only the JDBC connection pool size:
 
 ```
 gcloud alpha bq migration metadata extract \
@@ -1362,6 +1462,8 @@ Replace the following:
 ### Handling a `WARN...Task failed` error
 
 You might sometimes see a `WARN [main] o.c.a.d.MetadataDumper [MetadataDumper.java:107] Task failed: ...` error in the migration extractor tool terminal output. The migration extractor tool submits multiple queries to the source system, and the output of each query is written to its own file. Seeing this issue indicates that one of these queries failed. However, the failure of one query doesn't prevent the execution of the other queries. If you see more than a couple of `WARN` errors, review the issue details and see if there's anything that you need to correct for the query to run appropriately. For example, if the database user you specified when running the migration extractor tool lacks permissions to read all metadata, try again with a user with the correct permissions.
+
+In cloud mode ( `--run-mode=cloud` ), all required extraction queries must succeed for the migration extractor tool to upload an output archive.
 
 ### Teradata query logs extraction is slow
 

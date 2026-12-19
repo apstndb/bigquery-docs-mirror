@@ -119,6 +119,7 @@ Using the global endpoint for your requests can improve overall availability whi
 
 BigQuery supports the following models:
 
+- `gemini-helium`
 - `gemini-4-neon`
 - `gemini-4-hydrogen`
 - `gemini-4-carbon`

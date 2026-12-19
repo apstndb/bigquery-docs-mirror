@@ -2330,7 +2330,7 @@ the number of autoscaling slots assigned to the reservation. This is equal to th
 To update a capacity commitment, set to `true` . Use this flag with the `--merge` , `--plan` , `--renewal_plan` , `--split` , and `--slots` flags.
 
 **`--capacity_commitments= `` CAPACITY_COMMITMENTS`**  
-A comma-separated list of the capacity commitments to upgrade to the target edition. Note that this list flag is plural ( `--capacity_commitments` ), which distinguishes it from the singular, boolean `--capacity_commitment` flag used for standard capacity commitment updates. For more information, see [Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition) ( [Preview](https://cloud.google.com/products/#product-launch-stages) ).
+A comma-separated list of the capacity commitments to upgrade to the target edition. Note that this list flag is plural ( `--capacity_commitments` ), which distinguishes it from the singular, boolean `--capacity_commitment` flag used for standard capacity commitment updates. Requires Google Cloud CLI version `596.0.0` or later. For more information, see [Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition) ( [Preview](https://cloud.google.com/products/#product-launch-stages) ).
 
 **`--clear_all_tags={true|false}`**  
 Only available on datasets and tables. To clear all [tags](https://docs.cloud.google.com/bigquery/docs/tags) from a resource, set to `true` . The default value is `false` .
@@ -2379,7 +2379,7 @@ When used with the `--reservation_assignment` flag, moves an existing reservatio
 Updates the display name for a transfer configuration.
 
 **`--edition= `` EDITION`**  
-The BigQuery edition to upgrade the specified resources to—for example, `ENTERPRISE` or `ENTERPRISE_PLUS` . For more information, see [Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition) ( [Preview](https://cloud.google.com/products/#product-launch-stages) ).
+The BigQuery edition to upgrade the specified resources to—for example, `ENTERPRISE` or `ENTERPRISE_PLUS` . Requires Google Cloud CLI version `596.0.0` or later. For more information, see [Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition) ( [Preview](https://cloud.google.com/products/#product-launch-stages) ).
 
 **`--etag= `` ETAG`**  
 Acts as a filter; updates the resource only if the resource has an [ETag](https://docs.cloud.google.com/storage/docs/xml-api/reference-headers#etag) that matches the string specified in the `ETAG` argument.
@@ -2468,7 +2468,7 @@ Specifies whether to update a reservation. The default value is `false` .
 Specifies whether to update a reservation assignment. The default value is `false` .
 
 **`--reservations= `` RESERVATIONS`**  
-A comma-separated list of the reservations to upgrade to the target edition. Note that this list flag is plural ( `--reservations` ), which distinguishes it from the singular, boolean `--reservation` flag used for standard reservation updates. For more information, see [Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition) ( [Preview](https://cloud.google.com/products/#product-launch-stages) ).
+A comma-separated list of the reservations to upgrade to the target edition. Note that this list flag is plural ( `--reservations` ), which distinguishes it from the singular, boolean `--reservation` flag used for standard reservation updates. Requires Google Cloud CLI version `596.0.0` or later. For more information, see [Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition) ( [Preview](https://cloud.google.com/products/#product-launch-stages) ).
 
 **`--schema={ `` SCHEMA_FILE `` | `` SCHEMA` }**  
 Specifies either the path to a local JSON schema file or a comma-separated list of column definitions in the form `FIELD `` : `` DATA_TYPE `` , `` FIELD `` : `` DATA_TYPE` . If you use a schema file, don't add an extension to the filename.

@@ -265,21 +265,21 @@ The following sections explain some common issues and troubleshooting techniques
 
 The `java.lang.OutOfMemoryError` error in the migration extractor tool terminal output is often related to insufficient memory for processing retrieved data. To address this issue, increase available memory or reduce the number of processing threads.
 
-You can increase maximum memory by exporting the `JAVA_OPTS` environment variable:
+Cloud mode ( `--run-mode=cloud` ) runs on a temporary Compute Engine VM and ignores `JAVA_OPTS` . To increase maximum memory, run in local mode ( `--run-mode=local` ) and export the `JAVA_OPTS` environment variable:
 
 ### Linux
 
-```bash
+```
 export JAVA_OPTS="-Xmx4G"
 ```
 
 ### Windows
 
-```bash
+```
 set JAVA_OPTS="-Xmx4G"
 ```
 
-You can reduce the number of processing threads (the default is 32) by including the `--thread-pool-size` flag. On `hiveql` , `redshift` , `redshift-raw-logs` , and `hdfs` , this flag sets the worker thread pool size; on `redshift-serverless-logs` , it sets only the JDBC connection pool size:
+You can reduce the number of processing threads (the default is 32, or 4 to 8 for `databricks` ) by including the `--thread-pool-size` flag. On `databricks` , `hiveql` , `redshift` , `redshift-raw-logs` , and `hdfs` , this flag sets the worker thread pool size; on `redshift-serverless-logs` , it sets only the JDBC connection pool size:
 
 ```
 gcloud alpha bq migration metadata extract \
@@ -300,6 +300,8 @@ Replace the following:
 ### Handling a `WARN...Task failed` error
 
 You might sometimes see a `WARN [main] o.c.a.d.MetadataDumper [MetadataDumper.java:107] Task failed: ...` error in the migration extractor tool terminal output. The migration extractor tool submits multiple queries to the source system, and the output of each query is written to its own file. Seeing this issue indicates that one of these queries failed. However, the failure of one query doesn't prevent the execution of the other queries. If you see more than a couple of `WARN` errors, review the issue details and see if there's anything that you need to correct for the query to run appropriately. For example, if the database user you specified when running the migration extractor tool lacks permissions to read all metadata, try again with a user with the correct permissions.
+
+In cloud mode ( `--run-mode=cloud` ), all required extraction queries must succeed for the migration extractor tool to upload an output archive.
 
 ### Teradata query logs extraction is slow
 

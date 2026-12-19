@@ -807,7 +807,7 @@ To upgrade your commitments and reservations, follow these steps:
 
 ### bq
 
-Use the `bq update` command with the `--edition` flag.
+Use the `bq update` command with the `--edition` flag. The `--edition` , `--reservations` , and `--capacity_commitments` flags require [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) version `596.0.0` or later (check your version with `gcloud version` ).
 
 ```
 bq update \
@@ -833,6 +833,8 @@ Replace the following:
   - For example, if you have 100 committed slots (part of capacity commitments) in the Enterprise edition and 150 baseline slots across your reservations in the Enterprise edition, then you are being billed for 50 flexible slots.
   - If you then attempt to upgrade all of your reservations in the Enterprise edition to the Enterprise Plus edition *without* upgrading any of your capacity commitments, the operation fails because your upgraded reservations now draw from the Enterprise Plus pool. Because you have zero committed slots in that pool, this operation causes an increase in flexible slots (you would now be billed for 150 flexible slots in the Enterprise Plus edition).
 - You must upgrade all reservations within a reservation group, including any nested within a hierarchy, at the same time. Partial upgrades of reservations within a group aren't permitted.
+- Reservations with `CONTINUOUS` [assignments](https://docs.cloud.google.com/bigquery/docs/reservations-assignments) can't be upgraded in place.
+- Upgrading to the Enterprise Plus edition ( `ENTERPRISE_PLUS` ) isn't supported in [BigQuery Omni regions](https://docs.cloud.google.com/bigquery/docs/omni-introduction#locations) .
 - When you view slot usage on the **Monitoring** page or on the **Slot estimator** tab of the **Workload management** page in the Google Cloud console, filtering by the new edition doesn't display historical usage data from before the edition upgrade.
 - For queries that are running at the exact time of the edition upgrade, job statistics (for example, in the [`INFORMATION_SCHEMA.JOBS` views](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) ) only report the original edition under which the job started.
 

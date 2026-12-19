@@ -316,11 +316,11 @@ You can automate incremental transfers by using a [`cron`](https://man7.org/linu
 
 Before using this automation script, do the following:
 
-1.  Complete all [prerequisites](https://docs.cloud.google.com/bigquery/docs/generate-metadata#prerequisites) and [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) . For more information about command flags and options, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) and the [`gcloud alpha bq migration metadata extract`](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract) reference documentation.
+1.  Complete all [prerequisites](https://docs.cloud.google.com/bigquery/docs/generate-metadata#prerequisites) and [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) , including pre-installing `bqms` for automated runs. If `gcloud` , `gsutil` , or `java` aren't in `/usr/bin` or `/bin` , then set `PATH` in your crontab or script. For more information about command flags and options, see [Generate metadata for translation and assessment](https://docs.cloud.google.com/bigquery/docs/generate-metadata) and the [`gcloud alpha bq migration metadata extract` command reference](https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration/metadata/extract) .
 
 2.  To authenticate with Google Cloud so `gsutil` can upload files to Cloud Storage, run the following command:
 
-    ```bash
+    ```
     gcloud auth login
     ```
 
@@ -536,6 +536,7 @@ Before using this automation script, do the following:
 
     cmd=(
       gcloud alpha bq migration metadata extract
+      --quiet
       --connector=hiveql
       --output="${LOCAL_ZIP_PATH}"
     )
@@ -578,7 +579,7 @@ Before using this automation script, do the following:
 
 3.  Schedule the script using `crontab` , replacing the variables with appropriate values for your job. Add an entry to schedule the job. The following examples run the script every day at 2:30 AM:
 
-    If you are running on a host that has direct access to Hive Metastore and doesn't require Kerberos authentication, run the following command:
+    If your Hive Metastore doesn't require Kerberos authentication, then add an entry like the following to connect to `localhost:9083` :
 
     ```
     # Run the Hive metadata extractor daily at 2:30 AM for incremental BigQuery
@@ -587,6 +588,8 @@ Before using this automation script, do the following:
         --gcs-base-path GCS_PATH_TO_EXTRACTOR_OUTPUT \
         --local-base-dir LOCAL_PATH_TO_SAVE_INTERMEDIARY_FILES
     ```
+
+    If your metastore runs on another host or port, then also include `--host` and `--port` .
 
     If your Hive Metastore instance requires Kerberos authentication, run the following command:
 

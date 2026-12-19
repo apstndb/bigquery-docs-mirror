@@ -42,6 +42,8 @@ When writing output to a Cloud Storage bucket ( `gs:// `` BUCKET `` / `` PATH` )
 - [Storage Object User](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectUser) ( `roles/storage.objectUser` ) on the bucket (or [Storage Object Creator](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectCreator) , `roles/storage.objectCreator` , when writing only to a new object path)
 - [Storage Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.admin) ( `roles/storage.admin` ) on the bucket unless [public access prevention](https://docs.cloud.google.com/storage/docs/public-access-prevention) is enforced on the bucket
 
+For more information about cloud mode ( `--run-mode=cloud` ) ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ), see [Run the migration extractor tool in cloud mode](https://docs.cloud.google.com/bigquery/docs/generate-metadata#cloud-mode) .
+
 ## Set up metadata extraction
 
 To set up the Google Cloud CLI for metadata and query log extraction, do the following:

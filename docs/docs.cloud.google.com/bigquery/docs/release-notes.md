@@ -16,6 +16,10 @@ To get the latest product updates delivered to you, add the URL of this page to 
 
 ## December 18, 2026
 
+Feature
+
+BigQuery [generative AI functions](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview#locations) now support the `gemini-helium` model. This model is [generally available](https://cloud.google.com/products#product-launch-stages) .
+
 Announcement
 
 Data lineage reporting in Knowledge Catalog for BigQuery pipelines, announced on [November 12, 2026](https://docs.cloud.google.com/bigquery/docs/release-notes#November_12_2026) , is disabled by default. To enable data lineage reporting for a pipeline, set the `lineage.enabled` property to `true` in the `workflow_settings.yaml` file. For prerequisites and setup steps, see [Enable data lineage](https://docs.cloud.google.com/bigquery/docs/manage-pipelines#enable-data-lineage) .

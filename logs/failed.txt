@@ -87,6 +87,7 @@
 404 https://docs.cloud.google.com/bigquery/docs/entity-resolution-setup/mailto:LiveRampIdentitySupport@liveramp.com
 404 https://docs.cloud.google.com/bigquery/docs/entity-resolution-setup/mailto:PDLtucloudappsupport@transunion.com
 404 https://docs.cloud.google.com/bigquery/docs/gemini-locations/vertex-notebooks-previews-external@google.com
+404 https://docs.cloud.google.com/bigquery/docs/generate-metadata/bq-edw-migration-support@google.com
 404 https://docs.cloud.google.com/bigquery/docs/global-queries/bq-xregion-support@google.com
 404 https://docs.cloud.google.com/bigquery/docs/hadoop-metadata/bigquery-permission-migration-support@google.com
 404 https://docs.cloud.google.com/bigquery/docs/hadoop-permissions-migration/bigquery-permission-migration-support@google.com

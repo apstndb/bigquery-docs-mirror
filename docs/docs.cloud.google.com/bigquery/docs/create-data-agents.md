@@ -790,11 +790,10 @@ To enable agent observability, you must have the following permissions on your p
 - `serviceusage.services.enable`
 - `serviceusage.values.test`
 
-To get the permissions that you need to monitor your agents by using metrics, traces, and logs, ask your administrator to grant you the following IAM roles on your project:
+To get the permissions that you need to monitor your agents by using metrics and traces, ask your administrator to grant you the following IAM roles on your project:
 
 - View monitoring data and configurations: [Monitoring Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/monitoring#monitoring.viewer) ( `roles/monitoring.viewer` )
 - View traces: [Cloud Trace User](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudtrace#cloudtrace.user) ( `roles/cloudtrace.user` )
-- View logs: [Logs Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/logging#logging.viewer) ( `roles/logging.viewer` )
 - View datasets and their contents: [BigQuery Data Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataViewer) ( `roles/bigquery.dataViewer` )
 - View administrator settings: [Gemini for Google Cloud User](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudaicompanion#cloudaicompanion.user) ( `roles/cloudaicompanion.user` )
 

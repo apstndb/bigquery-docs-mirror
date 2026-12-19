@@ -8,15 +8,13 @@ data_source: docs.cloud.google.com
 
 # Forecast hierarchical time series with an ARIMA_PLUS univariate model
 
-This tutorial teaches you how to use an [`ARIMA_PLUS` univariate time series model](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series) to forecast hierarchical time series. It forecasts the future value for a given column, based on the historical values for that column, and also calculates roll-up values for that column for one or more dimensions of interest.
+Hierarchical time series forecasting in BigQuery ML reconciles component forecasts with aggregated parent totals across nested dimensions. This tutorial shows you how to train and compare standard and hierarchical [`ARIMA_PLUS` univariate time series models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series) .
 
 Forecasted values are calculated for each time point, for each value in one or more columns that specify the dimensions of interest. For example, if you wanted to forecast daily traffic incidents and specified a dimension column containing state data, the forecasted data would contain values for each day for State A, then values for each day for State B, and so forth. If you wanted to forecast daily traffic incidents and specified dimension columns containing state and city data, the forecasted data would contain values for each day for State A and City A, then values for each day for State A and City B, and so forth. In hierarchical time series models, [hierarchical reconciliation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series#hierarchical_reconciliation) is used to roll up and reconcile each child time series with its parent. For example, the sum of the forecasted values for all of the cities in State A must be equal to the forecasted value for State A.
 
-In this tutorial, you create two time series models over the same data, one that uses hierarchical forecasting and one that doesn't. This lets you compare the results returned by the models.
+This tutorial uses data from the public [`bigquery-public-data.iowa_liquor.sales.sales`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=iowa_liquor_sales&t=sales&page=table) table.
 
-This tutorial uses data from the public [`bigquery-public-data.iowa_liquor.sales.sales`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=iowa_liquor_sales&t=sales&page=table) table. This table contains information for over 1 million liquor products in different stores using public Iowa liquor sales data.
-
-Before reading this tutorial, we highly recommend that you read [Forecast multiple time series with a univariate model](https://docs.cloud.google.com/bigquery/docs/arima-single-time-series-forecasting-tutorial) .
+Before you begin, review [Forecast multiple time series with a univariate model](https://docs.cloud.google.com/bigquery/docs/arima-single-time-series-forecasting-tutorial) .
 
 ## Required Permissions
 
@@ -38,10 +36,8 @@ For more information about IAM roles and permissions in BigQuery, see [Introduct
 
 ## Objectives
 
-In this tutorial, you use the following:
-
-- Creating a multiple time series model and a multiple hierarchical time series model to forecast bottle sales values by using the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-multivariate-time-series) .
-- Retrieving the forecasted bottle sales values from the models by using the [`ML.FORECAST` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast) .
+- Create a multiple time series model and a multiple hierarchical time series model to forecast bottle sales values by using the [`CREATE MODEL` statement](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-multivariate-time-series) .
+- Retrieve the forecasted bottle sales values from the models by using the [`ML.FORECAST` function](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast) .
 
 ## Costs
 

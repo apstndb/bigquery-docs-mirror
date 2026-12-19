@@ -94,8 +94,10 @@ To trace and view a migration lineage on a Vertica database, do the following:
 
 To trace and view a migration lineage on a BigQuery database, do the following:
 
-1.  Grant the account or service account the following role:
-    - [BigQuery Metadata Viewer](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.metadataViewer) ( `roles/bigquery.metadataViewer` )
+1.  Grant your account, or the Compute Engine VM service account when using `--run-mode=cloud` , the following roles on your source BigQuery projects:
+
+    - [BigQuery Metadata Viewer](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.metadataViewer) ( `roles/bigquery.metadataViewer` ) to extract metadata with `bigquery` .
+    - [BigQuery Resource Viewer](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.resourceViewer) ( `roles/bigquery.resourceViewer` ) to extract query logs with `bigquery-logs` .
 
 2.  Complete all [prerequisites](https://docs.cloud.google.com/bigquery/docs/generate-metadata#prerequisites) and [set up metadata extraction](https://docs.cloud.google.com/bigquery/docs/generate-metadata#install-dumper) .
 

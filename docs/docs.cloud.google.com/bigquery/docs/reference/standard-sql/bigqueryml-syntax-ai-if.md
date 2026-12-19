@@ -96,6 +96,7 @@ AI.IF(
 
   BigQuery supports the following models:
 
+  - `gemini-helium`
   - `gemini-4-neon`
   - `gemini-4-hydrogen`
   - `gemini-4-carbon`
