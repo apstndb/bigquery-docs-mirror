@@ -10,6 +10,8 @@ data_source: docs.cloud.google.com
   - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments#Assignment.SCHEMA_REPRESENTATION)
 - [JobType](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments#JobType)
 - [State](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments#State)
+- [Expr](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments#Expr)
+  - [JSON representation](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments#Expr.SCHEMA_REPRESENTATION)
 - [Methods](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments#METHODS_SUMMARY)
 
 ## Resource: Assignment
@@ -27,7 +29,11 @@ An assignment allows a project to submit jobs of a certain type using slots from
   "schedulingPolicy": {
     object (SchedulingPolicy)
   },
-  "principal": string
+  "principal": string,
+  "precedence": string,
+  "condition": {
+    object (Expr)
+  }
 }
 ```
 
@@ -81,6 +87,24 @@ An assignment allows a project to submit jobs of a certain type using slots from
 <li>The special value <code>unknown_or_deleted_user</code> represents principals which cannot be read from the user info service, for example, deleted users.</li>
 </ul></td>
 </tr>
+<tr class="odd">
+<td><code>precedence</code></td>
+<td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>int64</code></a><code> format)</code></p>
+<p>Optional. Specifies the precedence for this assignment. BigQuery uses this value to determine which assignment applies when multiple assignments match a single job. Higher numerical values represent higher priority (for example, 20 is higher than 10), and negative values are supported. If unspecified, it defaults to 0. When multiple matching assignments share the same precedence, BigQuery breaks ties by resource hierarchy (project, folder, then organization), specificity (conditional before unconditional, and <code>principal</code> -specific before generic), and then assignment name. To avoid relying on tie-breaking, use unique precedence values.</p>
+<p>This feature is in Preview.</p></td>
+</tr>
+<tr class="even">
+<td><code>condition</code></td>
+<td><p><code>object ( </code><a href="https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments#Expr"><code>Expr</code></a><code> )</code></p>
+<p>Optional. Common Expression Language (CEL) condition that defines the matching criteria for this assignment. The condition must resolve to a boolean value.</p>
+<p>Supported variables:</p>
+<ul>
+<li><code>job.labels</code> : Key-value labels attached to the BigQuery job (for example, <code>job.labels['env'] == 'prod'</code> ).</li>
+<li><code>job.id</code> : The short BigQuery job ID without the project or location prefix. For example, for a full job ID of <code>myproject:US.airflow_123</code> , <code>job.id</code> is <code>airflow_123</code> (matching <code>job.id.startsWith('airflow_')</code> ).</li>
+</ul>
+<p>Note: Missing label keys evaluate to <code>false</code> even when using <code>!=</code> . For supported operators and examples, see <a href="https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments">Conditional assignments and precedence</a> .</p>
+<p>This feature is in Preview.</p></td>
+</tr>
 </tbody>
 </table>
 
@@ -110,6 +134,62 @@ Assignment will remain in PENDING state if no active capacity commitment is pres
 | `STATE_UNSPECIFIED` | Invalid state value.                                                                   |
 | `PENDING`           | Queries from assignee will be executed as on-demand, if related assignment is pending. |
 | `ACTIVE`            | Assignment is ready.                                                                   |
+
+## Expr
+
+Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at <https://github.com/google/cel-spec> .
+
+Example (Comparison):
+
+```
+title: "Summary size limit"
+description: "Determines if a summary is less than 100 chars"
+expression: "document.summary.size() < 100"
+```
+
+Example (Equality):
+
+```
+title: "Requestor is owner"
+description: "Determines if requestor is the document owner"
+expression: "document.owner == request.auth.claims.email"
+```
+
+Example (Logic):
+
+```
+title: "Public documents"
+description: "Determine whether the document should be publicly visible"
+expression: "document.type != 'private' && document.type != 'internal'"
+```
+
+Example (Data Manipulation):
+
+```
+title: "Notification string"
+description: "Create a notification string with a timestamp."
+expression: "'New message received at ' + string(document.create_time)"
+```
+
+The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
+
+**JSON representation**
+
+```
+{
+  "expression": string,
+  "title": string,
+  "description": string,
+  "location": string
+}
+```
+
+| Fields        |                                                                                                                                                            |
+|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `expression`  | `string` Textual representation of an expression in Common Expression Language syntax.                                                                     |
+| `title`       | `string` Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. |
+| `description` | `string` Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI.                 |
+| `location`    | `string` Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file.                      |
 
 | Methods                                                                                                                                                           |                                                                                                                                          |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|

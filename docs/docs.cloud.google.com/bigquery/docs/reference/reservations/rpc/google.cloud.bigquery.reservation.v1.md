@@ -75,9 +75,9 @@ A capacity commitment is a way to purchase compute capacity for BigQuery jobs (i
 
 Creates an assignment object which allows the given project to submit jobs of a certain type using slots from the specified reservation.
 
-Currently a resource (project, folder, organization) can only have one assignment per each (job_type, location) combination, and that reservation will be used for all jobs of the matching type.
+A resource (project, folder, or organization) can have multiple assignments per `(job_type, location)` combination with different `condition` or `principal` values, and at most one default fallback assignment per `(job_type, location)` with `condition` and `principal` unset.
 
-Different assignments can be created on different levels of the projects, folders or organization hierarchy. During query execution, the assignment is looked up at the project, folder and organization levels in that order. The first assignment found is applied to the query.
+Different assignments can be created on different levels of the project, folder, or organization hierarchy. During job execution, matching assignments are evaluated by highest `precedence` (defaulting to `0` ), then by resource hierarchy (project, folder, and organization, in that order), and then by specificity (conditional assignments before unconditional ones, and `principal` -specific assignments before generic ones).
 
 When creating assignments, it does not matter if other assignments exist at higher levels.
 
@@ -525,7 +525,7 @@ For more information, see the [Authentication Overview](https://docs.cloud.googl
 
 Updates an existing assignment.
 
-You can update only the `scheduling_policy` field on scheduling policy assignments.
+You can update only the `scheduling_policy` field on scheduling policy assignments. On assignments that route jobs to a reservation, you can update `precedence` and `condition` (Preview).
 
 Authorization scopes  
 Requires one of the following OAuth scopes:
@@ -658,6 +658,24 @@ An assignment allows a project to submit jobs of a certain type using slots from
 <li><code>principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/SUBJECT_ID</code> for workload identity pool identities.</li>
 <li>The special value <code>unknown_or_deleted_user</code> represents principals which cannot be read from the user info service, for example, deleted users.</li>
 </ul></td>
+</tr>
+<tr class="odd">
+<td><code>precedence</code></td>
+<td><p><code>int64</code></p>
+<p>Optional. Specifies the precedence for this assignment. BigQuery uses this value to determine which assignment applies when multiple assignments match a single job. Higher numerical values represent higher priority (for example, 20 is higher than 10), and negative values are supported. If unspecified, it defaults to 0. When multiple matching assignments share the same precedence, BigQuery breaks ties by resource hierarchy (project, folder, then organization), specificity (conditional before unconditional, and <code>principal</code> -specific before generic), and then assignment name. To avoid relying on tie-breaking, use unique precedence values.</p>
+<p>This feature is in Preview.</p></td>
+</tr>
+<tr class="even">
+<td><code>condition</code></td>
+<td><p><a href="https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc/google.type#google.type.Expr"><code>Expr</code></a></p>
+<p>Optional. Common Expression Language (CEL) condition that defines the matching criteria for this assignment. The condition must resolve to a boolean value.</p>
+<p>Supported variables:</p>
+<ul>
+<li><code>job.labels</code> : Key-value labels attached to the BigQuery job (for example, <code>job.labels['env'] == 'prod'</code> ).</li>
+<li><code>job.id</code> : The short BigQuery job ID without the project or location prefix. For example, for a full job ID of <code>myproject:US.airflow_123</code> , <code>job.id</code> is <code>airflow_123</code> (matching <code>job.id.startsWith('airflow_')</code> ).</li>
+</ul>
+<p>Note: Missing label keys evaluate to <code>false</code> even when using <code>!=</code> . For supported operators and examples, see <a href="https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments">Conditional assignments and precedence</a> .</p>
+<p>This feature is in Preview.</p></td>
 </tr>
 </tbody>
 </table>

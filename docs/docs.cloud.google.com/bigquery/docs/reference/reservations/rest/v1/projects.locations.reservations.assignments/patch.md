@@ -16,7 +16,7 @@ data_source: docs.cloud.google.com
 
 Updates an existing assignment.
 
-You can update only the `schedulingPolicy` field on scheduling policy assignments.
+You can update only the `schedulingPolicy` field on scheduling policy assignments. On assignments that route jobs to a reservation, you can update `precedence` and `condition` (Preview).
 
 ### HTTP request
 

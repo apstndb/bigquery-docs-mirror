@@ -16,9 +16,9 @@ data_source: docs.cloud.google.com
 
 Creates an assignment object which allows the given project to submit jobs of a certain type using slots from the specified reservation.
 
-Currently a resource (project, folder, organization) can only have one assignment per each (jobType, location) combination, and that reservation will be used for all jobs of the matching type.
+A resource (project, folder, or organization) can have multiple assignments per `(jobType, location)` combination with different `condition` or `principal` values, and at most one default fallback assignment per `(jobType, location)` with `condition` and `principal` unset.
 
-Different assignments can be created on different levels of the projects, folders or organization hierarchy. During query execution, the assignment is looked up at the project, folder and organization levels in that order. The first assignment found is applied to the query.
+Different assignments can be created on different levels of the project, folder, or organization hierarchy. During job execution, matching assignments are evaluated by highest `precedence` (defaulting to `0` ), then by resource hierarchy (project, folder, and organization, in that order), and then by specificity (conditional assignments before unconditional ones, and `principal` -specific assignments before generic ones).
 
 When creating assignments, it does not matter if other assignments exist at higher levels.
 
