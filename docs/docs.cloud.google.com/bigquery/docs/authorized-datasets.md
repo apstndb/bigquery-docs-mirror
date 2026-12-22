@@ -64,13 +64,13 @@ You can authorize a dataset's current and future views to access another dataset
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Explorer** pane, expand your project, click **Datasets** , and then click a dataset.
+3.  In the **Explorer** pane, expand your project, and then click **Datasets** .
 
-4.  In the details pane that appears, click **Share** and select the **Authorize Datasets** option.
+4.  On the **Datasets** page, click the dataset that you want to share.
 
-    ![Authorize a dataset in the Google Cloud console](https://docs.cloud.google.com/static/bigquery/images/authorize-datasets.png)
+5.  In the details pane, click **Share \> Authorize Datasets** .
 
-5.  In the **Authorized dataset** pane that appears, enter the **Dataset ID** of the dataset that you want to authorize, in the following format:
+6.  In the **Authorized dataset** pane, in the **Dataset** field, enter the dataset that you want to authorize in the following format:
 
     `PROJECT `` . `` AUTHORIZED_DATASET`
 
@@ -78,7 +78,9 @@ You can authorize a dataset's current and future views to access another dataset
 
     `myProject.myDataset`
 
-6.  Click **Add Authorization** and then click **Close** .
+7.  Click **Add authorization** .
+
+8.  Click **Close** .
 
 ### bq
 
@@ -175,15 +177,17 @@ To revoke the access granted to the views in an authorized dataset, remove the a
 
     ![Highlighted button for the Explorer pane.](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
 
-3.  In the **Explorer** pane, expand your project, click **Datasets** , and then click a dataset.
+    If you don't see the left pane, click **Expand left pane** to open the pane.
 
-4.  In the details pane that appears, click **Share** and select the **Authorize Datasets** option.
+3.  In the **Explorer** pane, expand your project, and then click **Datasets** .
 
-    ![Authorize a dataset in the Google Cloud console](https://docs.cloud.google.com/static/bigquery/images/authorize-datasets.png)
+4.  On the **Datasets** page, click the shared dataset.
 
-5.  In the **Authorized dataset** pane that appears, find the entry for the authorized dataset in the **Currently authorized datasets** section.
+5.  In the details pane, click **Share \> Authorize Datasets** .
 
-6.  Click the delete icon next to the authorized dataset you want to remove, and then click **Close** .
+6.  In the **Authorized dataset** pane, in the **Currently authorized datasets** section, click **Remove authorization** next to the authorized dataset that you want to remove.
+
+7.  Click **Close** .
 
 ### bq
 
@@ -311,9 +315,11 @@ You can give a user access to the data returned by the `private_table_filtered` 
 
     `Access Denied: Table `` PROJECT `` :private_dataset.private_table: User does not have permission to query table `` PROJECT `` :private_dataset.private_table.`
 
-2.  In the **BigQuery** page of the Google Cloud console, open the `private_dataset` dataset, click **Share** , and then select **Authorize Datasets** .
+2.  On the **BigQuery** page of the Google Cloud console, open the `private_dataset` dataset, and then click **Share \> Authorize Datasets** .
 
-3.  In the **Authorized dataset** pane that appears, enter `PROJECT `` .public_dataset` in the **Dataset ID** field, and then click **Add Authorization** .
+3.  In the **Authorized dataset** pane, in the **Dataset** field, enter `PROJECT `` .public_dataset` . Replace `PROJECT` with the ID of your project.
+
+4.  Click **Add authorization** .
 
     The `public_dataset` dataset is added to the access control list of the `private_dataset` dataset, authorizing the views in the `public_dataset` dataset to query the data in the `private_dataset` dataset.
 

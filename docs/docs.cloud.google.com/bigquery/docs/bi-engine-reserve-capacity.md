@@ -8,11 +8,7 @@ data_source: docs.cloud.google.com
 
 # Reserve BI Engine capacity
 
-You purchase BI Engine capacity by creating a reservation. BI Engine is only available for projects with a supported edition. Reservations are measured in GiB of memory. The reservation is attached to a project and region you identify when the reservation is created. BI Engine uses this capacity to cache data. For information about the maximum reservation size for BI Engine, see [Quotas and limits](https://docs.cloud.google.com/bigquery/quotas#biengine-limits) .
-
-When you use BI Engine, your charges are based on the BI Engine capacity you purchased for your project. BI Engine reservations are charged per GiB/hour, priced per region, see [BI Engine pricing](https://cloud.google.com/bigquery/pricing#bi_engine_pricing) .
-
-> **Reservation project:** BI Engine reservations are managed by the billing project's ID. When purchasing a reservation, ensure that you specify the billing project ID and the region that will be used to query the data. This is not necessarily the same project that contains the dataset.
+You purchase BI Engine capacity by creating a reservation. BI Engine reservations allocate dedicated memory capacity in GiB for caching data in a specific project and region for supported editions. This document shows you how to create, modify, delete, and verify BI Engine reservations. For capacity limits and costs, see [Quotas and limits](https://docs.cloud.google.com/bigquery/quotas#biengine-limits) and [BI Engine pricing](https://cloud.google.com/bigquery/pricing#bi-engine-pricing) .
 
 ## Required roles
 
@@ -22,7 +18,9 @@ You might also be able to get the required permissions through [custom roles](ht
 
 ## Create a reservation
 
-To reserve on-demand BI Engine capacity, follow these steps:
+To reserve on-demand BI Engine capacity, follow these steps.
+
+> **Reservation project:** BI Engine reservations are managed by the billing project's ID. When purchasing a reservation, specify the billing project ID and the region that you use to query the data. The billing project isn't necessarily the same project that contains the dataset.
 
 ### Console
 

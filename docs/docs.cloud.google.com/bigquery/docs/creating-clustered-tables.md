@@ -86,28 +86,38 @@ To create an empty clustered table with a schema definition:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the left pane, click **Explorer** .
+2.  In the left pane, click **Explorer** . If you don't see the left pane, click **Expand left pane** to open the pane.
 
 3.  In the **Explorer** pane, expand your project, click **Datasets** , and then select a dataset.
 
-4.  In the **Dataset info** section, click **Create table** .
+4.  In the dataset details pane, click **Create Table** .
 
 5.  In the **Create table** pane, specify the following details:
     1.  In the **Source** section, select **Empty table** in the **Create table from** list.
+
     2.  In the **Destination** section, specify the following details:
         1.  For **Dataset** , select the dataset in which you want to create the table.
         2.  In the **Table** field, enter the name of the table that you want to create.
         3.  Verify that the **Table type** field is set to **Native table** .
+
     3.  In the **Schema** section, enter the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition. You can enter schema information manually by using one of the following methods:
-        - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
+        - Option 1: Click the **Edit as text** toggle and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
           ```bash
           bq show --format=prettyjson dataset.table
           ```
 
-        - Option 2: Click **Add field** and enter the table schema. Specify each field's **Name** , [**Type**](https://docs.cloud.google.com/bigquery/docs/schemas#standard_sql_data_types) , and [**Mode**](https://docs.cloud.google.com/bigquery/docs/schemas#modes) .
+        - Option 2: Click **Add field** and enter the table schema. Specify the **Field name** , [**Type**](https://docs.cloud.google.com/bigquery/docs/schemas#standard_sql_data_types) , and [**Mode**](https://docs.cloud.google.com/bigquery/docs/schemas#modes) for each field.
+
     4.  For **Clustering order** , enter between one and four comma-separated column names.
-    5.  Optional: In the **Advanced options** section, if you want to use a customer-managed encryption key, then select the **Use a customer-managed encryption key (CMEK)** option. By default, BigQuery [encrypts customer content stored at rest](https://docs.cloud.google.com/docs/security/encryption/default-encryption) by using a Google-owned and Google-managed encryption key.
+
+    5.  Optional: To use a customer-managed encryption key, expand the **Advanced options** section and do the following:
+
+        1.  For **Encryption** , select **Cloud KMS key** .
+        2.  In the **Select a Cloud KMS key** list, select a key.
+
+        By default, BigQuery [encrypts customer content stored at rest](https://docs.cloud.google.com/docs/security/encryption/default-encryption) by using a Google-owned and Google-managed encryption key.
+
     6.  Click **Create table** .
 
 ### SQL

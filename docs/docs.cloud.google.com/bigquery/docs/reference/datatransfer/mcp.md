@@ -16,11 +16,11 @@ For product-specific setup instructions, see [Use the BigQuery Data Transfer Ser
 
 ### Server Endpoints
 
-An MCP service endpoint is the network address and communication interface (usually a URL) of the MCP server that an AI application (the Host for the MCP client) uses to establish a secure, standardized connection. It is the point of contact for the LLM to request context, call a tool, or access a resource.
-
 The BigQuery Data Transfer API MCP server has the following global MCP endpoint:
 
 - https://bigquerydatatransfer.googleapis.com/mcp
+
+An MCP service endpoint is the network address and communication interface (usually a URL) of the MCP server that an AI application (the host for the MCP client) uses to establish a standardized HTTPS connection. It's the point of contact for the LLM to request context, call a tool, or access a resource.
 
 ## MCP Tools
 

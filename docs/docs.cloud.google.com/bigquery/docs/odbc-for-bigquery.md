@@ -39,7 +39,7 @@ The ODBC driver for BigQuery is available under the [Apache 2.0 license](https:/
 
 ## Install and configure the ODBC driver
 
-You can install and configure the ODBC driver for BigQuery using either a Windows or non-Windows operating system.
+You can install and configure the ODBC driver for BigQuery version 1.5.0 using either a Windows or non-Windows operating system.
 
 ### Windows
 
@@ -87,6 +87,18 @@ You can install and configure the ODBC driver for BigQuery using either a Window
 
 ### Previous ODBC driver for BigQuery versions
 
+**1.4.1**
+
+- [Windows 32-bit (x86)](https://storage.googleapis.com/bq-driver-releases/odbc/ODBCDriverforBigQuery_windows_x86_1.4.1.msi)
+- [Windows 64-bit (x64)](https://storage.googleapis.com/bq-driver-releases/odbc/ODBCDriverforBigQuery_windows_x64_1.4.1.msi)
+- [Linux](https://storage.googleapis.com/bq-driver-releases/odbc/ODBCDriverforBigQuery_linux_1.4.1.zip)
+
+**1.4.0**
+
+- [Windows 32-bit (x86)](https://storage.googleapis.com/bq-driver-releases/odbc/ODBCDriverforBigQuery_windows_x86_1.4.0.msi)
+- [Windows 64-bit (x64)](https://storage.googleapis.com/bq-driver-releases/odbc/ODBCDriverforBigQuery_windows_x64_1.4.0.msi)
+- [Linux](https://storage.googleapis.com/bq-driver-releases/odbc/ODBCDriverforBigQuery_linux_1.4.0.zip)
+
 **1.3.1**
 
 - [Windows 32-bit (x86)](https://storage.googleapis.com/bq-driver-releases/odbc/ODBCDriverforBigQuery_windows_x86_1.3.1.msi)
@@ -118,7 +130,7 @@ Replace the following:
 
 ODBC driver connection properties are configuration parameters that you include in the connection string when you [establish a connection](https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#establish_a_connection) to a database. The ODBC driver for BigQuery supports the following connection properties.
 
-> **Note:** All connection property names are case-insensitive. Boolean connection properties accept both `TRUE` / `FALSE` and `1` / `0` .
+> **Note:** All connection property names are case-insensitive. If a property appears more than once in a connection string, the first occurrence takes precedence. Boolean connection properties accept both `TRUE` / `FALSE` and `1` / `0` .
 
 <table>
 <colgroup>
@@ -168,7 +180,7 @@ ODBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="odd">
 <td><code>BYOID_CredentialSource</code></td>
-<td>Sets the necessary information to retrieve the token itself, as well as some environmental information.</td>
+<td>Sets the necessary information to retrieve the token itself, as well as some environmental information. Must be a valid, non-empty JSON object.</td>
 <td>N/A</td>
 <td>String</td>
 <td>Only when <code>OAuthMechanism=4</code></td>
@@ -197,7 +209,7 @@ ODBC driver connection properties are configuration parameters that you include 
 <tr class="even">
 <td><code>BYOID_TokenUrl</code></td>
 <td>Sets the STS token exchange endpoint.</td>
-<td><code>https://sts.googleapis.com/v1/token</code></td>
+<td><code>https://sts. </code><var translate="no"> UNIVERSE_DOMAIN </var><code> /v1/token</code> , where <var translate="no">UNIVERSE_DOMAIN</var> is the <code>UniverseDomain</code> value ( <code>googleapis.com</code> by default)</td>
 <td>String</td>
 <td>No</td>
 </tr>
@@ -278,7 +290,7 @@ ODBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="odd">
 <td><code>LogLevel</code></td>
-<td>Limits the detail that the driver logs during interactions. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#logging_and_driver_configuration">Logging and driver configuration</a> . Choose one of the following:<br />
+<td>Limits the detail that the driver logs during interactions. Ignored in <code>SQLDriverConnect</code> connection strings unless <code>AllowConnectionStringTraceOptions=1</code> is set in <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#driver-wide_configuration_properties">driver-wide configuration</a> ; DSN and driver-wide settings continue to apply. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#logging_and_driver_configuration">Logging and driver configuration</a> . Choose one of the following:<br />
 
 <ul>
 <li><code>0</code> : <code>OFF</code></li>
@@ -292,22 +304,22 @@ ODBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="even">
 <td><code>LogPath</code></td>
-<td>Specifies the directory where the driver writes log files. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#logging_and_driver_configuration">Logging and driver configuration</a> .</td>
+<td>Specifies the directory where the driver writes log files. Ignored in <code>SQLDriverConnect</code> connection strings unless <code>AllowConnectionStringTraceOptions=1</code> is set in <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#driver-wide_configuration_properties">driver-wide configuration</a> ; DSN and driver-wide settings continue to apply. For more information, see <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#logging_and_driver_configuration">Logging and driver configuration</a> .</td>
 <td>N/A</td>
 <td>String</td>
 <td>No</td>
 </tr>
 <tr class="odd">
 <td><code>LogFileCount</code></td>
-<td>Specifies the maximum number of log files to keep.</td>
-<td><code>0</code></td>
+<td>Specifies the maximum number of log files to keep. Non-positive values are changed to <code>50</code> . Ignored in <code>SQLDriverConnect</code> connection strings unless <code>AllowConnectionStringTraceOptions=1</code> is set in <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#driver-wide_configuration_properties">driver-wide configuration</a> ; DSN and driver-wide settings continue to apply.</td>
+<td><code>50</code></td>
 <td>Integer</td>
 <td>No</td>
 </tr>
 <tr class="even">
 <td><code>LogFileSize</code></td>
-<td>Specifies the maximum size of each log file in KB.</td>
-<td><code>0</code></td>
+<td>Specifies the maximum size of each log file in KB. Non-positive values are changed to <code>2000</code> . Ignored in <code>SQLDriverConnect</code> connection strings unless <code>AllowConnectionStringTraceOptions=1</code> is set in <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#driver-wide_configuration_properties">driver-wide configuration</a> ; DSN and driver-wide settings continue to apply.</td>
+<td><code>2000</code></td>
 <td>Long</td>
 <td>No</td>
 </tr>
@@ -320,7 +332,7 @@ ODBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="even">
 <td><code>MaxThreads</code></td>
-<td>Defines the maximum number of threads that the driver can use for concurrent processing in a thread pool. To configure this property as a driver-wide setting for non-Windows environments, specify it in the <code>googlebigqueryodbc.ini</code> file.</td>
+<td>Defines the maximum number of threads that the driver can use for concurrent processing in a thread pool. Values greater than <code>64</code> are changed to <code>64</code> , and non-positive values are changed to <code>8</code> . To configure this property as a driver-wide setting for non-Windows environments, specify it in the <code>googlebigqueryodbc.ini</code> file.</td>
 <td><code>8</code></td>
 <td>Integer</td>
 <td>No</td>
@@ -332,7 +344,7 @@ ODBC driver connection properties are configuration parameters that you include 
 <ul>
 <li><code>0</code> : Service account authentication</li>
 <li><code>3</code> : Application Default Credential authentication</li>
-<li><code>4</code> : Workload Identity Federation or Workforce Identity Federation authentication</li>
+<li><code>4</code> : Workload Identity Federation or Workforce Identity Federation authentication (can be restricted or disabled by the host-only <code>BYOIDPolicy</code> <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery#driver-wide_configuration_properties">driver-wide setting</a> )</li>
 </ul></td>
 <td>N/A</td>
 <td>Integer</td>
@@ -340,7 +352,13 @@ ODBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="even">
 <td><code>PrivateServiceConnectUris</code></td>
-<td>Custom endpoints to overwrite default endpoints. Examples:<br />
+<td>Custom endpoints to overwrite default endpoints. <code>BIGQUERY</code> applies only to BigQuery REST clients. <code>OAUTH2</code> overrides the token-exchange URL for service account ( <code>OAuthMechanism=0</code> ) and Application Default Credentials ( <code>OAuthMechanism=3</code> ) authentication on <code>googleapis.com</code> while preserving the key file's <code>token_uri</code> as the JWT audience; it is ignored for other authentication mechanisms and non-default universe domains. Duplicate <code>OAUTH2</code> entries are rejected, and the value must match one of the following formats:
+<ul>
+<li><code>[https://]oauth2- </code><var translate="no"> ENDPOINT </var><code> .p.googleapis.com[:443][/token]</code></li>
+<li><code>[https://]oauth2. </code><var translate="no"> REGION </var><code> .rep.googleapis.com[:443][/token]</code></li>
+<li><code>[https://]oauth2.googleapis.com[:443][/token]</code></li>
+</ul>
+Examples:<br />
 
 <ul>
 <li><code>BIGQUERY=https://bigquery.us-east4.rep.googleapis.com/</code></li>
@@ -415,41 +433,48 @@ ODBC driver connection properties are configuration parameters that you include 
 <td>No</td>
 </tr>
 <tr class="even">
+<td><code>SkipHtapiArrowValidation</code></td>
+<td>When <code>AllowHtapiForLargeResults</code> is enabled, determines whether the driver skips Arrow <code>RecordBatch</code> validation for responses from non- <code>googleapis.com</code> endpoints (a custom <code>READ_API</code> endpoint in <code>PrivateServiceConnectUris</code> or a non- <code>googleapis.com</code> <code>UniverseDomain</code> ). You can configure this property only in a DSN (for example, <code>odbc.ini</code> , the Windows Registry, or the Windows <strong>Advanced Options</strong> dialog); it is ignored in <code>SQLDriverConnect</code> connection strings and rejected in <code>SQLBrowseConnect</code> .</td>
+<td><code>0</code></td>
+<td>Boolean</td>
+<td>No</td>
+</tr>
+<tr class="odd">
 <td><code>SQLDialect</code></td>
 <td>Specifies which query dialect to use. Use <code>1</code> for GoogleSQL (standard SQL, highly recommended) and <code>0</code> for legacy SQL.</td>
 <td><code>1</code></td>
 <td>Integer</td>
 <td>No</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>TrustedCerts</code></td>
 <td>Specifies the full path to a custom PEM-formatted SSL/TLS root CA certificates file (for example, <code>roots.pem</code> or <code>cacerts.pem</code> ). Overrides the default bundled certificate file.</td>
 <td>N/A</td>
 <td>String</td>
 <td>No</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>UniverseDomain</code></td>
-<td>Specifies the universe domain for your organization.</td>
+<td>Specifies the universe domain for your organization as a valid DNS hostname. When configured, it also sets the default <code>BYOID_TokenUrl</code> ( <code>https://sts. </code><var translate="no"> UNIVERSE_DOMAIN </var><code> /v1/token</code> ) and is validated against credential metadata and the <code>GOOGLE_CLOUD_UNIVERSE_DOMAIN</code> environment variable (the connection fails if they conflict). When <code>BYOIDPolicy=dsn_only</code> , you can't override this property in a connection string for <code>OAuthMechanism=4</code> .</td>
 <td><code>googleapis.com</code></td>
 <td>String</td>
 <td>No</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>UseDefaultLargeResultsDataset</code></td>
 <td>When <code>AllowLargeResults=1</code> , determines whether the driver automatically routes large query results into the default temporary dataset ( <code>_bqodbc_temp_tables</code> ). When set to <code>0</code> , <code>LargeResultsDataSetId</code> must be explicitly specified.</td>
 <td><code>1</code></td>
 <td>Boolean</td>
 <td>No</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>UseQueryCache</code></td>
 <td>Enables the query caching feature in BigQuery.</td>
 <td><code>true</code></td>
 <td>Boolean</td>
 <td>No</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>UseSystemTrustStore</code></td>
 <td>Windows only. Instructs the driver to load and validate TLS certificates against the Windows Certificate Trust Store rather than looking for a local PEM file.</td>
 <td><code>0</code></td>
@@ -524,14 +549,16 @@ The driver supports logging levels 0 to 3. We recommend starting with `LogLevel=
 | 2 (WARNING)        | Logs warning events.                                                |
 | 3 (INFO)           | Logs general information that describes the progress of the driver. |
 
-### Driver-wide configuration properties (Non-Windows)
+### Driver-wide configuration properties
 
-The following properties can be configured under the `[Driver]` section in `googlebigqueryodbc.ini` :
+Configure the following properties under the `[Driver]` section in `googlebigqueryodbc.ini` on non-Windows, or under `HKEY_LOCAL_MACHINE\SOFTWARE\Google\ODBC Driver for BigQuery\Driver` (64-bit) or `HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Google\ODBC Driver for BigQuery\Driver` (32-bit) in the Windows Registry (except `WcharEncoding` , which applies only to non-Windows platforms):
 
-| **Property**    | **Description**                                                                                                                                                                                                                                                                                                                                 | **Allowed values**                | **Default value**                                 |
-|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|---------------------------------------------------|
-| `WcharEncoding` | Explicitly controls the wire encoding of `SQLWCHAR` character buffers when passing wide-character strings between the driver and the ODBC driver manager (for example, `WcharEncoding=UTF-16LE` ). This resolves character corruption and truncation issues across unixODBC (typically 2-byte UTF-16LE) and iODBC (typically 4-byte UTF-32LE ). | `UTF-8` , `UTF-16LE` , `UTF-32LE` | Empty (auto-detects based on `sizeof(SQLWCHAR)` ) |
-| `MaxThreads`    | Defines the maximum number of threads that the driver can use for concurrent processing in a thread pool.                                                                                                                                                                                                                                       | Positive integer                  | `8`                                               |
+| **Property**                        | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | **Allowed values**                             | **Default value**                                 |
+|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|---------------------------------------------------|
+| `AllowConnectionStringTraceOptions` | Controls whether `LogLevel` , `LogPath` , `LogFileSize` , and `LogFileCount` passed in `SQLDriverConnect` connection strings are honored. The property name is case-sensitive in driver configuration, and only `1` enables connection-string overrides. DSN and driver-wide settings continue to apply when set to `0` .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | `0` , `1`                                      | `0`                                               |
+| `BYOIDPolicy`                       | Host-only policy that controls Workload Identity Federation and Workforce Identity Federation authentication ( `OAuthMechanism=4` and `BYOID_*` properties). Can't be overridden in `SQLDriverConnect` or `SQLBrowseConnect` connection strings. You can also set or tighten this policy with the `GOOGLE_BIGQUERY_ODBC_BYOID_POLICY` environment variable; the most restrictive value applies across `/etc/googlebigqueryodbc.ini` (non-Windows), `GOOGLEBIGQUERYODBCINI` (non-Windows), the Windows Registry `Driver` key, and the environment variable. Unrecognized values or unreadable configuration fail closed to `disabled` . When set to `dsn_only` , `OAuthMechanism=4` , `BYOID_*` , and (for `OAuthMechanism=4` connections) `KeyFilePath` , `UniverseDomain` , and `ServiceAccountImpersonationEmail` can't be passed in connection strings. | `allow` , `dsn_only` , `disabled`              | `allow`                                           |
+| `WcharEncoding`                     | Non-Windows only. Explicitly controls the wire encoding of `SQLWCHAR` character buffers when passing wide-character strings between the driver and the ODBC driver manager (for example, `WcharEncoding=UTF-16LE` ). This resolves character corruption and truncation issues across unixODBC (typically 2-byte UTF-16LE) and iODBC (typically 4-byte UTF-32LE).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | `UTF-8` , `UTF-16LE` , `UTF-32LE`              | Empty (auto-detects based on `sizeof(SQLWCHAR)` ) |
+| `MaxThreads`                        | Defines the maximum number of threads that the driver can use for concurrent processing in a thread pool.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positive integer (less than or equal to `64` ) | `8`                                               |
 
 ## Examples
 

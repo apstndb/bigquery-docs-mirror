@@ -636,7 +636,7 @@ By default, containers are allocated the following resources:
 - The CPU allocated is `1.0` vCPU.
 - The container request concurrency limit is `80` .
 
-> **Note:** If you set CPU allocation to less than `1.0` vCPU, and you don't set the container request concurrency limit, the container request concurrency is set to `1` at run time.
+> **Note:** If you set CPU allocation to less than `1.0` vCPU, the container request concurrency limit must be `1` . If you don't set the container request concurrency limit, it defaults to `1` at run time.
 
 The following example creates a Python UDF using the `CREATE FUNCTION` option list to specify container limits:
 
@@ -1517,7 +1517,7 @@ When you create Python UDFs, follow these best practices:
 
 - Optimize your query logic for batching. Complex query structures can disable batching. This forces slow, row-by-row processing, which significantly increases latency on large datasets.
 - Optimize the data payload. The size of individual rows can impact the efficiency of the batching feature. Keep each row as small as possible to maximize the number of rows that can be processed in a single batch.
-- Configure [container limits](https://docs.cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits) efficiently. Scalability is a function of CPU, memory, and request concurrency. Check monitoring metrics to tune the container configuration. If CPU utilization is high, increase CPU allocation using the `container_cpu` limit, or reduce container request concurrency using the `container_request_concurrency` limit.
+- Configure [container limits](https://docs.cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits) efficiently. Scalability is a function of CPU, memory, and request concurrency. Check monitoring metrics to tune the container configuration. If CPU utilization is high, increase CPU allocation using the `container_cpu` limit, or reduce container request concurrency using the `container_request_concurrency` limit. For higher-parallelism queries, avoid lowering `container_request_concurrency` too far (especially to `1` ) because fewer concurrent requests per instance reduce total scaling capacity and can trigger [rate limit or capacity errors](https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas#ts-python-udf-execution-rate-limits) .
 - When you use iterative tuning, start with default values. If performance is suboptimal, analyze monitoring metrics to identify specific bottlenecks.
 - Implement API timeouts. When your Python UDF accesses the internet, set a timeout on the API call to avoid unexpected behavior. An example of internet access is reading from a Cloud Storage bucket.
 - To reduce cost and improve readability, limit logging to exceptions, data anomalies, or specific debugging windows.

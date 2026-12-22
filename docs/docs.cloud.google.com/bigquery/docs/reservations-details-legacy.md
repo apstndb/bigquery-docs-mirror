@@ -10,21 +10,11 @@ data_source: docs.cloud.google.com
 
 > **Note:** Legacy reservations, including access to flat-rate billing or certain commitment lengths, are only available to allow-listed customers. To determine if you have access to these legacy features, contact your administrator. The flat-rate billing model defines how you are billed for compute, but flat-rate reservations and commitments function as Enterprise edition slots.
 
-BigQuery offers the following capacity commitment plans:
+BigQuery legacy capacity commitments let you purchase BigQuery slot capacity in 100-slot increments through [flex slots](https://docs.cloud.google.com/bigquery/docs/reservations-details-legacy#flex_slots) , [monthly plans](https://docs.cloud.google.com/bigquery/docs/reservations-details-legacy#monthly-commitments) , and [annual plans](https://docs.cloud.google.com/bigquery/docs/reservations-details-legacy#annual-commitments) . Purchasing a commitment is optional with [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) , though it can reduce costs for steady-state workloads. For more information, see [Introduction to workload management](https://docs.cloud.google.com/bigquery/docs/reservations-intro) and [BigQuery pricing](https://cloud.google.com/bigquery/pricing) .
 
-- [Flex slots commitment](https://docs.cloud.google.com/bigquery/docs/reservations-details-legacy#flex_slots)
-- [Monthly commitment](https://docs.cloud.google.com/bigquery/docs/reservations-details-legacy#monthly-commitments)
-- [Annual commitment](https://docs.cloud.google.com/bigquery/docs/reservations-details-legacy#annual-commitments)
-
-The minimum commitment size is 100 slots, and commitments are available in 100-slot increments, up to your [slot quota](https://docs.cloud.google.com/bigquery/docs/slots#slot_quotas_and_limits) . There is no limit on the number of commitments that you can create. You are charged from the moment your commitment purchase is successful. For information about BigQuery costs, see [BigQuery pricing](https://cloud.google.com/bigquery/pricing) .
+## Flex slots commitment plans
 
 > **Note:** Customers who use on-demand billing typically have 2000 slots or more available for query processing. Allocating 100 slots might reduce the query performance.
-
-To learn more about capacity commitments and reservations, see [Introduction to reservations](https://docs.cloud.google.com/bigquery/docs/reservations-intro) .
-
-Purchasing a capacity commitment is optional when purchasing slots associated with [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) , but can save on costs.
-
-### Flex slots commitment plans
 
 Flex slots are a way to purchase BigQuery capacity for **60 seconds** . When you purchase a flex slots commitment, you can delete the commitment 60 seconds after the commitment becomes active. This service bills by the second. You can convert a flex slots commitment plan to a [monthly](https://docs.cloud.google.com/bigquery/docs/reservations-details-legacy#monthly-commitments) or an [annual](https://docs.cloud.google.com/bigquery/docs/reservations-details-legacy#annual-commitments) commitment plan.
 

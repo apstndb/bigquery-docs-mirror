@@ -8,13 +8,7 @@ data_source: docs.cloud.google.com
 
 # Monitor health and resource utilization
 
-As a BigQuery administrator, you can monitor your organization's health, slots use, and jobs performance over time with operational health and resource utilization charts. BigQuery provides configurable charts to help you with the following:
-
-- **[Monitor operational health of BigQuery](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts#monitor-operational-health) .** BigQuery real-time operational health monitoring is a centralized monitoring system that lets you observe BigQuery usage across the organization in multiple locations.
-
-- **[View BigQuery resource utilization](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts#view-resource-utilization) .** Use historical data to perform root-cause analysis, plan capacity, and diagnose performance changes.
-
-To monitor and troubleshoot individual query jobs or aggregate jobs by owner, project, or reservation, see [Monitor jobs](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer) .
+To identify performance issues and plan slot capacity, you can view BigQuery monitoring charts in the Google Cloud console. On the **Monitoring** page, the **Operational health** tab displays real-time system metrics and active errors across your organization, while the **Resource utilization** tab displays historical slot usage, job performance, and autoscaling trends. To troubleshoot individual jobs, see [Monitor jobs](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer) .
 
 ## Before you begin
 

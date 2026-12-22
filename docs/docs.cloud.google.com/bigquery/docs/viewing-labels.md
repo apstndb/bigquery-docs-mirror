@@ -1,24 +1,14 @@
 ---
 name: documents/docs.cloud.google.com/bigquery/docs/viewing-labels
 uri: https://docs.cloud.google.com/bigquery/docs/viewing-labels
-title: Viewing labels
+title: View labels
 description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
 data_source: docs.cloud.google.com
 ---
 
-# Viewing labels
+# View labels
 
-This page explains how to view labels on your BigQuery resources.
-
-You can view labels by:
-
-- Using the Google Cloud console
-- Querying `INFORMATION_SCHEMA` views
-- Using the bq command-line tool's `bq show` command
-- Calling the [`datasets.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get) or [`tables.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get) API methods
-- Using the client libraries
-
-Because views are treated like table resources, you use the `tables.get` method to get label information for both views and tables.
+You can view labels on your BigQuery datasets, tables, views, jobs, and reservations to inspect how resources are organized. This document shows you how to retrieve labels using tools such as the Google Cloud console, `INFORMATION_SCHEMA` views, the bq command-line tool, client libraries, and the BigQuery API ( `datasets.get` and `tables.get` for both tables and views).
 
 ## Before you begin
 

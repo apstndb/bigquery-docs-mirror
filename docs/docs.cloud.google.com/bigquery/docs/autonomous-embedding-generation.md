@@ -332,7 +332,7 @@ INSERT INTO mydataset.products (name, description) VALUES
   ("Encyclopedia set", "A collection of informational books.");
 ```
 
-You can optionally create a vector index on the table to speed up searching. A vector index requires more than three rows, so the following query assumes that you have inserted additional data. Every time you insert data, the `description_embedding` column is automatically updated.
+If your table is much larger, you can optionally create a vector index on it to speed up searching. The following query fails unless the table has at least the minimum number of required rows. For more information about the minimum number of rows required to create a vector index on a table, see [Vector index limits](https://docs.cloud.google.com/bigquery/quotas#vector_index_limits) . Every time you insert data, the `description_embedding` column is automatically updated.
 
 ```googlesql
 CREATE VECTOR INDEX my_index

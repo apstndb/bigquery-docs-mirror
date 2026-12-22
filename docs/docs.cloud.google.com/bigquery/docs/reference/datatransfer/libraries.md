@@ -274,6 +274,51 @@ public class QuickstartSample {
 }
 ```
 
+### Node.js
+
+```javascript
+const {
+  DataTransferServiceClient,
+} = require('@google-cloud/bigquery-data-transfer');
+const {status} = require('@grpc/grpc-js');
+
+const client = new DataTransferServiceClient();
+
+/**
+ * Lists all available data sources for a project.
+ * Data sources are the services that can be used to create data transfers into BigQuery.
+ *
+ * @param {string} projectId The Google Cloud project ID, for example 'example-project-id'.
+ */
+async function listDataSources(projectId) {
+  const request = {
+    parent: `projects/${projectId}`,
+  };
+
+  try {
+    const [dataSources] = await client.listDataSources(request);
+
+    if (dataSources.length === 0) {
+      console.log(`No data sources found in project ${projectId}.`);
+      return;
+    }
+
+    console.log('Supported data sources:');
+    for (const dataSource of dataSources) {
+      console.log(`\nData source: ${dataSource.name}`);
+      console.log(`  ID: ${dataSource.dataSourceId}`);
+      console.log(`  Display Name: ${dataSource.displayName}`);
+    }
+  } catch (err) {
+    if (err.code === status.NOT_FOUND) {
+      console.error(`Project ${projectId} not found.`);
+    } else {
+      console.error('An error occurred:', err);
+    }
+  }
+}
+```
+
 ### PHP
 
 ```php

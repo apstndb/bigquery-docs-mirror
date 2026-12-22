@@ -12,9 +12,7 @@ data_source: docs.cloud.google.com
 
 The BigQuery Reservation API lets you purchase dedicated slots (called [*commitments*](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#slot_commitments) ), create pools of slots (called [*reservations*](https://docs.cloud.google.com/bigquery/docs/reservations-intro#reservations) ), and assign projects, folders, and organizations to those reservations.
 
-A *capacity commitment* is a purchase of BigQuery compute capacity for some minimum duration of time. Purchasing a capacity commitment is optional when creating a reservation with an [edition](https://docs.cloud.google.com/bigquery/docs/editions-intro) , but can provide cost savings.
-
-Commitments are a regional resource. Commitments purchased in one region or multi-region cannot be used in any other regions or multi-regions. Commitments cannot be moved between regions or between regions and multi-regions.
+A *capacity commitment* is a purchase of regional BigQuery compute capacity for a minimum duration, which can provide cost savings when using an [edition](https://docs.cloud.google.com/bigquery/docs/editions-intro) . This document shows you how to manage legacy commitments, including purchasing, viewing, updating, and deleting commitments.
 
 ## Enable the Reservations API
 

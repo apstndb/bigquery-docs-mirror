@@ -1,17 +1,14 @@
 ---
 name: documents/docs.cloud.google.com/bigquery/docs/filtering-labels
 uri: https://docs.cloud.google.com/bigquery/docs/filtering-labels
-title: Filtering resources using labels
+title: Filter resources using labels
 description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
 data_source: docs.cloud.google.com
 ---
 
-# Filtering resources using labels
+# Filter resources using labels
 
-To filter resources using labels, you can do one of the following:
-
-- Use the search bar in the Google Cloud console.
-- Create a filter specification for use in the API, bq command-line tool, or client libraries.
+To locate specific datasets, tables, and views, you can filter resources by label. This document shows you how to filter resources using the Google Cloud console search bar or a filter specification in the API, bq command-line tool, or client libraries.
 
 ## Limitations
 

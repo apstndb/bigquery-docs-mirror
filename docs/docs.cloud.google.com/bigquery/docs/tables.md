@@ -92,28 +92,38 @@ To create an empty table with a schema definition:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the left pane, click **Explorer** .
+2.  In the left pane, click **Explorer** . If you don't see the left pane, click **Expand left pane** to open the pane.
 
 3.  In the **Explorer** pane, expand your project, click **Datasets** , and then select a dataset.
 
-4.  In the **Dataset info** section, click **Create table** .
+4.  In the dataset details pane, click **Create Table** .
 
 5.  In the **Create table** pane, specify the following details:
     1.  In the **Source** section, select **Empty table** in the **Create table from** list.
+
     2.  In the **Destination** section, specify the following details:
         1.  For **Dataset** , select the dataset in which you want to create the table.
         2.  In the **Table** field, enter the name of the table that you want to create.
         3.  Verify that the **Table type** field is set to **Native table** .
+
     3.  In the **Schema** section, enter the [schema](https://docs.cloud.google.com/bigquery/docs/schemas) definition. You can enter schema information manually by using one of the following methods:
-        - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
+        - Option 1: Click the **Edit as text** toggle and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](https://docs.cloud.google.com/bigquery/docs/schemas#specifying_a_json_schema_file) . You can view the schema of an existing table in JSON format by entering the following command:
 
           ```bash
           bq show --format=prettyjson dataset.table
           ```
 
-        - Option 2: Click **Add field** and enter the table schema. Specify each field's **Name** , [**Type**](https://docs.cloud.google.com/bigquery/docs/schemas#standard_sql_data_types) , and [**Mode**](https://docs.cloud.google.com/bigquery/docs/schemas#modes) .
-    4.  Optional: Specify **Partition and cluster settings** . For more information, see [Creating partitioned tables](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables) .
-    5.  Optional: In the **Advanced options** section, if you want to use a customer-managed encryption key, then select the **Use a customer-managed encryption key (CMEK)** option. By default, BigQuery [encrypts customer content stored at rest](https://docs.cloud.google.com/docs/security/encryption/default-encryption) by using a Google-owned and Google-managed encryption key.
+        - Option 2: Click **Add field** and enter the table schema. Specify the **Field name** , [**Type**](https://docs.cloud.google.com/bigquery/docs/schemas#standard_sql_data_types) , and [**Mode**](https://docs.cloud.google.com/bigquery/docs/schemas#modes) for each field.
+
+    4.  Optional: Specify the **Partitioning settings** and **Cluster settings** . For more information, see [Creating partitioned tables](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables) .
+
+    5.  Optional: To use a customer-managed encryption key, expand the **Advanced options** section and do the following:
+
+        1.  For **Encryption** , select **Cloud KMS key** .
+        2.  In the **Select a Cloud KMS key** list, select a key.
+
+        By default, BigQuery [encrypts customer content stored at rest](https://docs.cloud.google.com/docs/security/encryption/default-encryption) by using a Google-owned and Google-managed encryption key.
+
     6.  Click **Create table** .
 
 > **Note:** When you create an empty table using the Google Cloud console, you cannot add a label, description, or expiration time. You can add these optional properties when you create a table using the bq command-line tool or API. After you create a table in the Google Cloud console, you can add an expiration, description, and labels.
@@ -805,7 +815,7 @@ To create a table from a query result, write the results to a destination table.
 
     ![Set destination](https://docs.cloud.google.com/static/bigquery/images/set-destination.png)
 
-7.  In the **Destination** section, select the **Dataset** in which you want to create the table, and then choose a **Table Id** .
+7.  In the **Destination** section, select the **Dataset** in which you want to create the table, and then enter a **Table Id** .
 
 8.  In the **Destination table write preference** section, choose one of the following:
 
@@ -819,7 +829,7 @@ To create a table from a query result, write the results to a destination table.
 
 11. Click **Run** . This creates a query job that writes the query results to the table you specified.
 
-Alternatively, if you forget to specify a destination table before running your query, you can copy the cached results table to a permanent table by clicking the [**Save Results**](https://docs.cloud.google.com/bigquery/docs/tables#save-query-results) button above the editor.
+Alternatively, if you forget to specify a destination table before running your query, you can copy the cached results table to a permanent table by clicking **Save results** \> **BigQuery table** in the query results pane.
 
 ### SQL
 
@@ -1216,15 +1226,21 @@ To get information about tables:
 
 ### Console
 
-1.  In the navigation panel, in the **Resources** section, expand your project, and then select a dataset.
+1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  Click the dataset name to expand it. The tables and views in the dataset appear.
+2.  In the left pane, click **Explorer** :
 
-3.  Click the table name.
+    ![](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
 
-4.  In the **Details** panel, click **Details** to display the table's description and table information.
+    If you don't see the left pane, click **Expand left pane** to open the pane.
 
-5.  Optionally, switch to the **Schema** tab to view the table's schema definition.
+3.  In the **Explorer** pane, expand your project, click **Datasets** , and then select a dataset.
+
+4.  Click **Overview \> Tables** , and then select a table.
+
+5.  Click the **Details** tab to display the table's description and table information.
+
+6.  Optional: Click the **Schema** tab to view the table's schema definition.
 
 ### bq
 
@@ -2769,9 +2785,19 @@ To list the tables in a dataset:
 
 ### Console
 
-1.  In the Google Cloud console, in the navigation pane, click your dataset to expand it. This displays the tables and views in the dataset.
+1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  Scroll through the list to see the tables in the dataset. Tables and views are identified by different icons.
+2.  In the left pane, click **Explorer** :
+
+    ![](https://docs.cloud.google.com/static/bigquery/images/explorer-tab.png)
+
+    If you don't see the left pane, click **Expand left pane** to open the pane.
+
+3.  In the **Explorer** pane, expand your project, click **Datasets** , and then select a dataset.
+
+4.  Click **Overview \> Tables** .
+
+5.  Scroll through the list to see the tables in the dataset. Tables and views are identified by the values in the **Type** column.
 
 ### bq
 
@@ -3061,9 +3087,11 @@ To browse audit logs, you need the `roles/logging.privateLogViewer` role. For mo
 
 You can access audit information from the Google Cloud console, `gcloud` command line, REST API, and all supported languages using client libraries. The logging filter shown in the following example can be used regardless of method used.
 
-1.  In the Google Cloud console, go to the **Logging** page.
+1.  In the Google Cloud console, go to the **Logs Explorer** page.
 
-2.  Use the following query to access the audit data:
+2.  If you don't see the query editor, click the **Show query** toggle.
+
+3.  In the query editor, enter the following query, and then click **Run query** :
 
     ```
     logName = "projects/PROJECT_ID/logs/cloudaudit.googleapis.com%2Factivity"

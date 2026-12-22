@@ -1,14 +1,14 @@
 ---
 name: documents/docs.cloud.google.com/bigquery/docs/updating-labels
 uri: https://docs.cloud.google.com/bigquery/docs/updating-labels
-title: Updating labels
+title: Update labels
 description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
 data_source: docs.cloud.google.com
 ---
 
-# Updating labels
+# Update labels
 
-This page explains how to update labels on BigQuery resources.
+You can add or modify labels on BigQuery datasets, tables, views, and reservations to keep resource metadata current. This document shows you how to update labels across those resources, resubmit jobs to change job labels, and convert dataset, table, or view labels to tags.
 
 ## Before you begin
 

@@ -76,11 +76,11 @@ To load data from a Datastore export metadata file:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the left pane, click **Explorer** .
+2.  In the left pane, click **Explorer** . If you don't see the left pane, click **Expand left pane** to open the pane.
 
 3.  In the **Explorer** pane, expand your project, click **Datasets** , and then select a dataset.
 
-4.  In the **Dataset info** section, click **Create table** .
+4.  In the dataset details pane, click **Create Table** .
 
 5.  In the **Create table** pane, specify the following details:
     1.  In the **Source** section, select **Google Cloud Storage** in the **Create table from** list. Then, do the following:
@@ -92,11 +92,11 @@ To load data from a Datastore export metadata file:
         2.  In the **Table** field, enter the name of the table that you want to create.
         3.  Verify that the **Table type** field is set to **Native table** .
     3.  In the **Schema** section, no action is necessary. The schema is inferred for a Datastore export.
-    4.  Optional: Specify **Partition and cluster settings** . For more information, see [Creating partitioned tables](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables) .
+    4.  Optional: Specify the **Partitioning settings** and **Cluster settings** . For more information, see [Creating partitioned tables](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables) .
     5.  Click **Advanced options** and do the following:
         - For **Write preference** , leave **Write if empty** selected. This option creates a new table and loads your data into it.
         - If you want to ignore values in a row that are not present in the table's schema, then select **Unknown values** .
-        - For **Encryption** , click **Customer-managed key** to use a [Cloud Key Management Service key](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption) . If you leave the **Google-managed key** setting, BigQuery [encrypts the data at rest](https://docs.cloud.google.com/docs/security/encryption/default-encryption) .
+        - For **Encryption** , to use a [Cloud Key Management Service key](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption) , select **Cloud KMS key** , and then select a key in the **Select a Cloud KMS key** list. If you leave **Google-managed encryption key** selected, BigQuery [encrypts the data at rest](https://docs.cloud.google.com/docs/security/encryption/default-encryption) .
 
         For information about the available options, see [Datastore options](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-datastore#cloud_datastore_options) .
     6.  Click **Create table** .
@@ -153,11 +153,11 @@ To overwrite an existing table with Datastore export data:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
-2.  In the left pane, click **Explorer** .
+2.  In the left pane, click **Explorer** . If you don't see the left pane, click **Expand left pane** to open the pane.
 
 3.  In the **Explorer** pane, expand your project, click **Datasets** , and then select a dataset.
 
-4.  In the **Dataset info** section, click **Create table** .
+4.  In the dataset details pane, click **Create Table** .
 
 5.  In the **Create table** pane, specify the following details:
     1.  In the **Source** section, select **Google Cloud Storage** in the **Create table from** list. Then, do the following:
@@ -175,11 +175,11 @@ To overwrite an existing table with Datastore export data:
 
 > **Note:** It is possible to modify the table's schema when you append or overwrite it. For more information about supported schema changes during a load operation, see [Modifying table schemas](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas) .
 
-1.  Optional: Specify **Partition and cluster settings** . For more information, see [Creating partitioned tables](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables) . You cannot convert a table to a partitioned or clustered table by appending or overwriting it. The Google Cloud console does not support appending to or overwriting partitioned or clustered tables in a load job.
+1.  Optional: Specify the **Partitioning settings** and **Cluster settings** . For more information, see [Creating partitioned tables](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables) . You cannot convert a table to a partitioned or clustered table by appending or overwriting it. The Google Cloud console does not support appending to or overwriting partitioned or clustered tables in a load job.
 2.  Click **Advanced options** and do the following:
     - For **Write preference** , choose **Append to table** or **Overwrite table** .
     - If you want to ignore values in a row that are not present in the table's schema, then select **Unknown values** .
-    - For **Encryption** , click **Customer-managed key** to use a [Cloud Key Management Service key](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption) . If you leave the **Google-managed key** setting, BigQuery [encrypts the data at rest](https://docs.cloud.google.com/docs/security/encryption/default-encryption) .
+    - For **Encryption** , to use a [Cloud Key Management Service key](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption) , select **Cloud KMS key** , and then select a key in the **Select a Cloud KMS key** list. If you leave **Google-managed encryption key** selected, BigQuery [encrypts the data at rest](https://docs.cloud.google.com/docs/security/encryption/default-encryption) .
 
     For information about the available options, see [Datastore options](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-datastore#cloud_datastore_options) .
 3.  Click **Create table** .

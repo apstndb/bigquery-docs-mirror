@@ -98,7 +98,7 @@ Use the following procedure to write your query results to a permanent table. To
 
     ![Set destination](https://docs.cloud.google.com/static/bigquery/images/set-destination.png)
 
-7.  In the **Destination** section, select the **Dataset** in which you want to create the table, and then choose a **Table Id** .
+7.  In the **Destination** section, select the **Dataset** in which you want to create the table, and then enter a **Table Id** .
 
 8.  In the **Destination table write preference** section, choose one of the following:
 
@@ -112,7 +112,7 @@ Use the following procedure to write your query results to a permanent table. To
 
 11. Click **Run** . This creates a query job that writes the query results to the table you specified.
 
-Alternatively, if you forget to specify a destination table before running your query, you can copy the cached results table to a permanent table by clicking the [**Save Results**](https://docs.cloud.google.com/bigquery/docs/writing-results#save-query-results) button above the editor.
+Alternatively, if you forget to specify a destination table before running your query, you can copy the cached results table to a permanent table by clicking **Save results** \> **BigQuery table** in the query results pane.
 
 ### SQL
 

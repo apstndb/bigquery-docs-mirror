@@ -1,20 +1,14 @@
 ---
 name: documents/docs.cloud.google.com/bigquery/docs/deleting-labels
 uri: https://docs.cloud.google.com/bigquery/docs/deleting-labels
-title: Deleting labels
+title: Delete labels
 description: A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time.
 data_source: docs.cloud.google.com
 ---
 
-# Deleting labels
+# Delete labels
 
-You can delete a label from a dataset, table, or view by:
-
-- Using the Google Cloud console
-- Using SQL [DDL statements](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language)
-- Using the bq command-line tool's `bq update` command
-- Calling the [`datasets.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/patch) or [`tables.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch) API methods
-- Using the client libraries
+When you no longer need labels, you can delete them from BigQuery datasets, tables, views, and reservations. This document shows you how to delete labels using tools such as the Google Cloud console, SQL [DDL statements](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language) , the bq command-line tool, client libraries, and the REST API.
 
 ## Before you begin
 

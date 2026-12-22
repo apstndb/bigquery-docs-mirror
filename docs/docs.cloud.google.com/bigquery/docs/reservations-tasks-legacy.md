@@ -12,7 +12,7 @@ data_source: docs.cloud.google.com
 
 The BigQuery Reservation API lets you purchase dedicated slots (called [*commitments*](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#slot_commitments) ), create pools of slots (called [*reservations*](https://docs.cloud.google.com/bigquery/docs/reservations-intro#reservations) ), and assign projects, folders, and organizations to those reservations.
 
-Reservations allow you to assign a dedicated number of slots to a workload. For example, you might not want a production workload to compete with test workloads for slots. You could create a reservation named `prod` and assign your production workloads to this reservation. For more information, see [Reservations](https://docs.cloud.google.com/bigquery/docs/reservations-intro#reservations) .
+Legacy reservations let you allocate dedicated slots to specific workloads, such as isolating production queries from test workloads. This document shows you how to create, update, and delete legacy reservations, and add the BigQuery Reservation API to VPC Service Controls. For conceptual details, see [Reservations](https://docs.cloud.google.com/bigquery/docs/reservations-intro#reservations) .
 
 ## Create reservations
 

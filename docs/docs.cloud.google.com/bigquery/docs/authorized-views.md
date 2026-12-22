@@ -221,13 +221,19 @@ To create an authorized view, choose one of the following options. For complete 
 
 5.  Grant [necessary permissions](https://docs.cloud.google.com/bigquery/docs/authorized-views#user_permissions_on_the_project_and_dataset_for_the_view) to users who can use the authorized view.
 
-6.  In the **Explorer** pane, select the dataset used in the source query.
+6.  In the left pane, click **Explorer** .
 
-7.  In the **Details** pane, click **Sharing** \> **Authorize views** .
+    If you don't see the left pane, click **Expand left pane** to open the pane.
 
-8.  In the **Authorized views** pane, for **Authorized view** , type the fully qualified name of the view, in the format ` PROJECT_ID ` . ` DATASET_ID ` . ` VIEW_NAME ` .
+7.  In the **Explorer** pane, expand your project, and then click **Datasets** .
 
-9.  Click **Add authorization** .
+8.  On the **Datasets** page, click the dataset used in the source query.
+
+9.  In the details pane, click **Share \> Authorize Views** .
+
+10. In the **Authorized views** pane, in the **Authorized View** field, enter the fully qualified name of the view, in the format ` PROJECT_ID ` . ` DATASET_ID ` . ` VIEW_NAME ` .
+
+11. Click **Add authorization** .
 
 ### Terraform
 
@@ -400,13 +406,13 @@ To remove authorization to a view, select one of the following options:
 
     If you don't see the left pane, click **Expand left pane** to open the pane.
 
-3.  In the **Explorer** pane, expand your project, click **Datasets** , and then select a dataset.
+3.  In the **Explorer** pane, expand your project, and then click **Datasets** .
 
-4.  Click **Overview \> Tables** , and then select a table.
+4.  On the **Datasets** page, click the source dataset.
 
-5.  Click **Sharing** \> **Authorize views** .
+5.  In the details pane, click **Share \> Authorize Views** .
 
-6.  Click to **Remove authorization** .
+6.  In the **Authorized views** pane, click **Remove authorization** next to the view that you want to remove.
 
 7.  Click **Close** .
 

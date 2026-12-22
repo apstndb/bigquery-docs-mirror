@@ -257,7 +257,7 @@ In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name
 <p><strong>Audit logs:</strong> Admin Activity and Data Access logs for creating, updating, deleting, listing, and starting transfer configurations and runs. See <a href="https://docs.cloud.google.com/bigquery/docs/audit-logging">BigQuery Data Transfer Service audit logging</a> .</p></td>
 </tr>
 <tr class="even">
-<th>BigLake catalogs and tables</th>
+<th>Lakehouse catalogs and tables</th>
 <td><p><strong>Information schema views:</strong></p>
 <ul>
 <li><a href="https://docs.cloud.google.com/bigquery/docs/information-schema-tables"><code>TABLES</code></a> : table metadata</li>
@@ -265,7 +265,7 @@ In the following table, an asterisk ( `*` ) in an `INFORMATION_SCHEMA` view name
 </ul></td>
 <td><p><strong>API services:</strong> <code>biglake .googleapis.com</code> and <code>bigquery .googleapis.com</code> .</p>
 <p><strong>Audited resources:</strong> metastore catalogs, databases, tables, and partitions in <code>MetastoreService</code> and <code>HiveMetastore Service</code> , and Apache Iceberg catalogs, namespaces, and tables in <code>IcebergCatalog Service</code> (monitored resources: <code>audited_resource</code> and <code>bigquery_dataset</code> ).</p>
-<p><strong>Audit logs:</strong> Admin Activity and Data Access logs for catalog, database, namespace, table, partition, and catalog IAM policy operations. See <a href="https://docs.cloud.google.com/bigquery/docs/biglake-audit-logging">BigLake audit logging</a> .</p></td>
+<p><strong>Audit logs:</strong> Admin Activity and Data Access logs for catalog, database, namespace, table, partition, and catalog IAM policy operations. See <a href="https://docs.cloud.google.com/bigquery/docs/biglake-audit-logging">Lakehouse audit logging</a> .</p></td>
 </tr>
 <tr class="odd">
 <th>BigQuery Migration Service</th>

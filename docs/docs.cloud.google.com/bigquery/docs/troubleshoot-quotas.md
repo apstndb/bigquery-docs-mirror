@@ -523,7 +523,7 @@ This error occurs when a query that invokes a Python UDF exceeds the rate limits
 
 **Error message**
 
-`Resources exceeded during query execution: Python user-defined function execution exceeded rate limits or capacity. Check https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas for more details.`
+`Resources exceeded during query execution: Python user-defined function execution exceeded rate limits or capacity. Check https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas#ts-python-udf-execution-rate-limits for more details.`
 
 #### Resolution
 
