@@ -260,7 +260,7 @@ This option accepts the following values:
 
   All rows with split values smaller than the threshold are used as training data. The remaining rows, including those with `NULL` values, are used as evaluation data.
 
-  Use the [`DATA_SPLIT_COL` option](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-tuned#data_split_col) option to identify the column that contains the data split information.
+  Use the [`DATA_SPLIT_COL` option](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-tuned#data_split_col) to identify the column that contains the data split information.
 
 - `NO_SPLIT` : No data split; all input data is used as training data.
 

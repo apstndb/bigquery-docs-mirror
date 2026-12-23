@@ -408,9 +408,9 @@ For example, the following sample code contains comments preceding every stateme
 DECLARE x DATE DEFAULT CURRENT_DATE();
 -- Incurs the cost of scanning string_col from dataset.table.
 DECLARE y STRING DEFAULT (SELECT MAX(string_col) FROM dataset.table);
--- Incurs the cost of copying the data from dataset.big_table.  Once the
--- table is created, you are not charged for storage while the rest of the
--- multi-statement query runs.
+-- Incurs the cost of copying the data from dataset.big_table. You are charged
+-- for storing the temporary table until you drop it or it expires after 24
+-- hours.
 CREATE TEMP TABLE t AS SELECT * FROM dataset.big_table;
 -- Incurs the cost of scanning column1 from temporary table t.
 SELECT column1 FROM t;

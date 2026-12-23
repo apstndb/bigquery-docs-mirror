@@ -75,6 +75,95 @@ The following permissions are required to create and manage data profile scans:
 
 You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
+If you have the necessary permissions to manage IAM access in your project, you can grant the roles that match your responsibilities:
+
+- To create, run, update, and delete data profile scans, grant the Dataplex DataScan Editor ( `roles/dataplex.dataScanEditor` ) role on the project containing the data scan:
+
+  ```bash
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="user:USER_EMAIL" \
+      --role="roles/dataplex.dataScanEditor"
+  ```
+
+- To view data profile scan metadata, jobs, and history, grant the Dataplex DataScan Viewer ( `roles/dataplex.dataScanViewer` ) role on the project containing the data scan:
+
+  ```bash
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="user:USER_EMAIL" \
+      --role="roles/dataplex.dataScanViewer"
+  ```
+
+  Viewing scan results requires the [Dataplex DataScan DataViewer role](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex#dataplex.dataScanDataViewer) ( `roles/dataplex.dataScanDataViewer` ).
+
+- To publish data profile scan results to Knowledge Catalog, grant the Dataplex Catalog Editor ( `roles/dataplex.catalogEditor` ) role on the `@bigquery` entry group:
+
+  ```bash
+  gcloud dataplex entry-groups add-iam-policy-binding @bigquery \
+      --location=LOCATION \
+      --project=PROJECT_ID \
+      --member="user:USER_EMAIL" \
+      --role="roles/dataplex.catalogEditor"
+  ```
+
+- To run data profile scans, grant the BigQuery Job User ( `roles/bigquery.jobUser` ) role on the project running the scan:
+
+  ```bash
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="user:USER_EMAIL" \
+      --role="roles/bigquery.jobUser"
+  ```
+
+- To view published data profile scan results in BigQuery on the **Data profile** tab and read BigQuery tables being scanned, grant the BigQuery Data Viewer ( `roles/bigquery.dataViewer` ) role on the project:
+
+  ```bash
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="user:USER_EMAIL" \
+      --role="roles/bigquery.dataViewer"
+  ```
+
+  Roles granted at the project level apply to all datasets and tables in the project. To follow the principle of least privilege, you can grant access on a specific dataset or table instead. For more information, see [Grant access to a dataset](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#grant_access_to_a_dataset) and [Grant access to a table or view](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#grant_access_to_a_table_or_view) .
+
+- To run data profile scans against BigQuery external tables that use Cloud Storage data, grant the Storage Object Viewer ( `roles/storage.objectViewer` ) role on the Cloud Storage bucket:
+
+  ```bash
+  gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
+      --member="user:USER_EMAIL" \
+      --role="roles/storage.objectViewer"
+  ```
+
+- To list objects in the Cloud Storage bucket when scanning BigQuery external tables, grant the Storage Legacy Bucket Reader ( `roles/storage.legacyBucketReader` ) role on the Cloud Storage bucket:
+
+  ```bash
+  gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
+      --member="user:USER_EMAIL" \
+      --role="roles/storage.legacyBucketReader"
+  ```
+
+- To run data profile scans for Apache Iceberg, Apache Hive, and SAP Business Data Cloud (SAP BDC) Delta Lake tables managed by Google Cloud Lakehouse, grant the BigLake Viewer ( `roles/biglake.viewer` ) role on the project:
+
+  ```bash
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="user:USER_EMAIL" \
+      --role="roles/biglake.viewer"
+  ```
+
+- To export data profile scan results to a BigQuery table, grant the BigQuery Data Editor ( `roles/bigquery.dataEditor` ) role on the project:
+
+  ```bash
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="user:USER_EMAIL" \
+      --role="roles/bigquery.dataEditor"
+  ```
+
+  Roles granted at the project level apply to all datasets and tables in the project. To follow the principle of least privilege, grant this role only on the target export dataset or table instead. For more information, see [Grant access to a dataset](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#grant_access_to_a_dataset) and [Grant access to a table or view](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam#grant_access_to_a_table_or_view) .
+
+Replace the following:
+
+- `PROJECT_ID` : your Google Cloud project ID.
+- `LOCATION` : the Google Cloud location of the `@bigquery` entry group, such as `us` or `us-central1` .
+- `BUCKET_NAME` : the name of the Cloud Storage bucket.
+- `USER_EMAIL` : your user account email address. For example, `dana@example.com` .
+
 ### Knowledge Catalog service account roles and permissions
 
 Whichever [execution identity](https://docs.cloud.google.com/knowledge-catalog/docs/data-profiling-overview#execution_identity) you select (the default Knowledge Catalog Service Agent, a custom service account, or End-User Credentials), that identity requires the following roles and permissions to run the data profile scan jobs in the backend and export results.

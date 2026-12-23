@@ -41,7 +41,7 @@ You can run multiple DML statements concurrently, where BigQuery queues several 
 
 ### Transform data with materialized views
 
-[Materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) views are precomputed views that periodically cache the results of a SQL query for increased performance and efficiency. BigQuery leverages precomputed results from materialized views and whenever possible reads only changes from the base tables to compute up-to-date results.
+[Materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) are precomputed views that periodically cache the results of a SQL query for increased performance and efficiency. BigQuery leverages precomputed results from materialized views and whenever possible reads only changes from the base tables to compute up-to-date results.
 
 Materialized views are precomputed in the background when the base tables change. Any incremental data changes from the base tables are automatically added to the materialized views, with no user action required.
 

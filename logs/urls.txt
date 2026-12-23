@@ -147,7 +147,7 @@ https://docs.cloud.google.com/bigquery/docs/create-authorized-views	2026-12-11T0
 https://docs.cloud.google.com/bigquery/docs/create-bigtable-external-table	2026-12-11T08:05:33Z
 https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection	2026-12-17T21:07:47Z
 https://docs.cloud.google.com/bigquery/docs/create-cloud-storage-table-biglake	2026-12-11T08:05:33Z
-https://docs.cloud.google.com/bigquery/docs/create-conversations	2026-12-18T00:38:34Z
+https://docs.cloud.google.com/bigquery/docs/create-conversations	2026-12-22T18:30:47Z
 https://docs.cloud.google.com/bigquery/docs/create-data-agents	2026-12-18T18:38:43Z
 https://docs.cloud.google.com/bigquery/docs/create-delta-lake-table	2026-12-11T08:05:33Z
 https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model	2026-12-11T08:05:33Z
@@ -167,13 +167,13 @@ https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption	2026-12-
 https://docs.cloud.google.com/bigquery/docs/data-analysis-tools-intro	2026-11-12T21:29:18Z
 https://docs.cloud.google.com/bigquery/docs/data-canvas	2026-12-16T00:47:37Z
 https://docs.cloud.google.com/bigquery/docs/data-clean-rooms	2026-12-17T06:23:24Z
-https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines	2026-12-18T11:44:13Z
+https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines	2026-12-22T19:19:04Z
 https://docs.cloud.google.com/bigquery/docs/data-governance	2026-12-19T03:16:15Z
 https://docs.cloud.google.com/bigquery/docs/data-insights	2026-12-11T08:06:54Z
 https://docs.cloud.google.com/bigquery/docs/data-manipulation-language	2026-12-11T08:06:54Z
 https://docs.cloud.google.com/bigquery/docs/data-prep-get-suggestions	2026-11-12T06:26:25Z
 https://docs.cloud.google.com/bigquery/docs/data-prep-introduction	2026-12-14T08:29:31Z
-https://docs.cloud.google.com/bigquery/docs/data-profile-scan	2026-12-11T08:06:54Z
+https://docs.cloud.google.com/bigquery/docs/data-profile-scan	2026-12-23T07:29:35Z
 https://docs.cloud.google.com/bigquery/docs/data-quality-scan	2026-12-17T08:45:10Z
 https://docs.cloud.google.com/bigquery/docs/data-replication	2026-12-11T08:06:54Z
 https://docs.cloud.google.com/bigquery/docs/data-types	2026-10-02T03:51:49Z
@@ -516,7 +516,7 @@ https://docs.cloud.google.com/bigquery/docs/model-monitoring-overview	2026-12-11
 https://docs.cloud.google.com/bigquery/docs/model-overview	2026-11-25T20:17:21Z
 https://docs.cloud.google.com/bigquery/docs/monitoring	2026-12-21T22:33:44Z
 https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard	2026-12-18T10:03:24Z
-https://docs.cloud.google.com/bigquery/docs/multi-statement-queries	2026-12-17T18:05:28Z
+https://docs.cloud.google.com/bigquery/docs/multi-statement-queries	2026-12-22T21:04:00Z
 https://docs.cloud.google.com/bigquery/docs/multimodal-data-sql-tutorial	2026-12-11T08:02:17Z
 https://docs.cloud.google.com/bigquery/docs/mysql-federated-queries	2026-12-11T08:02:17Z
 https://docs.cloud.google.com/bigquery/docs/mysql-transfer	2026-12-11T08:02:17Z
@@ -988,7 +988,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/proje
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservationGroups/delete	2025-12-19T17:36:29Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservationGroups/get	2025-12-19T17:36:29Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservationGroups/list	2025-12-19T17:36:29Z
-https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations	2026-09-22T15:44:52Z
+https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations	2026-12-23T03:59:10Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments	2026-12-19T21:16:43Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments/create	2026-12-19T21:16:43Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments/delete	2025-10-17T21:04:20Z
@@ -1013,7 +1013,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/proje
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations/updateBiReservation	2025-10-17T21:04:25Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations/upgradeEdition	2026-10-29T17:34:00Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc	2026-10-29T17:34:00Z
-https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc/google.cloud.bigquery.reservation.v1	2026-12-19T21:16:43Z
+https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc/google.cloud.bigquery.reservation.v1	2026-12-23T03:59:10Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc/google.iam.v1	2025-10-17T21:04:32Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc/google.rpc	2025-10-17T21:03:18Z
 https://docs.cloud.google.com/bigquery/docs/reference/reservations/rpc/google.type	2025-10-17T21:03:59Z
@@ -1155,7 +1155,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-sy
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https	2026-12-11T08:12:15Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-open	2026-12-17T21:07:47Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service	2026-12-11T08:12:15Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-tuned	2026-12-11T08:12:15Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-tuned	2026-12-22T19:22:36Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow	2026-12-11T08:12:15Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tflite	2026-12-11T08:12:15Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series	2026-12-11T08:12:15Z
@@ -1269,7 +1269,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_fun
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators	2026-12-17T19:35:23Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax	2026-12-11T08:03:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language	2026-12-11T08:03:38Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax	2026-12-17T16:55:27Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax	2026-12-22T22:41:45Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions	2026-12-11T08:03:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions	2026-12-16T17:51:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/security_functions	2026-12-11T08:03:33Z
@@ -1407,7 +1407,7 @@ https://docs.cloud.google.com/bigquery/docs/transfer-changes	2026-12-11T08:02:41
 https://docs.cloud.google.com/bigquery/docs/transfer-custom-constraints	2026-12-11T08:02:41Z
 https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications	2026-11-11T04:24:59Z
 https://docs.cloud.google.com/bigquery/docs/transfer-troubleshooting	2026-12-11T08:02:41Z
-https://docs.cloud.google.com/bigquery/docs/transform-intro	2026-10-27T16:56:43Z
+https://docs.cloud.google.com/bigquery/docs/transform-intro	2026-12-22T19:22:36Z
 https://docs.cloud.google.com/bigquery/docs/translate-text	2026-12-11T08:02:41Z
 https://docs.cloud.google.com/bigquery/docs/troubleshoot-access-control	2026-12-11T08:02:41Z
 https://docs.cloud.google.com/bigquery/docs/troubleshoot-audit-logs	2026-12-16T17:37:08Z
