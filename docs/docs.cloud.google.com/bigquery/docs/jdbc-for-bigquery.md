@@ -196,7 +196,7 @@ To establish a connection between your Java application and BigQuery with the JD
 
 JDBC driver connection properties are configuration parameters that you include in the connection string or pass through setter methods when you [establish a connection](https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery#establish_a_connection) to a database. The following connection properties are supported by the JDBC driver for BigQuery.
 
-> **Note:** All connection property names are case-insensitive. Boolean connection properties accept both `TRUE` / `FALSE` and `1` / `0` .
+> **Note:** All connection property names are case-insensitive. Boolean connection properties accept both `TRUE` / `FALSE` and `1` / `0` . A `Properties` object or `DataSource` setter methods override the JDBC URL, replacing the `Labels` and `QueryProperties` values instead of merging them. The driver treats empty strings and empty maps as unset.
 
 <table>
 <colgroup>
@@ -274,7 +274,7 @@ JDBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="even">
 <td><code>BYOID_TokenUri</code></td>
-<td>The Security Token Service token exchange endpoint.</td>
+<td>The Security Token Service token exchange endpoint URI (must be a valid HTTPS URL). Applies only to inline <code>BYOID_*</code> properties, not external account JSON files or <code>OAuthPvtKey</code> payloads. When you omit this property, the driver derives the URI as <code>https://sts. </code><var translate="no"> UNIVERSE_DOMAIN </var><code> /v1/token</code> , using your explicit <code>UniverseDomain</code> value.</td>
 <td><code>https://sts.googleapis.com/v1/token</code></td>
 <td>String</td>
 <td>No</td>
@@ -351,14 +351,14 @@ JDBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="odd">
 <td><code>EndpointOverrides</code></td>
-<td>Custom endpoints to overwrite the following:<br />
+<td>Specifies custom endpoints to override the following keys:<br />
 
 <ul>
 <li><code>BIGQUERY=https://bigquery.googleapis.com</code></li>
-<li><code>READ_API=https://bigquerystorage.googleapis.com</code></li>
-<li><code>OAUTH2=https://oauth2.googleapis.com</code></li>
-<li><code>STS=https://sts.googleapis.com</code></li>
-</ul></td>
+<li><code>READ_API=https://bigquerystorage.googleapis.com</code> (the Storage Read API and the Storage Write API (gRPC))</li>
+<li><code>OAUTH2=https://oauth2.googleapis.com/token</code> (OAuth token endpoint for <code>OAuthType=0</code> , <code>OAuthType=1</code> , and <code>OAuthType=2</code> refresh tokens)</li>
+</ul>
+<code>OAUTH2</code> applies only when exchanging tokens and doesn't apply to <code>OAuthType=3</code> or <code>OAuthType=4</code> . <code>STS</code> isn't supported and is ignored. To set a custom Security Token Service endpoint, use <code>BYOID_TokenUri</code> or <code>token_url</code> in your external account JSON.</td>
 <td>N/A</td>
 <td>Comma-separated string</td>
 <td>No</td>
@@ -421,7 +421,7 @@ JDBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="even">
 <td><code>Labels</code></td>
-<td>Labels that are associated with the query to organize and group query jobs.</td>
+<td>Labels that are associated with the query to organize and group query jobs. The driver rejects duplicate or empty keys in JDBC URL or <code>Properties</code> strings.</td>
 <td>N/A</td>
 <td>Map&lt;String, String&gt;</td>
 <td>No</td>
@@ -449,7 +449,9 @@ JDBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="even">
 <td><code>ListenerPoolSize</code></td>
-<td>The listener pool size, if connection pooling is enabled.</td>
+<td>The listener pool size, if connection pooling is enabled ( <code>0</code> means unbounded).<br />
+<br />
+Registering any external <code>ConnectionEventListener</code> (even a passive observer) on a <code>PooledConnection</code> permanently detaches it from the built-in pool of <code>PooledConnectionDataSource</code> . Removing the listener doesn't reattach it, and you must close the <code>PooledConnection</code> .</td>
 <td><code>10</code></td>
 <td>Long</td>
 <td>No</td>
@@ -618,7 +620,7 @@ JDBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="odd">
 <td><code>QueryProperties</code></td>
-<td><a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/ConnectionProperty">REST connection properties</a> that customize query behavior.</td>
+<td><a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/ConnectionProperty">REST connection properties</a> that customize query behavior. The driver rejects duplicate or empty keys in JDBC URL or <code>Properties</code> strings. It also rejects multiple <code>session_id</code> keys that differ only by case in the effective value.</td>
 <td>N/A</td>
 <td>Map&lt;String, String&gt;</td>
 <td>No</td>
@@ -723,8 +725,10 @@ JDBC driver connection properties are configuration parameters that you include 
 </tr>
 <tr class="even">
 <td><code>UniverseDomain</code></td>
-<td>The top-level domain that's associated with your organization's Google Cloud resources.</td>
-<td><code>googleapis.com</code></td>
+<td>The top-level domain that's associated with your organization's Google Cloud resources. Configures BigQuery, Storage Read API, Storage Write API (gRPC), Logging, and Trace client endpoints.<br />
+<br />
+Service account JSON keys, external account JSON, and Application Default Credentials keep their own <code>universe_domain</code> (default: <code>googleapis.com</code> ) and aren't overridden by <code>UniverseDomain</code> or <code>GOOGLE_CLOUD_UNIVERSE_DOMAIN</code> . For a custom universe, include the <code>universe_domain</code> field in your service account JSON key. <code>GOOGLE_CLOUD_UNIVERSE_DOMAIN</code> configures client endpoints only. Explicit <code>UniverseDomain</code> applies to non-JSON credentials, though <code>google-auth-library-java</code> rejects user-credential token refreshes ( <code>OAuthType=1</code> and <code>OAuthType=2</code> refresh tokens) outside <code>googleapis.com</code> .</td>
+<td>N/A (client endpoints fall back to <code>GOOGLE_CLOUD_UNIVERSE_DOMAIN</code> , then <code>googleapis.com</code> )</td>
 <td>String</td>
 <td>No</td>
 </tr>

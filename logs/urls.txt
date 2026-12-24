@@ -399,7 +399,7 @@ https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads	2026-12
 https://docs.cloud.google.com/bigquery/docs/introduction-sql	2026-12-14T09:36:19Z
 https://docs.cloud.google.com/bigquery/docs/iterate-generate-embedding-calls	2026-12-17T20:58:03Z
 https://docs.cloud.google.com/bigquery/docs/iterate-generate-text-calls	2026-12-11T08:11:57Z
-https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery	2026-12-21T22:48:37Z
+https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery	2026-12-23T16:50:23Z
 https://docs.cloud.google.com/bigquery/docs/json-data	2026-12-15T22:43:53Z
 https://docs.cloud.google.com/bigquery/docs/json-web-tokens	2026-12-11T08:11:57Z
 https://docs.cloud.google.com/bigquery/docs/jupyterlab-plugin	2026-12-11T08:11:57Z
@@ -680,7 +680,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1beta1
 https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1beta1/projects.locations.dataExchanges/setIamPolicy	2025-10-17T21:03:07Z
 https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1beta1/projects.locations.dataExchanges/testIamPermissions	2025-10-17T21:05:05Z
 https://docs.cloud.google.com/bigquery/docs/reference/api-uploads	2026-10-02T03:48:01Z
-https://docs.cloud.google.com/bigquery/docs/reference/auditlogs	2026-12-18T00:03:08Z
+https://docs.cloud.google.com/bigquery/docs/reference/auditlogs	2026-12-23T17:33:38Z
 https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/audit-logging-bq-migration	2026-12-15T17:07:16Z
 https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-connection	2026-12-11T21:47:39Z
 https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation	2026-12-15T17:07:16Z
@@ -1099,7 +1099,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encrypti
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-dp-functions	2026-12-11T08:07:08Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-function-calls	2026-12-11T08:07:08Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions	2026-12-11T08:07:08Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/approximate_aggregate_functions	2026-12-11T08:07:08Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/approximate_aggregate_functions	2026-12-23T22:38:50Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions	2026-12-11T08:07:08Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-advanced-weights	2026-12-11T08:07:08Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-agg	2026-12-18T23:46:04Z
@@ -1269,7 +1269,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_fun
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators	2026-12-17T19:35:23Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax	2026-12-11T08:03:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language	2026-12-11T08:03:38Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax	2026-12-22T22:41:45Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax	2026-12-23T19:40:29Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions	2026-12-11T08:03:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions	2026-12-16T17:51:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/security_functions	2026-12-11T08:03:33Z

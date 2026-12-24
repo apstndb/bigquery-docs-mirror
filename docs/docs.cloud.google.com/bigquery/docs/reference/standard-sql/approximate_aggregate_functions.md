@@ -170,6 +170,15 @@ Each `STRUCT` contains two fields. The first field (named `value` ) contains an 
 
 Returns `NULL` if there are zero input rows.
 
+`APPROX_TOP_COUNT` doesn't guarantee a specific approximation algorithm or a maximum error bound.
+
+Estimation accuracy depends on the distribution of the input data:
+
+- If the input data is skewed, where a small number of values occur much more frequently than the rest, `APPROX_TOP_COUNT` produces more accurate results for those top items.
+- If the input data is close to a uniform distribution, where most values have similar frequencies, estimation error increases. In uniform or near-uniform distributions, the function can significantly overestimate counts or produce inaccurate rankings.
+
+If you need exact counts or your data is uniformly distributed, use [exact aggregation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions) with `COUNT(*)` , `GROUP BY` , and `ORDER BY COUNT(*) DESC LIMIT number` instead of `APPROX_TOP_COUNT` .
+
 To learn more about the optional aggregate clauses that you can pass into this function, see [Aggregate function calls](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-function-calls) .
 
 **Supported Argument Types**
@@ -224,6 +233,15 @@ If the `weight` input is negative or `NaN` , this function returns an error.
 The elements are returned as an array of `STRUCT` s. Each `STRUCT` contains two fields: `value` and `sum` . The `value` field contains the value of the input expression. The `sum` field is the same type as `weight` , and is the approximate sum of the input weight associated with the `value` field.
 
 Returns `NULL` if there are zero input rows.
+
+`APPROX_TOP_SUM` doesn't guarantee a specific approximation algorithm or a maximum error bound.
+
+Estimation accuracy depends on the distribution of weights across unique values:
+
+- If the weight distribution is skewed, where a small number of values account for most of the total weight, `APPROX_TOP_SUM` produces more accurate results for those top items.
+- If the weight distribution is close to a uniform distribution, where most values have similar aggregate weights, estimation error increases. In uniform or near-uniform distributions, the function can significantly overestimate sums or produce inaccurate rankings.
+
+If you need exact sums or your data is uniformly distributed, use [exact aggregation](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions) with `SUM(weight)` , `GROUP BY` , and `ORDER BY SUM(weight) DESC LIMIT number` instead of `APPROX_TOP_SUM` .
 
 To learn more about the optional aggregate clauses that you can pass into this function, see [Aggregate function calls](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-function-calls) .
 
