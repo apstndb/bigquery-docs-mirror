@@ -8,13 +8,13 @@ data_source: docs.cloud.google.com
 
 # Prepare data with Gemini
 
-Gemini in BigQuery lets you clean and transform your data within BigQuery data preparations by generating context-aware SQL code suggestions. Using these suggestions helps you build data preparation steps and standardize table data for analysis without writing complex SQL expressions manually.
+Gemini lets you clean and transform your data within BigQuery data preparations by generating context-aware SQL code suggestions. Using these suggestions helps you build data preparation steps and standardize table data for analysis without writing complex SQL expressions manually.
 
 For more information, see [BigQuery data preparation overview](https://docs.cloud.google.com/bigquery/docs/data-prep-introduction) .
 
 ## Before you begin
 
-- [Set up Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+- [Enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
 - Give the [required Identity and Access Management (IAM) roles and permissions](https://docs.cloud.google.com/bigquery/docs/manage-data-preparations#required-roles) .
 
@@ -195,7 +195,7 @@ If existing suggestions don't meet your needs, add a step. Choose columns or a s
 
 To make key-value pairs easier to access and analyze, flatten JSON columns. For example, if you have a JSON column named `user_properties` that contains the keys `country` and `device_type` , flattening this column extracts `country` and `device_type` into their own top-level columns so you can use them directly in your analysis.
 
-Gemini for BigQuery suggests operations that extract fields only from the top level of the JSON. If these extracted fields contain more JSON objects, you can flatten them in additional steps to access their contents.
+Gemini suggests operations that extract fields only from the top level of the JSON. If these extracted fields contain more JSON objects, you can flatten them in additional steps to access their contents.
 
 1.  In the data view for a JSON source table, choose a column or cells.
 2.  Click **Flatten** to generate suggestions.

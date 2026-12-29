@@ -198,7 +198,7 @@ You can also use [project default keys](https://docs.cloud.google.com/bigquery/d
 
 > **Tip:** You can also use the [**Pipelines & Connections** page](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page) to set up a scheduled query.
 
-To schedule a query, select one of the following options. For a description of the schedule syntax, see [Formatting the schedule](https://docs.cloud.google.com/appengine/docs/flexible/python/scheduling-jobs-with-cron-yaml#formatting_the_schedule) . For details about schedule syntax, see [Resource: `TransferConfig`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs#TransferConfig) . Alternatively, you can [use Gemini Cloud Assist to schedule a query](https://docs.cloud.google.com/bigquery/docs/use-cloud-assist#schedule_a_query) by providing the scheduling details in your prompt.
+To schedule a query, select one of the following options. For a description of the schedule syntax, see [Formatting the schedule](https://docs.cloud.google.com/appengine/docs/flexible/python/scheduling-jobs-with-cron-yaml#formatting_the_schedule) . For details about schedule syntax, see [Resource: `TransferConfig`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs#TransferConfig) . Alternatively, you can [use Gemini to schedule a query](https://docs.cloud.google.com/bigquery/docs/scheduling-queries#schedule-query-gemini) by providing the scheduling details in your prompt.
 
 ### Console
 
@@ -513,6 +513,39 @@ transfer_config = transfer_client.create_transfer_config(
 )
 
 print("Created scheduled query '{}'".format(transfer_config.name))
+```
+
+### Schedule a query using Gemini
+
+1.  Go to the **BigQuery** page.
+
+2.  In the Google Cloud toolbar, click spark **Open or close Gemini Cloud Assist chat** to open Gemini Cloud Assist chat.
+
+    ![Gemini Cloud Assist button in the BigQuery toolbar.](https://docs.cloud.google.com/static/bigquery/images/gemini-spark.png)
+
+3.  In the **Enter a prompt** field, enter your prompt.
+
+4.  Click send **Send prompt** .
+
+5.  In the **Scheduled query configuration** card, review the configuration details and click **Create** .
+
+The following sections provide examples of tasks that you can perform with Gemini Cloud Assist, along with sample prompts.
+
+Schedule a query by providing the following details in your prompt:
+
+- Schedule, such as every Monday at 5 PM or every other Tuesday at 2 AM
+- Display name
+- Destination table ID and destination dataset ID
+- Start time
+- End time
+- Write disposition: `WRITE_APPEND` or `WRITE_TRUNCATE`
+
+For example, in the **Cloud Assist** panel, you can enter a prompt similar to the following:
+
+```
+Schedule the query open in the editor to run daily. The display name
+should be "test query". Write the results to a new table in mydataset
+called scheduled_results. Use WRITE_APPEND. Start it now.
 ```
 
 ## Set up scheduled queries with a service account

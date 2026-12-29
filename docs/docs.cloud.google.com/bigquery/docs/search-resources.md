@@ -11,22 +11,56 @@ data_source: docs.cloud.google.com
 > **Preview**
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
->
-> For information about access to this release, see the [access request page](https://docs.google.com/forms/d/e/1FAIpQLSfeucdQXFDYl88JsxPCylt-iU0KxuQMN6VZRalS1vM4ZD0U0Q/viewform) .
 
-Use Knowledge Catalog search in BigQuery to find Google Cloud resources, such as datasets and tables, using natural language queries. Searching with everyday language against metadata that you create lets you discover the data assets you need without relying on exact keyword matches.
+You can use Gemini Cloud Assist or Knowledge Catalog search in BigQuery to find Google Cloud resources, such as datasets and tables, using natural language queries. Searching with everyday language against metadata that you create lets you discover the data assets you need without relying on exact keyword matches.
 
 For more information about how to search for table data in BigQuery, see [Introduction to search in BigQuery](https://docs.cloud.google.com/bigquery/docs/search-intro) .
 
-## Sign up for Preview
+## Search for resources using Gemini Cloud Assist
+
+To search for resources using Gemini Cloud Assist, do the following:
+
+1.  Go to the **BigQuery** page.
+
+2.  In the Google Cloud toolbar, click spark **Open or close Gemini Cloud Assist chat** to open Gemini Cloud Assist chat.
+
+    ![Gemini Cloud Assist button in the BigQuery toolbar.](https://docs.cloud.google.com/static/bigquery/images/gemini-spark.png)
+
+3.  In the **Enter a prompt** field, enter your prompt.
+
+4.  Click send **Send prompt** .
+
+The following sections provide examples of tasks that you can perform with Gemini Cloud Assist, along with sample prompts.
+
+### Discover resources
+
+Search for and learn about datasets and table resources in a single project or across multiple projects. Gemini Cloud Assist uses Knowledge Catalog to search your BigQuery resources. Searches are performed using your permissions. For example, if you don't have permission to view the metadata of a resource, then it won't show up in the results. Supported use cases include the following:
+
+- **Search for a resource by name** . In the **Cloud Assist** panel, enter a prompt similar to the following:
+
+  `Do I have any datasets named ecommerce?`
+
+- **Ask about a table's metadata** . You can ask about a table by name, or let Gemini Cloud Assist infer which table you mean based on your chat history or which table is referenced in your active query tab. If you specify a table by name, then you must use the fully qualified name. You can ask about a table's schema or other metadata, such as partitioning and clustering. In the **Cloud Assist** panel, enter a prompt similar to the following:
+
+  `What's the schema for `` PROJECT_NAME `` . `` DATASET_NAME `` . `` TABLE_NAME `` ?`
+
+- **Ask where to find specific information** . In the **Cloud Assist** panel, enter a prompt similar to the following:
+
+  `Where can I find demographics, such as age and location, for new users from the last year?`
+
+## Search for resources using Knowledge Catalog
+
+To search for resources using Knowledge Catalog, you must be a member of the BigQuery Knowledge Catalog search allowlist.
+
+### Sign up for Preview
 
 To sign up for Preview, your Google account representative must submit a request by filling out the [sign-up form](https://docs.google.com/forms/d/e/1FAIpQLSfeucdQXFDYl88JsxPCylt-iU0KxuQMN6VZRalS1vM4ZD0U0Q/viewform) . After you submit the form, the BigQuery team will contact you with next steps.
 
-## Before you begin
+### Before you begin
 
 Before you use natural language search in BigQuery to search for Google Cloud resources, complete the tasks in this section.
 
-### Required roles
+#### Required roles
 
 To search for resources, you need at least one of the following [Knowledge Catalog IAM roles](https://docs.cloud.google.com/knowledge-catalog/docs/iam-roles#predefined-roles) on the project that is used for search: Dataplex Catalog Admin, Dataplex Catalog Editor, or Dataplex Catalog Viewer. Permissions on search results are checked independently of the selected project.
 
@@ -43,11 +77,11 @@ For more information about granting roles, see [Manage access](https://docs.clou
 
 You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
-### Enable the API
+#### Enable the API
 
 To use search, ensure that you have enabled the Dataplex API. The Dataplex API is [enabled by default](https://docs.cloud.google.com/bigquery/docs/service-dependencies) for all new Google Cloud projects with BigQuery. If the Dataplex API isn't enabled in your project, see [Enable Knowledge Catalog](https://docs.cloud.google.com/knowledge-catalog/docs/enable-api) .
 
-## Search for resources
+### Search for resources
 
 1.  In the Google Cloud console, go to the BigQuery **Search** page.
 
@@ -82,9 +116,7 @@ To use search, ensure that you have enabled the Dataplex API. The Dataplex API i
     - If you have important search results that you want to bookmark, you can star them. Click **Star** for the resource. You can view starred resources in BigQuery Studio.
     - To close the resource summary in the split pane, click **Close** .
 
-Alternatively, you can [search for resources by using Gemini Cloud Assist](https://docs.cloud.google.com/bigquery/docs/use-cloud-assist#discover_resources) .
-
-## Filters
+### Filters
 
 Filters let you narrow down the search results.
 
@@ -92,7 +124,7 @@ When you provide filters in multiple sections, the filters are evaluated using t
 
 If you select multiple filters within a single section, the filters are evaluated using the `OR` logical operator. For example, if you select the `dataset` resource type and the `table` resource type, the search results include both datasets and tables.
 
-## Search scope
+### Search scope
 
 For projects that belong to a Google Cloud organization, search operates within the scope of that organization.
 

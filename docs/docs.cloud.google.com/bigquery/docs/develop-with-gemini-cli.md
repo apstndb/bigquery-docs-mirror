@@ -239,6 +239,6 @@ During beta (pre-v1.0), the `ask_data_insights` tool is offered at no additional
 ## What's next
 
 - Learn more about [using BigQuery with MCP, Gemini CLI, and other agents](https://docs.cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox) .
-- Learn more about [Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-overview) .
+- Learn more about [Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 - See the [Data Analytics extension](https://github.com/gemini-cli-extensions/bigquery-data-analytics) on GitHub.
 - See the [Conversational Analytics extension](https://github.com/gemini-cli-extensions/bigquery-conversational-analytics) on GitHub.

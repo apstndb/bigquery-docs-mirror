@@ -1227,6 +1227,10 @@ ROUND(X [, N [, rounding_mode]])
 
 If only X is present, rounds X to the nearest integer. If N is present, rounds X to N decimal places after the decimal point. If N is negative, rounds off digits to the left of the decimal point. Rounds halfway cases away from zero. Generates an error if overflow occurs.
 
+The `FLOAT64` floating-point type stores values in binary, which can't represent many decimal fractions exactly. For finite floating-point inputs (including integers coerced to `FLOAT64` ), `ROUND` operates on the stored value of `X` and, if the result doesn't overflow, typically returns the closest floating-point value to the rounded result. Both the input and the result can therefore differ slightly from the decimal values you expect. For more information, see [Floating point semantics](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#floating_point_semantics) .
+
+The rule for halfway cases applies to the stored value, not to the decimal value as written. For example, `CAST(1.2345 AS FLOAT64)` looks like a halfway case, but it's stored as a value slightly less than `1.2345` (approximately `1.234499999999999931` ). As a result, `ROUND(CAST(1.2345 AS FLOAT64), 3)` returns `1.234` instead of `1.235` . If you need exact decimal rounding, use a [decimal type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#decimal_types) ( `NUMERIC` or `BIGNUMERIC` ) instead.
+
 If X is a `NUMERIC` or `BIGNUMERIC` type, then you can explicitly set `rounding_mode` to one of the following:
 
 - [`"ROUND_HALF_AWAY_FROM_ZERO"`](https://en.wikipedia.org/wiki/Rounding#Rounding_half_away_from_zero) : (Default) Rounds halfway cases away from zero.
@@ -1562,6 +1566,10 @@ TRUNC(X [, N])
 **Description**
 
 If only X is present, `TRUNC` rounds X to the nearest integer whose absolute value isn't greater than the absolute value of X. If N is also present, `TRUNC` behaves like `ROUND(X, N)` , but always rounds towards zero and never overflows.
+
+The `FLOAT64` floating-point type stores values in binary, which can't represent many decimal fractions exactly. For finite floating-point inputs (including integers coerced to `FLOAT64` ), `TRUNC` operates on the stored value of `X` and typically returns the closest floating-point value to the truncated result. Both the input and the result can therefore differ slightly from the decimal values you expect. For more information, see [Floating point semantics](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#floating_point_semantics) .
+
+For example, `CAST(0.86 AS FLOAT64)` is stored as a value slightly less than `0.86` (approximately `0.859999999999999987` ). As a result, `TRUNC(CAST(0.86 AS FLOAT64), 2)` returns `0.85` instead of `0.86` . The returned value is also approximate: `0.85` is stored as approximately `0.849999999999999978` . If you need exact decimal truncation, use a [decimal type](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#decimal_types) ( `NUMERIC` or `BIGNUMERIC` ) instead.
 
 | X      | TRUNC(X) |
 |--------|----------|

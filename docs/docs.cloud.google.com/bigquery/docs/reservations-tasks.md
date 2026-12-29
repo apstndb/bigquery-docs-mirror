@@ -37,7 +37,7 @@ Select one of the following options:
 
 1.  In the Google Cloud console, go to the BigQuery page.
 
-2.  In the navigation menu, click **Capacity management** .
+2.  In the navigation menu, click **Workload management** .
 
 3.  Click **Create reservation** .
 
@@ -53,18 +53,18 @@ Select one of the following options:
 
     The number of available autoscaling slots is determined by subtracting the **Baseline slots** value from the **Max reservation size** . For example, if you create a reservation with 100 baseline slots and a max reservation size of 400, your reservation has 300 autoscaling slots. For more information about baseline slots, see [Using reservations with baseline and autoscaling slots](https://docs.cloud.google.com/bigquery/docs/slots-autoscaling-intro#using_reservations_with_baseline_and_autoscaling_slots) .
 
-9.  To disable [idle slot sharing](https://docs.cloud.google.com/bigquery/docs/slots#idle_slots) and use only the specified slot capacity, click the **Ignore idle slots** toggle.
+9.  To expand the **Advanced settings** section, click the expander arrow.
 
-10. To expand the **Advanced settings** section, click the expander arrow.
+10. Optional: To set the target job concurrency, click the **Override automatic target job concurrency** toggle to on and enter the **Target Job Concurrency** .
 
-11. Optional: To set the target job concurrency, click the **Override automatic target job concurrency** toggle to on and enter the **Target Job Concurrency** .
-
-12. Optional: To set default project scheduling policies for the reservation, configure at least one of the following options:
+11. Optional: To set default project scheduling policies for the reservation, configure at least one of the following options:
 
     1.  To limit the number of simultaneous queries admitted for each project assigned to the reservation, click the **Override project concurrency** toggle to the on position, and then enter a value in the **Project Concurrency** field.
     2.  To limit the slot consumption of each project assigned to the reservation, click the **Override project max slots** toggle to the on position, and then enter a value in the **Project Max Slots** field.
 
     > **Note:** These settings act as a default for all projects assigned to the reservation. You can override these limits for specific projects using [assignment rules](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#scheduling-policy-assignments) .
+
+12. Optional: To disable [idle slot sharing](https://docs.cloud.google.com/bigquery/docs/slots#idle_slots) and use only the specified slot capacity, click the **Use idle slots from other reservations** toggle to the off position. This toggle is unavailable for the Standard edition, which doesn't support idle slot sharing.
 
 13. Review the breakdown of slots displayed in the **Cost estimate** table and the summary of the reservation in the **Capacity summary** table.
 
@@ -338,22 +338,22 @@ To create a predictable reservation with a maximum number of slots, select one o
 
     The number of available autoscaling slots is determined by subtracting the **Baseline slots** value from the **Max reservation size** . For example, if you create a reservation with 100 baseline slots and a max reservation size of 400, your reservation has 300 autoscaling slots. For more information about baseline slots, see [Using reservations with baseline and autoscaling slots](https://docs.cloud.google.com/bigquery/docs/slots-autoscaling-intro#using_reservations_with_baseline_and_autoscaling_slots) .
 
-8.  To disable [idle slot sharing](https://docs.cloud.google.com/bigquery/docs/slots#idle_slots) and use only the specified slot capacity, click the **Ignore idle slots** toggle.
+8.  To expand the **Advanced settings** section, click the expander arrow.
 
-9.  To expand the **Advanced settings** section, click the expander arrow.
-
-10. Optional: To set default project scheduling policies for the reservation, configure the following options:
+9.  Optional: To set default project scheduling policies for the reservation, configure the following options:
 
     - **Project Concurrency:** Limit the concurrency of jobs running for any particular project within this reservation.
     - **Project Max Slots:** Limit the slot consumption of queries running for any particular project within this reservation.
 
     > **Note:** These settings act as a default for all projects assigned to the reservation. You can override these limits for specific projects using [assignment rules](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#scheduling-policy-assignments) .
 
-11. In the **How to use idle slots?** list, select the configuration option.
+10. Optional: To disable [idle slot sharing](https://docs.cloud.google.com/bigquery/docs/slots#idle_slots) and use only the specified slot capacity, click the **Use idle slots from other reservations** toggle to the off position. To configure the **How to use idle slots?** section in the next step, keep this toggle in the on position. This toggle is unavailable for the Standard edition, which doesn't support idle slot sharing.
 
-    - **Most predictable:** Consumes baseline slots first, then idle slots, and finally autoscaling slots up to the specified maximum number of slots.
-    - **Less predictable:** Consumes baseline and idle slots only, up to the maximum number of slots. No autoscaling slots are used.
-    - **Most variable:** All available idle slots are used to scale above baseline. Then, autoscaling slots are used, up to the difference between the maximum and baseline. This can cause the reservation to exceed the specified maximum number of slots.
+11. If idle slot sharing is enabled, in the **How to use idle slots?** section, select one of the following options:
+
+    - **Predictable performance** : The reservation consumes baseline slots first, then idle slots, and finally autoscaling slots up to the specified maximum number of slots.
+    - **Most cost effective** : The reservation consumes only baseline and idle slots, up to the maximum number of slots. The reservation doesn't use autoscaling slots.
+    - **Maximum performance potential** : The reservation uses all available idle slots to scale beyond the baseline. The reservation then uses autoscaling slots up to the difference between the maximum and the baseline. This option can cause the reservation to exceed the specified maximum number of slots.
 
 12. The breakdown of slots is displayed in the **Cost estimate** table. A summary of the reservation is displayed in the **Capacity summary** table.
 

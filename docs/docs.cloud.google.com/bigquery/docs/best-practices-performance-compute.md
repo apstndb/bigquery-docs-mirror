@@ -16,6 +16,22 @@ When you run a query, you can [view the query plan](https://docs.cloud.google.co
 
 The query plan includes details about query stages and steps. These details can help you identify ways to improve query performance. For example, if you notice a stage that writes a lot more output than other stages, it might mean that you need to filter earlier in the query.
 
+## Optimize a query using Gemini Cloud Assist
+
+Use Gemini Cloud Assist to analyze your SQL queries and receive recommendations to optimize them. Gemini Cloud Assist analyzes your query structure and suggests improvements to potentially reduce query slot time, where possible. You can interact with Gemini Cloud Assist in one of the following ways:
+
+- Select **Analyze** \> **SQL Optimization** in the **Query results** pane. This option is only available when you use [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
+
+  1.  Go to the **BigQuery Studio** page.
+
+  2.  In the query editor, enter your SQL query, and then click **Run** .
+
+  3.  In the **Query results** pane, click **Analyze** \> **SQL Optimization** . Gemini Cloud Assist analyzes the executed query and displays recommendations in the **Cloud Assist** panel.
+
+- Use the Cloud Assist panel. You can either open the query in an active tab or paste the SQL code directly into the **Cloud Assist** panel and ask for an optimization. This feature is available to all customers, regardless of whether you use capacity pricing (BigQuery editions) or on-demand pricing.
+
+> **Note:** Optimization suggestions are intended to improve query performance and efficiency. While these optimizations often yield cost benefits by reducing slot milliseconds, an optimized query might not always result in a direct cost reduction depending on your specific pricing model constraints (for example, minimum billing thresholds).
+
 ## Reduce data processed
 
 You can reduce data that needs to be processed by using the options described in the following sections.

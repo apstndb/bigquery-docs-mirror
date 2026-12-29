@@ -270,6 +270,45 @@ To initialize context-aware troubleshooting and act on performance insights, do 
     - **View job performance in Job explorer** : opens the performance details tab for the particular job.
     - **Compare job performance in Job explorer** : compare the performance of two jobs side by side.
 
+### Example prompts
+
+In the Jobs explorer, you can chat with Gemini Cloud Assist to monitor performance, analyze capacity, and optimize costs. For example, you can use Gemini Cloud Assist for the following tasks:
+
+- **Debug long-running queries** . Learn about the current status of a job and reasons it might be taking longer than expected, such as slot contention, a large number of rows scanned, high data volume, and others. In the **Cloud Assist** panel, enter a prompt similar to the following:
+
+  `Why is this job taking so long? `` JOB_ID`
+
+- **Analyze the cause of a failed job** . Learn about why a specific query failed. In the **Cloud Assist** panel, enter a prompt similar to the following:
+
+  `Why did `` JOB_ID `` fail?`
+
+- **Find resource-intensive queries** . Learn about your most expensive queries based on total bytes processed or billed. In the **Cloud Assist** panel, enter a prompt similar to the following:
+
+  `What are the 3 most expensive queries that I ran in the last 2 days?`
+
+- **Analyze reservations and capacity** . Monitor your compute utilization and identify bottlenecks using natural language. In the **Cloud Assist** panel, you can enter prompts similar to the following:
+
+  - `Analyze my reservation performance for the last 24 hours.`
+  - `Show the top projects and users consuming my 'production' reservation.`
+  - `Is my current capacity sufficient for our peak load?`
+
+- **Monitor and compare jobs** . Compare workloads to understand performance shifts. You can get a job performance summary that highlights bottlenecks and optimization opportunities, or directly compare the execution details of different jobs to identify regressions or improvements.
+
+- **Workload management configuration** . Inspect your BigQuery reservation settings, including assignments and commitments, using natural language. This capability provides visibility into autoscale configurations, idle slot management, and edition-specific details. In the **Cloud Assist** panel, you can enter prompts similar to the following:
+
+  - `List my reservations with autoscale.`
+  - `Get my assignments for `` PROJECT_ID `` .`
+  - `What is the configuration for my reservation `` RESERVATION_NAME `` ?`
+  - `List my commitments.`
+  - `How many reservations have ignore idle slots configured?`
+  - `List all reservations by edition Enterprise.`
+  - `List all current Reservations and show me the slot_capacity and autoscale.max_slots for each.`
+
+- **Top resource identification** . Identify the primary consumers of BigQuery resources. The assistant can surface top users and jobs based on slot utilization within specific projects or reservations. This assistance provides comprehensive administrative support across critical BigQuery resources including jobs, users, projects, and reservations. By analyzing key performance metrics such as slot usage and job duration, the assistant delivers actionable insights to streamline monitoring and optimize resource allocation. In the **Cloud Assist** panel, you can enter prompts similar to the following:
+
+  - `What are the top users with the most slot usage in my project?`
+  - `Show me the top jobs consuming the most slots in reservation `` RESERVATION_NAME `` in the last hour.`
+
 ## Pricing
 
 Jobs explorer is available at no additional cost. Queries that are used to populate these charts aren't billed and don't use slots in user-owned reservations. Queries that process too much data are timed out.

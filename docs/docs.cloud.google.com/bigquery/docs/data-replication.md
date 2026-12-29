@@ -102,10 +102,6 @@ BigQuery dataset replication is subject to the following limitations:
   - `eu-west1` - `eu` multi-region
   - `eu-west4` - `eu` multi-region
 - Routine-level access controls can't be replicated, but you can replicate dataset-level access controls for routines.
-- The following behavior applies to search indexes:
-  - Only the search index metadata is replicated to the secondary region, not index data itself.
-  - If you switch over to the replica, then your index is deleted from the previous primary region and regenerated in the promoted region.
-  - If you switch back and forth within 8 hours, then your index generation is delayed by 8 hours.
 - [Scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries) don't automatically redirect to a new primary location if you promote a secondary replica. They remain bound to the region specified at the time of their creation.
   - If the original primary replica becomes a read-only secondary replica after promotion, scheduled queries that attempt to write data to the dataset fail.
   - If the original primary region becomes unavailable, scheduled queries fail, even if they only perform read operations.
@@ -141,7 +137,6 @@ Primary and secondary replicas are subject to the following differences:
 | Remote function              | Remote function                                 | Connections are regional. Remote functions that reference a dataset or resource (connection) that is not located in the same location as the remote function fail when run.                                                                                        |
 | Routines                     | User-defined function (UDF) or stored procedure | Routines that reference a dataset or resource that is not located in the same location as the routine fail when run. Any routine that references a connection, such as remote functions, does not work outside the source region.                                  |
 | Row Access Policy            | Row Access Policy                               | No difference.                                                                                                                                                                                                                                                     |
-| Search index                 | Search index                                    | Only index metadata is replicated. Index data only exists in primary region.                                                                                                                                                                                       |
 | Stored procedure             | Stored procedure                                | Stored procedures that reference a dataset or resource that is not located in the same location as the stored procedure fail when run.                                                                                                                             |
 | Table clone                  | Managed table                                   | Billed as a deep copy in secondary replica.                                                                                                                                                                                                                        |
 | Table snapshot               | Table snapshot                                  | Billed as a deep copy in secondary replica.                                                                                                                                                                                                                        |

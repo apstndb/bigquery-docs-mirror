@@ -53,8 +53,6 @@ Gemini Cloud Assist generates a summary of the resource's security profile, incl
 
 To ask questions about security findings, policies, and access controls, you can also use the Gemini Cloud Assist chat panel.
 
-For more information, see [Use Gemini Cloud Assist](https://docs.cloud.google.com/bigquery/docs/use-cloud-assist) .
-
 ### Search and filter resources
 
 The **Resources** tab provides the following capabilities for locating resources and inspecting access controls:

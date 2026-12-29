@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # BigQuery data preparation overview
 
-You can significantly reduce the time and effort required for manual data tasks by using AI-augmented data preparation in BigQuery. Data preparation uses Gemini in BigQuery to analyze your data and provide intelligent suggestions for cleaning, transforming, and enriching it. Dataform schedules these data preparations.
+You can significantly reduce the time and effort required for manual data tasks by using AI-augmented data preparation in BigQuery. Data preparation uses Gemini to analyze your data and provide intelligent suggestions for cleaning, transforming, and enriching it. Dataform schedules these data preparations.
 
 ## Benefits
 
@@ -203,7 +203,7 @@ Control access to data preparations using Identity and Access Management (IAM) r
 
 ### IAM roles and permissions
 
-Users who are preparing the data and the Dataform service accounts that are running the jobs require IAM permissions. For more information, see [Required roles](https://docs.cloud.google.com/bigquery/docs/manage-data-preparations#required-roles) and [Set up Gemini for BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+Users who are preparing the data and the Dataform service accounts that are running the jobs require IAM permissions. For more information, see [Required roles](https://docs.cloud.google.com/bigquery/docs/manage-data-preparations#required-roles) and [Enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
 ### Encryption with Cloud KMS keys
 
@@ -225,10 +225,10 @@ Data preparation is available with the following limitations:
 
 - All BigQuery data preparation source and destination datasets of a given data preparation must be in the same location. For more information, see [Locations](https://docs.cloud.google.com/bigquery/docs/data-prep-introduction#supported-locations) .
 - During pipeline editing, data and interactions are sent to a Gemini data center for processing. For more information, see [Locations](https://docs.cloud.google.com/bigquery/docs/data-prep-introduction#supported-locations) .
-- Gemini in BigQuery isn't supported by Assured Workloads.
+- Gemini isn't supported by Assured Workloads.
 - BigQuery data preparations don't support viewing, comparing, or restoring data preparation versions.
-- Responses from Gemini are based on a sample of the dataset you provide when you develop your data preparation pipeline. For more information, see [how Gemini for Google Cloud uses your data](https://docs.cloud.google.com/gemini/docs/discover/data-governance) and the terms in the [Gemini for Google Cloud Trusted Tester Program](https://cloud.google.com/trusted-tester/gemini-for-google-cloud-preview) .
-- BigQuery data preparation doesn't have its own API. For necessary APIs, see [Set up Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+- Responses from Gemini are based on a sample of the dataset you provide when you develop your data preparation pipeline. For more information, see [how Gemini products in Google Cloud use your data](https://docs.cloud.google.com/gemini/docs/discover/data-governance) and the terms in the [Gemini for Google Cloud Trusted Tester Program](https://cloud.google.com/trusted-tester/gemini-for-google-cloud-preview) .
+- BigQuery data preparation doesn't have its own API. For necessary APIs, see [Enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
 ## Locations
 
@@ -256,15 +256,19 @@ To set the default region for new code assets, do the following:
 
 For a list of supported regions, see [BigQuery Studio locations](https://docs.cloud.google.com/bigquery/docs/locations#bqstudio-loc) .
 
-BigQuery data processing during development and execution time is always performed in the location of your source datasets. To learn about where Gemini in BigQuery processes your data, see [Where Gemini in BigQuery processes your data](https://docs.cloud.google.com/bigquery/docs/gemini-locations) .
+The location where [BigQuery data preparation](https://docs.cloud.google.com/bigquery/docs/data-prep-introduction) processes data depends upon which data preparation feature you are using:
+
+- For [standalone data preparation in BigQuery Studio](https://docs.cloud.google.com/bigquery/docs/data-prep-get-suggestions) , the Gemini processing location is the location of the BigQuery dataset.
+- For data preparation in [Dataform](https://docs.cloud.google.com/dataform/docs/overview) or [BigQuery pipelines](https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines) , the Gemini processing location is determined by the Dataform [`defaultLocation` setting in `workflow_settings.yaml`](https://docs.cloud.google.com/dataform/docs/manage-repository#about-workflow-settings-yaml) , if set. The `defaultLocation` setting also determines the BigQuery job location, ensuring that Gemini processing stays within the same jurisdictional boundary.
+- If `defaultLocation` is not set, the Gemini processing region is determined by the repository's [region setting](https://docs.cloud.google.com/dataform/docs/create-repository#repository-settings) . A pipeline without a `defaultLocation` setting can run different BigQuery jobs in different locations based on the location of tables used in pipeline nodes. As a best practice, set `defaultLocation` to ensure a consistent processing location.
 
 ## Pricing
 
 Running data preparations and creating data preview samples use BigQuery resources, which are charged at the rates shown in [BigQuery pricing](https://cloud.google.com/bigquery/pricing) .
 
-Data preparation is included in the [Gemini in BigQuery pricing](https://cloud.google.com/products/gemini/pricing#gemini-in-bigquery-pricing) . For more information, see [Set up Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+Data preparation is included in the [Gemini pricing](https://cloud.google.com/products/gemini/pricing#gemini-in-bigquery-pricing) . For more information, see [Enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
 ## What's next
 
-- Learn how to [prepare data with Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/data-prep-get-suggestions) .
+- Learn how to [prepare data with Gemini](https://docs.cloud.google.com/bigquery/docs/data-prep-get-suggestions) .
 - Learn how to [run data preparations manually or with a schedule](https://docs.cloud.google.com/bigquery/docs/orchestrate-data-preparations) .

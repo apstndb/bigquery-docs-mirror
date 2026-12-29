@@ -53,7 +53,7 @@ You can update a table's description in the following ways:
 - Using the bq command-line tool's `bq update` command.
 - Calling the [`tables.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch) API method.
 - Using the client libraries.
-- Generating a description with Gemini in BigQuery.
+- Generating a description with Gemini.
 
 To update a table's description:
 

@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Write queries with Gemini assistance
 
-You can use AI-powered assistance from [Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-overview) to accelerate your data analysis with SQL and Python code. Generating code from natural language prompts, getting explanations for complex logic, and using inline completions lets you explore your datasets faster and spend less time debugging errors.
+You can use AI-powered assistance from Gemini to accelerate your data analysis with SQL and Python code. Generating code from natural language prompts, getting explanations for complex logic, and using inline completions lets you explore your datasets faster and spend less time debugging errors.
 
 ------------------------------------------------------------------------
 
@@ -16,17 +16,17 @@ To follow step-by-step guidance for this task directly in the Google Cloud conso
 
 ------------------------------------------------------------------------
 
-Gemini for Google Cloud doesn't use your prompts or its responses as data to train its models without your express permission. For more information about how Google uses your data, see [How Gemini for Google Cloud uses your data](https://docs.cloud.google.com/gemini/docs/discover/data-governance) .
+Gemini doesn't use your prompts or its responses as data to train its models without your express permission. For more information about how Google uses your data, see [How Gemini products in Google Cloud use your data](https://docs.cloud.google.com/gemini/docs/discover/data-governance) .
 
-> **Note:** To opt in to data sharing for Gemini in BigQuery features in [Preview](https://cloud.google.com/products/#product-launch-stages) , see [Help improve suggestions](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini#help_improve_suggestions_2) .
+> **Note:** To opt in to data sharing for Gemini features in [Preview](https://cloud.google.com/products/#product-launch-stages) , see [Help improve suggestions](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini#help_improve_suggestions_2) .
 
-Only English language prompts are supported for Gemini in BigQuery.
+Only English language prompts are supported for Gemini.
 
 This document is intended for data analysts, data scientists, and data developers who work with SQL queries and [notebooks and programmatic analysis tools](https://docs.cloud.google.com/bigquery/docs/programmatic-analysis) . It assumes that you know how to query data in the BigQuery Studio environment or how to work with Python notebooks to analyze BigQuery data.
 
 ## Before you begin
 
-1.  Ensure that you [set up Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) for your Google Cloud project. This step is normally done by an administrator. Gemini in BigQuery features might be turned off or unavailable until you complete the remaining steps in this section.
+1.  Ensure that you [enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) for your Google Cloud project. This step is normally done by an administrator. Gemini features might be turned off or unavailable until you complete the remaining steps in this section.
 
 2.  To use [Gemini Cloud Assist](https://cloud.google.com/cloud-assist/overview) , you must also follow the steps in [Set up Gemini Cloud Assist](https://cloud.google.com/cloud-assist/set-up-gemini) .
 
@@ -43,7 +43,7 @@ This document is intended for data analysts, data scientists, and data developer
 
 5.  In the Google Cloud console, go to the **BigQuery Studio** page.
 
-6.  In the BigQuery toolbar, click pen_spark **Gemini** .
+6.  In the BigQuery toolbar, click pen_spark **Gemini settings** .
 
     ![Gemini button in the BigQuery toolbar.](https://docs.cloud.google.com/static/bigquery/images/duet-ai-assistant-link.png)
 
@@ -52,9 +52,9 @@ This document is intended for data analysts, data scientists, and data developer
     - **Gemini in SQL query** list:
 
       - **Auto-completion** (Preview). As you type in the query editor, Gemini can suggest logical next steps that are relevant to your current query's context, or it can help you iterate on a query.
-      - **Auto-generation** . You can prompt Gemini in BigQuery using a natural language comment in the BigQuery query editor to generate a SQL query.
+      - **Auto-generation** . You can prompt Gemini using a natural language comment in the BigQuery query editor to generate a SQL query.
       - **SQL generation tool** . You can enter natural language text in a tool to generate a SQL query, with options to refine query results, choose table sources, and compare results.
-      - **Explanation** . You can prompt Gemini in BigQuery to explain a SQL query using natural language.
+      - **Explanation** . You can prompt Gemini to explain a SQL query using natural language.
 
     - **Gemini in Python notebook** list:
 
@@ -87,7 +87,7 @@ For more information about IAM roles and permissions in BigQuery, see [Introduct
 
 > As an early-stage technology, Gemini for Google Cloud products can generate output that seems plausible but is factually incorrect. We recommend that you validate all output from Gemini for Google Cloud products before you use it. For more information, see [Gemini for Google Cloud and responsible AI](https://docs.cloud.google.com/gemini/docs/discover/responsible-ai) .
 
-To generate a SQL query based on your data's schema, you can provide Gemini in BigQuery with a natural language statement or question, also known as a *prompt* . You can also browse prompt recommendations from Gemini. Even if you're starting with no code, a limited knowledge of the data schema, or only a basic knowledge of GoogleSQL syntax, Gemini in BigQuery can generate SQL that can help you explore your data.
+To generate a SQL query based on your data's schema, you can provide Gemini with a natural language statement or question, also known as a *prompt* . You can also browse prompt recommendations from Gemini. Even if you're starting with no code, a limited knowledge of the data schema, or only a basic knowledge of GoogleSQL syntax, Gemini can generate SQL that can help you explore your data.
 
 ### Use the SQL generation tool
 
@@ -126,7 +126,7 @@ To use the SQL generation tool, follow these steps:
     LIMIT 10;
     ```
 
-    > **Note:** Gemini in BigQuery might suggest different syntax each time that you enter the same prompt.
+    > **Note:** Gemini might suggest different syntax each time that you enter the same prompt.
 
 5.  Review the generated SQL query and take any of the following actions:
 
@@ -233,7 +233,7 @@ Before you can use Gemini Cloud Assist chat to generate SQL, you must enable Gem
 
 ### Tips for SQL generation
 
-The following tips can improve suggestions that Gemini in BigQuery provides:
+The following tips can improve suggestions that Gemini provides:
 
 - To manually specify which tables to use, you can include the fully qualified table name in backticks ( `` ` `` ), such as `` `  ``` PROJECT `` . `` DATASET `` . `` TABLE ```  ` `` .
 - If the column names or their semantic relationships are unclear or complex, then you can provide context in the prompt to guide Gemini towards the answer that you want. For example, to encourage a generated query to reference a column name, describe the column name and its relevance to the answer that you want. To encourage an answer that references complex terms like *lifetime value* or *gross margin* , describe the concept and its relevance to your data to improve SQL generation results.
@@ -258,7 +258,7 @@ To use natural language SQL generation, follow these steps:
 
     ![SQL assistant link in BigQuery query editor.](https://docs.cloud.google.com/static/gemini/images/gemini-assistant-link-disabled.png)
 
-3.  In the BigQuery query editor, enter a SQL query containing a natural language prompt enclosed in a comment in the format of `/* natural language text */` about a table that you recently viewed or queried. Gemini in BigQuery uses the metadata of recently queried tables in an effort to find appropriate data, so you can help guide responses by querying a table. For best results, your natural language prompt should be specific to SQL syntax and your data, and not a general expression such as "optimize my query."
+3.  In the BigQuery query editor, enter a SQL query containing a natural language prompt enclosed in a comment in the format of `/* natural language text */` about a table that you recently viewed or queried. Gemini uses the metadata of recently queried tables in an effort to find appropriate data, so you can help guide responses by querying a table. For best results, your natural language prompt should be specific to SQL syntax and your data, and not a general expression such as "optimize my query."
 
     For example, if you recently queried [`bigquery-public-data.austin_bikeshare.bikeshare_trips` table](https://console.cloud.google.com/bigquery?ws=!1m5!1m4!4m3!1sbigquery-public-data!2saustin_bikeshare!3sbikeshare_trips) , you might enter the following:
 
@@ -307,7 +307,7 @@ To use natural language SQL generation, follow these steps:
 
 SQL completion attempts to provide contextually appropriate recommendations that are based on content in the query editor. As you type, Gemini can suggest logical next steps that are relevant to your current query's context, or it can help you iterate on a query.
 
-To try SQL completion with Gemini in BigQuery, follow these steps:
+To try SQL completion with Gemini, follow these steps:
 
 1.  In the Google Cloud console, go to the **BigQuery Studio** page.
 
@@ -341,7 +341,7 @@ To try SQL completion with Gemini in BigQuery, follow these steps:
 
 ## Explain a SQL query
 
-You can prompt Gemini in BigQuery to explain a SQL query in natural language. This explanation can help you understand a query whose syntax, underlying schema, and business context might be difficult to assess due to the length or complexity of the query.
+You can prompt Gemini to explain a SQL query in natural language. This explanation can help you understand a query whose syntax, underlying schema, and business context might be difficult to assess due to the length or complexity of the query.
 
 To get an explanation for a SQL query, follow these steps:
 
@@ -365,7 +365,7 @@ To get an explanation for a SQL query, follow these steps:
 
 > **Note:** To request support or provide feedback for this feature, send email to <gemini-in-bigquery-feedback@google.com> .
 
-You can use Gemini in BigQuery to fix and explain errors in your SQL queries. To fix an error in the text of your query before you run it, follow these steps:
+You can use Gemini to fix and explain errors in your SQL queries. To fix an error in the text of your query before you run it, follow these steps:
 
 1.  Highlight the text that contains the error.
 
@@ -385,7 +385,7 @@ To fix an error that appears after you run a query, follow these steps:
 
 ## Generate Python code
 
-You can ask Gemini in BigQuery to generate Python code with a natural language statement or question. Gemini in BigQuery responds with one or more Python code suggestions, pulling in relevant table names directly from your BigQuery project, resulting in personalized, executable Python code.
+You can ask Gemini to generate Python code with a natural language statement or question. Gemini responds with one or more Python code suggestions, pulling in relevant table names directly from your BigQuery project, resulting in personalized, executable Python code.
 
 ### Use the Python code generation tool
 
@@ -466,7 +466,7 @@ You can use [Gemini Cloud Assist](https://docs.cloud.google.com/cloud-assist/ove
 
 > **Note:** To request support or provide feedback for this feature, send email to <bq-notebook-python-gen-feedback@google.com> .
 
-You can generate [BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart) code with Gemini in BigQuery. To ask Gemini to use BigQuery DataFrames in the generated code, express your intent in your prompt. For example, you can start your prompt with "using bigframes" or "utilizing BigQuery DataFrames".
+You can generate [BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart) code with Gemini. To ask Gemini to use BigQuery DataFrames in the generated code, express your intent in your prompt. For example, you can start your prompt with "using bigframes" or "utilizing BigQuery DataFrames".
 
 BigQuery DataFrames provides two libraries:
 
@@ -514,9 +514,9 @@ In the following example, you generate code for a BigQuery public dataset, `bigq
 
 ## Complete Python code
 
-Python code completion attempts to provide contextually appropriate recommendations that are based on content in the query editor. As you type, Gemini in BigQuery can suggest logical next steps that are relevant to your current code's context, or it can help you iterate on your code.
+Python code completion attempts to provide contextually appropriate recommendations that are based on content in the query editor. As you type, Gemini can suggest logical next steps that are relevant to the current context of your code, or it can help you iterate on your code.
 
-To try Python code completion with Gemini in BigQuery, follow these steps:
+To try Python code completion with Gemini, follow these steps:
 
 1.  In the Google Cloud console, go to the **BigQuery Studio** page.
 
@@ -524,7 +524,7 @@ To try Python code completion with Gemini in BigQuery, follow these steps:
 
     A new notebook opens, containing cells that show example queries against the `bigquery-public-data.ml_datasets.penguins` public dataset.
 
-3.  In the editor, begin typing Python code. For example `%%bigquery` . Gemini in BigQuery suggests code inline while you type.
+3.  In the editor, begin typing Python code. For example `%%bigquery` . Gemini suggests code inline while you type.
 
 4.  To accept the suggestion, press <span class="kbd"> Tab </span> .
 
@@ -534,7 +534,7 @@ To try Python code completion with Gemini in BigQuery, follow these steps:
 >
 > This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-You can use Gemini in BigQuery to explain Python code in your Colab Enterprise notebooks.
+You can use Gemini to explain Python code in your Colab Enterprise notebooks.
 
 After getting an explanation, you can ask more questions in the prompt dialog to understand the code better.
 
@@ -566,7 +566,7 @@ To get an explanation for Python code in your notebook, follow these steps:
 >
 > This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-You can use Gemini in BigQuery to fix and explain Python code errors in your Colab Enterprise notebooks.
+You can use Gemini to fix and explain Python code errors in your Colab Enterprise notebooks.
 
 To fix or understand the code errors with Gemini assistance, follow these steps:
 
@@ -647,13 +647,13 @@ To turn off specific features in Gemini in BigQuery, do the following:
 
 1.  In the Google Cloud console, go to the **BigQuery Studio** page.
 
-2.  In the BigQuery toolbar, click pen_spark **Gemini** .
+2.  In the BigQuery toolbar, click pen_spark **Gemini settings** .
 
     ![Gemini button in the BigQuery toolbar.](https://docs.cloud.google.com/static/bigquery/images/duet-ai-assistant-link.png)
 
 3.  In the list, clear the query assistant features that you want to turn off.
 
-To learn how to turn off Gemini in BigQuery, see [Turn off Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#turn-off) .
+To learn how to turn off Gemini features in BigQuery, see [Turn off Gemini features in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#turn-off) .
 
 ## Turn off Gemini in Colab Enterprise
 
@@ -665,7 +665,7 @@ To turn off Gemini in Colab Enterprise for a specific user, an administrator nee
 
 1.  In the Google Cloud console, go to the **BigQuery Studio** page.
 
-2.  In the BigQuery toolbar, click pen_spark **Gemini** .
+2.  In the BigQuery toolbar, click pen_spark **Gemini settings** .
 
     ![Gemini button in the BigQuery toolbar.](https://docs.cloud.google.com/static/bigquery/images/duet-ai-assistant-link.png)
 
@@ -679,7 +679,7 @@ To share your prompt data, follow these steps:
 
 1.  In the Google Cloud console, go to the **BigQuery Studio** page.
 
-2.  In the BigQuery toolbar, click pen_spark **Gemini** .
+2.  In the BigQuery toolbar, click pen_spark **Gemini settings** .
 
     ![Gemini button in the BigQuery toolbar.](https://docs.cloud.google.com/static/bigquery/images/duet-ai-assistant-link.png)
 
@@ -691,11 +691,27 @@ Data sharing settings apply to the entire project and can only be set by a proje
 
 ## Gemini and BigQuery data
 
-In order to provide accurate results, Gemini in BigQuery requires access to both your [Customer Data](https://cloud.google.com/terms/data-processing-addendum) and metadata in BigQuery for enhanced features. For more information, see [How Gemini in BigQuery uses your data](https://docs.cloud.google.com/bigquery/docs/gemini-overview#data-usage) .
+In order to provide accurate results, Gemini requires access to both your [Customer Data](https://cloud.google.com/terms/data-processing-addendum) and metadata in BigQuery for enhanced features. For more information, see [How Gemini uses your data](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#data-usage) .
 
 ## Locations
 
-You can use Gemini in BigQuery-assisted SQL and Python data analysis in all [BigQuery locations](https://docs.cloud.google.com/bigquery/docs/locations) . To learn about where Gemini in BigQuery processes your data, see [Where Gemini in BigQuery processes your data](https://docs.cloud.google.com/bigquery/docs/gemini-locations) .
+You can use Gemini-assisted SQL and Python data analysis in all [BigQuery locations](https://docs.cloud.google.com/bigquery/docs/locations) . Gemini uses the following logic to determine the processing location:
+
+- A BigQuery administrator can [specify the default processing location](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini#specify-default-location) at the project or organization level.
+
+- A BigQuery user can specify a query location in BigQuery Studio that overrides the administrator setting. To learn how to specify a default query location setting in BigQuery, see [Specify locations](https://docs.cloud.google.com/bigquery/docs/locations#specify_locations) .
+
+- If a dataset's location can't be determined, or if the user's default query location is unspecified, BigQuery attempts to determine the location of the dataset or query based on the [dry run](https://docs.cloud.google.com/bigquery/docs/running-queries#dry-run) .
+
+  For example, if your Gemini request for **Generate SQL with Gemini** references a dataset in `europe-west1` , then Gemini processes the data in the `EU` jurisdictional boundary.
+
+### Specify the default processing location
+
+A BigQuery administrator can specify an organization-level or project-level default location where Gemini requests are processed. The default location is used when Gemini operations don't explicitly specify a location and a location can't be inferred from the request. Setting `default_location` routes requests to the `US` , `EU` , or global processing locations.
+
+For more information on configuring the default location, see [Specify global settings](https://docs.cloud.google.com/bigquery/docs/default-configuration#global-settings) .
+
+For more information on verifying the default location configuration, see [Retrieve configuration settings](https://docs.cloud.google.com/bigquery/docs/default-configuration#retrieve-configuration) .
 
 ## Pricing
 
@@ -703,6 +719,6 @@ For details about pricing for this feature, see [Gemini in BigQuery pricing over
 
 ## What's next
 
-- Read [Gemini for Google Cloud overview](https://docs.cloud.google.com/gemini/docs/overview) .
-- Learn [how Gemini for Google Cloud uses your data](https://docs.cloud.google.com/gemini/docs/discover/data-governance) .
+- Read [Google Cloud with Gemini overview](https://docs.cloud.google.com/gemini/docs/overview) .
+- Learn [how Gemini products in Google Cloud use your data](https://docs.cloud.google.com/gemini/docs/discover/data-governance) .
 - Learn how to [explore your data by generating data insights](https://docs.cloud.google.com/bigquery/docs/data-insights) .

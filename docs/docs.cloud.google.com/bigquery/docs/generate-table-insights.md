@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/generate-table-insights
 uri: https://docs.cloud.google.com/bigquery/docs/generate-table-insights
 title: Generate table insights
-description: Use Gemini in BigQuery to generate descriptions and single-table queries for BigQuery tables.
+description: Use Gemini to generate descriptions and single-table queries for BigQuery tables.
 data_source: docs.cloud.google.com
 ---
 
@@ -51,9 +51,9 @@ When generating table insights, BigQuery provides two modes:
 
 ## Before you begin
 
-Data insights are generated using [Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/bigquery/overview) . To start generating insights, you must first [set up Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/bigquery/set-up-gemini) .
+Data insights are generated using Gemini. To start generating insights, you must first [enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
-> **Note** : Gemini in BigQuery is part of Gemini for Google Cloud and doesn't support the same compliance and security offerings as BigQuery. You should only set up Gemini in BigQuery for BigQuery projects that don't require [compliance offerings that aren't supported by Gemini for Google Cloud](https://docs.cloud.google.com/gemini/docs/discover/certifications) . For information about how to turn off or prevent access to Gemini in BigQuery, see [Turn off Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#turn-off) .
+> **Note** : Gemini doesn't support the same compliance and security offerings as BigQuery. You should only set up Gemini for BigQuery projects that don't require [compliance offerings that aren't supported by Gemini](https://docs.cloud.google.com/gemini/docs/discover/certifications) . For information about how to turn off or prevent access to Gemini features in BigQuery, see [Turn off Gemini features in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#turn-off) .
 
 ### Enable APIs
 
@@ -379,7 +379,7 @@ To generate insights for a [BigLake table](https://docs.cloud.google.com/bigquer
 
 ## Generate table and column descriptions
 
-Gemini in BigQuery automatically generates table and column descriptions when you generate data insights. You can edit these descriptions as necessary, and then save them to the table's metadata. The saved descriptions are used to generate future insights.
+Gemini automatically generates table and column descriptions when you generate data insights. You can edit these descriptions as necessary, and then save them to the table's metadata. The saved descriptions are used to generate future insights.
 
 ### Control generation language
 
@@ -467,7 +467,7 @@ The quality of dataset insights also improves significantly if the tables in the
 
 ### Add a table description
 
-Detailed table descriptions that describe what you want to analyze in your table can help Gemini in BigQuery to produce more relevant insights for both table and dataset insights. After you [add a table description](https://docs.cloud.google.com/bigquery/docs/managing-tables#updating_a_tables_description) , regenerate insights.
+Detailed table descriptions that describe what you want to analyze in your table can help Gemini to produce more relevant insights for both table and dataset insights. After you [add a table description](https://docs.cloud.google.com/bigquery/docs/managing-tables#updating_a_tables_description) , regenerate insights.
 
 For example, you might add the following description to a `telco_churn` table such as the one used in [Example of table data insights](https://docs.cloud.google.com/bigquery/docs/data-insights#example_of_table_data_insights) :
 

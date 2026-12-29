@@ -173,7 +173,7 @@ For a list of supported models and machine learning tasks, see the [BigQuery ML 
 - "Create and evaluate a classification model on `project_id `` : `` dataset `` . `` table` using Managed Service for Apache Spark."
 - "Group similar customers together to create targeting market campaigns, but first do dimensionality reduction using a PCA model. Use PySpark to do this on table `project_id `` : `` dataset `` . `` table` ."
 
-## Turn off Gemini in BigQuery
+## Turn off Gemini
 
 To turn off Gemini in BigQuery for a Google Cloud project, an administrator must turn off the Gemini for Google Cloud API. See [Disabling services](https://docs.cloud.google.com/service-usage/docs/enable-disable#disabling) .
 
@@ -183,6 +183,12 @@ To turn off Gemini in BigQuery for a specific user, an administrator needs to re
 
 Data Science Agent pricing is based on your input and output data. For more information, see Agents pricing at [How BigQuery pricing works](https://cloud.google.com/bigquery#pricing) .
 
-## Supported regions
+## Locations
 
-To view the supported regions for Colab Enterprise's Data Science Agent, see [Locations](https://docs.cloud.google.com/colab/docs/locations) .
+The BigQuery Data Science Agent is available in a limited number of Colab Enterprise regions. The region is automatically determined by the location of your Colab Enterprise notebook. For more information, see [Colab Enterprise locations](https://docs.cloud.google.com/colab/docs/locations) .
+
+When you interact with the Data Science Agent in the Google Cloud console, session data—including conversation history and temporary storage of conversation context—is stored in the same region as your notebook. Data stored at rest in your notebook is also stored in the notebook's location.
+
+Gemini model requests are routed to regional or global endpoints depending on the model version and region. This routing is dynamic and may change as new model versions are released. For example, newer model versions may initially use a global endpoint and expand to regional or multiple-region endpoints over time.
+
+For more information about data residency, see [Data residency](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency) .

@@ -1478,6 +1478,26 @@ For detailed per-column metrics and historical trends, query with the following:
 - `<var>TARGET_PROJECT_ID</var>.validation_results.column_history` : longitudinal column audit history across runs
 - `<var>TARGET_PROJECT_ID</var>.validation_results.run_<var>RUN_ID</var>_mismatches_details` : sampled rows and columns where source and target values differed
 
+We recommend that you query the `run_history` and `run_metrics` views rather than the underlying `run_history_raw` and `run_metrics_raw` tables, because the `run_history` and `run_metrics` views automatically return the latest row per run or slice. `column_history` is an append-only table and can contain multiple rows for the same column within a run, for example, after retries or rollup updates. When querying `column_history` , deduplicate to the latest `run_timestamp` per `run_id` , `source_column_name` , and `target_column_name` :
+
+```sql
+SELECT
+run_id,
+source_column_name,
+target_column_name,
+status,
+mismatch_count,
+run_timestamp
+FROM `TARGET_PROJECT_ID.validation_results.column_history`
+WHERE source_table = 'SOURCE_TABLE'
+QUALIFY
+ROW_NUMBER() OVER (
+  PARTITION BY run_id, source_column_name, target_column_name
+  ORDER BY run_timestamp DESC NULLS LAST
+) = 1
+ORDER BY source_column_name, run_timestamp DESC;
+```
+
 ### Cloud Storage reports
 
 Each completed run writes the following report artifacts to the run's `gcs_uri` directory ( `gs://<var>BUCKET</var>/<var>PREFIX</var>/validationOutputs/<var>SOURCE_TABLE_PATH</var>/<var>RUN_ID</var>/` ):

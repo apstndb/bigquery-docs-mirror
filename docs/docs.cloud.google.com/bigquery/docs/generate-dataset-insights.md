@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/bigquery/docs/generate-dataset-insights
 uri: https://docs.cloud.google.com/bigquery/docs/generate-dataset-insights
 title: Generate dataset insights
-description: Use Gemini in BigQuery to generate dataset-level insights, including relationship graphs and cross-table queries.
+description: Use Gemini to generate dataset-level insights, including relationship graphs and cross-table queries.
 data_source: docs.cloud.google.com
 ---
 
@@ -52,9 +52,9 @@ When generating dataset insights, BigQuery provides two modes:
 
 ## Before you begin
 
-Data insights are generated using [Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/bigquery/overview) . To start generating insights, you must first [set up Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/bigquery/set-up-gemini) .
+Data insights are generated using Gemini. To start generating insights, you must first [enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
-> **Note** : Gemini in BigQuery is part of Gemini for Google Cloud and doesn't support the same compliance and security offerings as BigQuery. You should only set up Gemini in BigQuery for BigQuery projects that don't require [compliance offerings that aren't supported by Gemini for Google Cloud](https://docs.cloud.google.com/gemini/docs/discover/certifications) . For information about how to turn off or prevent access to Gemini in BigQuery, see [Turn off Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#turn-off) .
+> **Note** : Gemini doesn't support the same compliance and security offerings as BigQuery. You should only set up Gemini for BigQuery projects that don't require [compliance offerings that aren't supported by Gemini](https://docs.cloud.google.com/gemini/docs/discover/certifications) . For information about how to turn off or prevent access to Gemini features in BigQuery, see [Turn off Gemini features in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#turn-off) .
 
 ### Enable APIs
 

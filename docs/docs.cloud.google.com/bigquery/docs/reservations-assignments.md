@@ -79,7 +79,7 @@ For more information about IAM roles in BigQuery, see [Predefined roles and perm
 
       For more information about job types, see [Reservation assignments](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#assignments) .
 
-      To learn more about allowing users to use Gemini in BigQuery with Enterprise Plus edition assignments, see [Setup Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+      To learn more about allowing users to use Gemini with Enterprise Plus edition assignments, see [Enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
     - Optional: In the **User (optional)** field, enter the email address of the user, service account, or third-party identity.
 
@@ -1406,12 +1406,22 @@ You can update a reservation assignment by moving it to another reservation, or 
 
 ### Move an assignment to a different reservation
 
-You can move an assignment from one reservation to another reservation.
+You can move an assignment from one reservation to another reservation within the same region or multi-region location.
 
-To move a reservation assignment, you need the following Identity and Access Management (IAM) permissions on the [administration project](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#admin-project) and the assignee.
+You can move an assignment in the following scenarios:
 
-- `bigquery.reservationAssignments.create`
-- `bigquery.reservationAssignments.delete`
+- **Same project and location** : you can move an assignment between reservations in the same administration project and location.
+- **Different project, same location** : you can move an assignment to a reservation in a different administration project, provided both reservations are in the same location and the destination administration project is in the same organization as the assignee.
+
+Moving an assignment between reservations in different locations isn't supported because reservations and assignments are scoped to a single location. To move workloads to a reservation in a different location, create a new assignment in the target location for the workloads running there, and delete the existing assignment only after it's no longer needed in the source location. Deleting the existing assignment first causes new jobs in the source location to inherit any parent folder or organization assignment, or to use on-demand pricing if there are no parent assignments ( `CONTINUOUS` jobs fail without a reservation assignment).
+
+To move a reservation assignment, you need the following Identity and Access Management (IAM) permissions:
+
+- On the source administration project: `bigquery.reservationAssignments.delete`
+- On the destination administration project: `bigquery.reservationAssignments.create`
+- On the assignee: `bigquery.reservationAssignments.create` and `bigquery.reservationAssignments.delete`
+
+If both reservations are in the same administration project, you need these permissions on that administration project and on the assignee.
 
 Each of the following predefined IAM roles includes these permissions:
 
@@ -1434,17 +1444,11 @@ bq update \
 
 Replace the following:
 
-- `ADMIN_PROJECT_ID` : the ID of the project that owns the reservation resource
-
-- `LOCATION` : the [location](https://docs.cloud.google.com/bigquery/docs/locations) of the new reservation
-
-- `RESERVATION_NAME` : the reservation to move the assignment from
-
-- `DESTINATION_RESERVATION` : the reservation to move the assignment to
-
-- `ASSIGNMENT_ID` : the ID of the assignment
-
-  To get the assignment ID, see [List a project's reservation assignment](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#list-assignment) .
+- `ADMIN_PROJECT_ID` : the ID of the administration project that owns the source reservation resource.
+- `LOCATION` : the [location](https://docs.cloud.google.com/bigquery/docs/locations) of the reservations. Both the source and destination reservations must be in the same location.
+- `DESTINATION_RESERVATION` : the reservation to move the assignment to. If the destination reservation is in the same administration project, specify the destination reservation name. If the destination reservation is in a different administration project in the same location, specify `DESTINATION_ADMIN_PROJECT_ID `` : `` LOCATION `` . `` DESTINATION_RESERVATION_NAME` .
+- `RESERVATION_NAME` : the reservation to move the assignment from.
+- `ASSIGNMENT_ID` : the ID of the assignment. To get the assignment ID, see [Find a project's reservation assignment](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#list-assignment) .
 
 > **Note:** Updated reservation assignments only apply to new jobs. Existing jobs continue to use their original reservation assignment.
 

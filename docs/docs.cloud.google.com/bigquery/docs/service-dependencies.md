@@ -290,7 +290,7 @@ You must manually enable the following services for the corresponding capabiliti
 <td>Gemini for Google Cloud API</td>
 <td><code>cloudaicompanion.googleapis.com</code></td>
 <td><ul>
-<li>Gemini in BigQuery features</li>
+<li>Gemini features</li>
 </ul></td>
 <td><ul>
 <li><p>Code completion, generation, and explanation features stop working.</p>

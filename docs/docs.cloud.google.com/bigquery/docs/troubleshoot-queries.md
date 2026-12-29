@@ -183,7 +183,7 @@ If you still can't find the reason to explain slower than expected query perform
 
 ## Troubleshoot queries using Gemini Cloud Assist
 
-To use Gemini Cloud Assist to help you [troubleshoot a query failure or performance issue](https://docs.cloud.google.com/bigquery/docs/use-cloud-assist#analyze_jobs) , do the following:
+To use Gemini Cloud Assist to help you [troubleshoot a query failure or performance issue](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer#troubleshoot-with-ai) , do the following:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 

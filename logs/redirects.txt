@@ -53,6 +53,9 @@ https://docs.cloud.google.com/bigquery/docs/dataset-metadata https://docs.cloud.
 https://docs.cloud.google.com/bigquery/docs/dts https://docs.cloud.google.com/bigquery/docs/dts-introduction
 https://docs.cloud.google.com/bigquery/docs/enable-assets https://docs.cloud.google.com/bigquery/docs/service-dependencies#manually-enable-code-assets
 https://docs.cloud.google.com/bigquery/docs/estimate-costs https://docs.cloud.google.com/bigquery/docs/best-practices-costs#estimate-query-costs
+https://docs.cloud.google.com/bigquery/docs/gemini-locations https://docs.cloud.google.com/bigquery/docs/gemini-set-up#locations
+https://docs.cloud.google.com/bigquery/docs/gemini-overview https://docs.cloud.google.com/bigquery/docs/gemini-set-up
+https://docs.cloud.google.com/bigquery/docs/gemini-security-privacy-compliance https://docs.cloud.google.com/bigquery/docs/gemini-set-up#security-privacy-compliance
 https://docs.cloud.google.com/bigquery/docs/generate-text https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model
 https://docs.cloud.google.com/bigquery/docs/generate-text-tuning https://docs.cloud.google.com/bigquery/docs/tune-evaluate
 https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial https://docs.cloud.google.com/bigquery/docs/generate-text-tutorial-gemini
@@ -168,6 +171,7 @@ https://docs.cloud.google.com/bigquery/docs/transfer-service-overview https://do
 https://docs.cloud.google.com/bigquery/docs/updating-data https://docs.cloud.google.com/bigquery/docs/data-manipulation-language
 https://docs.cloud.google.com/bigquery/docs/updating-views https://docs.cloud.google.com/bigquery/docs/managing-views
 https://docs.cloud.google.com/bigquery/docs/use-bigquery-dataframes https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes-introduction
+https://docs.cloud.google.com/bigquery/docs/use-cloud-assist https://docs.cloud.google.com/bigquery/docs/ai-introduction#chat-experiences
 https://docs.cloud.google.com/bigquery/docs/vertex-xai https://docs.cloud.google.com/bigquery/docs/xai-overview
 https://docs.cloud.google.com/bigquery/docs/view-partition-cluster-recommendations https://docs.cloud.google.com/bigquery/docs/manage-partition-cluster-recommendations
 https://docs.cloud.google.com/bigquery/docs/visualize-data-studio https://docs.cloud.google.com/bigquery/docs/visualize-looker-studio

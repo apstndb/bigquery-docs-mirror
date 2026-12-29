@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Analyze with BigQuery data canvas
 
-BigQuery data canvas lets you find, transform, query, and visualize your data using natural language prompts and a graphical interface. You can interact with this [Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-overview) feature to iterate on query results and explore multiple branches of inquiry in a single place.
+BigQuery data canvas lets you find, transform, query, and visualize your data using natural language prompts and a graphical interface. You can interact with this [Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) feature to iterate on query results and explore multiple branches of inquiry in a single place.
 
 For analysis workflows, BigQuery data canvas uses a [directed acyclic graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph) (DAG), which provides a graphical view of your workflow. BigQuery data canvas is designed to accelerate analytics tasks and help data professionals such as data analysts, data engineers, and others with their data-to-insights journey. You don't need to have technical knowledge of specific tools, only basic familiarity with reading and writing SQL. BigQuery data canvas works with [Knowledge Catalog](https://docs.cloud.google.com/knowledge-catalog/docs/introduction) metadata to identify appropriate tables based on natural language.
 
@@ -64,7 +64,7 @@ For more information, see [Prompting best practices for BigQuery data canvas](ht
 
 ## Before you begin
 
-1.  [Ensure that Gemini in BigQuery is enabled for your Google Cloud project.](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) An administrator typically performs this step.
+1.  [Enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) for your Google Cloud project. An administrator typically performs this step.
 2.  Ensure that you have the [necessary Identity and Access Management (IAM) permissions](https://docs.cloud.google.com/bigquery/docs/data-canvas#required-roles) to use BigQuery data canvas.
 3.  To manage data canvas metadata in Knowledge Catalog, ensure that the [Dataplex API](https://docs.cloud.google.com/knowledge-catalog/docs/enable-api) is enabled in your Google Cloud project.
 
@@ -882,7 +882,23 @@ For details about pricing for this feature, see [Gemini in BigQuery pricing over
 
 ## Locations
 
-You can use BigQuery data canvas in all [BigQuery locations](https://docs.cloud.google.com/bigquery/docs/locations) . To learn about where Gemini in BigQuery processes your data, see [Where Gemini in BigQuery processes your data](https://docs.cloud.google.com/bigquery/docs/gemini-locations) .
+You can use BigQuery data canvas in all [BigQuery locations](https://docs.cloud.google.com/bigquery/docs/locations) . Gemini uses the following logic to determine the processing location:
+
+- A BigQuery administrator can [specify the default processing location](https://docs.cloud.google.com/bigquery/docs/data-canvas#specify-default-location) at the project or organization level.
+
+- A BigQuery user can specify a query location in BigQuery Studio that overrides the administrator setting. To learn how to specify a default query location setting in BigQuery, see [Specify locations](https://docs.cloud.google.com/bigquery/docs/locations#specify_locations) .
+
+- If a dataset's location can't be determined, or if the user's default query location is unspecified, BigQuery attempts to determine the location of the dataset or query based on the [dry run](https://docs.cloud.google.com/bigquery/docs/running-queries#dry-run) .
+
+  For example, if your data canvas visualizes data from a dataset located in `us-east4` , any Gemini analyses or suggestions are processed in the `US` jurisdictional boundaries.
+
+### Specify the default processing location
+
+A BigQuery administrator can specify an organization-level or project-level default location where Gemini requests are processed. The default location is used when Gemini operations don't explicitly specify a location and a location can't be inferred from the request. Setting `default_location` routes requests to the `US` , `EU` , or global processing locations.
+
+For more information on configuring the default location, see [Specify global settings](https://docs.cloud.google.com/bigquery/docs/default-configuration#global-settings) .
+
+For more information on verifying the default location configuration, see [Retrieve configuration settings](https://docs.cloud.google.com/bigquery/docs/default-configuration#retrieve-configuration) .
 
 ## Provide feedback
 

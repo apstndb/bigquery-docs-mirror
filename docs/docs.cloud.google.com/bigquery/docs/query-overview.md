@@ -30,7 +30,7 @@ BigQuery supports several data analysis workflows:
 
 - **Business intelligence.** [BigQuery BI Engine](https://docs.cloud.google.com/bigquery/docs/bi-engine-intro) is a fast, in-memory analysis service that lets you build rich, interactive dashboards and reports without compromising performance, scalability, security, or data freshness.
 
-- **AI assistance.** You can use [Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-overview) to prepare and explore your data, generate SQL queries and Python code, and visualize your results.
+- **AI assistance.** You can use [Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) to prepare and explore your data, generate SQL queries and Python code, and visualize your results.
 
 ## Data exploration
 

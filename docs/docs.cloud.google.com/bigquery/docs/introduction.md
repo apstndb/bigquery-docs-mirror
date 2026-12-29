@@ -103,16 +103,16 @@ Reference materials for BigQuery developers and analysts:
 - [bq command-line tool reference](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference) documents the syntax, commands, flags, and arguments for the `bq` CLI interface.
 - [ODBC / JDBC integration](https://docs.cloud.google.com/bigquery/docs/reference/odbc-jdbc-drivers) connect BigQuery to your existing tooling and infrastructure.
 
-## Gemini in BigQuery features
+## Gemini features
 
-Gemini in BigQuery is part of the [Gemini for Google Cloud](https://docs.cloud.google.com/gemini/docs/overview) product suite which provides AI-powered assistance to help you work with your data.
+[Gemini](https://docs.cloud.google.com/gemini/docs/overview) provides AI-powered assistance to help you work with your data.
 
-Gemini in BigQuery provides AI assistance to help you do the following:
+Gemini provides AI assistance to help you do the following:
 
 - **Explore and understand your data with data insights** . Data insights offers an automated, intuitive way to uncover patterns and perform statistical analysis by using insightful queries that are generated from the metadata of your tables. This feature is especially helpful in addressing the cold-start challenges of early data exploration. For more information, see [Generate data insights in BigQuery](https://docs.cloud.google.com/bigquery/docs/data-insights) .
 - **Chat with your data using conversational analytics** . Conversational analytics lets you have natural language conversations with your data. You can create data agents configured with custom metadata, instructions, glossary terms, and verified queries to establish business logic. You can also start direct conversations with data sources, including tables, views, graphs, and Lakehouse tables. For more information, see [Conversational analytics overview](https://docs.cloud.google.com/bigquery/docs/conversational-analytics) .
-- **Discover, transform, query, and visualize data with BigQuery data canvas** . You can use natural language with Gemini in BigQuery, to find, join, and query table assets, visualize results, and seamlessly collaborate with others throughout the entire process. For more information, see [Analyze with data canvas](https://docs.cloud.google.com/bigquery/docs/data-canvas) .
-- **Get assisted SQL and Python data analysis** . You can use Gemini in BigQuery to generate or suggest code in either SQL or Python, and to explain an existing SQL query. You can also use natural language queries to begin data analysis. To learn how to generate, complete, and summarize code, see the following documentation:  
+- **Discover, transform, query, and visualize data with BigQuery data canvas** . You can use natural language with Gemini to find, join, and query table assets, visualize results, and seamlessly collaborate with others throughout the entire process. For more information, see [Analyze with data canvas](https://docs.cloud.google.com/bigquery/docs/data-canvas) .
+- **Get assisted SQL and Python data analysis** . You can use Gemini to generate or suggest code in either SQL or Python, and to explain an existing SQL query. You can also use natural language queries to begin data analysis. To learn how to generate, complete, and summarize code, see the following documentation:  
   - SQL code assist
     - [Use the SQL generation tool](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini#use_the_sql_generation_tool)
     - [Prompt to generate SQL queries](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini#chat)
@@ -129,7 +129,7 @@ Gemini in BigQuery provides AI assistance to help you do the following:
 - **Build and modify data pipelines with the Data Engineering Agent** . The Data Engineering Agent helps you build, modify, and troubleshoot data pipelines using natural language prompts. In addition to SQL logic, the agent proactively generates semantic metadata—such as field descriptions, table overviews, and generic aspects like system and type information—ensuring your data assets are discoverable from the moment of creation. For more information, see [Use the Data Engineering Agent to build and modify data pipelines.](https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines)
 - **Customize your SQL translations with translation rules** . ( [Preview](https://cloud.google.com/products#product-launch-stages) ) Create Gemini-enhanced translation rules to customize your SQL translations when using the [interactive SQL translator](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator) . You can describe changes to the SQL translation output using natural language prompts or specify SQL patterns to find and replace. For more information, see [Create a translation rule](https://docs.cloud.google.com/bigquery/docs/interactive-sql-translator#create-apply-rules) .
 
-To learn how to set up Gemini in BigQuery, see [Set up Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+For more information, see [Enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
 ## BigQuery roles and resources
 

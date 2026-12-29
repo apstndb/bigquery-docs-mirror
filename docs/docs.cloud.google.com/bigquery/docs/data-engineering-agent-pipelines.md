@@ -12,7 +12,7 @@ The [Data Engineering Agent](https://docs.cloud.google.com/gemini/data-agents/da
 
 The agent generates and organizes data pipeline code directly within Dataform repositories and operates in the Dataform workspace, so Dataform pipelines are automatically available to the agent. You can also interact with the agent using the [Data Engineering Agent API](https://docs.cloud.google.com/gemini/data-agents/data-engineering-agent/api-overview) , which uses the A2A protocol. For examples of prompts that you can use, see [Sample prompts](https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines#sample_prompts) .
 
-The Data Engineering Agent is powered by [Gemini for Google Cloud](https://docs.cloud.google.com/gemini/docs/overview) and supports BigQuery AI and ML functions for building batch AI enrichment, semantic search, and machine learning pipelines in Dataform. For more information, see [BigQuery AI and ML support](https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines#bigquery-ai-ml-support) .
+The Data Engineering Agent is powered by [Gemini](https://docs.cloud.google.com/gemini/docs/overview) and supports BigQuery AI and ML functions for building batch AI enrichment, semantic search, and machine learning pipelines in Dataform. For more information, see [BigQuery AI and ML support](https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines#bigquery-ai-ml-support) .
 
 ## Limitations
 
@@ -33,9 +33,9 @@ The Data Engineering Agent has the following limitations:
 
 Before you use the Data Engineering Agent, perform the steps in this section.
 
-### Enable Gemini in BigQuery
+### Enable Gemini
 
-Make sure that Gemini in BigQuery is enabled for your Google Cloud project. For more information, see [Set up Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+Make sure that Gemini is enabled for your Google Cloud project. For more information, see [Enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
 ### Enable the required APIs
 
@@ -114,7 +114,7 @@ To use the Data Engineering Agent in BigQuery, select one of the following optio
 
 You can use the Data Engineering Agent in the BigQuery pipelines interface by doing the following:
 
-1.  Go to the **BigQuery** page.
+1.  Go to the **BigQuery Studio** page.
 
 2.  In the query editor, click arrow_drop_down **Create new** \> **Pipeline** .
 
@@ -456,6 +456,16 @@ This prompt shows how to combine behavioral feature engineering, BigQuery ML cla
      personalized, 3-sentence win-back emails with purchase-tailored discounts
      for the 20 customers at highest risk of churning.
 ```
+
+## Locations
+
+The Data Engineering Agent supports jurisdiction-level regionalization that provides dedicated service endpoints for the `us` , `eu` , `asia-northeast1` (Tokyo), and global regions. The regional preference is automatically assigned based on the associated Dataform workspace location.
+
+When interacting with the agent in the Google Cloud console, processing for Dataform workspace regions in `us` ( `us-*` ), `eu` ( `europe-*` ), or `asia-northeast1` / `asia-northeast2` is routed regionally to maintain jurisdiction boundaries. For all other workspace regions, processing falls back to global endpoints.
+
+When interacting with the agent using the public API, dedicated multi-region endpoints (MREP) are available for `us` and `eu` ( `.rep.googleapis.com` ). If the specified MREP endpoint does not align with the workspace region, the system returns an error.
+
+To change your processing region, you must [create a new Dataform repository](https://docs.cloud.google.com/dataform/docs/create-repository) and configure it to the updated region.
 
 ## Best practices
 

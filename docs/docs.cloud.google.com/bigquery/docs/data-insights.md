@@ -2,21 +2,21 @@
 name: documents/docs.cloud.google.com/bigquery/docs/data-insights
 uri: https://docs.cloud.google.com/bigquery/docs/data-insights
 title: Data insights overview
-description: Use Gemini in BigQuery to uncover insights about your data at the table and dataset level. Generate SQL queries, relationship graphs, and data descriptions instantly.
+description: Use Gemini to uncover insights about your data at the table and dataset level. Generate SQL queries, relationship graphs, and data descriptions instantly.
 data_source: docs.cloud.google.com
 ---
 
 # Data insights overview
 
-You can use data insights to explore unfamiliar data through AI-generated descriptions, relationship graphs, and SQL queries. This Gemini in BigQuery feature analyzes your metadata to help you understand data structures and content quickly. These insights let you begin your analysis without extensive manual setup.
+You can use data insights to explore unfamiliar data through AI-generated descriptions, relationship graphs, and SQL queries. This Gemini feature analyzes your metadata to help you understand data structures and content quickly. These insights let you begin your analysis without extensive manual setup.
 
 > **Note:** To give feedback for this feature, contact <dataplex-data-insights-help@google.com> .
 
 ## Before you begin
 
-Data insights are generated using [Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/bigquery/overview) . To start generating insights, you must first [set up Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/bigquery/set-up-gemini) .
+Data insights are generated using Gemini. To start generating insights, you must first [enable Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
-> **Note** : Gemini in BigQuery is part of Gemini for Google Cloud and doesn't support the same compliance and security offerings as BigQuery. You should only set up Gemini in BigQuery for BigQuery projects that don't require [compliance offerings that aren't supported by Gemini for Google Cloud](https://docs.cloud.google.com/gemini/docs/discover/certifications) . For information about how to turn off or prevent access to Gemini in BigQuery, see [Turn off Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#turn-off) .
+> **Note** : Gemini doesn't support the same compliance and security offerings as BigQuery. You should only set up Gemini for BigQuery projects that don't require [compliance offerings that aren't supported by Gemini](https://docs.cloud.google.com/gemini/docs/discover/certifications) . For information about how to turn off or prevent access to Gemini features in BigQuery, see [Turn off Gemini features in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#turn-off) .
 
 ## Types of data insights
 
@@ -196,7 +196,7 @@ For details about pricing for this feature, see [Data Cloud Agent pricing](https
 
 ## Quotas and limits
 
-For information about quotas and limits for this feature, see [Quotas for Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/quotas#bigquery) .
+For information about quotas and limits for this feature, see [Quotas and limits](https://docs.cloud.google.com/gemini/docs/quotas) .
 
 ## Limitations
 
@@ -224,18 +224,15 @@ Data insights have the following limitations:
 
 ## Locations
 
-You can use data insights in all [BigQuery locations](https://docs.cloud.google.com/bigquery/docs/locations) . To learn about where Gemini in BigQuery processes your data, see [Where Gemini in BigQuery processes your data](https://docs.cloud.google.com/bigquery/docs/gemini-locations) .
+You can use data insights in all [BigQuery locations](https://docs.cloud.google.com/bigquery/docs/locations) . To learn about where Gemini processes your data, see [Where Gemini features in BigQuery process your data](https://docs.cloud.google.com/bigquery/docs/gemini-set-up#locations) .
+
+To generate insights using [BigQuery data insights](https://docs.cloud.google.com/bigquery/docs/data-insights) , you can run data scan operations on selected tables and dataset resources. These scans are created in the same location as the BigQuery dataset resource. Within the `US` or `EU` jurisdictions, Gemini processing is restricted to the jurisdiction where the scan runs. Outside of the `US` and `EU` jurisdictions, processing runs globally. To learn about where Gemini global data processing takes place, see [Gemini serving locations](https://docs.cloud.google.com/gemini/docs/locations) .
 
 ## What's next
 
 - Learn how to [generate table insights](https://docs.cloud.google.com/bigquery/docs/generate-table-insights) .
-
 - Learn how to [generate dataset insights](https://docs.cloud.google.com/bigquery/docs/generate-dataset-insights) .
-
 - Learn more about [Knowledge Catalog data profiling](https://docs.cloud.google.com/knowledge-catalog/docs/data-profiling-overview) .
-
 - Learn how to [write queries with Gemini assistance in BigQuery](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini) .
-
-- Learn more about [Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/bigquery/overview) .
-
+- Learn more about [Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 - Learn how to iterate on query results with natural language questions by using [Data Canvas](https://docs.cloud.google.com/bigquery/docs/data-canvas) .

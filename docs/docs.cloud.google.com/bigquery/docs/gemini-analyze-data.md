@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/bigquery/docs/gemini-analyze-data
 uri: https://docs.cloud.google.com/bigquery/docs/gemini-analyze-data
 title: Analyze data with Gemini assistance
-description: Learn how to use Gemini in BigQuery to analyze data.
+description: Learn how to use Gemini to analyze data in BigQuery.
 data_source: docs.cloud.google.com
 ---
 
 # Analyze data with Gemini assistance
 
-You can use AI-powered assistance from [Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-overview) to analyze datasets and generate complex SQL using natural language prompts. Engaging with this AI assistant helps you find relevant tables, understand unfamiliar queries, and build machine learning (ML) forecasting models to predict trends in your data.
+You can use AI-powered assistance from [Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) to analyze datasets and generate complex SQL using natural language prompts. Engaging with this AI assistant helps you find relevant tables, understand unfamiliar queries, and build machine learning (ML) forecasting models to predict trends in your data.
 
 In this tutorial, consider that you're a data analyst who needs to analyze and predict product sales from a dataset.
 
@@ -16,8 +16,8 @@ This tutorial assumes that you're familiar with SQL and basic data analytics tas
 
 ## Objectives
 
-- Use Gemini in BigQuery to answer questions about how BigQuery handles specific data analysis tasks.
-- Prompt Gemini in BigQuery to find datasets, and to explain and generate SQL queries.
+- Use Gemini to answer questions about how BigQuery handles specific data analysis tasks.
+- Prompt Gemini to find datasets, and to explain and generate SQL queries.
 - Build a machine learning (ML) model to forecast future periods.
 
 ## Costs
@@ -40,13 +40,13 @@ To estimate your costs based on your projected usage, use the [pricing calculato
 
     > **Note** : If you don't plan to keep the resources that you create in this procedure, create a project instead of selecting an existing project. After you finish these steps, you can delete the project, removing all resources associated with the project.
 
-2.  [Ensure that Gemini in BigQuery is set up for your Google Cloud project](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
+2.  [Ensure that Gemini is set up for your Google Cloud project](https://docs.cloud.google.com/bigquery/docs/gemini-set-up) .
 
 3.  In the Google Cloud console, go to the **BigQuery** page.
 
 4.  [Create a dataset](https://docs.cloud.google.com/bigquery/docs/datasets) that's named `bqml_tutorial` . You use the dataset to store database objects, including tables and models.
 
-5.  To turn on the Gemini in BigQuery features that you need to complete this tutorial, in the BigQuery toolbar, click pen_spark **Gemini** , and then select the following options:
+5.  To turn on the Gemini features that you need to complete this tutorial, in the BigQuery toolbar, click pen_spark **Gemini settings** , and then select the following options:
 
     - **Auto-completion**
     - **Auto-generation**
@@ -54,13 +54,13 @@ To estimate your costs based on your projected usage, use the [pricing calculato
 
 ## Learn about BigQuery capabilities
 
-Before you get started, consider that you want to learn more about how BigQuery handles data querying. To get help, you can send Gemini in BigQuery a natural language statement (or *prompt* ) like the following:
+Before you get started, consider that you want to learn more about how BigQuery handles data querying. To get help, you can send Gemini a natural language statement (or *prompt* ) like the following:
 
 - "How do I get started with BigQuery?"
 - "What are the benefits of using BigQuery for data analysis?"
 - "How does BigQuery handle autoscaling for queries?"
 
-Gemini in BigQuery can also provide information about how to analyze your data. For that type of help, you might send prompts such as the following:
+Gemini can also provide information about how to analyze your data. For that type of help, you might send prompts such as the following:
 
 - "How do I create a time series forecasting model in BigQuery?"
 - "How do I load different types of data into BigQuery?"
@@ -69,7 +69,7 @@ Gemini in BigQuery can also provide information about how to analyze your data. 
 
 > As an early-stage technology, Gemini for Google Cloud products can generate output that seems plausible but is factually incorrect. We recommend that you validate all output from Gemini for Google Cloud products before you use it. For more information, see [Gemini for Google Cloud and responsible AI](https://docs.cloud.google.com/gemini/docs/discover/responsible-ai) .
 
-Gemini in BigQuery can help you know *what* data you can access for analysis, and *how* to analyze that data.
+Gemini can help you know *what* data you can access for analysis, and *how* to analyze that data.
 
 For this example, consider that you need help with the following:
 
@@ -81,7 +81,7 @@ For this example, consider that you need help with the following:
 
 Before you can query data, you need to know what data you can access. Every data product organizes and stores data differently.
 
-To get help, you can send Gemini in BigQuery a prompt like "How do I learn which datasets and tables are available to me in BigQuery?"
+To get help, you can send Gemini a prompt like "How do I learn which datasets and tables are available to me in BigQuery?"
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
@@ -101,11 +101,11 @@ To get help, you can send Gemini in BigQuery a prompt like "How do I learn which
 
 ### Understand and write SQL in BigQuery
 
-For this example, assume that you selected data to analyze and now want to query that data. Gemini in BigQuery can help you work with SQL—whether it's to help you understand queries that are complex and difficult to parse, or to generate new SQL queries.
+For this example, assume that you selected data to analyze and now want to query that data. Gemini can help you work with SQL—whether it's to help you understand queries that are complex and difficult to parse, or to generate new SQL queries.
 
 #### Prompt for Gemini assistance to explain SQL queries
 
-Consider that you want to understand a complex query that someone else wrote. Gemini in BigQuery can explain the query in plain language—such as the query syntax, underlying schema, and business context.
+Consider that you want to understand a complex query that someone else wrote. Gemini can explain the query in plain language—such as the query syntax, underlying schema, and business context.
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
@@ -140,11 +140,11 @@ Consider that you want to understand a complex query that someone else wrote. Ge
 
 #### Generate a SQL query that groups sales by day and product
 
-In this example, you want to generate a query that lists your top products for each day. You then use tables in the `thelook_ecommerce` dataset and prompt Gemini in BigQuery to generate a query to calculate sales by order item and by product name.
+In this example, you want to generate a query that lists your top products for each day. You then use tables in the `thelook_ecommerce` dataset and prompt Gemini to generate a query to calculate sales by order item and by product name.
 
-This type of query is often complex, but using Gemini in BigQuery, you can automatically create a statement. You can provide a prompt to generate a SQL query based on your data's schema. Even if you start with no code, a limited knowledge of the data schema, or only a basic knowledge of SQL syntax, Gemini assistance can suggest one or more SQL statements.
+This type of query is often complex, but using Gemini, you can automatically create a statement. You can provide a prompt to generate a SQL query based on your data's schema. Even if you start with no code, a limited knowledge of the data schema, or only a basic knowledge of SQL syntax, Gemini assistance can suggest one or more SQL statements.
 
-To prompt Gemini in BigQuery to generate a query that lists your top products, follow these steps:
+To prompt Gemini to generate a query that lists your top products, follow these steps:
 
 1.  In the Google Cloud console, go to the **BigQuery** page.
 
@@ -158,7 +158,7 @@ To prompt Gemini in BigQuery to generate a query that lists your top products, f
     # select the sum of sales by date and product casted to day from bigquery-public-data.thelook_ecommerce.order_items joined with bigquery-public-data.thelook_ecommerce.products
     ```
 
-    The pound character ( `#` ) prompts Gemini in BigQuery to generate SQL. Gemini in BigQuery suggests a SQL query similar to the following:
+    The pound character ( `#` ) prompts Gemini to generate SQL. Gemini suggests a SQL query similar to the following:
 
     ```googlesql
     SELECT
@@ -173,7 +173,7 @@ To prompt Gemini in BigQuery to generate a query that lists your top products, f
     GROUP BY 2, 3
     ```
 
-    > **Note:** Gemini in BigQuery might suggest multiple SQL statements for your prompt.
+    > **Note:** Gemini might suggest multiple SQL statements for your prompt.
 
 5.  To accept the suggested code, click **Tab** , and then click **Run** to run the SQL statement. You can also scroll through the suggested SQL and accept specific words suggested in the statement.
 
@@ -184,7 +184,7 @@ To prompt Gemini in BigQuery to generate a query that lists your top products, f
 In this example, you use BigQuery ML to do the following:
 
 - Use a trend query to build a forecasting model.
-- Use Gemini in BigQuery to explain and help you write a query to view results of the forecasting model.
+- Use Gemini to explain and help you write a query to view results of the forecasting model.
 
 You use the following example query with actual sales, which are used as an input to the model. The query is used as a part of creating the ML model.
 
@@ -210,9 +210,9 @@ You use the following example query with actual sales, which are used as an inpu
     GROUP BY 2, 3;
     ```
 
-    You can use Gemini in BigQuery to help you [understand this query](https://docs.cloud.google.com/bigquery/docs/gemini-analyze-data#prompt-gemini-explain-sql-queries) .
+    You can use Gemini to help you [understand this query](https://docs.cloud.google.com/bigquery/docs/gemini-analyze-data#prompt-gemini-explain-sql-queries) .
 
-    > **Note:** While the model is running, you can also prompt Gemini in BigQuery in the **Cloud Assist** panel with questions like `What is an ARIMA_PLUS model type?`
+    > **Note:** While the model is running, you can also prompt Gemini in the **Cloud Assist** panel with questions like `What is an ARIMA_PLUS model type?`
 
     When the model is created, the **Results** tab of the **Query results** pane displays a message that's similar to the following:
 
@@ -220,7 +220,7 @@ You use the following example query with actual sales, which are used as an inpu
     Successfully created model named sales_forecasting_model.
     ```
 
-2.  In the **Cloud Assist** panel, enter a prompt for Gemini in BigQuery to help you write a query to get a forecast from the model when it's completed—for example, enter `How can I get a forecast in SQL from the model?`
+2.  In the **Cloud Assist** panel, enter a prompt for Gemini to help you write a query to get a forecast from the model when it's completed—for example, enter `How can I get a forecast in SQL from the model?`
 
     Based on the context of the prompt, the response includes an example of an ML model that forecasts sales:
 
@@ -237,7 +237,7 @@ You use the following example query with actual sales, which are used as an inpu
 
     In this response, `PROJECT_ID` is your Google Cloud project.
 
-    > **Note:** Gemini in BigQuery uses the context of the chat session to help answer questions in the same session.
+    > **Note:** Gemini uses the context of the chat session to help answer questions in the same session.
 
 3.  In the **Cloud Assist** panel, copy the SQL query.
 
@@ -274,8 +274,8 @@ Deleting your project removes all datasets and all tables in the project. If you
 
 ## What's next
 
-- Read [Gemini for Google Cloud overview](https://docs.cloud.google.com/gemini/docs/overview) .
-- Learn about [Gemini for Google Cloud quotas and limits](https://docs.cloud.google.com/gemini/docs/quotas) .
-- Learn about [locations for Gemini for Google Cloud](https://docs.cloud.google.com/gemini/docs/locations) .
+- Read [Google Cloud with Gemini overview](https://docs.cloud.google.com/gemini/docs/overview) .
+- Learn about [quotas and limits](https://docs.cloud.google.com/gemini/docs/quotas) .
+- Learn about [Gemini serving locations](https://docs.cloud.google.com/gemini/docs/locations) .
 - Learn how to [explore your data by generating data insights](https://docs.cloud.google.com/bigquery/docs/data-insights) .
 - Learn more about how to [write queries with Gemini assistance in BigQuery](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini) .

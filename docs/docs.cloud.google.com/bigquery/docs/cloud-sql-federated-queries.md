@@ -180,16 +180,18 @@ If you monitor logs for query usage on a MySQL or PostgreSQL database, the annot
 
 1.  In the Google Cloud console, go to the **Logs Explorer** page.
 
-2.  In the **Query** tab, enter the following query:
+2.  If you don't see the query editor in the **Query** pane, click **Show query** .
+
+3.  In the query editor, enter the following query:
 
     ```
     resource.type="cloudsql_database"
     textPayload=~"Federated query from BigQuery"
     ```
 
-3.  Click **Run query** .
+4.  Click **Run query** .
 
-    If there are records available for BigQuery federated queries, a list of records similar to the following appears in **Query results** :
+    If there are records available for BigQuery federated queries, a list of records similar to the following appears in the **Query results** pane:
 
     ```sql
     YYYY-MM-DD hh:mm:ss.millis UTC [3210064]: [4-1]
