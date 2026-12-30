@@ -59,6 +59,22 @@ BigQuery offers two distinct chat experiences in the Google Cloud console, depen
 - **[Conversational analytics](https://docs.cloud.google.com/bigquery/docs/conversational-analytics)** : answers questions about the data stored in your tables. You can chat directly with data sources or create configured [data agents](https://docs.cloud.google.com/bigquery/docs/create-data-agents) with custom metadata, glossary terms, instructions, and verified queries. The agent writes and runs SQL queries on your behalf and returns answers and visualizations.
 - **Gemini Cloud Assist** ( [Preview](https://cloud.google.com/products#product-launch-stages) ): helps you operate and administer BigQuery. Use the chat pane in the Google Cloud console toolbar to discover resources, trace data lineage, debug failed or slow jobs, analyze slot capacity and reservations, and optimize or schedule queries.
 
+### AI suggestions for your data
+
+To explore your data without writing SQL queries, get suggested follow-up analyses that use BigQuery AI functions. Gemini Cloud Assist analyzes the schema of your query results, table, or dataset tables and displays ready-to-run SQL queries in the **Cloud Assist** panel. Gemini Cloud Assist validates each query with a dry run before showing it in the panel.
+
+Based on the columns in your data, Gemini Cloud Assist suggests queries that use the [`AI.FORECAST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-forecast) , [`AI.DETECT_ANOMALIES`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-detect-anomalies) , [`AI.KEY_DRIVERS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-key-drivers) , [`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify) , and [`AI.GENERATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate) functions.
+
+To run suggested queries that use the `AI.CLASSIFY` or `AI.GENERATE` functions, you must have the [required permissions for generative AI functions](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions#run_generative_ai_queries_with_end-user_credentials) . If your data doesn't contain compatible columns, Gemini Cloud Assist explains which column types are required instead of generating suggestions.
+
+To get AI suggestions in BigQuery Studio, use one of the following entry points:
+
+- **Query results** : after running a query, on the **Query results** toolbar, if you use [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) , click astrophotography_mode **Analyze \> Follow-up with AI** , or if you use on-demand pricing, click spark **Follow-up with AI** .
+- **Tables** : select a table in the **Explorer** pane, and then click **More \> Suggestions** on the table toolbar, or click **Suggestions** in the **Explore more about this table** section on the **Details** tab (not available for read-only tables).
+- **Datasets** : select a dataset in the **Explorer** pane, and then click **Suggestions** on the dataset toolbar.
+
+Gemini Cloud Assist displays suggested queries in the **Cloud Assist** panel. To open a suggested SQL query in a separate tab, click a suggestion card, and then inspect and run the query.
+
 ### Notebook and pipeline agents
 
 You can use the following built-in agents for data science and data engineering workflows:

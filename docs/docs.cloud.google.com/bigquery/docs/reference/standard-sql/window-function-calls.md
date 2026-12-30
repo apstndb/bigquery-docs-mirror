@@ -95,6 +95,7 @@ These queries use window specifications:
 - [Compute a cumulative sum](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_a_cumulative_sum)
 - [Compute a moving average](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_a_moving_average)
 - [Compute the number of items within a range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_the_number_of_items_within_a_range)
+- [Compute the number of items within a time range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_items_within_a_time_range)
 - [Get the most popular item in each category](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#get_the_most_popular_item_in_each_category)
 - [Get the last value in a range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#get_the_last_value_in_a_range)
 - [Compute rank](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_rank)
@@ -210,6 +211,7 @@ These queries define how rows are ordered in a partition:
 - [Compute a cumulative sum](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_a_cumulative_sum)
 - [Compute a moving average](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_a_moving_average)
 - [Compute the number of items within a range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_the_number_of_items_within_a_range)
+- [Compute the number of items within a time range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_items_within_a_time_range)
 - [Get the most popular item in each category](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#get_the_most_popular_item_in_each_category)
 - [Get the last value in a range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#get_the_last_value_in_a_range)
 - [Compute rank](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_rank)
@@ -267,7 +269,7 @@ The window frame clause defines the window frame around the current row within a
   - `ROWS` : Computes the window frame based on physical offsets from the current row. For example, you could include two rows before and after the current row.
   - `RANGE` : Computes the window frame based on a logical range of rows around the current row, based on the current row’s `ORDER BY` key value. The provided range value is added or subtracted to the current row's key value to define a starting or ending range boundary for the window frame. In a range-based window frame, there must be exactly one expression in the `ORDER BY` clause, and the expression must have a numeric type.
 
-  > **Tip:** If you want to use a range with a date, use `ORDER BY` with the `UNIX_DATE()` function. If you want to use a range with a timestamp, use the `UNIX_SECONDS()` , `UNIX_MILLIS()` , or `UNIX_MICROS()` function.
+  > **Tip:** If you want to use a range with a date, use `ORDER BY` with the `UNIX_DATE()` function. If you want to use a range with a timestamp, use the `UNIX_SECONDS()` , `UNIX_MILLIS()` , or `UNIX_MICROS()` function. For examples, see [Compute the number of items within a time range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_items_within_a_time_range) .
 
 - `frame_between` : Creates a window frame with a lower and upper boundary. The first boundary represents the lower boundary. The second boundary represents the upper boundary. Only certain boundary combinations can be used, as show in the preceding syntax.
 
@@ -307,6 +309,7 @@ These queries compute values with `ROWS` :
 These queries compute values with `RANGE` :
 
 - [Compute the number of items within a range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_the_number_of_items_within_a_range)
+- [Compute the number of items within a time range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_items_within_a_time_range)
 
 These queries compute values with a partially or fully unbound window:
 
@@ -321,6 +324,7 @@ These queries compute values with numeric boundaries:
 - [Compute a cumulative sum](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_a_cumulative_sum)
 - [Compute a moving average](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_a_moving_average)
 - [Compute the number of items within a range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_the_number_of_items_within_a_range)
+- [Compute the number of items within a time range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_items_within_a_time_range)
 - [Get the last value in a range](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#get_the_last_value_in_a_range)
 - [Use a named window in a window frame clause](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#def_use_named_window)
 
@@ -368,7 +372,7 @@ In these examples, the <span class="mark"> highlighted item </span> is the curre
 
 ### Common tables used in examples
 
-The following tables are used in the subsequent aggregate analytic query examples: [`Produce`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#produce_table) , [`Employees`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#employees_table) , and [`Farm`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#farm_table) .
+The following tables are used in the subsequent aggregate analytic query examples: [`Produce`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#produce_table) , [`Employees`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#employees_table) , [`Farm`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#farm_table) , and [`Events`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#events_table) .
 
 #### Produce table
 
@@ -446,6 +450,30 @@ SELECT * FROM Farm
  | ox        | mammal     | 2          |
  | goat      | mammal     | 2          |
  +-------------------------------------*/
+```
+
+#### Events table
+
+Some examples reference a table called `Events` :
+
+```googlesql
+WITH Events AS
+ (SELECT 'open' as event, TIMESTAMP '2025-01-01 08:00:00+00' as event_time
+  UNION ALL SELECT 'click', TIMESTAMP '2025-01-01 20:00:00+00'
+  UNION ALL SELECT 'save', TIMESTAMP '2025-01-02 10:00:00+00'
+  UNION ALL SELECT 'share', TIMESTAMP '2025-01-03 09:00:00+00'
+  UNION ALL SELECT 'close', TIMESTAMP '2025-01-06 12:00:00+00')
+SELECT * FROM Events
+
+/*--------------------------------+
+ | event | event_time             |
+ +--------------------------------+
+ | open  | 2025-01-01 08:00:00+00 |
+ | click | 2025-01-01 20:00:00+00 |
+ | save  | 2025-01-02 10:00:00+00 |
+ | share | 2025-01-03 09:00:00+00 |
+ | close | 2025-01-06 12:00:00+00 |
+ +--------------------------------*/
 ```
 
 ### Compute a grand total
@@ -645,6 +673,67 @@ FROM Farm;
  | duck      | 3          | bird       | 4                  |
  | cat       | 23         | mammal     | 1                  |
  +----------------------------------------------------------*/
+```
+
+### Compute the number of items within a time range
+
+Because a `RANGE` window frame with numeric offsets requires a numeric `ORDER BY` expression, convert `TIMESTAMP` or `DATE` values to numbers with `UNIX_SECONDS()` , `UNIX_MILLIS()` , `UNIX_MICROS()` , or `UNIX_DATE()` .
+
+This example uses the [`Events`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#events_table) table to count how many events occurred within one day ( `86400` seconds) before or after each event's timestamp.
+
+- ( **<span class="mark"> open </span>** , **click** , save, share, close) = 2 events within 1 day of `2025-01-01 08:00:00+00` .
+- ( **open** , **<span class="mark"> click </span>** , **save** , share, close) = 3 events within 1 day of `2025-01-01 20:00:00+00` .
+- (open, **click** , **<span class="mark"> save </span>** , **share** , close) = 3 events within 1 day of `2025-01-02 10:00:00+00` .
+- (open, click, **save** , **<span class="mark"> share </span>** , close) = 2 events within 1 day of `2025-01-03 09:00:00+00` .
+- (open, click, save, share, **<span class="mark"> close </span>** ) = 1 event within 1 day of `2025-01-06 12:00:00+00` .
+
+```googlesql
+SELECT
+  event,
+  event_time,
+  COUNT(*)
+    OVER (
+      ORDER BY UNIX_SECONDS(event_time)
+      RANGE BETWEEN 86400 PRECEDING AND 86400 FOLLOWING
+    ) AS events_within_1_day
+FROM Events
+ORDER BY event_time;
+
+/*------------------------------------------------------+
+ | event | event_time             | events_within_1_day |
+ +------------------------------------------------------+
+ | open  | 2025-01-01 08:00:00+00 | 2                   |
+ | click | 2025-01-01 20:00:00+00 | 3                   |
+ | save  | 2025-01-02 10:00:00+00 | 3                   |
+ | share | 2025-01-03 09:00:00+00 | 2                   |
+ | close | 2025-01-06 12:00:00+00 | 1                   |
+ +------------------------------------------------------*/
+```
+
+For `DATE` values, convert the date to days with `UNIX_DATE()` . This example uses the [`Employees`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#employees_table) table to count how many employees started within 730 days before or after each employee's start date.
+
+```googlesql
+SELECT
+  name,
+  start_date,
+  COUNT(*)
+    OVER (
+      ORDER BY UNIX_DATE(start_date)
+      RANGE BETWEEN 730 PRECEDING AND 730 FOLLOWING
+    ) AS hired_within_730_days
+FROM Employees
+ORDER BY start_date;
+
+/*-----------------------------------------------+
+ | name     | start_date | hired_within_730_days |
+ +-----------------------------------------------+
+ | Jacob    | 1990-07-11 | 1                     |
+ | Anthony  | 1995-11-29 | 2                     |
+ | Isabella | 1997-09-28 | 3                     |
+ | Andrew   | 1999-01-23 | 2                     |
+ | Daniel   | 2004-06-24 | 1                     |
+ | Jose     | 2013-03-17 | 1                     |
+ +-----------------------------------------------*/
 ```
 
 ### Get the most popular item in each category

@@ -58,7 +58,7 @@ Select one of the following options:
 
 5.  In the **Featured data sources** section, click **Apache Spark** .
 
-6.  Click the **Apache Spark: BigQuery Federation** solution card.
+6.  In the **Access external data in place** section, click the **BigQuery Federation** solution card.
 
 7.  In the **External data source** pane, enter the following information:
 

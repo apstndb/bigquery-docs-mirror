@@ -20,13 +20,7 @@ The query plan includes details about query stages and steps. These details can 
 
 Use Gemini Cloud Assist to analyze your SQL queries and receive recommendations to optimize them. Gemini Cloud Assist analyzes your query structure and suggests improvements to potentially reduce query slot time, where possible. You can interact with Gemini Cloud Assist in one of the following ways:
 
-- Select **Analyze** \> **SQL Optimization** in the **Query results** pane. This option is only available when you use [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
-
-  1.  Go to the **BigQuery Studio** page.
-
-  2.  In the query editor, enter your SQL query, and then click **Run** .
-
-  3.  In the **Query results** pane, click **Analyze** \> **SQL Optimization** . Gemini Cloud Assist analyzes the executed query and displays recommendations in the **Cloud Assist** panel.
+- After you run your query, on the **Query results** toolbar, select astrophotography_mode **Analyze \> SQL Optimization** . Gemini Cloud Assist analyzes the executed query and displays recommendations in the **Cloud Assist** panel. This option is only available when you use [BigQuery editions](https://docs.cloud.google.com/bigquery/docs/editions-intro) .
 
 - Use the Cloud Assist panel. You can either open the query in an active tab or paste the SQL code directly into the **Cloud Assist** panel and ask for an optimization. This feature is available to all customers, regardless of whether you use capacity pricing (BigQuery editions) or on-demand pricing.
 

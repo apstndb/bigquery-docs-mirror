@@ -1328,10 +1328,10 @@ If you plan to [request a quota adjustment](https://docs.cloud.google.com/docs/q
 
 The following system limits apply to [Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api) requests:
 
-| System limit              | Value                    | Notes                                                                      |
-|---------------------------|--------------------------|----------------------------------------------------------------------------|
-| Batch commits             | 10,000 streams per table | You can commit up to 10,000 streams in each `BatchCommitWriteStream` call. |
-| `AppendRows` request size | 20 MB                    | The maximum request size is 20 MB.                                         |
+| System limit              | Value                    | Notes                                                                       |
+|---------------------------|--------------------------|-----------------------------------------------------------------------------|
+| Batch commits             | 10,000 streams per table | You can commit up to 10,000 streams in each `BatchCommitWriteStreams` call. |
+| `AppendRows` request size | 20 MB                    | The maximum request size is 20 MB.                                          |
 
 ## Streaming inserts
 

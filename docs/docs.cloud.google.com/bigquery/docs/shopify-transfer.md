@@ -142,7 +142,7 @@ Where:
   - `connector.authentication.oauth.clientId` : the client ID for your Shopify app.
   - `connector.authentication.oauth.clientSecret` : the client secret for your Shopify app.
 
-The following command creates an incremental Shopify data transfer in the default project.
+The following command creates a Shopify data transfer in the default project.
 
 ```bash
 bq mk \

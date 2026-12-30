@@ -413,7 +413,7 @@ FROM some_dates;
 -- + Bucket: [2000-12-17, 2000-12-24)
 -- + Origin: [2000-12-24]
 -- + Bucket: [2000-12-24, 2000-12-31)
--- + Bucket: [2000-12-31, 2000-01-07)
+-- + Bucket: [2000-12-31, 2001-01-07)
 -- + Bucket: ...
 ```
 
@@ -470,15 +470,15 @@ FROM some_datetimes;
 
 -- Some datetime buckets that originate from 1950-01-01 00:00:00:
 -- + Bucket: ...
--- + Bucket: [1949-12-30 00:00:00, 1949-12-30 12:00:00)
--- + Bucket: [1949-12-30 12:00:00, 1950-01-01 00:00:00)
+-- + Bucket: [1949-12-31 00:00:00, 1949-12-31 12:00:00)
+-- + Bucket: [1949-12-31 12:00:00, 1950-01-01 00:00:00)
 -- + Origin: [1950-01-01 00:00:00]
 -- + Bucket: [1950-01-01 00:00:00, 1950-01-01 12:00:00)
--- + Bucket: [1950-01-01 12:00:00, 1950-02-00 00:00:00)
+-- + Bucket: [1950-01-01 12:00:00, 1950-01-02 00:00:00)
 -- + Bucket: ...
 ```
 
-In the following example, the origin has been changed to `2000-12-24 12:00:00` , and all buckets expand in both directions from this point. The size of each bucket is seven days. The lower bound of the bucket in which `my_datetime` belongs is returned:
+In the following example, you change the origin to `2000-12-22 12:00:00` . All buckets expand in both directions from this point, and the size of each bucket is seven days. The query returns the lower bound of the bucket that contains `my_datetime` :
 
 ```googlesql
 WITH some_datetimes AS (
@@ -512,7 +512,7 @@ FROM some_datetimes;
 -- + Bucket: [2000-12-15 12:00:00, 2000-12-22 12:00:00)
 -- + Origin: [2000-12-22 12:00:00]
 -- + Bucket: [2000-12-22 12:00:00, 2000-12-29 12:00:00)
--- + Bucket: [2000-12-29 12:00:00, 2000-01-05 12:00:00)
+-- + Bucket: [2000-12-29 12:00:00, 2001-01-05 12:00:00)
 -- + Bucket: ...
 ```
 
@@ -1075,15 +1075,15 @@ FROM some_timestamps;
 
 -- Some timestamp buckets that originate from 1950-01-01 00:00:00:
 -- + Bucket: ...
--- + Bucket: [1949-12-30 00:00:00.00 UTC, 1949-12-30 12:00:00.00 UTC)
--- + Bucket: [1949-12-30 12:00:00.00 UTC, 1950-01-01 00:00:00.00 UTC)
+-- + Bucket: [1949-12-31 00:00:00.00 UTC, 1949-12-31 12:00:00.00 UTC)
+-- + Bucket: [1949-12-31 12:00:00.00 UTC, 1950-01-01 00:00:00.00 UTC)
 -- + Origin: [1950-01-01 00:00:00.00 UTC]
 -- + Bucket: [1950-01-01 00:00:00.00 UTC, 1950-01-01 12:00:00.00 UTC)
--- + Bucket: [1950-01-01 12:00:00.00 UTC, 1950-02-00 00:00:00.00 UTC)
+-- + Bucket: [1950-01-01 12:00:00.00 UTC, 1950-01-02 00:00:00.00 UTC)
 -- + Bucket: ...
 ```
 
-In the following example, the origin has been changed to `2000-12-24 12:00:00` , and all buckets expand in both directions from this point. The size of each bucket is seven days. The default time zone, UTC, is included in the results. The lower bound of the bucket in which `my_timestamp` belongs is returned:
+In the following example, you change the origin to `2000-12-22 12:00:00` . All buckets expand in both directions from this point, and the size of each bucket is seven days. The results include the default time zone, UTC. The query returns the lower bound of the bucket that contains `my_timestamp` :
 
 ```googlesql
 WITH some_timestamps AS (
@@ -1119,6 +1119,6 @@ FROM some_timestamps;
 -- + Bucket: [2000-12-15 12:00:00.00 UTC, 2000-12-22 12:00:00.00 UTC)
 -- + Origin: [2000-12-22 12:00:00.00 UTC]
 -- + Bucket: [2000-12-22 12:00:00.00 UTC, 2000-12-29 12:00:00.00 UTC)
--- + Bucket: [2000-12-29 12:00:00.00 UTC, 2000-01-05 12:00:00.00 UTC)
+-- + Bucket: [2000-12-29 12:00:00.00 UTC, 2001-01-05 12:00:00.00 UTC)
 -- + Bucket: ...
 ```

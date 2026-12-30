@@ -54,6 +54,8 @@ To view the BigQuery audit logs, do the following:
 
 ## Methods by permission type
 
+> Some BigQuery methods listed under `ADMIN_WRITE` below (including job methods such as `InsertJob` , `Query` , and `CancelJob` , and legacy `tabledataservice.list` ) emit Data Access audit logs. Excluding `cloudaudit.googleapis.com/data_access` in a `_Default` sink also drops those logs.
+
 Each IAM permission has a `type` property, whose value is an enum that can be one of four values: `ADMIN_READ` , `ADMIN_WRITE` , `DATA_READ` , or `DATA_WRITE` . When you call a method, BigQuery generates an audit log whose category is dependent on the `type` property of the permission required to perform the method. Methods that require an IAM permission with the `type` property value of `DATA_READ` , `DATA_WRITE` , or `ADMIN_READ` generate [Data Access](https://docs.cloud.google.com/logging/docs/audit#data-access) audit logs. Methods that require an IAM permission with the `type` property value of `ADMIN_WRITE` generate [Admin Activity](https://docs.cloud.google.com/logging/docs/audit#admin-activity) audit logs.
 
 API methods in the following list that are marked with (LRO) are long-running operations (LROs). These methods usually generate two audit log entries: one when the operation starts and another when it ends. For more information see [Audit logs for long-running operations](https://docs.cloud.google.com/logging/docs/audit/understanding-audit-logs#lro) .

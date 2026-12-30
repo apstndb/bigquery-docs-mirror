@@ -8,15 +8,11 @@ data_source: docs.cloud.google.com
 
 # Get started with reservations
 
-Learn how to create and assign a reservation in BigQuery.
+To run BigQuery workloads with predictable costs and consistent performance, you can use reservations to purchase dedicated processing capacity (slots). In this tutorial, you create a Standard edition reservation with autoscaling slots and assign a project to it.
 
-BigQuery reservations let you purchase dedicated processing capacity, measured in slots, instead of paying *on-demand* pricing per each byte of data processed. With reservations, costs are more predictable and workload performance is often more consistent. Reservations are associated with editions that provide scaled pricing and meet the requirements of different organizations.
+When you finish the tasks that are described in this document, you can avoid continued billing by deleting the resources that you created. For more information, see [Clean up](https://docs.cloud.google.com/bigquery/docs/reservations-get-started#clean-up) .
 
-When working with reservations, you can create assignments, which link specific Google Cloud projects, folders, or your entire organization to a particular reservation. This lets you isolate workloads, ensure resources for critical tasks, and manage your BigQuery spending more effectively.
-
-In this tutorial, you create a Standard edition reservation with 100 autoscaling slots and assign a project to the reservation. You can then choose to delete the reservation to avoid incurring costs.
-
-> **Caution:** This tutorial incurs charges. Before purchasing slots, understand [reservation pricing](https://cloud.google.com/bigquery/pricing#capacity_compute_analysis_pricing) . To avoid incurring charges after you complete this tutorial, make sure to delete the reservation as described in [Clean up](https://docs.cloud.google.com/bigquery/docs/reservations-get-started#clean-up) .
+> **Caution:** To prevent unexpected charges, review [BigQuery pricing](https://docs.cloud.google.com/bigquery/pricing) and [clean up the project and reservation](https://docs.cloud.google.com/bigquery/docs/reservations-get-started#clean-up) .
 
 ------------------------------------------------------------------------
 

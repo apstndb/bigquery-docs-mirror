@@ -14,6 +14,8 @@ Because Iceberg managed tables use the open Iceberg table format, open source an
 
 ## Features
 
+The metastore for Iceberg managed tables is BigQuery. For interoperable Iceberg tables that are managed by a catalog outside of BigQuery, consider using [Lakehouse](https://docs.cloud.google.com/lakehouse/docs/introduction) .
+
 Iceberg managed tables support the following features:
 
 - *Table mutations* using GoogleSQL data manipulation language (DML).
@@ -358,7 +360,7 @@ SELECT * FROM CATALOG_NAME.FOLDER_NAME;
 Replace the following:
 
 - ` ICEBERG_VERSION_NUMBER ` : the current runtime version. Download the latest version from [Iceberg releases](https://iceberg.apache.org/releases/) .
-- ` CATALOG_NAME ` : the catalog to reference your Iceberg managed table.
+- ` CATALOG_NAME ` : the [catalog](https://docs.cloud.google.com/lakehouse/docs/use-catalog-federation) to reference your Iceberg managed table.
 - ` BUCKET_PATH ` : the path to the bucket containing the table files. For example, `gs://mybucket/` .
 - ` FOLDER_NAME ` : the folder containing the table files. For example, `myfolder` .
 
