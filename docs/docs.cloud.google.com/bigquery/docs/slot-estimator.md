@@ -2,34 +2,34 @@
 name: documents/docs.cloud.google.com/bigquery/docs/slot-estimator
 uri: https://docs.cloud.google.com/bigquery/docs/slot-estimator
 title: Estimate slot capacity requirements
-description: Learn how to use the BigQuery slot estimator to view slot capacity and utilization, understand query performance, and model slot performance. Describes the limitations and pricing for the BigQuery slot estimator.
+description: Use the BigQuery slot estimator to view 30-day slot capacity and utilization, analyze query performance, and model reservation slot changes.
 data_source: docs.cloud.google.com
 ---
 
 # Estimate slot capacity requirements
 
-When you purchase reserved slots in BigQuery, you must estimate the right number of slots for your particular workload. The BigQuery slot estimator helps you to manage slot capacity based on historical performance metrics.
+The BigQuery slot estimator analyzes 30-day slot capacity, peak utilization, and query latency percentiles to help you size edition, reservation, and on-demand workloads across an organization or individual projects. This document shows you how to view utilization charts and model how changing max reservation slots affects job performance. For cost-optimal commitment and autoscaling slot recommendations, see [View edition slot recommendations](https://docs.cloud.google.com/bigquery/docs/slot-recommender) .
 
-You can use the slot estimator for your edition, reservation and on-demand workloads to perform the following tasks:
+## Supported workloads
 
-For the selected [edition](https://docs.cloud.google.com/bigquery/docs/editions-intro) workloads:
+You can use the slot estimator to analyze [edition](https://docs.cloud.google.com/bigquery/docs/editions-intro) , reservation, and on-demand workloads:
+
+For selected edition workloads:
 
 - View slot capacity and utilization data for the past 30 days and identify periods of peak utilization when the most slots are used.
-- View cost-optimal recommendations for commitment and autoscaling slots with similar performance.
 - View your current reservation settings for a specific edition.
+- For Enterprise and Enterprise Plus editions, view cost-optimal recommendations for commitment and autoscaling slots with similar performance in [View edition slot recommendations](https://docs.cloud.google.com/bigquery/docs/slot-recommender) .
 
 For specific reservation workloads:
 
 - View slot capacity and utilization data for the past 30 days and identify periods of peak utilization when the most slots are used.
-- View job latency percentiles (P90, P95, etc.) to understand query performance.
+- View job duration percentiles (such as P90 or P95) to understand query performance.
 - Model how increasing or reducing max reservation slots might affect performance.
 
 For on-demand billing workloads:
 
-- View on-demand slot usage data of the entire organization or an individual project for the past 30 days.
-- View cost-optimal recommendations for commitment and autoscaling slots with similar performance if you move to the Enterprise edition.
-
-Customers who use Enterprise edition, Enterprise Plus edition, or on-demand billing can use BigQuery slot recommender to view slot usage, optimize commitments, and improve performance. For more information, see [View edition slot recommendations](https://docs.cloud.google.com/bigquery/docs/slot-recommender) .
+- View on-demand slot usage data for the entire organization or an individual project for the past 30 days.
+- View cost-optimal recommendations for commitment and autoscaling slots with similar performance if you move to the Enterprise edition in [View edition slot recommendations](https://docs.cloud.google.com/bigquery/docs/slot-recommender) .
 
 ## Limitations
 
@@ -139,6 +139,8 @@ To model slot performance, perform the following steps:
 The table under **Changes in job performance with additional slots** shows job performance data from the past 30 days, along with the estimated change in performance from increasing or decreasing max slots. The data is grouped into percentages by job duration for all jobs that ran in the selected timeframe. The column denoted by the light bulb icon corresponds to the performance-enhancing recommendation for the selected reservation.
 
 ![Slot modeling](https://docs.cloud.google.com/static/bigquery/images/slot-estimator-4.png)
+
+### Job duration percentiles
 
 The performance data is broken down by percentile. The table splits the data into at most 12 buckets: P10 through P90, plus P95, P99, and P100. The P100 bucket represents the top 1% of jobs that took the longest time to run; P99 includes the top 96% to 99%; P95 includes the top 91% to 95%; P90 includes 81% to 90%; and so forth. Depending on the data, the table may group the data into fewer buckets. In that case, the table contains fewer rows.
 

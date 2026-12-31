@@ -8,6 +8,8 @@ data_source: docs.cloud.google.com
 
 GoogleSQL for BigQuery supports the following [window functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls) .
 
+In addition to the following dedicated window functions, you can use supported [aggregate functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions) with an `OVER` clause as window functions. Check each function's reference entry to see if it supports the `OVER` clause.
+
 ## Function list
 
 | Name                                                                                                                          | Summary                                                                                                                                                                                                                                                   |

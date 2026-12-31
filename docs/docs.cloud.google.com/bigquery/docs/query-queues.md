@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Use query queues
 
-BigQuery automatically determines the number of queries that can run concurrently, called the *dynamic concurrency* . Additional queries are queued until processing resources become available. This document explains how to control the maximum concurrency target, and set the queue timeout for interactive and batch queries.
+BigQuery query queues hold excess interactive and batch queries until slot capacity becomes available, helping prevent resource exhaustion. This document shows you how to configure queues and manage workload concurrency, such as setting queue timeouts, adjusting maximum concurrency targets, and troubleshooting long queue times.
 
 ## Overview
 

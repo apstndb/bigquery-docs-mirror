@@ -37,9 +37,12 @@ rows_range:
 
 A window function computes results over a group of rows. You can use the following syntax to build a window function:
 
-- `function_name` : The function that performs a window operation.
+- `function_name` : The function that performs a window operation. You can use any function that supports the `OVER` clause:
 
-  For example, the numbering function `RANK()` could be used here.
+  - Dedicated [window functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-functions) .
+  - Supported [aggregate functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions) . Check each function's reference entry to see if it supports the `OVER` clause.
+
+  For example, you can use the numbering function `RANK()` or the aggregate function `SUM()` here.
 
 - `argument_list` : Arguments that are specific to the function. Some functions have them, some don't. Not all clauses are supported when the function is used with the `OVER` clause as a window function. For example, the `DISTINCT` clause can't be used with the `OVER` clause. For more information, see [Aggregate function calls](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-function-calls) .
 

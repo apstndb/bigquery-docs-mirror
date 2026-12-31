@@ -576,7 +576,7 @@ https://docs.cloud.google.com/bigquery/docs/query-insights	2026-12-11T08:02:44Z
 https://docs.cloud.google.com/bigquery/docs/query-open-table-format-using-manifest-files	2026-12-11T08:02:44Z
 https://docs.cloud.google.com/bigquery/docs/query-overview	2026-12-28T16:20:38Z
 https://docs.cloud.google.com/bigquery/docs/query-plan-explanation	2026-12-11T08:02:44Z
-https://docs.cloud.google.com/bigquery/docs/query-queues	2026-12-11T08:02:44Z
+https://docs.cloud.google.com/bigquery/docs/query-queues	2026-12-30T18:24:59Z
 https://docs.cloud.google.com/bigquery/docs/query-templates	2026-12-11T08:02:44Z
 https://docs.cloud.google.com/bigquery/docs/querying-clustered-tables	2026-12-11T08:02:44Z
 https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables	2026-12-11T08:02:44Z
@@ -1096,7 +1096,7 @@ https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/update	2026
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions	2026-12-11T08:07:08Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-dp-functions	2026-12-11T08:07:08Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-function-calls	2026-12-11T08:07:08Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions	2026-12-11T08:07:08Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions	2026-12-30T18:23:59Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/approximate_aggregate_functions	2026-12-23T22:38:50Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions	2026-12-11T08:07:08Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-advanced-weights	2026-12-11T08:07:08Z
@@ -1282,8 +1282,8 @@ https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/time_function
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/timestamp_functions	2026-12-11T08:03:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/utility-functions	2026-12-11T08:03:33Z
 https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/vectorindex_functions	2026-12-11T08:03:38Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls	2026-12-29T17:25:58Z
-https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-functions	2026-10-02T03:44:33Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls	2026-12-30T18:17:12Z
+https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-functions	2026-12-30T18:17:12Z
 https://docs.cloud.google.com/bigquery/docs/reference/storage	2026-10-30T19:35:23Z
 https://docs.cloud.google.com/bigquery/docs/reference/storage/libraries	2026-12-11T10:35:46Z
 https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc	2025-10-17T21:04:49Z
@@ -1361,7 +1361,7 @@ https://docs.cloud.google.com/bigquery/docs/sessions-write-queries	2026-12-11T08
 https://docs.cloud.google.com/bigquery/docs/sfmc-transfer	2026-12-11T08:02:41Z
 https://docs.cloud.google.com/bigquery/docs/shopify-transfer	2026-12-29T21:59:55Z
 https://docs.cloud.google.com/bigquery/docs/sketches	2026-12-11T08:02:41Z
-https://docs.cloud.google.com/bigquery/docs/slot-estimator	2026-10-02T03:43:51Z
+https://docs.cloud.google.com/bigquery/docs/slot-estimator	2026-12-30T18:24:59Z
 https://docs.cloud.google.com/bigquery/docs/slot-recommender	2026-10-02T03:43:51Z
 https://docs.cloud.google.com/bigquery/docs/slots	2026-11-18T18:06:35Z
 https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets	2026-12-17T21:07:47Z
