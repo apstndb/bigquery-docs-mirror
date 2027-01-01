@@ -47,7 +47,7 @@ https://docs.cloud.google.com/bigquery/docs/arrays	2026-12-17T19:35:23Z
 https://docs.cloud.google.com/bigquery/docs/audit-data-access	2026-12-17T18:05:28Z
 https://docs.cloud.google.com/bigquery/docs/audit-logging	2026-12-15T17:07:16Z
 https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags	2026-12-17T18:06:21Z
-https://docs.cloud.google.com/bigquery/docs/authentication	2026-12-11T08:02:04Z
+https://docs.cloud.google.com/bigquery/docs/authentication	2027-01-01T03:41:49Z
 https://docs.cloud.google.com/bigquery/docs/authentication/end-user-installed	2026-11-12T06:26:25Z
 https://docs.cloud.google.com/bigquery/docs/authentication/getting-started	2026-12-14T09:27:35Z
 https://docs.cloud.google.com/bigquery/docs/authorized-datasets	2026-12-22T09:22:36Z
@@ -1413,7 +1413,7 @@ https://docs.cloud.google.com/bigquery/docs/troubleshoot-data-transfers	2026-12-
 https://docs.cloud.google.com/bigquery/docs/troubleshoot-intro	2026-12-28T16:14:00Z
 https://docs.cloud.google.com/bigquery/docs/troubleshoot-migrations	2026-12-19T03:49:38Z
 https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries	2026-12-28T16:14:00Z
-https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas	2026-12-21T20:39:17Z
+https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas	2026-12-31T13:53:54Z
 https://docs.cloud.google.com/bigquery/docs/troubleshoot-schemas	2026-12-11T08:03:11Z
 https://docs.cloud.google.com/bigquery/docs/troubleshoot-storage-api	2026-12-10T19:42:05Z
 https://docs.cloud.google.com/bigquery/docs/troubleshoot-workload-management	2026-12-11T08:03:11Z
@@ -1470,7 +1470,7 @@ https://docs.cloud.google.com/bigquery/docs/youtube-channel-transformation	2026-
 https://docs.cloud.google.com/bigquery/docs/youtube-content-owner-transfer	2026-12-11T08:24:49Z
 https://docs.cloud.google.com/bigquery/docs/youtube-content-owner-transformation	2026-11-10T13:25:14Z
 https://docs.cloud.google.com/bigquery/public-data	2026-12-14T23:21:53Z
-https://docs.cloud.google.com/bigquery/quotas	2026-12-30T03:33:02Z
+https://docs.cloud.google.com/bigquery/quotas	2026-12-31T13:53:54Z
 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq	2026-11-10T17:25:57Z
 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/datasets	2026-05-27T16:47:48Z
 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/datasets/config	2026-05-27T16:48:22Z
